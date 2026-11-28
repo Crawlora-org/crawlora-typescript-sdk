@@ -50792,6 +50792,32 @@ export interface ModelItchioSale {
   "url"?: string;
 }
 
+export interface ModelItchioSaleEvent {
+  "dates"?: string;
+  "ends_text"?: string;
+  "num_pages"?: number;
+  "page"?: number;
+  "stats"?: string;
+  "title"?: string;
+}
+
+export interface ModelItchioSaleGame {
+  "creator"?: string;
+  "creator_url"?: string;
+  "description"?: string;
+  "discount"?: string;
+  "genre"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "platforms"?: Array<string>;
+  "price"?: string;
+  "rating"?: string;
+  "sale_path"?: string;
+  "sale_url"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
 export interface ModelItchioSaleGoal {
   "progress_width"?: string;
   "stats"?: Array<ModelItchioSaleStat>;
@@ -50831,8 +50857,11 @@ export interface ModelItchioSaleStat {
 
 export interface ModelItchioSalesListing {
   "editors_picks"?: Array<Record<string, unknown>>;
+  "event"?: ModelItchioSaleEvent;
+  "games"?: Array<ModelItchioSaleGame>;
   "heading"?: string;
   "items"?: Array<ModelItchioSaleRow>;
+  "num_games"?: number;
   "num_items"?: number;
   "path"?: string;
 }
