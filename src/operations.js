@@ -20962,6 +20962,105 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "chesscom-country-clubs": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "chesscom-country-clubs",
+    "method": "GET",
+    "path": "/chesscom/country/{iso}/clubs",
+    "pathParams": [
+      "iso"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "chesscom-country-players": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "chesscom-country-players",
+    "method": "GET",
+    "path": "/chesscom/country/{iso}/players",
+    "pathParams": [
+      "iso"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "chesscom-enums": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "chesscom-enums",
+    "method": "GET",
+    "path": "/chesscom/enums",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "chesscom-leaderboards": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "chesscom-leaderboards",
+    "method": "GET",
+    "path": "/chesscom/leaderboards",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "daily",
+          "daily960",
+          "live_rapid",
+          "live_blitz",
+          "live_bullet",
+          "live_bughouse",
+          "live_blitz960",
+          "live_threecheck",
+          "tactics",
+          "rush",
+          "battle"
+        ],
+        "in": "query",
+        "name": "section",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "chesscom-match": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -21358,6 +21457,46 @@ export const operations = {
     "method": "GET",
     "path": "/chesscom/puzzle/random",
     "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "chesscom-streamers": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "chesscom-streamers",
+    "method": "GET",
+    "path": "/chesscom/streamers",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "chesscom-titled": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "chesscom-titled",
+    "method": "GET",
+    "path": "/chesscom/titled/{title}",
+    "pathParams": [
+      "title"
+    ],
     "produces": [
       "application/json"
     ],
@@ -102091,6 +102230,152 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "lichess-broadcast": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-broadcast",
+    "method": "GET",
+    "path": "/lichess/broadcast",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-broadcast-round": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-broadcast-round",
+    "method": "GET",
+    "path": "/lichess/broadcast/round",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-broadcast-round-pgn": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-broadcast-round-pgn",
+    "method": "GET",
+    "path": "/lichess/broadcast/round/pgn",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "clocks",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "comments",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-broadcasts-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-broadcasts-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/lichess/broadcasts/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-broadcasts-top": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-broadcasts-top",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/lichess/broadcasts/top",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "lichess-cloud-eval": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -102139,6 +102424,38 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "lichess-crosstable": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-crosstable",
+    "method": "GET",
+    "path": "/lichess/crosstable",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "user1",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "user2",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "lichess-enums": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -102154,6 +102471,174 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-fide-player": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-fide-player",
+    "method": "GET",
+    "path": "/lichess/fide/player",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-fide-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-fide-search",
+    "method": "GET",
+    "path": "/lichess/fide/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-leaderboard": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-leaderboard",
+    "method": "GET",
+    "path": "/lichess/leaderboard",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "ultraBullet",
+          "bullet",
+          "blitz",
+          "rapid",
+          "classical",
+          "chess960",
+          "crazyhouse",
+          "antichess",
+          "atomic",
+          "horde",
+          "kingOfTheHill",
+          "racingKings",
+          "threeCheck"
+        ],
+        "in": "query",
+        "name": "perfType",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "nb",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-leaderboards": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-leaderboards",
+    "method": "GET",
+    "path": "/lichess/leaderboards",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-opening-masters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-opening-masters",
+    "method": "GET",
+    "path": "/lichess/opening-explorer/masters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "fen",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "play",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "since",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "until",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "moves",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "topGames",
+        "type": "integer"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -102365,6 +102850,32 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "lichess-swiss": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-swiss",
+    "method": "GET",
+    "path": "/lichess/swiss",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "lichess-tablebase": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -102405,6 +102916,336 @@ export const operations = {
         ],
         "in": "query",
         "name": "dtc",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-team-swiss": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-team-swiss",
+    "method": "GET",
+    "path": "/lichess/team/swiss",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "teamId",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "max",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "created",
+          "started",
+          "finished"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "createdBy",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-teams": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-teams",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/lichess/teams",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-teams-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-teams-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/lichess/teams/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-tournament": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-tournament",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/lichess/tournament",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-tournament-results": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-tournament-results",
+    "method": "GET",
+    "path": "/lichess/tournament/results",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "nb",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "sheet",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-tournaments": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-tournaments",
+    "method": "GET",
+    "path": "/lichess/tournaments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-tv-channels": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-tv-channels",
+    "method": "GET",
+    "path": "/lichess/tv/channels",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-user": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-user",
+    "method": "GET",
+    "path": "/lichess/user",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "username",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "trophies",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "profile",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "rank",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-user-perf": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-user-perf",
+    "method": "GET",
+    "path": "/lichess/user/perf",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "username",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "ultraBullet",
+          "bullet",
+          "blitz",
+          "rapid",
+          "classical",
+          "correspondence",
+          "chess960",
+          "crazyhouse",
+          "antichess",
+          "atomic",
+          "horde",
+          "kingOfTheHill",
+          "racingKings",
+          "threeCheck"
+        ],
+        "in": "query",
+        "name": "perf",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "lichess-user-rating-history": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "lichess-user-rating-history",
+    "method": "GET",
+    "path": "/lichess/user/rating-history",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "username",
+        "required": true,
         "type": "string"
       }
     ],
@@ -197817,6 +198658,93 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "ufc-event": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ufc-event",
+    "method": "GET",
+    "path": "/ufc/events/{event}",
+    "pathParams": [
+      "event"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ufc-events": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ufc-events",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/ufc/events",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ufc-fight": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ufc-fight",
+    "method": "GET",
+    "path": "/ufc/fights/{fight_id}",
+    "pathParams": [
+      "fight_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ufc-rankings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ufc-rankings",
+    "method": "GET",
+    "path": "/ufc/rankings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "ufcstats-stat-leaders": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -213772,6 +214700,10 @@ export const groups = {
     "chesscomClubMatches": "chesscom-club-matches",
     "chesscomClubMembers": "chesscom-club-members",
     "chesscomCountry": "chesscom-country",
+    "chesscomCountryClubs": "chesscom-country-clubs",
+    "chesscomCountryPlayers": "chesscom-country-players",
+    "chesscomEnums": "chesscom-enums",
+    "chesscomLeaderboards": "chesscom-leaderboards",
     "chesscomMatch": "chesscom-match",
     "chesscomMatchBoard": "chesscom-match-board",
     "chesscomMatchLive": "chesscom-match-live",
@@ -213791,6 +214723,8 @@ export const groups = {
     "chesscomPlayerTournaments": "chesscom-player-tournaments",
     "chesscomPuzzle": "chesscom-puzzle",
     "chesscomPuzzleRandom": "chesscom-puzzle-random",
+    "chesscomStreamers": "chesscom-streamers",
+    "chesscomTitled": "chesscom-titled",
     "chesscomTournament": "chesscom-tournament",
     "chesscomTournamentRound": "chesscom-tournament-round",
     "chesscomTournamentRoundGroup": "chesscom-tournament-round-group"
@@ -216098,8 +217032,19 @@ export const groups = {
     "levelsfyiTopCompanies": "levelsfyi-top-companies"
   },
   "lichess": {
+    "broadcast": "lichess-broadcast",
+    "broadcastRound": "lichess-broadcast-round",
+    "broadcastRoundPgn": "lichess-broadcast-round-pgn",
+    "broadcastsSearch": "lichess-broadcasts-search",
+    "broadcastsTop": "lichess-broadcasts-top",
     "cloudEval": "lichess-cloud-eval",
+    "crosstable": "lichess-crosstable",
     "enums": "lichess-enums",
+    "fidePlayer": "lichess-fide-player",
+    "fideSearch": "lichess-fide-search",
+    "leaderboard": "lichess-leaderboard",
+    "leaderboards": "lichess-leaderboards",
+    "openingMasters": "lichess-opening-masters",
     "puzzle": "lichess-puzzle",
     "puzzleBatch": "lichess-puzzle-batch",
     "puzzleDaily": "lichess-puzzle-daily",
@@ -216107,7 +217052,18 @@ export const groups = {
     "puzzleNext": "lichess-puzzle-next",
     "puzzleThemes": "lichess-puzzle-themes",
     "simuls": "lichess-simuls",
+    "swiss": "lichess-swiss",
     "tablebase": "lichess-tablebase",
+    "teamSwiss": "lichess-team-swiss",
+    "teams": "lichess-teams",
+    "teamsSearch": "lichess-teams-search",
+    "tournament": "lichess-tournament",
+    "tournamentResults": "lichess-tournament-results",
+    "tournaments": "lichess-tournaments",
+    "tvChannels": "lichess-tv-channels",
+    "user": "lichess-user",
+    "userPerf": "lichess-user-perf",
+    "userRatingHistory": "lichess-user-rating-history",
     "version": "lichess-version"
   },
   "limitlessTcg": {
@@ -219121,6 +220077,12 @@ export const groups = {
     "ubereatsStoreMenu": "ubereats-store-menu",
     "ubereatsStoreReviews": "ubereats-store-reviews"
   },
+  "ufc": {
+    "event": "ufc-event",
+    "events": "ufc-events",
+    "fight": "ufc-fight",
+    "rankings": "ufc-rankings"
+  },
   "ufcstats": {
     "statLeaders": "ufcstats-stat-leaders"
   },
@@ -219707,7 +220669,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5460;
+export const operationCount = 5492;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -220238,6 +221200,10 @@ export const OperationIds = Object.freeze({
   "ChessComChesscomClubMatches": "chesscom-club-matches",
   "ChessComChesscomClubMembers": "chesscom-club-members",
   "ChessComChesscomCountry": "chesscom-country",
+  "ChessComChesscomCountryClubs": "chesscom-country-clubs",
+  "ChessComChesscomCountryPlayers": "chesscom-country-players",
+  "ChessComChesscomEnums": "chesscom-enums",
+  "ChessComChesscomLeaderboards": "chesscom-leaderboards",
   "ChessComChesscomMatch": "chesscom-match",
   "ChessComChesscomMatchBoard": "chesscom-match-board",
   "ChessComChesscomMatchLive": "chesscom-match-live",
@@ -220257,6 +221223,8 @@ export const OperationIds = Object.freeze({
   "ChessComChesscomPlayerTournaments": "chesscom-player-tournaments",
   "ChessComChesscomPuzzle": "chesscom-puzzle",
   "ChessComChesscomPuzzleRandom": "chesscom-puzzle-random",
+  "ChessComChesscomStreamers": "chesscom-streamers",
+  "ChessComChesscomTitled": "chesscom-titled",
   "ChessComChesscomTournament": "chesscom-tournament",
   "ChessComChesscomTournamentRound": "chesscom-tournament-round",
   "ChessComChesscomTournamentRoundGroup": "chesscom-tournament-round-group",
@@ -222190,8 +223158,19 @@ export const OperationIds = Object.freeze({
   "LevelsFyiLevelsfyiSalaries": "levelsfyi-salaries",
   "LevelsFyiLevelsfyiSitemap": "levelsfyi-sitemap",
   "LevelsFyiLevelsfyiTopCompanies": "levelsfyi-top-companies",
+  "LichessBroadcast": "lichess-broadcast",
+  "LichessBroadcastRound": "lichess-broadcast-round",
+  "LichessBroadcastRoundPgn": "lichess-broadcast-round-pgn",
+  "LichessBroadcastsSearch": "lichess-broadcasts-search",
+  "LichessBroadcastsTop": "lichess-broadcasts-top",
   "LichessCloudEval": "lichess-cloud-eval",
+  "LichessCrosstable": "lichess-crosstable",
   "LichessEnums": "lichess-enums",
+  "LichessFidePlayer": "lichess-fide-player",
+  "LichessFideSearch": "lichess-fide-search",
+  "LichessLeaderboard": "lichess-leaderboard",
+  "LichessLeaderboards": "lichess-leaderboards",
+  "LichessOpeningMasters": "lichess-opening-masters",
   "LichessPuzzle": "lichess-puzzle",
   "LichessPuzzleBatch": "lichess-puzzle-batch",
   "LichessPuzzleDaily": "lichess-puzzle-daily",
@@ -222199,7 +223178,18 @@ export const OperationIds = Object.freeze({
   "LichessPuzzleNext": "lichess-puzzle-next",
   "LichessPuzzleThemes": "lichess-puzzle-themes",
   "LichessSimuls": "lichess-simuls",
+  "LichessSwiss": "lichess-swiss",
   "LichessTablebase": "lichess-tablebase",
+  "LichessTeamSwiss": "lichess-team-swiss",
+  "LichessTeams": "lichess-teams",
+  "LichessTeamsSearch": "lichess-teams-search",
+  "LichessTournament": "lichess-tournament",
+  "LichessTournamentResults": "lichess-tournament-results",
+  "LichessTournaments": "lichess-tournaments",
+  "LichessTvChannels": "lichess-tv-channels",
+  "LichessUser": "lichess-user",
+  "LichessUserPerf": "lichess-user-perf",
+  "LichessUserRatingHistory": "lichess-user-rating-history",
   "LichessVersion": "lichess-version",
   "LimitlessTcgLimitlessCard": "limitless-card",
   "LimitlessTcgLimitlessCards": "limitless-cards",
@@ -224714,6 +225704,10 @@ export const OperationIds = Object.freeze({
   "UberEatsUbereatsStore": "ubereats-store",
   "UberEatsUbereatsStoreMenu": "ubereats-store-menu",
   "UberEatsUbereatsStoreReviews": "ubereats-store-reviews",
+  "UfcEvent": "ufc-event",
+  "UfcEvents": "ufc-events",
+  "UfcFight": "ufc-fight",
+  "UfcRankings": "ufc-rankings",
   "UfcstatsStatLeaders": "ufcstats-stat-leaders",
   "UltaBeautyUltaCategories": "ulta-categories",
   "UltaBeautyUltaCategory": "ulta-category",
