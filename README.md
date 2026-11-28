@@ -1,9 +1,9 @@
 # Crawlora JavaScript SDK
 
 Official JavaScript and TypeScript client for the public Crawlora API. Use it
-to call Crawlora scraping, search, social, developer, marketplace, datasets,
-reviews, media, books, maps, retail, ticketing, baseball, jobs, news publishers, sports, finance, travel, prediction-market, brand, and usage endpoints with a small `fetch`-based client and generated
-TypeScript types.
+to call structured search, social, news, marketplaces, travel, automotive,
+recipes, sports, racing, golf, tennis, games, finance, and other public data endpoints with a small
+`fetch`-based client and generated TypeScript types.
 
 - Runtime: Node.js 18+ or any modern runtime with `fetch`
 - Auth: `x-api-key`

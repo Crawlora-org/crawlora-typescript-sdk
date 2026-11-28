@@ -352,3 +352,20 @@ const track = await crawlora.request("soundcloud-track", { url: "https://soundcl
 const news = await crawlora.alCom.alcomNews();
 const sports = await crawlora.sportskeeda.news();
 ```
+
+## Recipe Search in v1.53.0
+
+Search AllRecipes through the generated client; the full endpoint contract is in [`operations.md`](operations.md).
+
+```js
+const recipes = await crawlora.request("allrecipes-search", { q: "vegetarian pasta" });
+```
+
+## Racing, Golf, and Tennis in v1.53.0
+
+The current contract includes NASCAR race schedules, PGA Tour player records, MotoGP riders, and WTA player and tournament data. See [`operations.md`](operations.md) for every operation.
+
+```js
+const tracks = await crawlora.request("nascar-tracks", {});
+const players = await crawlora.request("wta-player-search", { q: "Iga Swiatek" });
+```
