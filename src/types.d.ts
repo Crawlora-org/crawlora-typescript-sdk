@@ -13252,6 +13252,23 @@ export interface ModelChesscomCountryProfileResponse {
   "source_url"?: string;
 }
 
+export interface ModelChesscomEnumsResponse {
+  "country_code"?: string;
+  "leaderboard_sections"?: Array<string>;
+  "region_codes"?: Array<ModelChesscomRegionCode>;
+  "titles"?: Array<string>;
+}
+
+export interface ModelChesscomLeaderboardsResponse {
+  "cache_control"?: string;
+  "data"?: Record<string, unknown>;
+  "etag"?: string;
+  "last_modified"?: string;
+  "section"?: string;
+  "sections"?: Array<string>;
+  "source_url"?: string;
+}
+
 export interface ModelChesscomPublicDataResponse {
   "cache_control"?: string;
   "data"?: Record<string, unknown>;
@@ -13283,6 +13300,11 @@ export interface ModelChesscomPuzzleResponse {
   "cache_control"?: string;
   "data"?: ModelChesscomPuzzleData;
   "source_url"?: string;
+}
+
+export interface ModelChesscomRegionCode {
+  "code"?: string;
+  "name"?: string;
 }
 
 export interface ModelChewyAnswer {
@@ -55365,15 +55387,31 @@ export interface ModelLevelsfyiTopCompaniesResponseDoc {
   "msg"?: unknown;
 }
 
+export interface ModelLichessEnumRange {
+  "default"?: number;
+  "maximum"?: number;
+  "minimum"?: number;
+}
+
 export interface ModelLichessEnumsResponse {
   "cloud_evaluation_default_variant"?: string;
   "cloud_evaluation_variants"?: Array<string>;
+  "leaderboard_perf_types"?: Array<string>;
   "puzzle_angle"?: string;
   "puzzle_batch_sizes"?: { "default"?: number; "maximum"?: number; "minimum"?: number };
   "puzzle_colors"?: Array<string>;
   "puzzle_difficulties"?: Array<string>;
+  "ranges"?: Record<string, ModelLichessEnumRange>;
   "standard_dtc"?: Array<string>;
+  "swiss_statuses"?: Array<string>;
   "tablebase_variants"?: Array<string>;
+  "user_perf_types"?: Array<string>;
+}
+
+export interface ModelLichessPgnresponse {
+  "games"?: number;
+  "pgn"?: string;
+  "source_url"?: string;
 }
 
 export interface ModelLichessResponse {
@@ -115867,6 +115905,25 @@ export interface ChessComChesscomCountryParams {
   "iso": string;
 }
 
+export type ChessComChesscomCountryClubsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomPublicDataResponse }>;
+export interface ChessComChesscomCountryClubsParams {
+  "iso": string;
+}
+
+export type ChessComChesscomCountryPlayersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomPublicDataResponse }>;
+export interface ChessComChesscomCountryPlayersParams {
+  "iso": string;
+}
+
+export type ChessComChesscomEnumsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomEnumsResponse }>;
+export interface ChessComChesscomEnumsParams {
+}
+
+export type ChessComChesscomLeaderboardsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomLeaderboardsResponse }>;
+export interface ChessComChesscomLeaderboardsParams {
+  "section"?: "daily" | "daily960" | "live_rapid" | "live_blitz" | "live_bullet" | "live_bughouse" | "live_blitz960" | "live_threecheck" | "tactics" | "rush" | "battle";
+}
+
 export type ChessComChesscomMatchLiveResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomPublicDataResponse }>;
 export interface ChessComChesscomMatchLiveParams {
   "id": number;
@@ -115967,6 +116024,15 @@ export interface ChessComChesscomPuzzleParams {
 
 export type ChessComChesscomPuzzleRandomResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomPuzzleResponse }>;
 export interface ChessComChesscomPuzzleRandomParams {
+}
+
+export type ChessComChesscomStreamersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomPublicDataResponse }>;
+export interface ChessComChesscomStreamersParams {
+}
+
+export type ChessComChesscomTitledResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomPublicDataResponse }>;
+export interface ChessComChesscomTitledParams {
+  "title": "GM" | "WGM" | "IM" | "WIM" | "FM" | "WFM" | "NM" | "WNM" | "CM" | "WCM";
 }
 
 export type ChessComChesscomTournamentResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelChesscomPublicDataResponse }>;
@@ -129581,6 +129647,34 @@ export interface LevelsFyiLevelsfyiTopCompaniesParams {
   "country_id": number;
 }
 
+export type LichessBroadcastResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastParams {
+  "id": string;
+}
+
+export type LichessBroadcastRoundResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastRoundParams {
+  "id": string;
+}
+
+export type LichessBroadcastRoundPgnResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessPgnresponse }>;
+export interface LichessBroadcastRoundPgnParams {
+  "id": string;
+  "clocks"?: boolean;
+  "comments"?: boolean;
+}
+
+export type LichessBroadcastsSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastsSearchParams {
+  "q": string;
+  "page"?: number;
+}
+
+export type LichessBroadcastsTopResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessBroadcastsTopParams {
+  "page"?: number;
+}
+
 export type LichessCloudEvalResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
 export interface LichessCloudEvalParams {
   "fen": string;
@@ -129588,8 +129682,44 @@ export interface LichessCloudEvalParams {
   "variant"?: "standard" | "chess960" | "crazyhouse" | "antichess" | "atomic" | "horde" | "kingOfTheHill" | "racingKings" | "threeCheck" | "fromPosition";
 }
 
+export type LichessCrosstableResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessCrosstableParams {
+  "user1": string;
+  "user2": string;
+}
+
 export type LichessEnumsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessEnumsResponse }>;
 export interface LichessEnumsParams {
+}
+
+export type LichessFidePlayerResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessFidePlayerParams {
+  "id": number;
+}
+
+export type LichessFideSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessFideSearchParams {
+  "q": string;
+}
+
+export type LichessLeaderboardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessLeaderboardParams {
+  "perfType": "ultraBullet" | "bullet" | "blitz" | "rapid" | "classical" | "chess960" | "crazyhouse" | "antichess" | "atomic" | "horde" | "kingOfTheHill" | "racingKings" | "threeCheck";
+  "nb": number;
+}
+
+export type LichessLeaderboardsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessLeaderboardsParams {
+}
+
+export type LichessOpeningMastersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessOpeningMastersParams {
+  "fen"?: string;
+  "play"?: string;
+  "since"?: string;
+  "until"?: string;
+  "moves"?: number;
+  "topGames"?: number;
 }
 
 export type LichessPuzzleResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
@@ -129629,11 +129759,76 @@ export type LichessSimulsResponse = CrawloraResponse<ModelAppResponse & { "data"
 export interface LichessSimulsParams {
 }
 
+export type LichessSwissResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessSwissParams {
+  "id": string;
+}
+
 export type LichessTablebaseResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
 export interface LichessTablebaseParams {
   "variant": "standard" | "atomic" | "antichess";
   "fen": string;
   "dtc"?: "never" | "auxiliary" | "always";
+}
+
+export type LichessTeamSwissResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTeamSwissParams {
+  "teamId": string;
+  "max"?: number;
+  "status"?: "created" | "started" | "finished";
+  "createdBy"?: string;
+  "name"?: string;
+}
+
+export type LichessTeamsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTeamsParams {
+  "page"?: number;
+}
+
+export type LichessTeamsSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTeamsSearchParams {
+  "q": string;
+  "page"?: number;
+}
+
+export type LichessTournamentResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTournamentParams {
+  "id": string;
+  "page"?: number;
+}
+
+export type LichessTournamentResultsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTournamentResultsParams {
+  "id": string;
+  "nb"?: number;
+  "sheet"?: boolean;
+}
+
+export type LichessTournamentsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTournamentsParams {
+}
+
+export type LichessTvChannelsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessTvChannelsParams {
+}
+
+export type LichessUserResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserParams {
+  "username": string;
+  "trophies"?: boolean;
+  "profile"?: boolean;
+  "rank"?: boolean;
+}
+
+export type LichessUserPerfResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserPerfParams {
+  "username": string;
+  "perf": "ultraBullet" | "bullet" | "blitz" | "rapid" | "classical" | "correspondence" | "chess960" | "crazyhouse" | "antichess" | "atomic" | "horde" | "kingOfTheHill" | "racingKings" | "threeCheck";
+}
+
+export type LichessUserRatingHistoryResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
+export interface LichessUserRatingHistoryParams {
+  "username": string;
 }
 
 export type LichessVersionResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessServerVersionResponse }>;
@@ -145780,6 +145975,25 @@ export interface UberEatsUbereatsStoreReviewsParams {
   "store_id": string;
 }
 
+export type UfcEventsResponse = CrawloraResponse<ModelAppResponse>;
+export interface UfcEventsParams {
+  "page"?: number;
+}
+
+export type UfcEventResponse = CrawloraResponse<ModelAppResponse>;
+export interface UfcEventParams {
+  "event": string;
+}
+
+export type UfcFightResponse = CrawloraResponse<ModelAppResponse>;
+export interface UfcFightParams {
+  "fight_id": string;
+}
+
+export type UfcRankingsResponse = CrawloraResponse<ModelAppResponse>;
+export interface UfcRankingsParams {
+}
+
 export type UfcstatsStatLeadersResponse = CrawloraResponse<ModelAppResponse>;
 export interface UfcstatsStatLeadersParams {
   "category": "career" | "fight" | "fight-comb" | "round" | "round-comb" | "event";
@@ -149293,6 +149507,10 @@ export interface ChessComService {
   chesscomClubMatches<T = ChessComChesscomClubMatchesResponse>(params: ChessComChesscomClubMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomClubMembers<T = ChessComChesscomClubMembersResponse>(params: ChessComChesscomClubMembersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomCountry<T = ChessComChesscomCountryResponse>(params: ChessComChesscomCountryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  chesscomCountryClubs<T = ChessComChesscomCountryClubsResponse>(params: ChessComChesscomCountryClubsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  chesscomCountryPlayers<T = ChessComChesscomCountryPlayersResponse>(params: ChessComChesscomCountryPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  chesscomEnums<T = ChessComChesscomEnumsResponse>(params?: ChessComChesscomEnumsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  chesscomLeaderboards<T = ChessComChesscomLeaderboardsResponse>(params?: ChessComChesscomLeaderboardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomMatchLive<T = ChessComChesscomMatchLiveResponse>(params: ChessComChesscomMatchLiveParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomMatchLiveBoard<T = ChessComChesscomMatchLiveBoardResponse>(params: ChessComChesscomMatchLiveBoardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomMatch<T = ChessComChesscomMatchResponse>(params: ChessComChesscomMatchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -149312,6 +149530,8 @@ export interface ChessComService {
   chesscomPlayerTournaments<T = ChessComChesscomPlayerTournamentsResponse>(params: ChessComChesscomPlayerTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomPuzzle<T = ChessComChesscomPuzzleResponse>(params?: ChessComChesscomPuzzleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomPuzzleRandom<T = ChessComChesscomPuzzleRandomResponse>(params?: ChessComChesscomPuzzleRandomParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  chesscomStreamers<T = ChessComChesscomStreamersResponse>(params?: ChessComChesscomStreamersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  chesscomTitled<T = ChessComChesscomTitledResponse>(params: ChessComChesscomTitledParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomTournament<T = ChessComChesscomTournamentResponse>(params: ChessComChesscomTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomTournamentRound<T = ChessComChesscomTournamentRoundResponse>(params: ChessComChesscomTournamentRoundParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chesscomTournamentRoundGroup<T = ChessComChesscomTournamentRoundGroupResponse>(params: ChessComChesscomTournamentRoundGroupParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -151875,8 +152095,19 @@ export interface LevelsFyiService {
 }
 
 export interface LichessService {
+  broadcast<T = LichessBroadcastResponse>(params: LichessBroadcastParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastRound<T = LichessBroadcastRoundResponse>(params: LichessBroadcastRoundParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastRoundPgn<T = LichessBroadcastRoundPgnResponse>(params: LichessBroadcastRoundPgnParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastsSearch<T = LichessBroadcastsSearchResponse>(params: LichessBroadcastsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  broadcastsTop<T = LichessBroadcastsTopResponse>(params?: LichessBroadcastsTopParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   cloudEval<T = LichessCloudEvalResponse>(params: LichessCloudEvalParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crosstable<T = LichessCrosstableResponse>(params: LichessCrosstableParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   enums<T = LichessEnumsResponse>(params?: LichessEnumsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fidePlayer<T = LichessFidePlayerResponse>(params: LichessFidePlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fideSearch<T = LichessFideSearchResponse>(params: LichessFideSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leaderboard<T = LichessLeaderboardResponse>(params: LichessLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leaderboards<T = LichessLeaderboardsResponse>(params?: LichessLeaderboardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  openingMasters<T = LichessOpeningMastersResponse>(params?: LichessOpeningMastersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   puzzle<T = LichessPuzzleResponse>(params: LichessPuzzleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   puzzleBatch<T = LichessPuzzleBatchResponse>(params: LichessPuzzleBatchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   puzzleDaily<T = LichessPuzzleDailyResponse>(params?: LichessPuzzleDailyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -151884,7 +152115,18 @@ export interface LichessService {
   puzzleNext<T = LichessPuzzleNextResponse>(params?: LichessPuzzleNextParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   puzzleThemes<T = LichessPuzzleThemesResponse>(params?: LichessPuzzleThemesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   simuls<T = LichessSimulsResponse>(params?: LichessSimulsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  swiss<T = LichessSwissResponse>(params: LichessSwissParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tablebase<T = LichessTablebaseResponse>(params: LichessTablebaseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teamSwiss<T = LichessTeamSwissResponse>(params: LichessTeamSwissParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teams<T = LichessTeamsResponse>(params?: LichessTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teamsSearch<T = LichessTeamsSearchResponse>(params: LichessTeamsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournament<T = LichessTournamentResponse>(params: LichessTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournamentResults<T = LichessTournamentResultsResponse>(params: LichessTournamentResultsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournaments<T = LichessTournamentsResponse>(params?: LichessTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tvChannels<T = LichessTvChannelsResponse>(params?: LichessTvChannelsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  user<T = LichessUserResponse>(params: LichessUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userPerf<T = LichessUserPerfResponse>(params: LichessUserPerfParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userRatingHistory<T = LichessUserRatingHistoryResponse>(params: LichessUserRatingHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   version<T = LichessVersionResponse>(params?: LichessVersionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -155069,6 +155311,13 @@ export interface UberEatsService {
   ubereatsStoreReviews<T = UberEatsUbereatsStoreReviewsResponse>(params: UberEatsUbereatsStoreReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface UfcService {
+  events<T = UfcEventsResponse>(params?: UfcEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  event<T = UfcEventResponse>(params: UfcEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fight<T = UfcFightResponse>(params: UfcFightParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  rankings<T = UfcRankingsResponse>(params?: UfcRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface UfcstatsService {
   statLeaders<T = UfcstatsStatLeadersResponse>(params: UfcstatsStatLeadersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -156231,6 +156480,7 @@ export interface CrawloraGeneratedGroups {
   trustpilot: TrustpilotService;
   twitch: TwitchService;
   uberEats: UberEatsService;
+  ufc: UfcService;
   ufcstats: UfcstatsService;
   ultaBeauty: UltaBeautyService;
   upwork: UpworkService;
@@ -156845,6 +157095,10 @@ export interface OperationParamsMap {
   "chesscom-club-matches": ChessComChesscomClubMatchesParams;
   "chesscom-club-members": ChessComChesscomClubMembersParams;
   "chesscom-country": ChessComChesscomCountryParams;
+  "chesscom-country-clubs": ChessComChesscomCountryClubsParams;
+  "chesscom-country-players": ChessComChesscomCountryPlayersParams;
+  "chesscom-enums": ChessComChesscomEnumsParams;
+  "chesscom-leaderboards": ChessComChesscomLeaderboardsParams;
   "chesscom-match-live": ChessComChesscomMatchLiveParams;
   "chesscom-match-live-board": ChessComChesscomMatchLiveBoardParams;
   "chesscom-match": ChessComChesscomMatchParams;
@@ -156864,6 +157118,8 @@ export interface OperationParamsMap {
   "chesscom-player-tournaments": ChessComChesscomPlayerTournamentsParams;
   "chesscom-puzzle": ChessComChesscomPuzzleParams;
   "chesscom-puzzle-random": ChessComChesscomPuzzleRandomParams;
+  "chesscom-streamers": ChessComChesscomStreamersParams;
+  "chesscom-titled": ChessComChesscomTitledParams;
   "chesscom-tournament": ChessComChesscomTournamentParams;
   "chesscom-tournament-round": ChessComChesscomTournamentRoundParams;
   "chesscom-tournament-round-group": ChessComChesscomTournamentRoundGroupParams;
@@ -158833,8 +159089,19 @@ export interface OperationParamsMap {
   "levelsfyi-salaries": LevelsFyiLevelsfyiSalariesParams;
   "levelsfyi-sitemap": LevelsFyiLevelsfyiSitemapParams;
   "levelsfyi-top-companies": LevelsFyiLevelsfyiTopCompaniesParams;
+  "lichess-broadcast": LichessBroadcastParams;
+  "lichess-broadcast-round": LichessBroadcastRoundParams;
+  "lichess-broadcast-round-pgn": LichessBroadcastRoundPgnParams;
+  "lichess-broadcasts-search": LichessBroadcastsSearchParams;
+  "lichess-broadcasts-top": LichessBroadcastsTopParams;
   "lichess-cloud-eval": LichessCloudEvalParams;
+  "lichess-crosstable": LichessCrosstableParams;
   "lichess-enums": LichessEnumsParams;
+  "lichess-fide-player": LichessFidePlayerParams;
+  "lichess-fide-search": LichessFideSearchParams;
+  "lichess-leaderboard": LichessLeaderboardParams;
+  "lichess-leaderboards": LichessLeaderboardsParams;
+  "lichess-opening-masters": LichessOpeningMastersParams;
   "lichess-puzzle": LichessPuzzleParams;
   "lichess-puzzle-batch": LichessPuzzleBatchParams;
   "lichess-puzzle-daily": LichessPuzzleDailyParams;
@@ -158842,7 +159109,18 @@ export interface OperationParamsMap {
   "lichess-puzzle-next": LichessPuzzleNextParams;
   "lichess-puzzle-themes": LichessPuzzleThemesParams;
   "lichess-simuls": LichessSimulsParams;
+  "lichess-swiss": LichessSwissParams;
   "lichess-tablebase": LichessTablebaseParams;
+  "lichess-team-swiss": LichessTeamSwissParams;
+  "lichess-teams": LichessTeamsParams;
+  "lichess-teams-search": LichessTeamsSearchParams;
+  "lichess-tournament": LichessTournamentParams;
+  "lichess-tournament-results": LichessTournamentResultsParams;
+  "lichess-tournaments": LichessTournamentsParams;
+  "lichess-tv-channels": LichessTvChannelsParams;
+  "lichess-user": LichessUserParams;
+  "lichess-user-perf": LichessUserPerfParams;
+  "lichess-user-rating-history": LichessUserRatingHistoryParams;
   "lichess-version": LichessVersionParams;
   "limitless-card": LimitlessTcgLimitlessCardParams;
   "limitless-cards": LimitlessTcgLimitlessCardsParams;
@@ -161293,6 +161571,10 @@ export interface OperationParamsMap {
   "ubereats-store": UberEatsUbereatsStoreParams;
   "ubereats-store-menu": UberEatsUbereatsStoreMenuParams;
   "ubereats-store-reviews": UberEatsUbereatsStoreReviewsParams;
+  "ufc-events": UfcEventsParams;
+  "ufc-event": UfcEventParams;
+  "ufc-fight": UfcFightParams;
+  "ufc-rankings": UfcRankingsParams;
   "ufcstats-stat-leaders": UfcstatsStatLeadersParams;
   "ulta-categories": UltaBeautyUltaCategoriesParams;
   "ulta-category": UltaBeautyUltaCategoryParams;
@@ -162308,6 +162590,10 @@ export interface OperationResponseMap {
   "chesscom-club-matches": ChessComChesscomClubMatchesResponse;
   "chesscom-club-members": ChessComChesscomClubMembersResponse;
   "chesscom-country": ChessComChesscomCountryResponse;
+  "chesscom-country-clubs": ChessComChesscomCountryClubsResponse;
+  "chesscom-country-players": ChessComChesscomCountryPlayersResponse;
+  "chesscom-enums": ChessComChesscomEnumsResponse;
+  "chesscom-leaderboards": ChessComChesscomLeaderboardsResponse;
   "chesscom-match-live": ChessComChesscomMatchLiveResponse;
   "chesscom-match-live-board": ChessComChesscomMatchLiveBoardResponse;
   "chesscom-match": ChessComChesscomMatchResponse;
@@ -162327,6 +162613,8 @@ export interface OperationResponseMap {
   "chesscom-player-tournaments": ChessComChesscomPlayerTournamentsResponse;
   "chesscom-puzzle": ChessComChesscomPuzzleResponse;
   "chesscom-puzzle-random": ChessComChesscomPuzzleRandomResponse;
+  "chesscom-streamers": ChessComChesscomStreamersResponse;
+  "chesscom-titled": ChessComChesscomTitledResponse;
   "chesscom-tournament": ChessComChesscomTournamentResponse;
   "chesscom-tournament-round": ChessComChesscomTournamentRoundResponse;
   "chesscom-tournament-round-group": ChessComChesscomTournamentRoundGroupResponse;
@@ -164296,8 +164584,19 @@ export interface OperationResponseMap {
   "levelsfyi-salaries": LevelsFyiLevelsfyiSalariesResponse;
   "levelsfyi-sitemap": LevelsFyiLevelsfyiSitemapResponse;
   "levelsfyi-top-companies": LevelsFyiLevelsfyiTopCompaniesResponse;
+  "lichess-broadcast": LichessBroadcastResponse;
+  "lichess-broadcast-round": LichessBroadcastRoundResponse;
+  "lichess-broadcast-round-pgn": LichessBroadcastRoundPgnResponse;
+  "lichess-broadcasts-search": LichessBroadcastsSearchResponse;
+  "lichess-broadcasts-top": LichessBroadcastsTopResponse;
   "lichess-cloud-eval": LichessCloudEvalResponse;
+  "lichess-crosstable": LichessCrosstableResponse;
   "lichess-enums": LichessEnumsResponse;
+  "lichess-fide-player": LichessFidePlayerResponse;
+  "lichess-fide-search": LichessFideSearchResponse;
+  "lichess-leaderboard": LichessLeaderboardResponse;
+  "lichess-leaderboards": LichessLeaderboardsResponse;
+  "lichess-opening-masters": LichessOpeningMastersResponse;
   "lichess-puzzle": LichessPuzzleResponse;
   "lichess-puzzle-batch": LichessPuzzleBatchResponse;
   "lichess-puzzle-daily": LichessPuzzleDailyResponse;
@@ -164305,7 +164604,18 @@ export interface OperationResponseMap {
   "lichess-puzzle-next": LichessPuzzleNextResponse;
   "lichess-puzzle-themes": LichessPuzzleThemesResponse;
   "lichess-simuls": LichessSimulsResponse;
+  "lichess-swiss": LichessSwissResponse;
   "lichess-tablebase": LichessTablebaseResponse;
+  "lichess-team-swiss": LichessTeamSwissResponse;
+  "lichess-teams": LichessTeamsResponse;
+  "lichess-teams-search": LichessTeamsSearchResponse;
+  "lichess-tournament": LichessTournamentResponse;
+  "lichess-tournament-results": LichessTournamentResultsResponse;
+  "lichess-tournaments": LichessTournamentsResponse;
+  "lichess-tv-channels": LichessTvChannelsResponse;
+  "lichess-user": LichessUserResponse;
+  "lichess-user-perf": LichessUserPerfResponse;
+  "lichess-user-rating-history": LichessUserRatingHistoryResponse;
   "lichess-version": LichessVersionResponse;
   "limitless-card": LimitlessTcgLimitlessCardResponse;
   "limitless-cards": LimitlessTcgLimitlessCardsResponse;
@@ -166756,6 +167066,10 @@ export interface OperationResponseMap {
   "ubereats-store": UberEatsUbereatsStoreResponse;
   "ubereats-store-menu": UberEatsUbereatsStoreMenuResponse;
   "ubereats-store-reviews": UberEatsUbereatsStoreReviewsResponse;
+  "ufc-events": UfcEventsResponse;
+  "ufc-event": UfcEventResponse;
+  "ufc-fight": UfcFightResponse;
+  "ufc-rankings": UfcRankingsResponse;
   "ufcstats-stat-leaders": UfcstatsStatLeadersResponse;
   "ulta-categories": UltaBeautyUltaCategoriesResponse;
   "ulta-category": UltaBeautyUltaCategoryResponse;
@@ -167771,6 +168085,10 @@ export interface OperationRequiredParamsMap {
   "chesscom-club-matches": true;
   "chesscom-club-members": true;
   "chesscom-country": true;
+  "chesscom-country-clubs": true;
+  "chesscom-country-players": true;
+  "chesscom-enums": false;
+  "chesscom-leaderboards": false;
   "chesscom-match-live": true;
   "chesscom-match-live-board": true;
   "chesscom-match": true;
@@ -167790,6 +168108,8 @@ export interface OperationRequiredParamsMap {
   "chesscom-player-tournaments": true;
   "chesscom-puzzle": false;
   "chesscom-puzzle-random": false;
+  "chesscom-streamers": false;
+  "chesscom-titled": true;
   "chesscom-tournament": true;
   "chesscom-tournament-round": true;
   "chesscom-tournament-round-group": true;
@@ -169759,8 +170079,19 @@ export interface OperationRequiredParamsMap {
   "levelsfyi-salaries": true;
   "levelsfyi-sitemap": false;
   "levelsfyi-top-companies": true;
+  "lichess-broadcast": true;
+  "lichess-broadcast-round": true;
+  "lichess-broadcast-round-pgn": true;
+  "lichess-broadcasts-search": true;
+  "lichess-broadcasts-top": false;
   "lichess-cloud-eval": true;
+  "lichess-crosstable": true;
   "lichess-enums": false;
+  "lichess-fide-player": true;
+  "lichess-fide-search": true;
+  "lichess-leaderboard": true;
+  "lichess-leaderboards": false;
+  "lichess-opening-masters": false;
   "lichess-puzzle": true;
   "lichess-puzzle-batch": true;
   "lichess-puzzle-daily": false;
@@ -169768,7 +170099,18 @@ export interface OperationRequiredParamsMap {
   "lichess-puzzle-next": false;
   "lichess-puzzle-themes": false;
   "lichess-simuls": false;
+  "lichess-swiss": true;
   "lichess-tablebase": true;
+  "lichess-team-swiss": true;
+  "lichess-teams": false;
+  "lichess-teams-search": true;
+  "lichess-tournament": true;
+  "lichess-tournament-results": true;
+  "lichess-tournaments": false;
+  "lichess-tv-channels": false;
+  "lichess-user": true;
+  "lichess-user-perf": true;
+  "lichess-user-rating-history": true;
   "lichess-version": false;
   "limitless-card": true;
   "limitless-cards": true;
@@ -172219,6 +172561,10 @@ export interface OperationRequiredParamsMap {
   "ubereats-store": true;
   "ubereats-store-menu": true;
   "ubereats-store-reviews": true;
+  "ufc-events": false;
+  "ufc-event": true;
+  "ufc-fight": true;
+  "ufc-rankings": false;
   "ufcstats-stat-leaders": true;
   "ulta-categories": false;
   "ulta-category": true;
@@ -173241,6 +173587,10 @@ export type OperationIdLiteral =
   | "chesscom-club-matches"
   | "chesscom-club-members"
   | "chesscom-country"
+  | "chesscom-country-clubs"
+  | "chesscom-country-players"
+  | "chesscom-enums"
+  | "chesscom-leaderboards"
   | "chesscom-match-live"
   | "chesscom-match-live-board"
   | "chesscom-match"
@@ -173260,6 +173610,8 @@ export type OperationIdLiteral =
   | "chesscom-player-tournaments"
   | "chesscom-puzzle"
   | "chesscom-puzzle-random"
+  | "chesscom-streamers"
+  | "chesscom-titled"
   | "chesscom-tournament"
   | "chesscom-tournament-round"
   | "chesscom-tournament-round-group"
@@ -175229,8 +175581,19 @@ export type OperationIdLiteral =
   | "levelsfyi-salaries"
   | "levelsfyi-sitemap"
   | "levelsfyi-top-companies"
+  | "lichess-broadcast"
+  | "lichess-broadcast-round"
+  | "lichess-broadcast-round-pgn"
+  | "lichess-broadcasts-search"
+  | "lichess-broadcasts-top"
   | "lichess-cloud-eval"
+  | "lichess-crosstable"
   | "lichess-enums"
+  | "lichess-fide-player"
+  | "lichess-fide-search"
+  | "lichess-leaderboard"
+  | "lichess-leaderboards"
+  | "lichess-opening-masters"
   | "lichess-puzzle"
   | "lichess-puzzle-batch"
   | "lichess-puzzle-daily"
@@ -175238,7 +175601,18 @@ export type OperationIdLiteral =
   | "lichess-puzzle-next"
   | "lichess-puzzle-themes"
   | "lichess-simuls"
+  | "lichess-swiss"
   | "lichess-tablebase"
+  | "lichess-team-swiss"
+  | "lichess-teams"
+  | "lichess-teams-search"
+  | "lichess-tournament"
+  | "lichess-tournament-results"
+  | "lichess-tournaments"
+  | "lichess-tv-channels"
+  | "lichess-user"
+  | "lichess-user-perf"
+  | "lichess-user-rating-history"
   | "lichess-version"
   | "limitless-card"
   | "limitless-cards"
@@ -177689,6 +178063,10 @@ export type OperationIdLiteral =
   | "ubereats-store"
   | "ubereats-store-menu"
   | "ubereats-store-reviews"
+  | "ufc-events"
+  | "ufc-event"
+  | "ufc-fight"
+  | "ufc-rankings"
   | "ufcstats-stat-leaders"
   | "ulta-categories"
   | "ulta-category"
@@ -178681,6 +179059,10 @@ export declare const OperationIds: Readonly<{
   ChessComChesscomClubMatches: "chesscom-club-matches";
   ChessComChesscomClubMembers: "chesscom-club-members";
   ChessComChesscomCountry: "chesscom-country";
+  ChessComChesscomCountryClubs: "chesscom-country-clubs";
+  ChessComChesscomCountryPlayers: "chesscom-country-players";
+  ChessComChesscomEnums: "chesscom-enums";
+  ChessComChesscomLeaderboards: "chesscom-leaderboards";
   ChessComChesscomMatch: "chesscom-match";
   ChessComChesscomMatchBoard: "chesscom-match-board";
   ChessComChesscomMatchLive: "chesscom-match-live";
@@ -178700,6 +179082,8 @@ export declare const OperationIds: Readonly<{
   ChessComChesscomPlayerTournaments: "chesscom-player-tournaments";
   ChessComChesscomPuzzle: "chesscom-puzzle";
   ChessComChesscomPuzzleRandom: "chesscom-puzzle-random";
+  ChessComChesscomStreamers: "chesscom-streamers";
+  ChessComChesscomTitled: "chesscom-titled";
   ChessComChesscomTournament: "chesscom-tournament";
   ChessComChesscomTournamentRound: "chesscom-tournament-round";
   ChessComChesscomTournamentRoundGroup: "chesscom-tournament-round-group";
@@ -180633,8 +181017,19 @@ export declare const OperationIds: Readonly<{
   LevelsFyiLevelsfyiSalaries: "levelsfyi-salaries";
   LevelsFyiLevelsfyiSitemap: "levelsfyi-sitemap";
   LevelsFyiLevelsfyiTopCompanies: "levelsfyi-top-companies";
+  LichessBroadcast: "lichess-broadcast";
+  LichessBroadcastRound: "lichess-broadcast-round";
+  LichessBroadcastRoundPgn: "lichess-broadcast-round-pgn";
+  LichessBroadcastsSearch: "lichess-broadcasts-search";
+  LichessBroadcastsTop: "lichess-broadcasts-top";
   LichessCloudEval: "lichess-cloud-eval";
+  LichessCrosstable: "lichess-crosstable";
   LichessEnums: "lichess-enums";
+  LichessFidePlayer: "lichess-fide-player";
+  LichessFideSearch: "lichess-fide-search";
+  LichessLeaderboard: "lichess-leaderboard";
+  LichessLeaderboards: "lichess-leaderboards";
+  LichessOpeningMasters: "lichess-opening-masters";
   LichessPuzzle: "lichess-puzzle";
   LichessPuzzleBatch: "lichess-puzzle-batch";
   LichessPuzzleDaily: "lichess-puzzle-daily";
@@ -180642,7 +181037,18 @@ export declare const OperationIds: Readonly<{
   LichessPuzzleNext: "lichess-puzzle-next";
   LichessPuzzleThemes: "lichess-puzzle-themes";
   LichessSimuls: "lichess-simuls";
+  LichessSwiss: "lichess-swiss";
   LichessTablebase: "lichess-tablebase";
+  LichessTeamSwiss: "lichess-team-swiss";
+  LichessTeams: "lichess-teams";
+  LichessTeamsSearch: "lichess-teams-search";
+  LichessTournament: "lichess-tournament";
+  LichessTournamentResults: "lichess-tournament-results";
+  LichessTournaments: "lichess-tournaments";
+  LichessTvChannels: "lichess-tv-channels";
+  LichessUser: "lichess-user";
+  LichessUserPerf: "lichess-user-perf";
+  LichessUserRatingHistory: "lichess-user-rating-history";
   LichessVersion: "lichess-version";
   LimitlessTcgLimitlessCard: "limitless-card";
   LimitlessTcgLimitlessCards: "limitless-cards";
@@ -183157,6 +183563,10 @@ export declare const OperationIds: Readonly<{
   UberEatsUbereatsStore: "ubereats-store";
   UberEatsUbereatsStoreMenu: "ubereats-store-menu";
   UberEatsUbereatsStoreReviews: "ubereats-store-reviews";
+  UfcEvent: "ufc-event";
+  UfcEvents: "ufc-events";
+  UfcFight: "ufc-fight";
+  UfcRankings: "ufc-rankings";
   UfcstatsStatLeaders: "ufcstats-stat-leaders";
   UltaBeautyUltaCategories: "ulta-categories";
   UltaBeautyUltaCategory: "ulta-category";
