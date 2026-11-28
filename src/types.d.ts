@@ -1330,6 +1330,130 @@ export interface ModelAljazeeraTopicResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelAllrecipesCategoryIndexResponse {
+  "categories"?: Array<ModelAllrecipesTaxonomyLink>;
+  "source_url"?: string;
+}
+
+export interface ModelAllrecipesRecipeNutrition {
+  "calories"?: string;
+  "carbohydrate_content"?: string;
+  "cholesterol_content"?: string;
+  "fat_content"?: string;
+  "fiber_content"?: string;
+  "protein_content"?: string;
+  "saturated_fat_content"?: string;
+  "sodium_content"?: string;
+  "sugar_content"?: string;
+  "unsaturated_fat_content"?: string;
+}
+
+export interface ModelAllrecipesRecipeRating {
+  "average"?: number;
+  "count"?: number;
+}
+
+export interface ModelAllrecipesRecipeResponse {
+  "author"?: string;
+  "author_url"?: string;
+  "category"?: Array<string>;
+  "cook_time_minutes"?: number;
+  "cuisine"?: Array<string>;
+  "description"?: string;
+  "image_url"?: string;
+  "ingredients"?: Array<string>;
+  "instructions"?: Array<string>;
+  "nutrition"?: ModelAllrecipesRecipeNutrition;
+  "prep_time_minutes"?: number;
+  "published_at"?: string;
+  "rating"?: ModelAllrecipesRecipeRating;
+  "servings"?: string;
+  "steps"?: Array<ModelAllrecipesRecipeStep>;
+  "title"?: string;
+  "total_time_minutes"?: number;
+  "updated_at"?: string;
+  "url"?: string;
+  "video"?: ModelAllrecipesRecipeVideo;
+}
+
+export interface ModelAllrecipesRecipeStep {
+  "image_url"?: string;
+  "text"?: string;
+}
+
+export interface ModelAllrecipesRecipeVideo {
+  "duration_seconds"?: number;
+  "thumbnail_url"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesSearchResponse {
+  "query"?: string;
+  "results"?: Array<ModelAllrecipesSearchResult>;
+  "source_url"?: string;
+}
+
+export interface ModelAllrecipesSearchResult {
+  "id"?: string;
+  "image_url"?: string;
+  "ratings_count"?: number;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesTaxonomyContent {
+  "image_url"?: string;
+  "recipe_url"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesTaxonomyLink {
+  "group"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesTaxonomyResponse {
+  "children"?: Array<ModelAllrecipesTaxonomyLink>;
+  "content"?: Array<ModelAllrecipesTaxonomyContent>;
+  "description"?: string;
+  "related"?: Array<ModelAllrecipesTaxonomyLink>;
+  "source_url"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesCategoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesCategoryIndexResponse;
+  "msg"?: string;
+}
+
+export interface ModelAllrecipesCuisinesResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesTaxonomyResponse;
+  "msg"?: string;
+}
+
+export interface ModelAllrecipesRecipeResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesRecipeResponse;
+  "msg"?: string;
+}
+
+export interface ModelAllrecipesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelAllrecipesTaxonomyResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesTaxonomyResponse;
+  "msg"?: string;
+}
+
 export interface ModelAltAssetResult {
   "asset_id"?: string;
   "brand"?: string;
@@ -4644,8 +4768,46 @@ export interface ModelAutoscout24EquipmentGroup {
   "label"?: string;
 }
 
+export interface ModelAutoscout24FacetCount {
+  "count"?: number;
+  "id"?: string;
+}
+
+export interface ModelAutoscout24Facets {
+  "body_color"?: Array<ModelAutoscout24FacetCount>;
+  "body_type"?: Array<ModelAutoscout24FacetCount>;
+  "drivetrain"?: Array<ModelAutoscout24FacetCount>;
+  "equipment"?: Array<ModelAutoscout24FacetCount>;
+  "fuel"?: Array<ModelAutoscout24FacetCount>;
+  "make"?: Array<ModelAutoscout24FacetCount>;
+  "model"?: Array<ModelAutoscout24FacetCount>;
+  "model_generation"?: Array<ModelAutoscout24FacetCount>;
+  "model_group"?: Array<ModelAutoscout24FacetCount>;
+  "model_variant"?: Array<ModelAutoscout24FacetCount>;
+  "motor_type"?: Array<ModelAutoscout24FacetCount>;
+  "seller_type"?: Array<ModelAutoscout24FacetCount>;
+  "transmission"?: Array<ModelAutoscout24FacetCount>;
+  "trim_line"?: Array<ModelAutoscout24FacetCount>;
+  "upholstery"?: Array<ModelAutoscout24FacetCount>;
+  "upholstery_color"?: Array<ModelAutoscout24FacetCount>;
+  "usage_state"?: Array<ModelAutoscout24FacetCount>;
+}
+
+export interface ModelAutoscout24FacetsResponse {
+  "facets"?: ModelAutoscout24Facets;
+  "fetched_at"?: string;
+  "filters"?: Record<string, string>;
+  "search_url"?: string;
+  "site"?: string;
+  "total"?: number;
+  "vehicle_type"?: string;
+}
+
 export interface ModelAutoscout24FiltersResponse {
+  "axles"?: Array<ModelAutoscout24Option>;
   "battery_ownership"?: Array<ModelAutoscout24Option>;
+  "bed_types"?: Array<ModelAutoscout24Option>;
+  "beds_steps"?: Array<ModelAutoscout24Option>;
   "body_colors"?: Array<ModelAutoscout24Option>;
   "body_types"?: Array<ModelAutoscout24Option>;
   "condition_equipment"?: Array<ModelAutoscout24Option>;
@@ -4663,6 +4825,7 @@ export interface ModelAutoscout24FiltersResponse {
   "finance_rate_steps"?: Array<ModelAutoscout24Option>;
   "fuel_types"?: Array<ModelAutoscout24Option>;
   "gears"?: Array<ModelAutoscout24Option>;
+  "gross_weight_steps"?: Array<ModelAutoscout24Option>;
   "interior_colors"?: Array<ModelAutoscout24Option>;
   "leasing_durations"?: Array<ModelAutoscout24Option>;
   "leasing_mileages"?: Array<ModelAutoscout24Option>;
@@ -4686,6 +4849,8 @@ export interface ModelAutoscout24FiltersResponse {
   "sorts"?: Array<ModelAutoscout24Option>;
   "top_makes"?: Array<ModelAutoscout24Make>;
   "upholsteries"?: Array<ModelAutoscout24Option>;
+  "vehicle_type"?: string;
+  "vehicle_types"?: Array<string>;
 }
 
 export interface ModelAutoscout24LabeledValue {
@@ -4717,6 +4882,7 @@ export interface ModelAutoscout24Listing {
   "url"?: string;
   "vehicle"?: ModelAutoscout24Vehicle;
   "vehicle_report_url"?: string;
+  "vehicle_type"?: string;
   "video_url"?: string;
   "warranty_months"?: number;
 }
@@ -4818,6 +4984,7 @@ export interface ModelAutoscout24MakesResponse {
   "makes"?: Array<ModelAutoscout24Make>;
   "site"?: string;
   "total"?: number;
+  "vehicle_type"?: string;
 }
 
 export interface ModelAutoscout24Model {
@@ -4845,6 +5012,7 @@ export interface ModelAutoscout24ModelsResponse {
   "model_lines"?: Array<ModelAutoscout24ModelLine>;
   "models"?: Array<ModelAutoscout24Model>;
   "site"?: string;
+  "vehicle_type"?: string;
 }
 
 export interface ModelAutoscout24OpeningHours {
@@ -4889,6 +5057,7 @@ export interface ModelAutoscout24SearchResponse {
   "title"?: string;
   "total"?: number;
   "total_pages"?: number;
+  "vehicle_type"?: string;
 }
 
 export interface ModelAutoscout24SellerSummary {
@@ -4901,6 +5070,100 @@ export interface ModelAutoscout24SellerSummary {
   "phones"?: Array<ModelAutoscout24Phone>;
   "rating_stars"?: number;
   "ratings_count"?: number;
+  "type"?: string;
+}
+
+export interface ModelAutoscout24SimilarListing {
+  "ad_tier"?: string;
+  "additional_fuels"?: Array<ModelAutoscout24LabeledValue>;
+  "applied_ad_tier"?: string;
+  "axles"?: number;
+  "beds"?: number;
+  "body_color"?: string;
+  "body_color_code"?: string;
+  "body_type"?: string;
+  "body_type_code"?: string;
+  "co2_combined"?: string;
+  "consumption_combined"?: string;
+  "cross_reference_id"?: string;
+  "cylinders"?: number;
+  "damaged"?: boolean;
+  "dealer_price_formatted"?: string;
+  "dealer_price_rating"?: number;
+  "displacement_ccm"?: number;
+  "electric_range"?: string;
+  "electric_range_city"?: string;
+  "engine_hours"?: string;
+  "first_registration"?: string;
+  "fuel_category"?: string;
+  "fuel_category_code"?: string;
+  "gross_vehicle_weight"?: string;
+  "id"?: string;
+  "image"?: string;
+  "image_attractiveness"?: number;
+  "image_placeholder"?: boolean;
+  "leads_range"?: string;
+  "leasing"?: Record<string, unknown>;
+  "leasing_premium"?: boolean;
+  "legal_categories"?: Array<string>;
+  "listing_boost"?: boolean;
+  "location"?: ModelAutoscout24Location;
+  "make"?: string;
+  "make_id"?: number;
+  "mileage_km"?: number;
+  "model"?: string;
+  "model_generation"?: ModelAutoscout24LabeledValue;
+  "model_groups"?: Array<ModelAutoscout24LabeledValue>;
+  "model_id"?: number;
+  "model_variant"?: ModelAutoscout24LabeledValue;
+  "model_version"?: string;
+  "model_version_custom"?: string;
+  "model_year"?: number;
+  "motor_type"?: ModelAutoscout24LabeledValue;
+  "negotiable"?: boolean;
+  "on_request_only"?: boolean;
+  "online_car_sale"?: boolean;
+  "original_listing_id"?: string;
+  "plugin_hybrid"?: boolean;
+  "power_hp"?: number;
+  "power_kw"?: number;
+  "previous_owners"?: string;
+  "price"?: number;
+  "price_conditions"?: Record<string, unknown>;
+  "price_formatted"?: string;
+  "price_rating"?: number;
+  "primary_fuel"?: string;
+  "production_date"?: string;
+  "result_section"?: string;
+  "result_type"?: string;
+  "roadworthy"?: boolean;
+  "score"?: number;
+  "seller"?: ModelAutoscout24SimilarSeller;
+  "tax_deductible"?: boolean;
+  "total_length"?: string;
+  "tracking"?: Array<ModelAutoscout24LabeledValue>;
+  "transmission"?: string;
+  "transmission_code"?: string;
+  "trim_line_id"?: string;
+  "url"?: string;
+  "usage_state"?: string;
+  "vehicle_class"?: string;
+  "video_url"?: string;
+  "wheelbase"?: string;
+  "wltp"?: Array<ModelAutoscout24LabeledValue>;
+}
+
+export interface ModelAutoscout24SimilarResponse {
+  "fetched_at"?: string;
+  "listing_id"?: string;
+  "listings"?: Array<ModelAutoscout24SimilarListing>;
+  "site"?: string;
+  "total"?: number;
+}
+
+export interface ModelAutoscout24SimilarSeller {
+  "culture"?: string;
+  "id"?: string;
   "type"?: string;
 }
 
@@ -4992,6 +5255,7 @@ export interface ModelAutoscout24Vehicle {
   "primary_fuel"?: string;
   "production_year"?: number;
   "seats"?: number;
+  "specs"?: ModelAutoscout24VehicleSpecs;
   "transmission"?: string;
   "transmission_code"?: string;
   "trim_line_id"?: number;
@@ -5001,9 +5265,53 @@ export interface ModelAutoscout24Vehicle {
   "variant"?: string;
 }
 
+export interface ModelAutoscout24VehicleSpecs {
+  "axle_spread"?: string;
+  "axles"?: number;
+  "beds"?: number;
+  "brake_type"?: string;
+  "cabin_axle_distance"?: string;
+  "chassis_manufacturer"?: string;
+  "engine_cooling"?: string;
+  "engine_hours"?: string;
+  "engine_manufacturer"?: string;
+  "extended_length"?: string;
+  "exterior_material"?: string;
+  "flooring_material"?: string;
+  "frame_type"?: string;
+  "fridge_capacity"?: string;
+  "fridge_power_type"?: string;
+  "front_axle_weight_rating"?: string;
+  "fuel_capacity"?: string;
+  "fuel_delivery_type"?: string;
+  "gross_vehicle_weight"?: string;
+  "load_height"?: string;
+  "load_length"?: string;
+  "load_volume"?: string;
+  "load_width"?: string;
+  "max_towing_weight"?: string;
+  "new_driver_suitable"?: boolean;
+  "payload"?: string;
+  "rear_axle_weight_rating"?: string;
+  "slide_outs"?: number;
+  "total_height"?: string;
+  "total_length"?: string;
+  "total_width"?: string;
+  "track_dimension"?: string;
+  "waste_tank_capacity"?: string;
+  "water_tank_capacity"?: string;
+  "wheelbase"?: string;
+}
+
 export interface ModelAutoscout24DealerResponseDoc {
   "code"?: number;
   "data"?: ModelAutoscout24DealerResponse;
+  "msg"?: string;
+}
+
+export interface ModelAutoscout24FacetsResponseDoc {
+  "code"?: number;
+  "data"?: ModelAutoscout24FacetsResponse;
   "msg"?: string;
 }
 
@@ -5034,6 +5342,12 @@ export interface ModelAutoscout24ModelsResponseDoc {
 export interface ModelAutoscout24SearchResponseDoc {
   "code"?: number;
   "data"?: ModelAutoscout24SearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelAutoscout24SimilarResponseDoc {
+  "code"?: number;
+  "data"?: ModelAutoscout24SimilarResponse;
   "msg"?: string;
 }
 
@@ -7083,6 +7397,24 @@ export interface ModelBillboardHeadlineItem {
   "url"?: string;
 }
 
+export interface ModelBillingSpendControlsView {
+  "cap_reached"?: boolean;
+  "credits_used"?: number;
+  "included_credits"?: number;
+  "overage_amount_cents"?: number;
+  "overage_cap_cents"?: number;
+  "overage_cap_credits"?: number;
+  "overage_cap_remaining_cents"?: number;
+  "overage_credits"?: number;
+  "overage_enabled"?: boolean;
+  "overage_price_per_1000"?: number;
+  "period_end"?: string;
+  "plan"?: string;
+  "plan_allows_overage"?: boolean;
+  "updated_at"?: string;
+  "updated_by"?: string;
+}
+
 export interface ModelBillingStripeSubscriptionChangePreview {
   "action"?: string;
   "amount_due_cents"?: number;
@@ -7097,8 +7429,11 @@ export interface ModelBillingStripeSubscriptionChangePreview {
   "previewed_at"?: string;
   "proration_date"?: number;
   "remaining_credits_after_change"?: number;
+  "target_allows_overage"?: boolean;
   "target_daily_credit_limit"?: number;
   "target_included_credits"?: number;
+  "target_overage_disclosure"?: string;
+  "target_overage_price_per_1000"?: number;
   "target_plan"?: string;
   "target_rate_limit_per_minute"?: number;
   "upcoming_invoice_total_cents"?: number;
@@ -7518,6 +7853,18 @@ export interface ModelBillingMyRejectionsDataDoc {
 export interface ModelBillingMyRejectionsResponseDoc {
   "code"?: number;
   "data"?: ModelBillingMyRejectionsDataDoc;
+  "msg"?: string;
+}
+
+export interface ModelBillingSpendControlsRequest {
+  "overage_cap_cents"?: number;
+  "overage_enabled": boolean;
+  "reason"?: string;
+}
+
+export interface ModelBillingSpendControlsResponseDoc {
+  "code"?: number;
+  "data"?: ModelBillingSpendControlsView;
   "msg"?: string;
 }
 
@@ -10036,6 +10383,55 @@ export interface ModelBooksyBusinessResponse {
   "legal_footer_visible"?: boolean;
 }
 
+export interface ModelBooksyBusinessReview {
+  "anonymized"?: boolean;
+  "appointment_date"?: string;
+  "business_id"?: number;
+  "created"?: string;
+  "feedback"?: ModelBooksyReviewFeedback;
+  "id"?: number;
+  "photos"?: Array<ModelBooksyReviewPhotoRef>;
+  "rating"?: number;
+  "reply_content"?: string;
+  "reply_updated"?: string;
+  "services"?: Array<ModelBooksyReviewService>;
+  "source"?: string;
+  "staff"?: Array<ModelBooksyReviewStaffer>;
+  "text"?: string;
+  "title"?: string;
+  "updated"?: string;
+  "user"?: ModelBooksyReviewUser;
+  "verified"?: boolean;
+}
+
+export interface ModelBooksyBusinessReviewPhotosResponse {
+  "business_id"?: number;
+  "country"?: string;
+  "has_more"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+  "photos"?: Array<ModelBooksyReviewPhoto>;
+  "total"?: number;
+}
+
+export interface ModelBooksyBusinessReviewsResponse {
+  "business"?: ModelBooksyReviewBusiness;
+  "business_id"?: number;
+  "country"?: string;
+  "filtered_count"?: number;
+  "has_more"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+  "rating"?: string;
+  "rating_counts"?: ModelBooksyReviewRankCounts;
+  "reviews"?: Array<ModelBooksyBusinessReview>;
+  "reviews_count"?: number;
+  "reviews_rank"?: number;
+  "reviews_stars"?: number;
+  "sort"?: "newest" | "oldest" | "highest_rated" | "lowest_rated";
+  "staffer_ids"?: string;
+}
+
 export interface ModelBooksyBusinessService {
   "category_name"?: string;
   "description"?: string;
@@ -10143,6 +10539,72 @@ export interface ModelBooksyRegion {
   "type"?: string;
 }
 
+export interface ModelBooksyReviewBusiness {
+  "full_address"?: string;
+  "id"?: number;
+  "name"?: string;
+  "reviews_count"?: number;
+  "reviews_stars"?: number;
+  "thumbnail_photo"?: string;
+  "url"?: string;
+}
+
+export interface ModelBooksyReviewFeedback {
+  "inappropriate"?: number;
+  "no"?: number;
+  "yes"?: number;
+}
+
+export interface ModelBooksyReviewPhoto {
+  "id"?: number;
+  "review"?: ModelBooksyReviewPhotoReview;
+  "url"?: string;
+}
+
+export interface ModelBooksyReviewPhotoRef {
+  "id"?: number;
+  "published"?: string;
+  "url"?: string;
+}
+
+export interface ModelBooksyReviewPhotoReview {
+  "created"?: string;
+  "id"?: number;
+  "rating"?: number;
+  "services"?: Array<ModelBooksyReviewService>;
+  "staff"?: Array<ModelBooksyReviewStaffer>;
+  "text"?: string;
+  "user"?: ModelBooksyReviewUser;
+  "verified"?: boolean;
+}
+
+export interface ModelBooksyReviewRankCounts {
+  "1"?: number;
+  "2"?: number;
+  "3"?: number;
+  "4"?: number;
+  "5"?: number;
+}
+
+export interface ModelBooksyReviewService {
+  "id"?: number;
+  "name"?: string;
+  "service_variant_id"?: number;
+  "treatment_id"?: number;
+}
+
+export interface ModelBooksyReviewStaffer {
+  "id"?: number;
+  "name"?: string;
+}
+
+export interface ModelBooksyReviewUser {
+  "avatar"?: string;
+  "first_name"?: string;
+  "id"?: number;
+  "last_name"?: string;
+}
+
 export interface ModelBooksyServiceCategory {
   "id"?: number;
   "name"?: string;
@@ -10194,6 +10656,18 @@ export interface ModelBooksyTreatmentHintsResponse {
 export interface ModelBooksyBusinessResponseDoc {
   "code"?: number;
   "data"?: ModelBooksyBusinessResponse;
+  "msg"?: string;
+}
+
+export interface ModelBooksyBusinessReviewPhotosResponseDoc {
+  "code"?: number;
+  "data"?: ModelBooksyBusinessReviewPhotosResponse;
+  "msg"?: string;
+}
+
+export interface ModelBooksyBusinessReviewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelBooksyBusinessReviewsResponse;
   "msg"?: string;
 }
 
@@ -11018,6 +11492,7 @@ export interface ModelBrandRetrieveResponseDoc {
 
 export interface ModelBraveDiscussion {
   "age"?: string;
+  "cloaked_url"?: string;
   "comment_count"?: number;
   "description"?: string;
   "favicon"?: string;
@@ -11029,6 +11504,7 @@ export interface ModelBraveDiscussion {
   "title"?: string;
   "top_comment"?: string;
   "url"?: string;
+  "url_cloaked"?: boolean;
 }
 
 export interface ModelBraveImageResult {
@@ -11099,6 +11575,7 @@ export interface ModelBraveSearchResponse {
 
 export interface ModelBraveSearchResult {
   "age"?: string;
+  "cloaked_url"?: string;
   "description"?: string;
   "favicon"?: string;
   "hostname"?: string;
@@ -11106,6 +11583,7 @@ export interface ModelBraveSearchResult {
   "position"?: number;
   "title"?: string;
   "url"?: string;
+  "url_cloaked"?: boolean;
 }
 
 export interface ModelBraveSuggestResponse {
@@ -15985,6 +16463,342 @@ export interface ModelCourtlistenerSearchResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelCourtyardMarketCategoryGroup {
+  "attribute"?: string;
+  "id"?: string;
+  "label"?: string;
+  "subcategories"?: Array<string>;
+}
+
+export interface ModelCourtyardMarketFacetControl {
+  "field"?: string;
+  "label"?: string;
+}
+
+export interface ModelCourtyardMarketFacetValue {
+  "count"?: number;
+  "highlighted"?: string;
+  "value"?: string;
+}
+
+export interface ModelCourtyardMarketFacetValueOptions {
+  "facet"?: string;
+  "facets"?: Record<string, Array<string>>;
+  "limit"?: number;
+  "max_fmv_usd"?: number;
+  "max_price_usd"?: number;
+  "min_fmv_usd"?: number;
+  "min_price_usd"?: number;
+  "q"?: string;
+}
+
+export interface ModelCourtyardMarketFacetValues {
+  "exhaustive_facet_count"?: boolean;
+  "facet"?: string;
+  "index"?: string;
+  "limit"?: number;
+  "query"?: string;
+  "scoped_facet_keys"?: Array<string>;
+  "values"?: Array<ModelCourtyardMarketFacetValue>;
+}
+
+export interface ModelCourtyardMarketPage {
+  "facets"?: Record<string, Record<string, number>>;
+  "facets_stats"?: Record<string, unknown>;
+  "hits"?: Array<Record<string, unknown>>;
+  "hits_per_page"?: number;
+  "index"?: string;
+  "nb_hits"?: number;
+  "nb_pages"?: number;
+  "page"?: number;
+  "search_controls"?: ModelCourtyardMarketSearchControls;
+}
+
+export interface ModelCourtyardMarketRangeControl {
+  "field"?: string;
+  "label"?: string;
+  "lower_bound"?: string;
+  "preset_labels"?: Array<string>;
+  "upper_bound"?: string;
+}
+
+export interface ModelCourtyardMarketSearchControls {
+  "category_groups"?: Array<ModelCourtyardMarketCategoryGroup>;
+  "collection_facet"?: string;
+  "default_listing_filter"?: string;
+  "default_page_size"?: number;
+  "default_sort"?: string;
+  "facet_controls"?: Array<ModelCourtyardMarketFacetControl>;
+  "facet_names"?: Array<string>;
+  "max_values_per_facet"?: number;
+  "page_sizes"?: Array<number>;
+  "range_controls"?: Array<ModelCourtyardMarketRangeControl>;
+  "sealed_collections"?: Array<string>;
+  "sorts"?: Array<ModelCourtyardMarketSortOption>;
+}
+
+export interface ModelCourtyardMarketSearchOptions {
+  "facets"?: Record<string, Array<string>>;
+  "max_fmv_usd"?: number;
+  "max_price_usd"?: number;
+  "min_fmv_usd"?: number;
+  "min_price_usd"?: number;
+  "page"?: number;
+  "page_size"?: number;
+  "q"?: string;
+  "sort"?: string;
+}
+
+export interface ModelCourtyardMarketSortOption {
+  "direction"?: string;
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelCourtyardPackEntry {
+  "last_modified"?: string;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelCourtyardPriceCardFact {
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelCourtyardPriceCardGrade {
+  "accessible_label"?: string;
+  "href"?: string;
+  "selected"?: boolean;
+  "text"?: string;
+  "value"?: string;
+}
+
+export interface ModelCourtyardPriceCardGradeCell {
+  "images"?: Array<ModelCourtyardPriceSearchImage>;
+  "links"?: Array<ModelCourtyardPriceSearchLink>;
+  "text"?: string;
+  "title"?: string;
+}
+
+export interface ModelCourtyardPriceCardGradeRow {
+  "cells"?: Array<ModelCourtyardPriceCardGradeCell>;
+  "grade"?: string;
+  "link"?: ModelCourtyardPriceSearchLink;
+  "selected"?: boolean;
+}
+
+export interface ModelCourtyardPriceCardGradeTable {
+  "columns"?: Array<string>;
+  "heading"?: string;
+  "rows"?: Array<ModelCourtyardPriceCardGradeRow>;
+}
+
+export interface ModelCourtyardPriceCardGraderGroup {
+  "grade_values"?: Array<string>;
+  "label"?: string;
+  "selected"?: boolean;
+}
+
+export interface ModelCourtyardPriceCardMethodology {
+  "grade_summaries"?: Array<ModelCourtyardPriceSearchCell>;
+  "grade_summary_heading"?: string;
+  "heading"?: string;
+  "paragraphs"?: Array<ModelCourtyardPriceSearchCell>;
+}
+
+export interface ModelCourtyardPriceCardPage {
+  "artwork"?: Array<ModelCourtyardPriceSearchImage>;
+  "card"?: string;
+  "category"?: string;
+  "facts"?: Array<ModelCourtyardPriceCardFact>;
+  "grade"?: string;
+  "grade_comparison"?: string;
+  "grade_table"?: ModelCourtyardPriceCardGradeTable;
+  "grader_groups"?: Array<ModelCourtyardPriceCardGraderGroup>;
+  "grades"?: Array<ModelCourtyardPriceCardGrade>;
+  "heading"?: string;
+  "methodology"?: ModelCourtyardPriceCardMethodology;
+  "price"?: string;
+  "price_change"?: string;
+  "related_cards"?: Array<ModelCourtyardPriceSearchCell>;
+  "sales"?: ModelCourtyardPriceCardSales;
+  "set"?: string;
+  "sources"?: ModelCourtyardPriceSearchCell;
+  "statistics"?: Array<ModelCourtyardPriceCardFact>;
+  "subtitle"?: string;
+  "valuation_label"?: string;
+}
+
+export interface ModelCourtyardPriceCardSales {
+  "columns"?: Array<string>;
+  "heading"?: string;
+  "more_text"?: string;
+  "rows"?: Array<Array<ModelCourtyardPriceSearchCell>>;
+  "summary"?: string;
+  "total"?: number;
+}
+
+export interface ModelCourtyardPriceCategories {
+  "groups"?: Array<ModelCourtyardPriceCategoryGroup>;
+  "heading"?: string;
+}
+
+export interface ModelCourtyardPriceCategory {
+  "count_label"?: string;
+  "display_count"?: string;
+  "href"?: string;
+  "text"?: string;
+  "value"?: string;
+}
+
+export interface ModelCourtyardPriceCategoryGroup {
+  "categories"?: Array<ModelCourtyardPriceCategory>;
+  "href"?: string;
+  "label"?: string;
+}
+
+export interface ModelCourtyardPriceGuideFeaturedCard {
+  "images"?: Array<ModelCourtyardPriceSearchImage>;
+  "label"?: string;
+  "links"?: Array<ModelCourtyardPriceSearchLink>;
+  "text"?: string;
+}
+
+export interface ModelCourtyardPriceGuideFeaturedGroup {
+  "cards"?: Array<ModelCourtyardPriceGuideFeaturedCard>;
+  "label"?: string;
+}
+
+export interface ModelCourtyardPriceGuidePage {
+  "category_directory"?: ModelCourtyardPriceCategories;
+  "featured_groups"?: Array<ModelCourtyardPriceGuideFeaturedGroup>;
+  "heading"?: string;
+  "intro"?: string;
+  "methodology"?: Array<ModelCourtyardPriceSearchCell>;
+  "methodology_heading"?: string;
+  "most_traded"?: Array<ModelCourtyardPriceGuideRank>;
+  "most_traded_heading"?: string;
+  "popular_sets"?: Array<ModelCourtyardPriceGuidePopularSet>;
+  "popular_sets_heading"?: string;
+  "recent_sales"?: Array<ModelCourtyardPriceGuideSale>;
+  "recent_sales_heading"?: string;
+  "search_max_length"?: number;
+  "search_placeholder"?: string;
+  "suggested_searches"?: Array<ModelCourtyardPriceSearchChoice>;
+}
+
+export interface ModelCourtyardPriceGuidePopularSet {
+  "href"?: string;
+  "metadata"?: string;
+  "text"?: string;
+}
+
+export interface ModelCourtyardPriceGuideRank {
+  "change"?: string;
+  "change_label"?: string;
+  "grade"?: string;
+  "href"?: string;
+  "images"?: Array<ModelCourtyardPriceSearchImage>;
+  "price"?: string;
+  "rank"?: number;
+  "sales_label"?: string;
+  "stage_image"?: string;
+  "text"?: string;
+}
+
+export interface ModelCourtyardPriceGuideSale {
+  "date"?: string;
+  "date_label"?: string;
+  "grade"?: string;
+  "href"?: string;
+  "images"?: Array<ModelCourtyardPriceSearchImage>;
+  "price"?: string;
+  "source"?: string;
+  "text"?: string;
+  "title"?: string;
+}
+
+export interface ModelCourtyardPriceSearchCell {
+  "images"?: Array<ModelCourtyardPriceSearchImage>;
+  "links"?: Array<ModelCourtyardPriceSearchLink>;
+  "text"?: string;
+}
+
+export interface ModelCourtyardPriceSearchChoice {
+  "href"?: string;
+  "selected"?: boolean;
+  "text"?: string;
+  "value"?: string;
+}
+
+export interface ModelCourtyardPriceSearchImage {
+  "alt"?: string;
+  "src"?: string;
+  "srcset"?: string;
+}
+
+export interface ModelCourtyardPriceSearchLink {
+  "href"?: string;
+  "text"?: string;
+}
+
+export interface ModelCourtyardPriceSearchPage {
+  "category"?: string;
+  "columns"?: Array<string>;
+  "currency"?: string;
+  "empty_text"?: string;
+  "graders"?: Array<ModelCourtyardPriceSearchChoice>;
+  "heading"?: string;
+  "next"?: ModelCourtyardPriceSearchLink;
+  "page"?: number;
+  "q"?: string;
+  "rows"?: Array<Array<ModelCourtyardPriceSearchCell>>;
+  "sorts"?: Array<ModelCourtyardPriceSearchChoice>;
+  "summary"?: string;
+  "total"?: number;
+}
+
+export interface ModelCourtyardPriceSetDirectory {
+  "category"?: string;
+  "currency"?: string;
+  "heading"?: string;
+  "page"?: number;
+  "pagination"?: Array<ModelCourtyardPriceSearchChoice>;
+  "sets"?: Array<ModelCourtyardPriceSetLink>;
+  "summary"?: string;
+  "total"?: number;
+}
+
+export interface ModelCourtyardPriceSetLink {
+  "card_count_label"?: string;
+  "href"?: string;
+  "text"?: string;
+  "value"?: string;
+}
+
+export interface ModelCourtyardPriceSetPage {
+  "category"?: string;
+  "category_label"?: string;
+  "columns"?: Array<string>;
+  "currency"?: string;
+  "empty_text"?: string;
+  "graders"?: Array<ModelCourtyardPriceSearchChoice>;
+  "heading"?: string;
+  "next"?: ModelCourtyardPriceSearchLink;
+  "page"?: number;
+  "q"?: string;
+  "rows"?: Array<Array<ModelCourtyardPriceSearchCell>>;
+  "set"?: string;
+  "set_directory"?: ModelCourtyardPriceSearchLink;
+  "sorts"?: Array<ModelCourtyardPriceSearchChoice>;
+  "summary"?: string;
+  "total"?: number;
+  "total_value"?: string;
+}
+
+export type ModelCourtyardSourceObject = Record<string, unknown>;
+
 export interface ModelCraigslistAppliedArea {
   "city"?: string;
   "id"?: number;
@@ -16395,64 +17209,6 @@ export interface ModelCreativecenterSortOption {
   "value"?: string;
 }
 
-export interface ModelCreativecenterTopContentAuthor {
-  "avatar_url"?: string;
-  "bio"?: string;
-  "creator_type"?: number;
-  "follower_count"?: number;
-  "handle"?: string;
-  "nickname"?: string;
-  "store_region"?: string;
-}
-
-export interface ModelCreativecenterTopContentComment {
-  "comment_id"?: string;
-  "create_time"?: number;
-  "like_count"?: number;
-  "text"?: string;
-  "user_avatar_url"?: string;
-  "user_id"?: string;
-  "user_name"?: string;
-}
-
-export interface ModelCreativecenterTopContentCommentKeyword {
-  "keyword"?: string;
-  "mention_count"?: number;
-}
-
-export interface ModelCreativecenterTopContentItem {
-  "author_id"?: string;
-  "content_type"?: number;
-  "cover_url"?: string;
-  "cover_urls"?: Array<ModelCreativecenterTrendingVideoCover>;
-  "create_time"?: number;
-  "creator_id"?: string;
-  "item_id"?: string;
-  "title"?: string;
-  "video_url"?: string;
-}
-
-export interface ModelCreativecenterTopContentMetrics {
-  "engagement_rate"?: number;
-  "six_seconds_vtr"?: number;
-  "video_views"?: number;
-}
-
-export interface ModelCreativecenterTopContentObject {
-  "author"?: ModelCreativecenterTopContentAuthor;
-  "comment_keywords"?: Array<ModelCreativecenterTopContentCommentKeyword>;
-  "comments"?: Array<ModelCreativecenterTopContentComment>;
-  "item"?: ModelCreativecenterTopContentItem;
-  "last_update_time"?: number;
-  "metrics"?: ModelCreativecenterTopContentMetrics;
-  "name"?: string;
-}
-
-export interface ModelCreativecenterTopContentResp {
-  "last_update_time"?: number;
-  "objects"?: Array<ModelCreativecenterTopContentObject>;
-}
-
 export interface ModelCreativecenterTrendingHashtag {
   "hashtag_id"?: string;
   "hashtag_name"?: string;
@@ -16514,12 +17270,6 @@ export interface ModelCreativecenterTrendingVideosResp {
 export interface ModelCreativecenterFiltersResponseDoc {
   "code"?: number;
   "data"?: ModelCreativecenterCreativeCenterFiltersResp;
-  "msg"?: string;
-}
-
-export interface ModelCreativecenterTopContentResponseDoc {
-  "code"?: number;
-  "data"?: ModelCreativecenterTopContentResp;
   "msg"?: string;
 }
 
@@ -19113,6 +19863,854 @@ export interface ModelCricinfoVenueResponseDoc {
 export interface ModelCricinfoVideosResponseDoc {
   "code"?: number;
   "data"?: ModelCricinfoVideosResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollAdBreak {
+  "offset_ms"?: number;
+  "type"?: string;
+}
+
+export interface ModelCrunchyrollAward {
+  "icon_url"?: string;
+  "is_current_award"?: boolean;
+  "is_winner"?: boolean;
+  "text"?: string;
+}
+
+export interface ModelCrunchyrollBrowseIndexEntry {
+  "offset"?: number;
+  "prefix"?: string;
+  "title"?: string;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollBrowseIndexResponse {
+  "country"?: string;
+  "letters"?: Array<ModelCrunchyrollBrowseIndexEntry>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollBrowseResponse {
+  "country"?: string;
+  "items"?: Array<ModelCrunchyrollPanel>;
+  "n"?: number;
+  "next_start"?: number;
+  "start"?: number;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollCategoriesResponse {
+  "categories"?: Array<ModelCrunchyrollCategory>;
+  "country"?: string;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollCategory {
+  "id"?: string;
+  "images"?: Record<string, Array<ModelCrunchyrollImage>>;
+  "localization"?: ModelCrunchyrollLocalization;
+  "slug"?: string;
+}
+
+export interface ModelCrunchyrollCollectionResponse {
+  "collection_id"?: string;
+  "country"?: string;
+  "items"?: Array<ModelCrunchyrollPanel>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollContentDescriptor {
+  "label"?: string;
+}
+
+export interface ModelCrunchyrollEpisode {
+  "ad_breaks"?: Array<ModelCrunchyrollAdBreak>;
+  "audio_locale"?: string;
+  "availability_ends"?: string;
+  "availability_notes"?: string;
+  "availability_starts"?: string;
+  "availability_status"?: string;
+  "available_date"?: string;
+  "available_offline"?: boolean;
+  "channel_id"?: string;
+  "closed_captions_available"?: boolean;
+  "content_descriptors"?: Array<string>;
+  "content_descriptors_with_symbol"?: Array<ModelCrunchyrollContentDescriptor>;
+  "description"?: string;
+  "duration_ms"?: number;
+  "eligible_region"?: string;
+  "episode"?: string;
+  "episode_air_date"?: string;
+  "episode_number"?: number;
+  "extended_maturity_rating"?: ModelCrunchyrollMaturityRating;
+  "free_available_date"?: string;
+  "hd_flag"?: boolean;
+  "id"?: string;
+  "identifier"?: string;
+  "images"?: Record<string, Array<Array<ModelCrunchyrollImage>>>;
+  "is_clip"?: boolean;
+  "is_dubbed"?: boolean;
+  "is_mature"?: boolean;
+  "is_premium_only"?: boolean;
+  "is_subbed"?: boolean;
+  "language_presentation"?: ModelCrunchyrollLanguagePresentation;
+  "linked_guid"?: string;
+  "listing_id"?: string;
+  "mature_blocked"?: boolean;
+  "maturity_ratings"?: Array<string>;
+  "media_type"?: string;
+  "next_episode_id"?: string;
+  "next_episode_title"?: string;
+  "premium_available_date"?: string;
+  "premium_date"?: string;
+  "production_episode_id"?: string;
+  "recent_audio_locale"?: string;
+  "recent_variant"?: string;
+  "roles"?: Array<string>;
+  "season_display_number"?: string;
+  "season_id"?: string;
+  "season_number"?: number;
+  "season_sequence_number"?: number;
+  "season_slug_title"?: string;
+  "season_tags"?: Array<string>;
+  "season_title"?: string;
+  "seo_description"?: string;
+  "seo_title"?: string;
+  "sequence_number"?: number;
+  "series_id"?: string;
+  "series_slug_title"?: string;
+  "series_title"?: string;
+  "slug"?: string;
+  "slug_title"?: string;
+  "subtitle_locales"?: Array<string>;
+  "tenant_categories"?: Array<string>;
+  "title"?: string;
+  "upload_date"?: string;
+  "versions"?: Array<ModelCrunchyrollVersion>;
+}
+
+export interface ModelCrunchyrollEpisodeFields {
+  "ad_breaks"?: Array<ModelCrunchyrollAdBreak>;
+  "audio_locale"?: string;
+  "availability_ends"?: string;
+  "availability_notes"?: string;
+  "availability_starts"?: string;
+  "availability_status"?: string;
+  "available_date"?: string;
+  "available_offline"?: boolean;
+  "closed_captions_available"?: boolean;
+  "content_descriptors"?: Array<string>;
+  "content_descriptors_with_symbol"?: Array<ModelCrunchyrollContentDescriptor>;
+  "duration_ms"?: number;
+  "eligible_region"?: string;
+  "episode"?: string;
+  "episode_air_date"?: string;
+  "episode_number"?: number;
+  "extended_maturity_rating"?: ModelCrunchyrollMaturityRating;
+  "free_available_date"?: string;
+  "hd_flag"?: boolean;
+  "identifier"?: string;
+  "is_clip"?: boolean;
+  "is_dubbed"?: boolean;
+  "is_mature"?: boolean;
+  "is_premium_only"?: boolean;
+  "is_subbed"?: boolean;
+  "language_presentation"?: ModelCrunchyrollLanguagePresentation;
+  "linked_guid"?: string;
+  "listing_id"?: string;
+  "mature_blocked"?: boolean;
+  "maturity_ratings"?: Array<string>;
+  "media_type"?: string;
+  "next_episode_id"?: string;
+  "next_episode_title"?: string;
+  "premium_available_date"?: string;
+  "premium_date"?: string;
+  "production_episode_id"?: string;
+  "recent_audio_locale"?: string;
+  "recent_variant"?: string;
+  "roles"?: Array<string>;
+  "season_display_number"?: string;
+  "season_id"?: string;
+  "season_number"?: number;
+  "season_sequence_number"?: number;
+  "season_slug_title"?: string;
+  "season_tags"?: Array<string>;
+  "season_title"?: string;
+  "sequence_number"?: number;
+  "series_id"?: string;
+  "series_slug_title"?: string;
+  "series_title"?: string;
+  "subtitle_locales"?: Array<string>;
+  "tenant_categories"?: Array<string>;
+  "upload_date"?: string;
+  "versions"?: Array<ModelCrunchyrollVersion>;
+}
+
+export interface ModelCrunchyrollEpisodeResponse {
+  "country"?: string;
+  "episode"?: ModelCrunchyrollEpisode;
+}
+
+export interface ModelCrunchyrollEpisodesResponse {
+  "country"?: string;
+  "episodes"?: Array<ModelCrunchyrollEpisode>;
+  "season_id"?: string;
+  "total"?: number;
+  "versions_considered"?: boolean;
+}
+
+export interface ModelCrunchyrollFeedNode {
+  "children"?: Array<ModelCrunchyrollFeedNode>;
+  "collection_id"?: string;
+  "id"?: string;
+  "metadata"?: Record<string, unknown>;
+  "parentId"?: string;
+  "props"?: Record<string, unknown>;
+  "type"?: string;
+}
+
+export interface ModelCrunchyrollHomeFeedResponse {
+  "collection_ids"?: Array<string>;
+  "country"?: string;
+  "feed"?: ModelCrunchyrollFeedNode;
+}
+
+export interface ModelCrunchyrollImage {
+  "height"?: number;
+  "source"?: string;
+  "type"?: string;
+  "width"?: number;
+}
+
+export interface ModelCrunchyrollLanguage {
+  "code"?: string;
+  "name"?: string;
+}
+
+export interface ModelCrunchyrollLanguagePresentation {
+  "audio_locale"?: string;
+  "audio_notation"?: string;
+  "audio_notation_reason"?: string;
+  "is_original_audio"?: boolean;
+  "text_locale"?: string;
+  "text_notation"?: string;
+  "text_notation_reason"?: string;
+}
+
+export interface ModelCrunchyrollLanguagesResponse {
+  "audio_languages"?: Array<ModelCrunchyrollLanguage>;
+  "source"?: string;
+  "subtitle_languages"?: Array<ModelCrunchyrollLanguage>;
+  "ui_locales"?: Array<string>;
+}
+
+export interface ModelCrunchyrollLocalization {
+  "description"?: string;
+  "locale"?: string;
+  "title"?: string;
+}
+
+export interface ModelCrunchyrollLocalizedImage {
+  "behavior"?: string;
+  "locale"?: string;
+  "url"?: string;
+}
+
+export interface ModelCrunchyrollMaturityRating {
+  "level"?: string;
+  "rating"?: string;
+  "system"?: string;
+}
+
+export interface ModelCrunchyrollMusicArtist {
+  "concerts"?: Array<string>;
+  "createdAt"?: string;
+  "description"?: string;
+  "genres"?: Array<ModelCrunchyrollMusicGenre>;
+  "id"?: string;
+  "images"?: Record<string, Array<ModelCrunchyrollImage>>;
+  "isPublic"?: boolean;
+  "name"?: string;
+  "publishDate"?: string;
+  "readyToPublish"?: boolean;
+  "slug"?: string;
+  "totalConcertDurationMs"?: number;
+  "totalVideoDurationMs"?: number;
+  "type"?: string;
+  "updatedAt"?: string;
+  "videos"?: Array<string>;
+}
+
+export interface ModelCrunchyrollMusicArtistCredit {
+  "connector"?: string;
+  "id"?: string;
+  "name"?: string;
+  "roles"?: Array<string>;
+  "sequenceNumber"?: number;
+  "slug"?: string;
+}
+
+export interface ModelCrunchyrollMusicArtistRef {
+  "id"?: string;
+  "name"?: string;
+  "slug"?: string;
+}
+
+export interface ModelCrunchyrollMusicArtistsResponse {
+  "artists"?: Array<ModelCrunchyrollMusicArtist>;
+  "country"?: string;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollMusicAvailability {
+  "endDate"?: string;
+  "startDate"?: string;
+}
+
+export interface ModelCrunchyrollMusicFeedItem {
+  "button_text"?: string;
+  "description"?: string;
+  "id"?: unknown;
+  "images"?: Record<string, string>;
+  "link"?: string;
+  "slug"?: string;
+  "third_party_impression_tracker"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelCrunchyrollMusicFeedResponse {
+  "country"?: string;
+  "rows"?: Array<ModelCrunchyrollMusicFeedRow>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollMusicFeedRow {
+  "collection_items"?: Array<ModelCrunchyrollMusicFeedItem>;
+  "description"?: string;
+  "display_type"?: string;
+  "id"?: string;
+  "images"?: Record<string, string>;
+  "items"?: Array<ModelCrunchyrollMusicFeedItem>;
+  "link"?: string;
+  "new_window"?: boolean;
+  "object"?: ModelCrunchyrollMusicArtist;
+  "resource_type"?: string;
+  "response_type"?: string;
+  "source_media_id"?: string;
+  "source_media_title"?: string;
+  "title"?: string;
+}
+
+export interface ModelCrunchyrollMusicGenre {
+  "displayValue"?: string;
+  "id"?: string;
+}
+
+export interface ModelCrunchyrollMusicListResponse {
+  "country"?: string;
+  "items"?: Array<ModelCrunchyrollMusicMedia>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollMusicMedia {
+  "animeIds"?: Array<string>;
+  "artist"?: ModelCrunchyrollMusicArtistRef;
+  "artists"?: Record<string, Array<ModelCrunchyrollMusicArtistCredit>>;
+  "availability"?: ModelCrunchyrollMusicAvailability;
+  "copyright"?: string;
+  "createdAt"?: string;
+  "description"?: string;
+  "displayArtistName"?: string;
+  "displayArtistNameRequired"?: boolean;
+  "durationMs"?: number;
+  "genres"?: Array<ModelCrunchyrollMusicGenre>;
+  "hash"?: string;
+  "id"?: string;
+  "images"?: Record<string, Array<ModelCrunchyrollImage>>;
+  "isMature"?: boolean;
+  "isPremiumOnly"?: boolean;
+  "isPublic"?: boolean;
+  "licensor"?: string;
+  "matureBlocked"?: boolean;
+  "maturityRatings"?: Record<string, unknown>;
+  "new"?: boolean;
+  "originalRelease"?: string;
+  "publishDate"?: string;
+  "readyToPublish"?: boolean;
+  "search_metadata"?: ModelCrunchyrollSearchMetadata;
+  "sequenceNumber"?: number;
+  "slug"?: string;
+  "streams_link"?: string;
+  "title"?: string;
+  "type"?: string;
+  "updatedAt"?: string;
+}
+
+export interface ModelCrunchyrollNewsItem {
+  "creator"?: string;
+  "description"?: string;
+  "image"?: string;
+  "link"?: string;
+  "publish_date"?: string;
+  "title"?: string;
+}
+
+export interface ModelCrunchyrollNewsResponse {
+  "latest_news"?: Array<ModelCrunchyrollNewsItem>;
+  "top_news"?: Array<ModelCrunchyrollNewsItem>;
+}
+
+export interface ModelCrunchyrollObjectsResponse {
+  "country"?: string;
+  "items"?: Array<ModelCrunchyrollPanel>;
+  "missing"?: Array<string>;
+  "requested"?: Array<string>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollPanel {
+  "channel_id"?: string;
+  "description"?: string;
+  "episode_metadata"?: ModelCrunchyrollEpisodeFields;
+  "external_id"?: string;
+  "id"?: string;
+  "images"?: Record<string, Array<Array<ModelCrunchyrollImage>>>;
+  "images_localized"?: Record<string, ModelCrunchyrollLocalizedImage>;
+  "language_presentation"?: ModelCrunchyrollLanguagePresentation;
+  "last_public"?: string;
+  "linked_resource_key"?: string;
+  "new"?: boolean;
+  "promo_description"?: string;
+  "promo_title"?: string;
+  "rating"?: ModelCrunchyrollStarRating;
+  "search_metadata"?: ModelCrunchyrollSearchMetadata;
+  "series_metadata"?: ModelCrunchyrollSeriesMetadata;
+  "slug"?: string;
+  "slug_title"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelCrunchyrollRatingBucket {
+  "displayed"?: string;
+  "percentage"?: number;
+  "unit"?: string;
+}
+
+export interface ModelCrunchyrollRatingResponse {
+  "id"?: string;
+  "stars"?: ModelCrunchyrollStarRating;
+  "type"?: string;
+  "votes"?: ModelCrunchyrollVoteRating;
+}
+
+export interface ModelCrunchyrollReleaseCalendarResponse {
+  "country"?: string;
+  "episodes"?: Array<ModelCrunchyrollPanel>;
+  "from_date"?: string;
+  "next_start"?: number;
+  "start"?: number;
+  "to_date"?: string;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollSearchGroup {
+  "count"?: number;
+  "items"?: Array<ModelCrunchyrollPanel>;
+  "music_items"?: Array<ModelCrunchyrollMusicMedia>;
+  "type"?: string;
+}
+
+export interface ModelCrunchyrollSearchMetadata {
+  "popularity_score"?: number;
+  "rank"?: number;
+  "score"?: number;
+}
+
+export interface ModelCrunchyrollSearchResponse {
+  "country"?: string;
+  "groups"?: Array<ModelCrunchyrollSearchGroup>;
+  "n"?: number;
+  "query"?: string;
+  "start"?: number;
+}
+
+export interface ModelCrunchyrollSeason {
+  "audio_locale"?: string;
+  "audio_locales"?: Array<string>;
+  "availability_notes"?: string;
+  "channel_id"?: string;
+  "content_descriptors"?: Array<string>;
+  "content_descriptors_with_symbol"?: Array<ModelCrunchyrollContentDescriptor>;
+  "description"?: string;
+  "extended_maturity_rating"?: ModelCrunchyrollMaturityRating;
+  "id"?: string;
+  "identifier"?: string;
+  "images"?: Record<string, Array<Array<ModelCrunchyrollImage>>>;
+  "images_localized"?: Record<string, ModelCrunchyrollLocalizedImage>;
+  "is_complete"?: boolean;
+  "is_dubbed"?: boolean;
+  "is_mature"?: boolean;
+  "is_simulcast"?: boolean;
+  "is_subbed"?: boolean;
+  "keywords"?: Array<string>;
+  "mature_blocked"?: boolean;
+  "maturity_ratings"?: Array<string>;
+  "number_of_episodes"?: number;
+  "season_display_number"?: string;
+  "season_number"?: number;
+  "season_sequence_number"?: number;
+  "season_tags"?: Array<string>;
+  "seo_description"?: string;
+  "seo_title"?: string;
+  "series_id"?: string;
+  "slug_title"?: string;
+  "subtitle_locales"?: Array<string>;
+  "title"?: string;
+  "versions"?: Array<ModelCrunchyrollVersion>;
+}
+
+export interface ModelCrunchyrollSeasonalTag {
+  "id"?: string;
+  "localization"?: ModelCrunchyrollLocalization;
+}
+
+export interface ModelCrunchyrollSeasonalTagsResponse {
+  "country"?: string;
+  "tags"?: Array<ModelCrunchyrollSeasonalTag>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollSeasonsResponse {
+  "country"?: string;
+  "seasons"?: Array<ModelCrunchyrollSeason>;
+  "series_id"?: string;
+  "total"?: number;
+  "versions_considered"?: boolean;
+}
+
+export interface ModelCrunchyrollSeries {
+  "audio_locales"?: Array<string>;
+  "availability_notes"?: string;
+  "availability_status"?: string;
+  "awards"?: Array<ModelCrunchyrollAward>;
+  "channel_id"?: string;
+  "content_descriptors"?: Array<string>;
+  "content_descriptors_with_symbol"?: Array<ModelCrunchyrollContentDescriptor>;
+  "content_provider"?: string;
+  "description"?: string;
+  "episode_count"?: number;
+  "extended_description"?: string;
+  "extended_maturity_rating"?: ModelCrunchyrollMaturityRating;
+  "id"?: string;
+  "images"?: Record<string, Array<Array<ModelCrunchyrollImage>>>;
+  "images_localized"?: Record<string, ModelCrunchyrollLocalizedImage>;
+  "is_dubbed"?: boolean;
+  "is_mature"?: boolean;
+  "is_simulcast"?: boolean;
+  "is_subbed"?: boolean;
+  "keywords"?: Array<string>;
+  "language_presentation"?: ModelCrunchyrollLanguagePresentation;
+  "mature_blocked"?: boolean;
+  "maturity_ratings"?: Array<string>;
+  "media_count"?: number;
+  "season_count"?: number;
+  "season_tags"?: Array<string>;
+  "seo_description"?: string;
+  "seo_title"?: string;
+  "series_launch_year"?: number;
+  "slug"?: string;
+  "slug_title"?: string;
+  "subtitle_locales"?: Array<string>;
+  "title"?: string;
+}
+
+export interface ModelCrunchyrollSeriesMappingResponse {
+  "anime"?: Record<string, unknown>;
+  "manga"?: Record<string, unknown>;
+  "series_id"?: string;
+  "shop"?: Record<string, unknown>;
+  "updated"?: unknown;
+}
+
+export interface ModelCrunchyrollSeriesMetadata {
+  "audio_locales"?: Array<string>;
+  "availability_notes"?: string;
+  "availability_status"?: string;
+  "awards"?: Array<ModelCrunchyrollAward>;
+  "content_descriptors"?: Array<string>;
+  "content_descriptors_with_symbol"?: Array<ModelCrunchyrollContentDescriptor>;
+  "episode_count"?: number;
+  "extended_description"?: string;
+  "extended_maturity_rating"?: ModelCrunchyrollMaturityRating;
+  "is_dubbed"?: boolean;
+  "is_mature"?: boolean;
+  "is_simulcast"?: boolean;
+  "is_subbed"?: boolean;
+  "language_presentation"?: ModelCrunchyrollLanguagePresentation;
+  "linked_guid"?: string;
+  "mature_blocked"?: boolean;
+  "maturity_ratings"?: Array<string>;
+  "season_count"?: number;
+  "series_launch_year"?: number;
+  "subtitle_locales"?: Array<string>;
+  "tenant_categories"?: Array<string>;
+}
+
+export interface ModelCrunchyrollSeriesResponse {
+  "country"?: string;
+  "series"?: ModelCrunchyrollSeries;
+}
+
+export interface ModelCrunchyrollSimilarResponse {
+  "country"?: string;
+  "id"?: string;
+  "items"?: Array<ModelCrunchyrollPanel>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollSitemapAlternate {
+  "href"?: string;
+  "hreflang"?: string;
+}
+
+export interface ModelCrunchyrollSitemapRef {
+  "letter"?: string;
+  "page"?: number;
+  "section"?: string;
+  "url"?: string;
+}
+
+export interface ModelCrunchyrollSitemapUrl {
+  "alternates"?: Array<ModelCrunchyrollSitemapAlternate>;
+  "changefreq"?: string;
+  "content_id"?: string;
+  "lastmod"?: string;
+  "loc"?: string;
+  "priority"?: string;
+}
+
+export interface ModelCrunchyrollSitemapUrlsResponse {
+  "sitemap"?: string;
+  "total"?: number;
+  "urls"?: Array<ModelCrunchyrollSitemapUrl>;
+}
+
+export interface ModelCrunchyrollSitemapsResponse {
+  "sections"?: Record<string, number>;
+  "sitemaps"?: Array<ModelCrunchyrollSitemapRef>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollStarRating {
+  "1s"?: ModelCrunchyrollRatingBucket;
+  "2s"?: ModelCrunchyrollRatingBucket;
+  "3s"?: ModelCrunchyrollRatingBucket;
+  "4s"?: ModelCrunchyrollRatingBucket;
+  "5s"?: ModelCrunchyrollRatingBucket;
+  "average"?: string;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollSubCategoriesResponse {
+  "category"?: string;
+  "country"?: string;
+  "sub_categories"?: Array<ModelCrunchyrollSubCategory>;
+  "total"?: number;
+}
+
+export interface ModelCrunchyrollSubCategory {
+  "id"?: string;
+  "localization"?: ModelCrunchyrollLocalization;
+  "parent_category_id"?: string;
+  "slug"?: string;
+}
+
+export interface ModelCrunchyrollUpNext {
+  "fully_watched"?: boolean;
+  "never_watched"?: boolean;
+  "panel"?: ModelCrunchyrollPanel;
+  "playhead"?: number;
+  "shortcut"?: boolean;
+}
+
+export interface ModelCrunchyrollUpNextResponse {
+  "country"?: string;
+  "id"?: string;
+  "up_next"?: ModelCrunchyrollUpNext;
+}
+
+export interface ModelCrunchyrollVersion {
+  "audio_locale"?: string;
+  "guid"?: string;
+  "is_premium_only"?: boolean;
+  "media_guid"?: string;
+  "original"?: boolean;
+  "roles"?: Array<string>;
+  "season_guid"?: string;
+  "variant"?: string;
+}
+
+export interface ModelCrunchyrollVoteCount {
+  "displayed"?: string;
+  "unit"?: string;
+}
+
+export interface ModelCrunchyrollVoteRating {
+  "down"?: ModelCrunchyrollVoteCount;
+  "total"?: number;
+  "up"?: ModelCrunchyrollVoteCount;
+}
+
+export interface ModelCrunchyrollBrowseIndexResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollBrowseIndexResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollBrowseResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollBrowseResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollCategoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollCategoriesResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollCollectionResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollCollectionResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollEpisodeResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollEpisodeResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollEpisodesResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollEpisodesResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollHomeFeedResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollHomeFeedResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollLanguagesResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollLanguagesResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollMusicArtistsResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollMusicArtistsResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollMusicFeedResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollMusicFeedResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollMusicListResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollMusicListResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollNewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollNewsResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollObjectsResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollObjectsResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollRatingResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollRatingResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollReleaseCalendarResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollReleaseCalendarResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSeasonalTagsResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSeasonalTagsResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSeasonsResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSeasonsResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSeriesMappingResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSeriesMappingResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSeriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSeriesResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSimilarResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSimilarResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSitemapUrlsResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSitemapUrlsResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSitemapsResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSitemapsResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollSubCategoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollSubCategoriesResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchyrollUpNextResponseDoc {
+  "code"?: number;
+  "data"?: ModelCrunchyrollUpNextResponse;
   "msg"?: string;
 }
 
@@ -22386,6 +23984,176 @@ export interface ModelDiscogsSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDiscogsSearchResponse;
   "msg"?: string;
+}
+
+export interface ModelDiscordApp {
+  "bot"?: ModelDiscordAppBot;
+  "bot_public"?: boolean;
+  "bot_require_code_grant"?: boolean;
+  "categories"?: Array<ModelDiscordAppCategory>;
+  "cover_image"?: string;
+  "cover_image_url"?: string;
+  "custom_install_url"?: string;
+  "deeplink_uri"?: string;
+  "description"?: string;
+  "directory_entry"?: ModelDiscordAppDirectoryEntry;
+  "embedded_activity_config"?: Record<string, unknown>;
+  "embedded_surfaces"?: Array<number>;
+  "flags"?: number;
+  "flags_new"?: string;
+  "guild"?: ModelDiscordAppGuild;
+  "guild_id"?: string;
+  "hook"?: boolean;
+  "icon"?: string;
+  "icon_url"?: string;
+  "id"?: string;
+  "install_params"?: ModelDiscordAppInstallParams;
+  "integration_types_config"?: Record<string, unknown>;
+  "is_discoverable"?: boolean;
+  "is_monetized"?: boolean;
+  "is_verified"?: boolean;
+  "max_participants"?: number;
+  "name"?: string;
+  "primary_sku"?: Record<string, unknown>;
+  "primary_sku_id"?: string;
+  "privacy_policy_url"?: string;
+  "rpc_origins"?: Array<string>;
+  "slug"?: string;
+  "splash"?: string;
+  "storefront_available"?: boolean;
+  "summary"?: string;
+  "tags"?: Array<string>;
+  "terms_of_service_url"?: string;
+  "type"?: number;
+  "url"?: string;
+  "verify_key"?: string;
+}
+
+export interface ModelDiscordAppBot {
+  "accent_color"?: number;
+  "avatar"?: string;
+  "avatar_decoration_data"?: Record<string, unknown>;
+  "avatar_url"?: string;
+  "banner"?: string;
+  "banner_color"?: string;
+  "banner_url"?: string;
+  "bot"?: boolean;
+  "clan"?: Record<string, unknown>;
+  "collectibles"?: Record<string, unknown>;
+  "discriminator"?: string;
+  "display_name_styles"?: Record<string, unknown>;
+  "global_name"?: string;
+  "id"?: string;
+  "primary_guild"?: Record<string, unknown>;
+  "public_flags"?: number;
+  "username"?: string;
+}
+
+export interface ModelDiscordAppCarouselItem {
+  "id"?: string;
+  "proxy_url"?: string;
+  "type"?: number;
+  "type_name"?: string;
+  "url"?: string;
+}
+
+export interface ModelDiscordAppCategoriesResponse {
+  "categories"?: Array<ModelDiscordAppDirectoryCategory>;
+  "locale"?: string;
+  "total_apps"?: number;
+}
+
+export interface ModelDiscordAppCategory {
+  "id"?: number;
+  "name"?: string;
+}
+
+export interface ModelDiscordAppCategoryCount {
+  "category_id"?: number;
+  "count"?: number;
+}
+
+export interface ModelDiscordAppDirectoryCategory {
+  "app_count"?: number;
+  "id"?: number;
+  "listed"?: boolean;
+  "name"?: string;
+}
+
+export interface ModelDiscordAppDirectoryEntry {
+  "carousel_items"?: Array<ModelDiscordAppCarouselItem>;
+  "detailed_description"?: string;
+  "detailed_description_localizations"?: Record<string, string>;
+  "external_urls"?: Array<ModelDiscordAppExternalUrl>;
+  "guild_count"?: number;
+  "popular_application_command_ids"?: Array<string>;
+  "popular_application_commands"?: Array<Record<string, unknown>>;
+  "short_description"?: string;
+  "short_description_localizations"?: Record<string, string>;
+  "supported_locales"?: Array<string>;
+}
+
+export interface ModelDiscordAppExternalUrl {
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelDiscordAppGuild {
+  "approximate_member_count"?: number;
+  "approximate_presence_count"?: number;
+  "description"?: string;
+  "discovery_splash"?: string;
+  "discovery_splash_url"?: string;
+  "features"?: Array<string>;
+  "home_header"?: string;
+  "icon"?: string;
+  "icon_url"?: string;
+  "id"?: string;
+  "name"?: string;
+  "splash"?: string;
+  "splash_url"?: string;
+}
+
+export interface ModelDiscordAppInstallParams {
+  "permissions"?: string;
+  "scopes"?: Array<string>;
+}
+
+export interface ModelDiscordAppRpcresponse {
+  "app"?: ModelDiscordApp;
+}
+
+export interface ModelDiscordAppResponse {
+  "app"?: ModelDiscordApp;
+}
+
+export interface ModelDiscordAppSearchResult {
+  "app"?: ModelDiscordApp;
+  "type"?: number;
+  "type_name"?: string;
+}
+
+export interface ModelDiscordAppSimilarResponse {
+  "app_id"?: string;
+  "apps"?: Array<ModelDiscordApp>;
+  "load_id"?: string;
+  "locale"?: string;
+  "next_page"?: number;
+  "num_pages"?: number;
+  "page"?: number;
+}
+
+export interface ModelDiscordAppsResponse {
+  "category_id"?: number;
+  "counts_by_category"?: Array<ModelDiscordAppCategoryCount>;
+  "load_id"?: string;
+  "next_page"?: number;
+  "num_pages"?: number;
+  "page"?: number;
+  "page_size"?: number;
+  "query"?: string;
+  "results"?: Array<ModelDiscordAppSearchResult>;
+  "total"?: number;
 }
 
 export interface ModelDiscordChannel {
@@ -27205,6 +28973,8 @@ export interface ModelEtsyMobileListingCard {
   "price"?: string;
   "price_int"?: number;
   "quantity"?: number;
+  "rating"?: number;
+  "rating_count"?: number;
   "shop_id"?: string;
   "shop_name"?: string;
   "shop_rating"?: number;
@@ -32338,6 +34108,72 @@ export interface ModelFdroidAppsResponse {
   "total"?: number;
 }
 
+export interface ModelFdroidBuildHost {
+  "guest_vm_cpus"?: string;
+  "guest_vm_memory"?: string;
+  "host_cpu_count"?: number;
+  "host_mem_total"?: string;
+}
+
+export interface ModelFdroidBuildRef {
+  "package"?: string;
+  "version_code"?: number;
+}
+
+export interface ModelFdroidBuildStatus {
+  "anti_features"?: Array<ModelFdroidStatusAntiFeature>;
+  "apksigner"?: string;
+  "archive_policy_0"?: Array<string>;
+  "buildserver_commit_id"?: string;
+  "command_line"?: Array<string>;
+  "disabled"?: Array<string>;
+  "end_timestamp_ms"?: number;
+  "ended_at"?: string;
+  "failed_builds"?: Array<ModelFdroidBuildRef>;
+  "fdroiddata"?: ModelFdroidGitState;
+  "fdroidserver"?: ModelFdroidGitState;
+  "generated_keys"?: Array<ModelFdroidGeneratedKey>;
+  "host"?: ModelFdroidBuildHost;
+  "in_progress"?: boolean;
+  "jarsigner"?: string;
+  "keytool"?: string;
+  "kind"?: string;
+  "needs_update"?: Array<string>;
+  "no_packages"?: Array<string>;
+  "no_update_check"?: Array<string>;
+  "os"?: string;
+  "other"?: Record<string, unknown>;
+  "signed"?: Array<string>;
+  "signed_apks"?: Array<ModelFdroidSignedApk>;
+  "stages"?: Array<ModelFdroidStatusStage>;
+  "start_timestamp_ms"?: number;
+  "started_at"?: string;
+  "subcommand"?: string;
+  "successful_builds"?: Array<ModelFdroidBuildRef>;
+  "upstream_keys"?: Array<string>;
+}
+
+export interface ModelFdroidBuildStatusResponse {
+  "fetched_at"?: string;
+  "package"?: string;
+  "source"?: string;
+  "source_url"?: string;
+  "status"?: ModelFdroidBuildStatus;
+  "totals"?: ModelFdroidBuildStatusTotals;
+}
+
+export interface ModelFdroidBuildStatusTotals {
+  "archive_policy_0"?: number;
+  "disabled"?: number;
+  "failed_builds"?: number;
+  "generated_keys"?: number;
+  "needs_update"?: number;
+  "no_packages"?: number;
+  "no_update_check"?: number;
+  "signed_apks"?: number;
+  "successful_builds"?: number;
+}
+
 export interface ModelFdroidCategoriesResponse {
   "categories"?: Array<ModelFdroidCategory>;
   "index"?: ModelFdroidIndexInfo;
@@ -32353,11 +34189,25 @@ export interface ModelFdroidCategory {
   "name"?: string;
 }
 
+export interface ModelFdroidGeneratedKey {
+  "key_alias"?: string;
+  "package"?: string;
+}
+
+export interface ModelFdroidGitState {
+  "commit_id"?: string;
+  "deleted_files"?: Array<string>;
+  "is_dirty"?: boolean;
+  "modified_files"?: Array<string>;
+  "untracked_files"?: Array<string>;
+}
+
 export interface ModelFdroidIndexInfo {
   "checked_at"?: string;
   "fetched_at"?: string;
   "license"?: string;
   "packages"?: number;
+  "repo"?: string;
   "source"?: string;
   "stale"?: boolean;
   "timestamp"?: string;
@@ -32417,6 +34267,24 @@ export interface ModelFdroidSearchResult {
   "suggested_version_name"?: string;
   "summary"?: string;
   "web_url"?: string;
+}
+
+export interface ModelFdroidSignedApk {
+  "filename"?: string;
+  "key_alias"?: string;
+  "package"?: string;
+  "version_code"?: number;
+}
+
+export interface ModelFdroidStatusAntiFeature {
+  "apps"?: Array<string>;
+  "id"?: string;
+}
+
+export interface ModelFdroidStatusStage {
+  "at"?: string;
+  "name"?: string;
+  "timestamp_ms"?: number;
 }
 
 export interface ModelFdroidVersion {
@@ -32507,15 +34375,24 @@ export interface ModelFeverFiltersResponse {
   "where"?: Array<ModelFeverFilterValue>;
 }
 
+export interface ModelFeverPlacePreview {
+  "description"?: string;
+  "images"?: Array<string>;
+  "name"?: string;
+  "venue_id"?: number;
+}
+
 export interface ModelFeverPlan {
   "city_code"?: string;
   "city_name"?: string;
   "cover_image_url"?: string;
+  "distance_km"?: number;
   "id"?: number;
   "location_name"?: string;
   "location_type"?: string;
   "name"?: string;
   "next_available_session_times"?: Array<string>;
+  "next_session_label"?: string;
   "price"?: ModelFeverPriceInfo;
   "rating"?: number;
   "rating_count"?: number;
@@ -32523,6 +34400,26 @@ export interface ModelFeverPlan {
   "translation_languages"?: Array<string>;
   "url"?: string;
   "venue_ids"?: Array<number>;
+}
+
+export interface ModelFeverPlanBounds {
+  "ne_lat"?: number;
+  "ne_lng"?: number;
+  "sw_lat"?: number;
+  "sw_lng"?: number;
+}
+
+export interface ModelFeverPlanLabel {
+  "background_color"?: string;
+  "border_color"?: string;
+  "text"?: string;
+  "text_color"?: string;
+}
+
+export interface ModelFeverPlanPlacesResponse {
+  "count"?: number;
+  "places"?: Array<ModelFeverPlacePreview>;
+  "plan_id"?: number;
 }
 
 export interface ModelFeverPlanResponse {
@@ -32548,7 +34445,15 @@ export interface ModelFeverPlanResponse {
   "url"?: string;
 }
 
+export interface ModelFeverPlanSimilarResponse {
+  "city_code"?: string;
+  "count"?: number;
+  "plan_id"?: number;
+  "plans"?: Array<ModelFeverSimilarPlan>;
+}
+
 export interface ModelFeverPlansResponse {
+  "bounds"?: ModelFeverPlanBounds;
   "count"?: number;
   "date_end"?: number;
   "date_start"?: number;
@@ -32568,6 +34473,42 @@ export interface ModelFeverPriceInfo {
   "amount"?: number;
   "currency"?: string;
   "max_amount"?: number;
+  "type"?: string;
+}
+
+export interface ModelFeverSimilarPlan {
+  "base_locale"?: string;
+  "cover_image_url"?: string;
+  "first_active_session_date"?: string;
+  "has_available_tickets"?: boolean;
+  "has_multiple_venues"?: boolean;
+  "id"?: number;
+  "is_giveaway"?: boolean;
+  "is_timeless"?: boolean;
+  "label"?: ModelFeverPlanLabel;
+  "last_active_session_date"?: string;
+  "location_hidden"?: boolean;
+  "location_name"?: string;
+  "location_type"?: string;
+  "name"?: string;
+  "price"?: ModelFeverSimilarPrice;
+  "price_hidden"?: boolean;
+  "rating"?: number;
+  "rating_count"?: number;
+  "rating_hidden"?: boolean;
+  "show_is_new_label"?: boolean;
+  "translation_languages"?: Array<string>;
+  "urgency"?: boolean;
+  "url"?: string;
+}
+
+export interface ModelFeverSimilarPrice {
+  "amount"?: number;
+  "currency"?: string;
+  "hidden"?: boolean;
+  "max_amount"?: number;
+  "strikethrough_amount"?: number;
+  "strikethrough_discount"?: number;
   "type"?: string;
 }
 
@@ -32601,9 +34542,21 @@ export interface ModelFeverFiltersResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelFeverPlanPlacesResponseDoc {
+  "code"?: number;
+  "data"?: ModelFeverPlanPlacesResponse;
+  "msg"?: string;
+}
+
 export interface ModelFeverPlanResponseDoc {
   "code"?: number;
   "data"?: ModelFeverPlanResponse;
+  "msg"?: string;
+}
+
+export interface ModelFeverPlanSimilarResponseDoc {
+  "code"?: number;
+  "data"?: ModelFeverPlanSimilarResponse;
   "msg"?: string;
 }
 
@@ -36428,9 +38381,49 @@ export interface ModelFormula1TeamStandingsResponse {
 export interface ModelFortniteEnumsResponse {
   "ecosystem_metric_paths"?: Array<string>;
   "ecosystem_metrics"?: Array<string>;
+  "game_content_langs"?: Array<string>;
+  "game_news_sections"?: Array<string>;
   "intervals"?: Array<string>;
   "island_metric_paths"?: Array<string>;
   "island_metrics"?: Array<string>;
+}
+
+export interface ModelFortniteGameContentKey {
+  "active_date"?: string;
+  "fields"?: Array<string>;
+  "key"?: string;
+  "last_modified"?: string;
+  "locale"?: string;
+  "template_name"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelFortniteGameContentKeysResponse {
+  "active_date"?: string;
+  "keys"?: Array<ModelFortniteGameContentKey>;
+  "lang"?: string;
+  "langs"?: Array<ModelFortniteGameContentLang>;
+  "last_modified"?: string;
+  "locale"?: string;
+  "news_sections"?: Array<string>;
+  "source_url"?: string;
+  "template_name"?: string;
+  "title"?: string;
+}
+
+export interface ModelFortniteGameContentLang {
+  "lang"?: string;
+  "locale"?: string;
+}
+
+export interface ModelFortniteGameContentResponse {
+  "data"?: unknown;
+  "key"?: string;
+  "lang"?: string;
+  "locale"?: string;
+  "page_last_modified"?: string;
+  "source_url"?: string;
 }
 
 export interface ModelFortniteResponse {
@@ -36659,6 +38652,25 @@ export interface ModelFotmobMatchHeatmapResponse {
   "player_count"?: number;
   "players"?: Array<ModelFotmobHeatmapPlayer>;
   "source_url"?: string;
+}
+
+export interface ModelFotmobPlayerMatchStatsResponseDataDoc {
+  "data"?: Array<ModelFotmobPlayerMatchStatsRowDoc>;
+  "source_url"?: string;
+}
+
+export interface ModelFotmobPlayerMatchStatsRowDoc {
+  "sectionKey"?: string;
+  "sectionTitle"?: string;
+  "sourceStatEntry"?: Record<string, unknown>;
+  "statKey"?: string;
+  "statKeyTranslated"?: string;
+  "statValue"?: string;
+}
+
+export interface ModelFotmobPlayerMatchStatsSuccessResponseDoc {
+  "code"?: number;
+  "data"?: ModelFotmobPlayerMatchStatsResponseDataDoc;
 }
 
 export interface ModelFotmobFifaRankingPeriodData {
@@ -36932,15 +38944,107 @@ export interface ModelFreshaLandingVenuesResponse {
   "venues"?: Array<ModelFreshaLandingVenue>;
 }
 
+export interface ModelFreshaReviewAuthor {
+  "avatar_url"?: string;
+  "initials"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelFreshaReviewFilterService {
+  "id"?: string;
+  "name"?: string;
+  "reviews_count"?: number;
+}
+
+export interface ModelFreshaReviewFilterTeamMember {
+  "avatar_url"?: string;
+  "employee_id"?: string;
+  "initials"?: string;
+  "name"?: string;
+  "rating"?: number;
+}
+
+export interface ModelFreshaReviewFilters {
+  "rating_counts"?: ModelFreshaReviewRatingCounts;
+  "team_members"?: Array<ModelFreshaReviewFilterTeamMember>;
+  "top_services"?: Array<ModelFreshaReviewFilterService>;
+  "with_reply_count"?: number;
+}
+
+export interface ModelFreshaReviewFooter {
+  "mentions"?: Array<ModelFreshaReviewFooterMention>;
+  "template"?: string;
+  "text"?: string;
+  "version"?: number;
+}
+
+export interface ModelFreshaReviewFooterMention {
+  "accent"?: string;
+  "action_type"?: string;
+  "employee_id"?: string;
+  "id"?: string;
+  "text"?: string;
+}
+
+export interface ModelFreshaReviewImage {
+  "description"?: string;
+  "full_url"?: string;
+  "height"?: number;
+  "id"?: string;
+  "long_description"?: string;
+  "service_ids"?: Array<string>;
+  "thumbnail_url"?: string;
+  "title"?: string;
+  "width"?: number;
+}
+
+export interface ModelFreshaReviewRatingCounts {
+  "1"?: number;
+  "2"?: number;
+  "3"?: number;
+  "4"?: number;
+  "5"?: number;
+}
+
+export interface ModelFreshaReviewReply {
+  "author"?: ModelFreshaReviewAuthor;
+  "caption"?: string;
+  "date"?: string;
+  "only_visible_to_author"?: boolean;
+  "text"?: string;
+}
+
+export interface ModelFreshaReviewSummary {
+  "recent_reviewers"?: Array<ModelFreshaReviewAuthor>;
+  "summary"?: string;
+}
+
+export interface ModelFreshaSearchCountResponse {
+  "count"?: number;
+  "count_formatted"?: string;
+  "filters"?: ModelFreshaVenueFilterEcho;
+  "latitude"?: number;
+  "longitude"?: number;
+}
+
 export interface ModelFreshaSearchVenuesResponse {
   "after"?: string;
+  "availability_date"?: string;
+  "availability_start_time_from"?: string;
+  "availability_start_time_to"?: string;
+  "availability_time_zone"?: string;
   "awards"?: string;
   "count"?: number;
   "currency"?: string;
+  "distance_max_km"?: number;
   "first"?: number;
+  "has_deals"?: boolean;
+  "has_group_appointments"?: boolean;
   "has_next_page"?: boolean;
   "latitude"?: number;
   "longitude"?: number;
+  "max_price"?: number;
   "min_price"?: number;
   "next_cursor"?: string;
   "query"?: string;
@@ -36950,6 +39054,7 @@ export interface ModelFreshaSearchVenuesResponse {
   "treatment_tag_id"?: string;
   "treatment_type_id"?: string;
   "venues"?: Array<ModelFreshaVenue>;
+  "verified_only"?: boolean;
 }
 
 export interface ModelFreshaServiceGroup {
@@ -37013,6 +39118,25 @@ export interface ModelFreshaVenueAddress {
   "street"?: string;
 }
 
+export interface ModelFreshaVenueFilterEcho {
+  "availability_date"?: string;
+  "availability_start_time_from"?: string;
+  "availability_start_time_to"?: string;
+  "availability_time_zone"?: string;
+  "awards"?: string;
+  "distance_max_km"?: number;
+  "has_deals"?: boolean;
+  "has_group_appointments"?: boolean;
+  "max_price"?: number;
+  "min_price"?: number;
+  "query"?: string;
+  "service_gender"?: string;
+  "treatment_category_id"?: string;
+  "treatment_tag_id"?: string;
+  "treatment_type_id"?: string;
+  "verified_only"?: boolean;
+}
+
 export interface ModelFreshaVenueResponse {
   "address"?: ModelFreshaVenueAddress;
   "business_type"?: string;
@@ -37038,6 +39162,47 @@ export interface ModelFreshaVenueResponse {
   "slug"?: string;
   "url"?: string;
   "working_hours"?: ModelFreshaWorkingHours;
+}
+
+export interface ModelFreshaVenueReview {
+  "author"?: ModelFreshaReviewAuthor;
+  "caption"?: string;
+  "date"?: string;
+  "footer"?: ModelFreshaReviewFooter;
+  "id"?: string;
+  "images"?: Array<ModelFreshaReviewImage>;
+  "images_total"?: number;
+  "rating"?: number;
+  "reply"?: ModelFreshaReviewReply;
+  "text"?: string;
+}
+
+export interface ModelFreshaVenueReviewsResponse {
+  "after"?: string;
+  "employee_ids"?: string;
+  "filters"?: ModelFreshaReviewFilters;
+  "first"?: number;
+  "has_next_page"?: boolean;
+  "name"?: string;
+  "next_cursor"?: string;
+  "rating"?: number;
+  "rating_counts"?: ModelFreshaReviewRatingCounts;
+  "rating_formatted"?: string;
+  "rating_level"?: "DEFAULT" | "BEST_IN_CLASS" | "HIGHLY_RECOMMENDED";
+  "rating_subtitle"?: string;
+  "rating_title"?: string;
+  "ratings"?: string;
+  "reply"?: string;
+  "reviews"?: Array<ModelFreshaVenueReview>;
+  "reviews_count"?: number;
+  "search"?: string;
+  "service_ids"?: string;
+  "slug"?: string;
+  "sort"?: string;
+  "summary"?: ModelFreshaReviewSummary;
+  "total"?: number;
+  "url"?: string;
+  "venue_id"?: string;
 }
 
 export interface ModelFreshaVenueService {
@@ -37076,6 +39241,12 @@ export interface ModelFreshaLandingVenuesResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelFreshaSearchCountResponseDoc {
+  "code"?: number;
+  "data"?: ModelFreshaSearchCountResponse;
+  "msg"?: string;
+}
+
 export interface ModelFreshaSearchVenuesResponseDoc {
   "code"?: number;
   "data"?: ModelFreshaSearchVenuesResponse;
@@ -37091,6 +39262,12 @@ export interface ModelFreshaTaxonomyResponseDoc {
 export interface ModelFreshaVenueResponseDoc {
   "code"?: number;
   "data"?: ModelFreshaVenueResponse;
+  "msg"?: string;
+}
+
+export interface ModelFreshaVenueReviewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelFreshaVenueReviewsResponse;
   "msg"?: string;
 }
 
@@ -37904,8 +40081,11 @@ export interface ModelFussballdeTopScorersResponseDoc {
 }
 
 export interface ModelFutggCampaignSquad {
+  "color"?: string;
   "highlightedPlayersEaIds"?: Array<number>;
   "id"?: number;
+  "imagePath"?: string;
+  "imageUrl"?: string;
   "name"?: string;
   "rarityEaIds"?: Array<number>;
   "rarityGroupId"?: number;
@@ -37966,11 +40146,20 @@ export interface ModelFutggPriceRangePage {
 }
 
 export interface ModelFutggPriceRangePlayer {
+  "clubImageUrl"?: string;
   "eaId"?: number;
+  "firstName"?: string;
+  "imageUrl"?: string;
+  "isDynamic"?: boolean;
+  "lastName"?: string;
+  "leagueImageUrl"?: string;
   "name"?: string;
+  "nationImageUrl"?: string;
+  "nickname"?: string;
   "overall"?: number;
   "position"?: string;
   "rarity"?: string;
+  "rarityImageUrl"?: string;
   "url"?: string;
 }
 
@@ -41442,6 +43631,814 @@ export interface ModelGqAuthorResponse {
   "url"?: string;
 }
 
+export interface ModelGrabfoodCategoryResponse {
+  "category_shortcut_id"?: string;
+  "country_code"?: string;
+  "description"?: string;
+  "image_url"?: string;
+  "image_url_fallback"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "name"?: string;
+  "request_id"?: string;
+  "returned_count"?: number;
+  "search_id"?: string;
+  "source_url"?: string;
+  "stores"?: Array<ModelGrabfoodStore>;
+  "total_count"?: number;
+}
+
+export interface ModelGrabfoodChainBranch {
+  "address"?: string;
+  "image_url"?: string;
+  "location_name"?: string;
+  "merchant_id"?: string;
+  "name"?: string;
+  "offer_name"?: string;
+}
+
+export interface ModelGrabfoodChainItem {
+  "cost"?: string;
+  "description"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "title"?: string;
+}
+
+export interface ModelGrabfoodChainResponse {
+  "body"?: string;
+  "branch_count"?: number;
+  "branches"?: Array<ModelGrabfoodChainBranch>;
+  "build_id"?: string;
+  "chain_key"?: string;
+  "chain_name"?: string;
+  "country"?: string;
+  "heading"?: string;
+  "image_url"?: string;
+  "item_count"?: number;
+  "items"?: Array<ModelGrabfoodChainItem>;
+  "lang"?: string;
+  "meta_description"?: string;
+  "page_title"?: string;
+  "raw"?: Record<string, unknown>;
+  "source_url"?: string;
+}
+
+export interface ModelGrabfoodCollectionShortcut {
+  "description"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "image_url_fallback"?: string;
+  "name"?: string;
+}
+
+export interface ModelGrabfoodCollectionsResponse {
+  "collection_count"?: number;
+  "collections"?: Array<ModelGrabfoodCollectionShortcut>;
+  "country_code"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "source_url"?: string;
+}
+
+export interface ModelGrabfoodCountryResponse {
+  "build_id"?: string;
+  "country"?: string;
+  "country_config"?: Record<string, unknown>;
+  "currency_code"?: string;
+  "currency_symbol"?: string;
+  "default_language"?: string;
+  "footer_links"?: ModelGrabfoodFooterLinks;
+  "footer_path"?: string;
+  "geolocation"?: ModelGrabfoodGeolocation;
+  "landing_page"?: ModelGrabfoodLandingPage;
+  "lang"?: string;
+  "links"?: Record<string, string>;
+  "promo_category"?: number;
+  "runtime_config"?: Record<string, string>;
+  "seo"?: ModelGrabfoodCountrySeo;
+  "social_media"?: Array<ModelGrabfoodSocialLink>;
+  "source_url"?: string;
+  "supported_languages"?: Array<string>;
+}
+
+export interface ModelGrabfoodCountrySeo {
+  "image_height"?: string;
+  "image_url"?: string;
+  "image_width"?: string;
+  "site_name"?: string;
+  "twitter_card"?: string;
+  "twitter_site"?: string;
+  "type"?: string;
+}
+
+export interface ModelGrabfoodCuisineFacet {
+  "description"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "image_url_fallback"?: string;
+  "name"?: string;
+}
+
+export interface ModelGrabfoodCuisinesResponse {
+  "country_code"?: string;
+  "cuisine_count"?: number;
+  "cuisines"?: Array<ModelGrabfoodCuisineFacet>;
+  "latitude"?: number;
+  "longitude"?: number;
+  "source_url"?: string;
+}
+
+export interface ModelGrabfoodFooterLink {
+  "key"?: string;
+  "path"?: string;
+}
+
+export interface ModelGrabfoodFooterLinks {
+  "categories"?: Array<ModelGrabfoodFooterLink>;
+  "favorites"?: Array<ModelGrabfoodFooterLink>;
+}
+
+export interface ModelGrabfoodGeolocation {
+  "address"?: string;
+  "address_detail"?: string;
+  "city"?: string;
+  "city_id"?: number;
+  "country_code"?: string;
+  "display_address"?: string;
+  "is_accurate"?: boolean;
+  "latitude"?: number;
+  "longitude"?: number;
+  "note_to_driver"?: string;
+}
+
+export interface ModelGrabfoodLandingPage {
+  "available"?: Array<string>;
+  "hero_image"?: string;
+  "unavailable"?: Array<string>;
+}
+
+export interface ModelGrabfoodMerchantAddress {
+  "city"?: string;
+  "city_id"?: number;
+  "combined_city"?: string;
+  "country"?: string;
+  "name"?: string;
+  "state"?: string;
+}
+
+export interface ModelGrabfoodMerchantCategory {
+  "available"?: boolean;
+  "id"?: string;
+  "item_count"?: number;
+  "items"?: Array<ModelGrabfoodMerchantItem>;
+  "name"?: string;
+  "sort_order"?: number;
+}
+
+export interface ModelGrabfoodMerchantItem {
+  "available"?: boolean;
+  "description"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "image_url_fallback"?: string;
+  "name"?: string;
+  "sort_order"?: number;
+}
+
+export interface ModelGrabfoodMerchantOpeningHours {
+  "displayed_hours"?: string;
+  "friday"?: string;
+  "monday"?: string;
+  "open"?: boolean;
+  "saturday"?: string;
+  "sunday"?: string;
+  "thursday"?: string;
+  "tuesday"?: string;
+  "wednesday"?: string;
+}
+
+export interface ModelGrabfoodMerchantResponse {
+  "address"?: ModelGrabfoodMerchantAddress;
+  "categories"?: Array<ModelGrabfoodMerchantCategory>;
+  "category_count"?: number;
+  "cuisines"?: Array<string>;
+  "description"?: string;
+  "item_count"?: number;
+  "merchant_id"?: string;
+  "name"?: string;
+  "opening_hours"?: ModelGrabfoodMerchantOpeningHours;
+  "photo_url"?: string;
+  "photo_url_fallback"?: string;
+  "raw"?: Record<string, unknown>;
+  "source_url"?: string;
+  "time_zone"?: string;
+  "unique_item_count"?: number;
+}
+
+export interface ModelGrabfoodSearchResponse {
+  "country_code"?: string;
+  "keyword"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "offset"?: number;
+  "page_size"?: number;
+  "request_id"?: string;
+  "returned_count"?: number;
+  "search_id"?: string;
+  "source_url"?: string;
+  "stores"?: Array<ModelGrabfoodStore>;
+  "total_count"?: number;
+}
+
+export interface ModelGrabfoodSocialLink {
+  "href"?: string;
+  "icon"?: string;
+  "name"?: string;
+}
+
+export interface ModelGrabfoodStore {
+  "branches"?: Array<ModelGrabfoodStore>;
+  "city"?: string;
+  "city_id"?: number;
+  "combined_city"?: string;
+  "country"?: string;
+  "cuisines"?: Array<string>;
+  "description"?: string;
+  "halal"?: boolean;
+  "icon_url"?: string;
+  "icon_url_fallback"?: string;
+  "id"?: string;
+  "name"?: string;
+  "photo_url"?: string;
+  "photo_url_fallback"?: string;
+  "raw"?: Record<string, unknown>;
+  "small_photo_url"?: string;
+  "small_photo_url_fallback"?: string;
+  "state"?: string;
+}
+
+export interface ModelGrabfoodCategoryResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabfoodCategoryResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabfoodChainResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabfoodChainResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabfoodCollectionsResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabfoodCollectionsResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabfoodCountryResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabfoodCountryResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabfoodCuisinesResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabfoodCuisinesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabfoodMerchantResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabfoodMerchantResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabfoodSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabfoodSearchResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartAddress {
+  "city"?: string;
+  "city_id"?: number;
+  "combined_address"?: string;
+  "combined_city"?: string;
+  "country"?: string;
+  "name"?: string;
+  "state"?: string;
+}
+
+export interface ModelGrabmartAdvertiseWidget {
+  "advertises"?: Array<Record<string, unknown>>;
+  "number_of_items"?: number;
+}
+
+export interface ModelGrabmartBranchMerchant {
+  "address"?: ModelGrabmartAddress;
+  "branch_name"?: string;
+  "business_type"?: string;
+  "chain_id"?: string;
+  "chain_name"?: string;
+  "delivery_icon"?: ModelGrabmartDeliveryIcon;
+  "estimated_delivery_fee"?: ModelGrabmartPrice;
+  "estimated_delivery_time"?: number;
+  "highlights"?: Array<ModelGrabmartHighlight>;
+  "id"?: string;
+  "latlng"?: ModelGrabmartLatLng;
+  "merchant_brief"?: ModelGrabmartMerchantBrief;
+  "merchant_status_info"?: ModelGrabmartMerchantStatusInfo;
+  "metadata"?: Record<string, unknown>;
+  "mex_flags"?: number;
+  "options"?: ModelGrabmartMerchantOptions;
+  "side_labels"?: ModelGrabmartSideLabels;
+}
+
+export interface ModelGrabmartCategoriesResponse {
+  "collection_count"?: number;
+  "collections"?: Array<ModelGrabmartFeedCategory>;
+  "country"?: string;
+  "department_count"?: number;
+  "departments"?: Array<ModelGrabmartFeedDepartment>;
+  "fetched_at"?: string;
+  "lang"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelGrabmartCategoryResponse {
+  "category_id"?: string;
+  "country"?: string;
+  "description"?: string;
+  "fetched_at"?: string;
+  "image_url"?: string;
+  "image_url_fallback"?: string;
+  "lang"?: string;
+  "merchant_count"?: number;
+  "merchants"?: Array<ModelGrabmartMerchantCard>;
+  "name"?: string;
+  "request_id"?: string;
+  "search_id"?: string;
+  "shortcut_id"?: string;
+  "source_url"?: string;
+  "total_count"?: number;
+  "truncated"?: boolean;
+}
+
+export interface ModelGrabmartCategoryWidget {
+  "categories"?: Array<ModelGrabmartFeedCategory>;
+  "category_layout"?: number;
+  "number_of_items"?: number;
+}
+
+export interface ModelGrabmartCitiesResponse {
+  "cities"?: Array<ModelGrabmartCity>;
+  "count"?: number;
+  "country"?: string;
+  "fetched_at"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelGrabmartCity {
+  "index_url"?: string;
+  "slug"?: string;
+}
+
+export interface ModelGrabmartCurrency {
+  "code"?: string;
+  "exponent"?: number;
+  "symbol"?: string;
+}
+
+export interface ModelGrabmartDeliveryIcon {
+  "color"?: string;
+  "name"?: string;
+}
+
+export interface ModelGrabmartDisplayInfo {
+  "primary_text"?: string;
+}
+
+export interface ModelGrabmartFeedCategory {
+  "action"?: ModelGrabmartFeedCategoryAction;
+  "category_shortcut_type"?: string;
+  "description"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "image_v2"?: string;
+  "name"?: string;
+}
+
+export interface ModelGrabmartFeedCategoryAction {
+  "action_type"?: string;
+  "value"?: string;
+}
+
+export interface ModelGrabmartFeedDepartment {
+  "icon"?: string;
+  "id"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelGrabmartFeedEntry {
+  "advertise_widget"?: ModelGrabmartAdvertiseWidget;
+  "category_widget"?: ModelGrabmartCategoryWidget;
+  "element_type"?: string;
+  "item_category_widget"?: ModelGrabmartItemCategoryWidget;
+  "merchant_widget"?: ModelGrabmartMerchantWidget;
+  "recommendation_widget"?: ModelGrabmartRecommendationWidget;
+  "retrieve_id"?: string;
+  "sub_title"?: string;
+  "sub_type"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelGrabmartHighlight {
+  "attribution_data"?: Record<string, unknown>;
+  "background_color"?: string;
+  "border_color"?: string;
+  "custom"?: Record<string, unknown>;
+  "icon"?: string;
+  "subtitle"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelGrabmartHomeResponse {
+  "country"?: string;
+  "feature_flags"?: Record<string, boolean>;
+  "feed_count"?: number;
+  "feeds"?: Array<ModelGrabmartFeedEntry>;
+  "fetched_at"?: string;
+  "has_more"?: boolean;
+  "lang"?: string;
+  "next_offset"?: number;
+  "ordering_countries"?: Array<string>;
+  "page_url"?: string;
+  "place"?: Record<string, unknown>;
+}
+
+export interface ModelGrabmartItemCategoryWidget {
+  "all_categories"?: Array<ModelGrabmartFeedDepartment>;
+  "categories"?: Array<ModelGrabmartFeedDepartment>;
+  "number_of_items"?: number;
+}
+
+export interface ModelGrabmartLatLng {
+  "latitude"?: number;
+  "longitude"?: number;
+}
+
+export interface ModelGrabmartLocale {
+  "country"?: string;
+  "language"?: string;
+  "page_url"?: string;
+  "shop_url"?: string;
+}
+
+export interface ModelGrabmartLocalesResponse {
+  "count"?: number;
+  "countries"?: Array<string>;
+  "fetched_at"?: string;
+  "locales"?: Array<ModelGrabmartLocale>;
+  "source_url"?: string;
+}
+
+export interface ModelGrabmartMenuDepartment {
+  "available"?: boolean;
+  "has_more"?: boolean;
+  "id"?: string;
+  "image"?: string;
+  "items"?: Array<ModelGrabmartMenuItem>;
+  "name"?: string;
+  "parent_sec_depart_id"?: string;
+  "sort_order"?: number;
+  "support_search"?: boolean;
+  "title"?: string;
+}
+
+export interface ModelGrabmartMenuItem {
+  "available"?: boolean;
+  "barcode"?: string;
+  "description"?: string;
+  "discovery_metadata"?: Record<string, unknown>;
+  "id"?: string;
+  "images"?: Array<string>;
+  "img_href"?: string;
+  "item_attributes"?: Record<string, unknown>;
+  "item_class_id"?: string;
+  "merchant_id"?: string;
+  "metadata"?: string;
+  "metadata_json"?: Record<string, unknown>;
+  "name"?: string;
+  "price_in_minor_unit"?: number;
+  "price_v2"?: ModelGrabmartPrice;
+  "search_meta"?: Record<string, unknown>;
+  "sku"?: string;
+  "sort_order"?: number;
+  "takeaway_price_in_minor_unit"?: number;
+  "thumb_images"?: Array<string>;
+}
+
+export interface ModelGrabmartMenuMeta {
+  "order_value_limit"?: number;
+}
+
+export interface ModelGrabmartMerchantAnnouncement {
+  "desc"?: string;
+}
+
+export interface ModelGrabmartMerchantBrief {
+  "cuisine"?: Array<string>;
+  "deliver_by"?: string;
+  "deliver_options"?: string;
+  "description"?: string;
+  "display_info"?: ModelGrabmartDisplayInfo;
+  "distance_in_km"?: number;
+  "halal"?: boolean;
+  "has_promotion"?: boolean;
+  "icon_href"?: string;
+  "icon_href_fallback"?: string;
+  "is_integrated"?: boolean;
+  "open_hours"?: ModelGrabmartOpenHours;
+  "operation_hours"?: string;
+  "photo_href"?: string;
+  "photo_href_fallback"?: string;
+  "promo"?: ModelGrabmartPromo;
+  "rating"?: number;
+  "small_photo_href"?: string;
+  "small_photo_href_fallback"?: string;
+  "time_zone"?: string;
+  "vote_count"?: number;
+}
+
+export interface ModelGrabmartMerchantCard {
+  "address"?: ModelGrabmartAddress;
+  "branch_merchants"?: Array<ModelGrabmartBranchMerchant>;
+  "business_type"?: string;
+  "chain_id"?: string;
+  "chain_name"?: string;
+  "delivery_icon"?: ModelGrabmartDeliveryIcon;
+  "dishes"?: Record<string, unknown>;
+  "estimated_delivery_fee"?: ModelGrabmartPrice;
+  "estimated_delivery_time"?: number;
+  "extra"?: Record<string, unknown>;
+  "highlights"?: Array<ModelGrabmartHighlight>;
+  "id"?: string;
+  "latlng"?: ModelGrabmartLatLng;
+  "merchant_brief"?: ModelGrabmartMerchantBrief;
+  "merchant_status_info"?: ModelGrabmartMerchantStatusInfo;
+  "metadata"?: Record<string, unknown>;
+  "mex_flags"?: number;
+  "options"?: ModelGrabmartMerchantOptions;
+  "side_labels"?: ModelGrabmartSideLabels;
+}
+
+export interface ModelGrabmartMerchantDetail {
+  "address"?: ModelGrabmartAddress;
+  "announcement"?: Array<ModelGrabmartMerchantAnnouncement>;
+  "cuisine"?: string;
+  "currency"?: ModelGrabmartCurrency;
+  "deliver_by"?: string;
+  "delivery_options"?: Array<string>;
+  "distance_in_km"?: number;
+  "estimated_delivery_fee"?: ModelGrabmartPrice;
+  "eta"?: number;
+  "id"?: string;
+  "latlng"?: ModelGrabmartLatLng;
+  "menu"?: ModelGrabmartMerchantMenu;
+  "merchant_share_link"?: ModelGrabmartMerchantShareLink;
+  "name"?: string;
+  "opening_hours"?: ModelGrabmartOpenHours;
+  "out_of_stock_instructions"?: Array<ModelGrabmartOutOfStockInstruction>;
+  "photo_href"?: string;
+  "rating"?: number;
+  "scheduler_order_config"?: Record<string, unknown>;
+  "section_open_hours"?: ModelGrabmartOpenHours;
+  "small_order_fee_configuration"?: Record<string, unknown>;
+  "small_photo_href"?: string;
+  "status"?: string;
+  "vote_count"?: number;
+}
+
+export interface ModelGrabmartMerchantMenu {
+  "department_count"?: number;
+  "departments"?: Array<ModelGrabmartMenuDepartment>;
+  "item_count"?: number;
+  "menu_item_type"?: number;
+  "menu_meta"?: ModelGrabmartMenuMeta;
+  "stackable_offer_option"?: number;
+}
+
+export interface ModelGrabmartMerchantOptions {
+  "enable_super_market"?: boolean;
+  "enable_super_market_fast_follow_up"?: boolean;
+}
+
+export interface ModelGrabmartMerchantResponse {
+  "country"?: string;
+  "fetched_at"?: string;
+  "lang"?: string;
+  "menu"?: ModelGrabmartMerchantMenu;
+  "merchant"?: ModelGrabmartMerchantDetail;
+  "merchant_id"?: string;
+  "page_url"?: string;
+  "slug"?: string;
+  "sort_and_filters"?: Record<string, unknown>;
+}
+
+export interface ModelGrabmartMerchantShareLink {
+  "share_link"?: string;
+  "share_text"?: string;
+}
+
+export interface ModelGrabmartMerchantStatusInfo {
+  "status"?: string;
+}
+
+export interface ModelGrabmartMerchantWidget {
+  "has_more"?: boolean;
+  "merchants"?: Array<ModelGrabmartMerchantCard>;
+  "number_of_items"?: number;
+}
+
+export interface ModelGrabmartOpenHours {
+  "displayed_hours"?: string;
+  "fri"?: string;
+  "mon"?: string;
+  "open"?: boolean;
+  "sat"?: string;
+  "sun"?: string;
+  "thu"?: string;
+  "tue"?: string;
+  "wed"?: string;
+}
+
+export interface ModelGrabmartOutOfStockInstruction {
+  "instruction_type"?: string;
+  "long_title"?: string;
+  "sub_title"?: string;
+  "title"?: string;
+}
+
+export interface ModelGrabmartPrice {
+  "amount_display"?: string;
+  "amount_in_minor"?: number;
+  "currency"?: ModelGrabmartCurrency;
+  "highlighted"?: boolean;
+  "multiplier"?: number;
+  "price"?: number;
+  "price_display"?: string;
+  "price_without_ssc"?: number;
+}
+
+export interface ModelGrabmartProductEntry {
+  "country"?: string;
+  "image_url"?: string;
+  "item_id"?: string;
+  "item_slug"?: string;
+  "language"?: string;
+  "last_modified"?: string;
+  "merchant_id"?: string;
+  "merchant_slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelGrabmartProductsResponse {
+  "city"?: string;
+  "count"?: number;
+  "country"?: string;
+  "entries"?: Array<ModelGrabmartProductEntry>;
+  "fetched_at"?: string;
+  "page"?: number;
+  "page_size"?: number;
+  "shard"?: number;
+  "shard_name"?: string;
+  "source_url"?: string;
+  "total"?: number;
+  "total_pages"?: number;
+  "total_shards"?: number;
+}
+
+export interface ModelGrabmartPromo {
+  "has_promo"?: boolean;
+}
+
+export interface ModelGrabmartRecommendationWidget {
+  "display_style"?: string;
+  "has_more"?: boolean;
+  "number_of_items"?: number;
+  "recommendation_id"?: string;
+  "recommendations"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelGrabmartShopEntry {
+  "country"?: string;
+  "image_url"?: string;
+  "language"?: string;
+  "last_modified"?: string;
+  "merchant_id"?: string;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelGrabmartShopResponse {
+  "country"?: string;
+  "feed_count"?: number;
+  "feeds"?: Array<ModelGrabmartFeedEntry>;
+  "fetched_at"?: string;
+  "has_more"?: boolean;
+  "lang"?: string;
+  "next_offset"?: number;
+  "page_url"?: string;
+  "place"?: Record<string, unknown>;
+  "widget_offsets"?: Record<string, unknown>;
+}
+
+export interface ModelGrabmartShopsResponse {
+  "city"?: string;
+  "count"?: number;
+  "country"?: string;
+  "entries"?: Array<ModelGrabmartShopEntry>;
+  "fetched_at"?: string;
+  "page"?: number;
+  "page_size"?: number;
+  "shards"?: Array<string>;
+  "source_url"?: string;
+  "total"?: number;
+  "total_pages"?: number;
+}
+
+export interface ModelGrabmartSideLabel {
+  "attribution_data"?: Record<string, unknown>;
+  "background_color"?: string;
+  "displayed_text"?: string;
+  "displayed_text_html_format"?: string;
+  "icon"?: string;
+  "type"?: string;
+}
+
+export interface ModelGrabmartSideLabels {
+  "data"?: Array<ModelGrabmartSideLabel>;
+  "metadata"?: Record<string, unknown>;
+}
+
+export interface ModelGrabmartCategoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartCategoriesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartCategoryResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartCategoryResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartCitiesResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartCitiesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartHomeResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartHomeResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartLocalesResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartLocalesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartMerchantResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartMerchantResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartProductsResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartProductsResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartShopResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartShopResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelGrabmartShopsResponseDoc {
+  "code"?: number;
+  "data"?: ModelGrabmartShopsResponse;
+  "msg"?: unknown;
+}
+
 export interface ModelGrailedCategoriesResponse {
   "categories"?: Array<ModelGrailedFacetCount>;
   "category_paths"?: Array<ModelGrailedFacetCount>;
@@ -43341,6 +46338,20 @@ export interface ModelHearthstoneCardSortMapping {
 
 export type ModelHearthstoneCardsResponse = Record<string, unknown>;
 
+export type ModelHearthstoneDeckResponse = Record<string, unknown>;
+
+export type ModelHearthstoneLeaderboardsResponse = Record<string, unknown>;
+
+export interface ModelHearthstoneNewsResponse {
+  "articles"?: Array<Record<string, unknown>>;
+  "category"?: string;
+  "has_more"?: boolean;
+  "locale"?: string;
+  "page"?: number;
+  "page_size"?: number;
+  "source_url"?: string;
+}
+
 export interface ModelHearthstoneCardFiltersResponseDoc {
   "code"?: number;
   "data"?: ModelHearthstoneCardFiltersResponse;
@@ -43358,6 +46369,195 @@ export interface ModelHearthstoneCardsListResponseDoc {
   "data"?: ModelHearthstoneCardsResponse;
   "msg"?: string;
 }
+
+export interface ModelHearthstoneDeckResponseDoc {
+  "code"?: number;
+  "data"?: ModelHearthstoneDeckResponse;
+  "msg"?: string;
+}
+
+export interface ModelHearthstoneLeaderboardsResponseDoc {
+  "code"?: number;
+  "data"?: ModelHearthstoneLeaderboardsResponse;
+  "msg"?: string;
+}
+
+export interface ModelHearthstoneNewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelHearthstoneNewsResponse;
+  "msg"?: string;
+}
+
+export interface ModelHemmingsAuctionLink {
+  "text"?: string;
+  "url"?: string;
+}
+
+export interface ModelHemmingsAuctionPage {
+  "auction"?: string;
+  "auction_status"?: ModelHemmingsAuctionStatus;
+  "description"?: string;
+  "image"?: string;
+  "introduction"?: Array<ModelHemmingsAuctionSection>;
+  "sections"?: Array<ModelHemmingsAuctionSection>;
+  "title"?: string;
+  "url"?: string;
+  "vehicle"?: Record<string, unknown>;
+}
+
+export interface ModelHemmingsAuctionSection {
+  "content_html"?: string;
+  "details"?: Array<string>;
+  "heading"?: string;
+  "images"?: Array<Record<string, unknown>>;
+  "links"?: Array<ModelHemmingsAuctionLink>;
+}
+
+export interface ModelHemmingsAuctionStatus {
+  "automobilia"?: number;
+  "category"?: Array<string>;
+  "end_date"?: string;
+  "has_reserve"?: boolean;
+  "is_sold"?: boolean;
+  "reserve_met"?: boolean;
+  "reserve_status"?: string;
+  "sold_at"?: string;
+  "start_date"?: string;
+  "status"?: string;
+}
+
+export interface ModelHemmingsBrowseLink {
+  "kind"?: string;
+  "label"?: string;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelHemmingsCatalogItem {
+  "make"?: string;
+  "model"?: string;
+  "url"?: string;
+  "year"?: number;
+}
+
+export interface ModelHemmingsCatalogPage {
+  "items"?: Array<ModelHemmingsCatalogItem>;
+  "source_url"?: string;
+}
+
+export interface ModelHemmingsDealerDirectory {
+  "dealers"?: Array<Record<string, unknown>>;
+  "next_page"?: number;
+  "order_by"?: string;
+  "page"?: number;
+  "previous_page"?: number;
+  "sorts"?: Array<ModelHemmingsDealerDirectorySort>;
+}
+
+export interface ModelHemmingsDealerDirectorySort {
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelHemmingsDealerShowroom {
+  "featured"?: Array<Record<string, unknown>>;
+  "spotlight"?: ModelHemmingsDealerSpotlight;
+}
+
+export interface ModelHemmingsDealerSpotlight {
+  "dealer"?: ModelHemmingsBrowseLink;
+  "listings"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelHemmingsFilters {
+  "browse_scopes"?: Array<ModelHemmingsBrowseLink>;
+  "categories"?: Array<string>;
+  "conditions"?: Array<string>;
+  "country_labels"?: Record<string, string>;
+  "distance_miles"?: Array<number>;
+  "listing_types"?: Array<string>;
+  "navigation"?: Record<string, unknown>;
+  "page_sizes"?: Array<number>;
+  "seller_types"?: Array<string>;
+  "sorts"?: Array<string>;
+  "statuses"?: Array<string>;
+  "transmissions"?: Array<string>;
+  "years"?: Array<number>;
+}
+
+export interface ModelHemmingsMetroDirectory {
+  "regions"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelHemmingsPartLink {
+  "label"?: string;
+  "url"?: string;
+}
+
+export interface ModelHemmingsPartListing {
+  "details"?: Record<string, string>;
+  "id"?: string;
+  "links"?: Array<ModelHemmingsPartLink>;
+  "photo_count"?: number;
+  "price_text"?: string;
+  "text"?: string;
+  "thumbnail"?: string;
+  "thumbnail_alt"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelHemmingsPartnerAuction {
+  "auction_id"?: number;
+  "auction_location"?: string;
+  "countOfAds"?: number;
+  "details"?: string;
+  "event_id"?: number;
+  "id"?: number;
+  "listing_date"?: string;
+  "listing_email"?: string;
+  "listing_id"?: number;
+  "listing_name"?: string;
+  "listing_phone"?: string;
+  "listing_time"?: string;
+  "listing_url"?: string;
+  "listings_url"?: string;
+  "location"?: string;
+  "location_city"?: string;
+  "location_country"?: string;
+  "location_state"?: string;
+  "location_zip"?: string;
+  "logo"?: string;
+  "num_days"?: number;
+  "sampleAds"?: Array<Record<string, unknown>>;
+  "title"?: string;
+}
+
+export interface ModelHemmingsPartsFilters {
+  "facets"?: Record<string, unknown>;
+  "selected"?: Record<string, string>;
+  "sort_options"?: Record<string, unknown>;
+}
+
+export interface ModelHemmingsPartsPage {
+  "metadata"?: Record<string, unknown>;
+  "next_page"?: number;
+  "page"?: number;
+  "parts"?: Array<ModelHemmingsPartListing>;
+  "total"?: number;
+}
+
+export interface ModelHemmingsPriceGuideSummary {
+  "ad_count"?: number;
+  "ad_count_text"?: string;
+  "average_asking_price"?: string;
+  "heading"?: string;
+  "highest_asking_price"?: string;
+  "lowest_asking_price"?: string;
+  "window_years"?: number;
+}
+
+export type ModelHemmingsSourceObject = Record<string, unknown>;
 
 export interface ModelHermesCatalogueProduct {
   "last_modified"?: string;
@@ -44000,6 +47200,152 @@ export interface ModelHltvMatchesResponse {
   "matches"?: Array<ModelHltvMatch>;
 }
 
+export interface ModelHltvNewsArticleResponse {
+  "authors"?: Array<ModelHltvNewsAuthor>;
+  "blocks"?: Array<ModelHltvNewsBlock>;
+  "comment_count"?: number;
+  "comment_thread_id"?: number;
+  "comments"?: Array<ModelHltvNewsComment>;
+  "event"?: ModelHltvEventRef;
+  "id"?: number;
+  "image_url"?: string;
+  "match_results"?: Array<ModelHltvNewsMatchResult>;
+  "players"?: Array<ModelHltvPlayerRef>;
+  "published_at"?: string;
+  "related_matches"?: Array<ModelHltvNewsRelatedMatch>;
+  "slug"?: string;
+  "summary"?: string;
+  "teams"?: Array<ModelHltvTeamRef>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsAuthor {
+  "id"?: number;
+  "name"?: string;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsBlock {
+  "caption"?: string;
+  "items"?: Array<string>;
+  "links"?: Array<ModelHltvNewsLink>;
+  "text"?: string;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsComment {
+  "author"?: string;
+  "author_id"?: number;
+  "author_url"?: string;
+  "country"?: string;
+  "edited"?: boolean;
+  "fan_of"?: ModelHltvNewsCommentFan;
+  "id"?: number;
+  "number"?: number;
+  "parent_id"?: number;
+  "posted_at"?: string;
+  "text"?: string;
+  "votes"?: number;
+}
+
+export interface ModelHltvNewsCommentFan {
+  "id"?: number;
+  "name"?: string;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsFeedItem {
+  "description"?: string;
+  "guid"?: string;
+  "id"?: number;
+  "image_url"?: string;
+  "published_at"?: string;
+  "slug"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsFeedResponse {
+  "count"?: number;
+  "description"?: string;
+  "feed_url"?: string;
+  "image_url"?: string;
+  "items"?: Array<ModelHltvNewsFeedItem>;
+  "language"?: string;
+  "link"?: string;
+  "title"?: string;
+  "ttl_minutes"?: number;
+}
+
+export interface ModelHltvNewsLink {
+  "id"?: number;
+  "text"?: string;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsMatchResult {
+  "date"?: string;
+  "event"?: ModelHltvEventRef;
+  "format"?: string;
+  "maps"?: Array<ModelHltvNewsMatchResultMap>;
+  "match_id"?: number;
+  "stats"?: Array<ModelHltvNewsStatsTable>;
+  "teams"?: Array<ModelHltvNewsMatchResultTeam>;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsMatchResultMap {
+  "map_stats_id"?: number;
+  "name"?: string;
+  "score"?: Array<number>;
+  "stats_url"?: string;
+  "winner"?: number;
+}
+
+export interface ModelHltvNewsMatchResultTeam {
+  "country"?: string;
+  "id"?: number;
+  "logo_url"?: string;
+  "name"?: string;
+  "score"?: number;
+  "url"?: string;
+  "won"?: boolean;
+}
+
+export interface ModelHltvNewsRelatedMatch {
+  "event"?: ModelHltvEventRef;
+  "match_id"?: number;
+  "starts_at"?: string;
+  "teams"?: Array<ModelHltvTeamRef>;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsStatsRow {
+  "adr"?: string;
+  "country"?: string;
+  "deaths"?: number;
+  "kast"?: string;
+  "kd"?: string;
+  "kills"?: number;
+  "name"?: string;
+  "nickname"?: string;
+  "player_id"?: number;
+  "rating"?: string;
+  "swing"?: string;
+  "url"?: string;
+}
+
+export interface ModelHltvNewsStatsTable {
+  "rating_label"?: string;
+  "rows"?: Array<ModelHltvNewsStatsRow>;
+  "team"?: ModelHltvTeamRef;
+}
+
 export interface ModelHltvPlayerMatch {
   "event"?: string;
   "match_id"?: number;
@@ -44256,6 +47602,18 @@ export interface ModelHltvMatchResponseDoc {
 export interface ModelHltvMatchesResponseDoc {
   "code"?: number;
   "data"?: ModelHltvMatchesResponse;
+  "msg"?: string;
+}
+
+export interface ModelHltvNewsArticleResponseDoc {
+  "code"?: number;
+  "data"?: ModelHltvNewsArticleResponse;
+  "msg"?: string;
+}
+
+export interface ModelHltvNewsFeedResponseDoc {
+  "code"?: number;
+  "data"?: ModelHltvNewsFeedResponse;
   "msg"?: string;
 }
 
@@ -46883,6 +50241,85 @@ export interface ModelIolAuthorResponse {
   "url"?: string;
 }
 
+export interface ModelIpinfoAsn {
+  "asn"?: string;
+  "combined_rank"?: number;
+  "domain"?: string;
+  "infrastructure_rank"?: number;
+  "name"?: string;
+  "route"?: string;
+  "rpki_status"?: boolean;
+  "traffic_rank"?: number;
+  "type"?: string;
+}
+
+export interface ModelIpinfoAbuse {
+  "address"?: string;
+  "country"?: string;
+  "email"?: string;
+  "name"?: string;
+  "network"?: string;
+  "phone"?: string;
+}
+
+export interface ModelIpinfoAnonymization {
+  "is_anonymous"?: boolean;
+  "is_hosting"?: boolean;
+  "is_proxy"?: boolean;
+  "is_relay"?: boolean;
+  "is_res_proxy"?: boolean;
+  "is_tor"?: boolean;
+  "is_vpn"?: boolean;
+}
+
+export interface ModelIpinfoCarrier {
+  "is_mobile"?: boolean;
+}
+
+export interface ModelIpinfoCompany {
+  "domain"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelIpinfoGeolocation {
+  "city"?: string;
+  "coordinates"?: string;
+  "country"?: string;
+  "country_code"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "postal"?: string;
+  "region"?: string;
+  "timezone"?: string;
+}
+
+export interface ModelIpinfoLookupResponse {
+  "abuse"?: ModelIpinfoAbuse;
+  "anonymous"?: ModelIpinfoAnonymization;
+  "as"?: ModelIpinfoAsn;
+  "carrier"?: ModelIpinfoCarrier;
+  "category"?: string;
+  "company"?: ModelIpinfoCompany;
+  "domains_total"?: number;
+  "geolocation"?: ModelIpinfoGeolocation;
+  "geolocation_details"?: Record<string, string>;
+  "headline"?: string;
+  "hostname"?: string;
+  "ip"?: string;
+  "is_anycast"?: boolean;
+  "is_bogon"?: boolean;
+  "source_url"?: string;
+  "summary"?: Record<string, string>;
+  "tags"?: Array<string>;
+}
+
+export interface ModelIpinfoLookupResponseDoc {
+  "code"?: number;
+  "data"?: ModelIpinfoLookupResponse;
+  "msg"?: string;
+}
+
 export interface ModelIrishindependentAuthorArticle {
   "image_url"?: string;
   "paywalled"?: boolean;
@@ -46944,6 +50381,37 @@ export interface ModelItchioBrowseOptionsResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelItchioBundle {
+  "actual_price"?: number;
+  "can_be_bought"?: boolean;
+  "classification_names"?: Record<string, unknown>;
+  "end_date"?: string;
+  "extras"?: Array<string>;
+  "games"?: Array<Record<string, unknown>>;
+  "games_url"?: string;
+  "goal"?: ModelItchioSaleGoal;
+  "group_noun"?: string;
+  "host_text"?: string;
+  "hosts"?: Array<ModelItchioLink>;
+  "id"?: string;
+  "includes_text"?: string;
+  "num_items"?: number;
+  "path"?: string;
+  "price_text"?: string;
+  "rate_text"?: string;
+  "regular_text"?: string;
+  "start_date"?: string;
+  "tiers"?: Array<Record<string, unknown>>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelItchioBundleResponseDoc {
+  "code"?: number;
+  "data"?: ModelItchioBundle;
+  "msg"?: string;
+}
+
 export interface ModelItchioCalendarJam {
   "end_date"?: string;
   "featured"?: number;
@@ -46955,6 +50423,49 @@ export interface ModelItchioCalendarJam {
   "title"?: string;
   "url"?: string;
   "voting_end_date"?: string;
+}
+
+export interface ModelItchioCreator {
+  "banner_url"?: string;
+  "items"?: Array<ModelItchioItem>;
+  "links"?: Array<ModelItchioLink>;
+  "name"?: string;
+  "num_items"?: number;
+  "url"?: string;
+}
+
+export interface ModelItchioCreatorResponseDoc {
+  "code"?: number;
+  "data"?: ModelItchioCreator;
+  "msg"?: string;
+}
+
+export interface ModelItchioDevlogListing {
+  "next_page_url"?: string;
+  "num_items"?: number;
+  "page"?: number;
+  "path"?: string;
+  "posts"?: Array<ModelItchioDevlogPost>;
+}
+
+export interface ModelItchioDevlogPost {
+  "comments"?: string;
+  "details"?: Array<string>;
+  "id"?: string;
+  "image_url"?: string;
+  "likes"?: string;
+  "post_type"?: ModelItchioLink;
+  "project"?: ModelItchioLink;
+  "project_id"?: string;
+  "summary"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelItchioDevlogsResponseDoc {
+  "code"?: number;
+  "data"?: ModelItchioDevlogListing;
+  "msg"?: string;
 }
 
 export interface ModelItchioInformation {
@@ -46970,7 +50481,9 @@ export interface ModelItchioItem {
   "genre"?: string;
   "id"?: string;
   "image_url"?: string;
+  "platforms"?: Array<string>;
   "price"?: string;
+  "rating"?: string;
   "title"?: string;
   "url"?: string;
 }
@@ -47228,10 +50741,140 @@ export interface ModelItchioProject {
   "url"?: string;
 }
 
+export interface ModelItchioProjectDevlog {
+  "num_items"?: number;
+  "posts"?: Array<ModelItchioProjectDevlogPost>;
+  "project_url"?: string;
+}
+
+export interface ModelItchioProjectDevlogPost {
+  "author"?: ModelItchioLink;
+  "date"?: string;
+  "date_text"?: string;
+  "image_url"?: string;
+  "likes"?: string;
+  "summary"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelItchioProjectDevlogResponseDoc {
+  "code"?: number;
+  "data"?: ModelItchioProjectDevlog;
+  "msg"?: string;
+}
+
 export interface ModelItchioProjectResponseDoc {
   "code"?: number;
   "data"?: ModelItchioProject;
   "msg"?: string;
+}
+
+export interface ModelItchioSale {
+  "actual_price"?: number;
+  "bundle_price"?: string;
+  "can_be_bought"?: boolean;
+  "end_date"?: string;
+  "ends_text"?: string;
+  "goal"?: ModelItchioSaleGoal;
+  "host"?: ModelItchioLink;
+  "id"?: string;
+  "includes_text"?: string;
+  "items"?: Array<ModelItchioItem>;
+  "more_sales"?: Array<ModelItchioSaleRow>;
+  "num_items"?: number;
+  "path"?: string;
+  "percent_off"?: string;
+  "rate_text"?: string;
+  "regular_text"?: string;
+  "start_date"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelItchioSaleGoal {
+  "progress_width"?: string;
+  "stats"?: Array<ModelItchioSaleStat>;
+}
+
+export interface ModelItchioSaleResponseDoc {
+  "code"?: number;
+  "data"?: ModelItchioSale;
+  "msg"?: string;
+}
+
+export interface ModelItchioSaleRow {
+  "author"?: ModelItchioLink;
+  "deal_text"?: string;
+  "end_date"?: string;
+  "ends_text"?: string;
+  "goal"?: ModelItchioSaleGoal;
+  "id"?: string;
+  "original_price"?: string;
+  "path"?: string;
+  "platforms"?: Array<string>;
+  "price"?: string;
+  "rate"?: string;
+  "rate_label"?: string;
+  "reverse_sale"?: boolean;
+  "savings"?: string;
+  "thumbnails"?: Array<string>;
+  "title"?: string;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelItchioSaleStat {
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelItchioSalesListing {
+  "editors_picks"?: Array<Record<string, unknown>>;
+  "heading"?: string;
+  "items"?: Array<ModelItchioSaleRow>;
+  "num_items"?: number;
+  "path"?: string;
+}
+
+export interface ModelItchioSalesResponseDoc {
+  "code"?: number;
+  "data"?: ModelItchioSalesListing;
+  "msg"?: string;
+}
+
+export interface ModelItchioSearchFacetGroup {
+  "label"?: string;
+  "values"?: Array<ModelItchioSearchFacetValue>;
+}
+
+export interface ModelItchioSearchFacetValue {
+  "active"?: boolean;
+  "count"?: string;
+  "facets"?: string;
+  "login_required"?: boolean;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelItchioSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelItchioSearchResult;
+  "msg"?: string;
+}
+
+export interface ModelItchioSearchResult {
+  "active_facets"?: Array<ModelItchioLink>;
+  "facet_groups"?: Array<ModelItchioSearchFacetGroup>;
+  "facets"?: string;
+  "items"?: Array<ModelItchioItem>;
+  "jam_state"?: string;
+  "jam_states"?: Array<ModelItchioBrowseOption>;
+  "jams"?: Array<ModelItchioJamCard>;
+  "num_items"?: number;
+  "query"?: string;
+  "stats_text"?: string;
+  "type"?: string;
 }
 
 export interface ModelItchioTagsResponseDoc {
@@ -50936,6 +54579,48 @@ export interface ModelLeboncoinSearchResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelLetterboxdFilmMember {
+  "activity_url"?: string;
+  "avatar_url"?: string;
+  "display_name"?: string;
+  "liked"?: boolean;
+  "rating"?: number;
+  "review_url"?: string;
+  "url"?: string;
+  "username"?: string;
+}
+
+export interface ModelLetterboxdFilmMemberCounts {
+  "fans"?: number;
+  "likes"?: number;
+  "lists"?: number;
+  "members"?: number;
+  "reviews"?: number;
+}
+
+export interface ModelLetterboxdFilmMembersOptions {
+  "default_sort"?: string;
+  "page_size"?: number;
+  "rating_none"?: string;
+  "rating_range"?: string;
+  "rating_types"?: Array<string>;
+  "rating_values"?: Array<string>;
+  "sorts_by_type"?: Record<string, Array<string>>;
+  "types"?: Array<string>;
+}
+
+export interface ModelLetterboxdFilmMembersResponse {
+  "counts"?: ModelLetterboxdFilmMemberCounts;
+  "has_next_page"?: boolean;
+  "members"?: Array<ModelLetterboxdFilmMember>;
+  "page"?: number;
+  "rating"?: string;
+  "slug"?: string;
+  "sort"?: string;
+  "source_url"?: string;
+  "type"?: string;
+}
+
 export interface ModelLetterboxdFilmRating {
   "average"?: number;
   "count"?: number;
@@ -50967,6 +54652,24 @@ export interface ModelLetterboxdFilmResponse {
   "year"?: number;
 }
 
+export interface ModelLetterboxdMemberFilmActivityEntry {
+  "action"?: string;
+  "logged_at"?: string;
+  "rating"?: number;
+  "review_author"?: string;
+  "review_rating"?: number;
+  "summary"?: string;
+  "target_url"?: string;
+  "watched_on"?: string;
+}
+
+export interface ModelLetterboxdMemberFilmActivityResponse {
+  "entries"?: Array<ModelLetterboxdMemberFilmActivityEntry>;
+  "slug"?: string;
+  "source_url"?: string;
+  "username"?: string;
+}
+
 export interface ModelLetterboxdMemberResponse {
   "display_name"?: string;
   "films_this_year"?: number;
@@ -50977,6 +54680,11 @@ export interface ModelLetterboxdMemberResponse {
   "source_url"?: string;
   "uri"?: string;
   "username"?: string;
+}
+
+export interface ModelLetterboxdOptionsResponse {
+  "film_members"?: ModelLetterboxdFilmMembersOptions;
+  "reviews"?: ModelLetterboxdReviewsOptions;
 }
 
 export interface ModelLetterboxdPersonCredit {
@@ -51025,9 +54733,22 @@ export interface ModelLetterboxdReview {
   "username"?: string;
 }
 
+export interface ModelLetterboxdReviewsOptions {
+  "default_sort"?: string;
+  "page_size"?: number;
+  "rating_none"?: string;
+  "rating_range"?: string;
+  "rating_values"?: Array<string>;
+  "sorts"?: Array<string>;
+}
+
 export interface ModelLetterboxdReviewsResponse {
+  "has_next_page"?: boolean;
+  "page"?: number;
+  "rating"?: string;
   "reviews"?: Array<ModelLetterboxdReview>;
   "slug"?: string;
+  "sort"?: string;
   "source_url"?: string;
 }
 
@@ -51054,15 +54775,33 @@ export interface ModelLetterboxdSimilarResponse {
   "source_url"?: string;
 }
 
+export interface ModelLetterboxdFilmMembersResponseDoc {
+  "code"?: number;
+  "data"?: ModelLetterboxdFilmMembersResponse;
+  "msg"?: string;
+}
+
 export interface ModelLetterboxdFilmResponseDoc {
   "code"?: number;
   "data"?: ModelLetterboxdFilmResponse;
   "msg"?: string;
 }
 
+export interface ModelLetterboxdMemberFilmActivityResponseDoc {
+  "code"?: number;
+  "data"?: ModelLetterboxdMemberFilmActivityResponse;
+  "msg"?: string;
+}
+
 export interface ModelLetterboxdMemberResponseDoc {
   "code"?: number;
   "data"?: ModelLetterboxdMemberResponse;
+  "msg"?: string;
+}
+
+export interface ModelLetterboxdOptionsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLetterboxdOptionsResponse;
   "msg"?: string;
 }
 
@@ -51100,6 +54839,501 @@ export interface ModelLetterboxdSimilarResponseDoc {
   "code"?: number;
   "data"?: ModelLetterboxdSimilarResponse;
   "msg"?: string;
+}
+
+export interface ModelLevelsfyiCitiesResponse {
+  "cities"?: Array<ModelLevelsfyiCity>;
+  "count"?: number;
+  "query"?: string;
+}
+
+export interface ModelLevelsfyiCity {
+  "country_flag"?: string;
+  "country_id"?: string;
+  "dma_id"?: string;
+  "dma_name"?: string;
+  "id"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "name"?: string;
+}
+
+export interface ModelLevelsfyiColor {
+  "blue"?: number;
+  "green"?: number;
+  "red"?: number;
+}
+
+export interface ModelLevelsfyiCommunitiesResponse {
+  "communities"?: Array<ModelLevelsfyiCommunity>;
+  "count"?: number;
+}
+
+export interface ModelLevelsfyiCommunity {
+  "alias"?: string;
+  "background_image_id"?: number;
+  "company"?: Record<string, unknown>;
+  "company_id"?: number;
+  "description"?: string;
+  "hash"?: string;
+  "id"?: number;
+  "image_id"?: number;
+  "is_default"?: boolean;
+  "is_private"?: boolean;
+  "members_total"?: number;
+  "name"?: string;
+  "parent_community_id"?: number;
+  "type"?: "general" | "role";
+}
+
+export interface ModelLevelsfyiCommunityComment {
+  "body"?: string;
+  "by_admin"?: boolean;
+  "by_mentor"?: boolean;
+  "can_edit"?: boolean;
+  "comments"?: Array<ModelLevelsfyiCommunityComment>;
+  "created_at"?: string;
+  "edited_at"?: string;
+  "id"?: number;
+  "identity"?: ModelLevelsfyiCommunityIdentity;
+  "is_author"?: boolean;
+  "is_deleted"?: boolean;
+  "parent_comment_id"?: number;
+  "reactions"?: number;
+  "replies_count"?: number;
+}
+
+export interface ModelLevelsfyiCommunityFeedResponse {
+  "community_id"?: number;
+  "count"?: number;
+  "page"?: number;
+  "page_count"?: number;
+  "search"?: string;
+  "threads"?: Array<ModelLevelsfyiCommunityThread>;
+  "total"?: number;
+  "type"?: string;
+}
+
+export interface ModelLevelsfyiCommunityIdentity {
+  "company"?: string;
+  "company_icon_url"?: string;
+  "job_family"?: string;
+  "major"?: string;
+  "name"?: string;
+  "university"?: string;
+  "username"?: string;
+}
+
+export interface ModelLevelsfyiCommunityScores {
+  "post_score"?: number;
+  "time_decay"?: number;
+  "total_score"?: number;
+}
+
+export interface ModelLevelsfyiCommunityThread {
+  "alias"?: string;
+  "body"?: string;
+  "by_admin"?: boolean;
+  "by_mentor"?: boolean;
+  "comments"?: Array<ModelLevelsfyiCommunityComment>;
+  "comments_and_replies_count"?: number;
+  "comments_count"?: number;
+  "community"?: ModelLevelsfyiCommunity;
+  "community_pin_end_date"?: string;
+  "complaint"?: boolean;
+  "created_at"?: string;
+  "files"?: Record<string, unknown>;
+  "hash"?: string;
+  "hash_tags"?: Record<string, unknown>;
+  "hidden"?: boolean;
+  "id"?: number;
+  "identity"?: ModelLevelsfyiCommunityIdentity;
+  "is_my"?: boolean;
+  "link_preview"?: Record<string, unknown>;
+  "news_story"?: Record<string, unknown>;
+  "offers"?: Record<string, unknown>;
+  "pin_end_date"?: string;
+  "poll"?: Record<string, unknown>;
+  "publish_at"?: string;
+  "reaction"?: Record<string, unknown>;
+  "reactions"?: Record<string, unknown>;
+  "reactions_total"?: number;
+  "salary_id"?: Record<string, unknown>;
+  "scores"?: ModelLevelsfyiCommunityScores;
+  "status"?: string;
+  "title"?: string;
+  "type"?: "post" | "offerReview";
+  "views"?: number;
+}
+
+export interface ModelLevelsfyiCompaniesByLevelFamily {
+  "companies"?: Array<string>;
+  "count"?: number;
+  "job_family"?: string;
+}
+
+export interface ModelLevelsfyiCompaniesByLevelResponse {
+  "count"?: number;
+  "job_families"?: Array<ModelLevelsfyiCompaniesByLevelFamily>;
+  "job_family_slug"?: string;
+}
+
+export interface ModelLevelsfyiCompanyDefaultCountry {
+  "company_slug"?: string;
+  "country_id"?: number;
+  "country_name"?: string;
+  "country_slug"?: string;
+  "currency"?: string;
+}
+
+export interface ModelLevelsfyiCompanyMatch {
+  "icon"?: string;
+  "name"?: string;
+  "order"?: number;
+  "parent"?: string;
+  "slug"?: string;
+  "type"?: string;
+}
+
+export interface ModelLevelsfyiCompanyProfile {
+  "aliases"?: string;
+  "benefits_page"?: string;
+  "career_page"?: string;
+  "color"?: ModelLevelsfyiColor;
+  "company_type"?: "public" | "private" | "government";
+  "cover_image"?: string;
+  "crunchbase"?: string;
+  "description"?: string;
+  "employee_count"?: number;
+  "employee_count_range"?: string;
+  "estimated_annual_revenue"?: string;
+  "estimated_valuation"?: string;
+  "front_loaded_vesting"?: boolean;
+  "funding_stage"?: "pre_seed" | "seed" | "series_a" | "series_b" | "series_c" | "series_d" | "series_e_plus" | "post_ipo";
+  "general_levels"?: string;
+  "headquarters_address"?: string;
+  "headquarters_city"?: string;
+  "headquarters_latitude"?: number;
+  "headquarters_longitude"?: number;
+  "headquarters_state"?: string;
+  "headquarters_state_code"?: string;
+  "icon"?: string;
+  "icon_large"?: string;
+  "id"?: number;
+  "industry"?: string;
+  "linkedin"?: string;
+  "name"?: string;
+  "parent_id"?: number;
+  "pay_schedule"?: "Weekly" | "Bi-Weekly" | "Semi-monthly" | "Monthly";
+  "related_companies"?: Array<ModelLevelsfyiRelatedCompany>;
+  "slug"?: string;
+  "tags"?: Array<string>;
+  "ticker"?: string;
+  "twitter"?: string;
+  "vesting_detail"?: string;
+  "vesting_schedule"?: string;
+  "vesting_type"?: "RSU" | "Options";
+  "website"?: string;
+  "year_founded"?: number;
+}
+
+export interface ModelLevelsfyiCompanySearchResponse {
+  "companies"?: Array<ModelLevelsfyiCompanyMatch>;
+  "count"?: number;
+  "query"?: string;
+}
+
+export interface ModelLevelsfyiCurrenciesResponse {
+  "count"?: number;
+  "currencies"?: Array<ModelLevelsfyiCurrency>;
+}
+
+export interface ModelLevelsfyiCurrency {
+  "code"?: string;
+  "country_slugs"?: Array<string>;
+  "iso"?: number;
+  "name"?: string;
+  "rate"?: number;
+  "symbol"?: string;
+}
+
+export interface ModelLevelsfyiFlexibleInt {
+  "number"?: number;
+  "text"?: string;
+}
+
+export interface ModelLevelsfyiFocusTag {
+  "aliases"?: Array<string>;
+  "description"?: string;
+  "display_value"?: string;
+  "id"?: number;
+  "job_family"?: string;
+  "job_role_id"?: number;
+  "name"?: string;
+  "slug"?: string;
+}
+
+export interface ModelLevelsfyiFocusTagsResponse {
+  "count"?: number;
+  "focus_tags"?: Array<ModelLevelsfyiFocusTag>;
+}
+
+export interface ModelLevelsfyiHistogramBand {
+  "p1"?: number;
+  "p10"?: number;
+  "p25"?: number;
+  "p50"?: number;
+  "p75"?: number;
+  "p90"?: number;
+  "p95"?: number;
+  "p99"?: number;
+}
+
+export interface ModelLevelsfyiHistogramResponse {
+  "base_salary"?: ModelLevelsfyiHistogramBand;
+  "bonus"?: ModelLevelsfyiHistogramBand;
+  "bucket_counts"?: Array<number>;
+  "count"?: number;
+  "job_family"?: string;
+  "location_slug"?: string;
+  "stock_grant"?: ModelLevelsfyiHistogramBand;
+  "total_compensation"?: ModelLevelsfyiHistogramBand;
+}
+
+export interface ModelLevelsfyiJobFamiliesResponse {
+  "count"?: number;
+  "job_families"?: Array<ModelLevelsfyiJobFamily>;
+}
+
+export interface ModelLevelsfyiJobFamily {
+  "aliases"?: Array<string>;
+  "category"?: string;
+  "description"?: string;
+  "icon"?: string;
+  "id"?: number;
+  "name"?: string;
+  "slug"?: string;
+}
+
+export interface ModelLevelsfyiJobTitle {
+  "aliases"?: Array<string>;
+  "description"?: string;
+  "focus_tag_id"?: number;
+  "id"?: number;
+  "job_family_id"?: number;
+  "name"?: string;
+  "slug"?: string;
+}
+
+export interface ModelLevelsfyiJobTitlesResponse {
+  "count"?: number;
+  "job_titles"?: Array<ModelLevelsfyiJobTitle>;
+}
+
+export interface ModelLevelsfyiLocation {
+  "country_code_iso2"?: string;
+  "country_name"?: string;
+  "currency"?: string;
+  "default_salary_interval"?: string;
+  "display_name"?: string;
+  "id"?: number;
+  "latitude"?: number;
+  "longitude"?: number;
+  "name"?: string;
+  "slug"?: string;
+  "state"?: string;
+  "state_code"?: string;
+  "type"?: string;
+}
+
+export interface ModelLevelsfyiLocationsResponse {
+  "count"?: number;
+  "locations"?: Array<ModelLevelsfyiLocation>;
+}
+
+export interface ModelLevelsfyiRelatedCompany {
+  "icon"?: string;
+  "name"?: string;
+  "slug"?: string;
+}
+
+export interface ModelLevelsfyiSalaryRow {
+  "anonymise"?: boolean;
+  "base_salary"?: number;
+  "base_salary_currency"?: string;
+  "city_id"?: number;
+  "comp_perspective"?: "employee" | "offer";
+  "company"?: string;
+  "company_icon"?: string;
+  "company_size"?: string;
+  "company_slug"?: string;
+  "country_id"?: number;
+  "created_at"?: string;
+  "dma_id"?: number;
+  "employment_type"?: "full_time" | "contract";
+  "focus_tag"?: string;
+  "funding_stage"?: "pre_seed" | "seed" | "series_a" | "series_b" | "series_c" | "series_d" | "series_e_plus" | "post_ipo";
+  "hidden"?: boolean;
+  "is_redacted"?: boolean;
+  "job_family"?: string;
+  "job_family_slug"?: string;
+  "level"?: string;
+  "location"?: string;
+  "offer_date"?: string;
+  "offer_date_raw"?: string;
+  "salary_format"?: "gross";
+  "title"?: string;
+  "total_compensation"?: number;
+  "user_currency"?: string;
+  "user_exchange_rate"?: number;
+  "uuid"?: string;
+  "work_arrangement"?: "office" | "hybrid" | "remote";
+  "years_at_company"?: ModelLevelsfyiFlexibleInt;
+  "years_at_level"?: ModelLevelsfyiFlexibleInt;
+  "years_of_experience"?: ModelLevelsfyiFlexibleInt;
+}
+
+export interface ModelLevelsfyiSalarySearchResponse {
+  "count"?: number;
+  "hidden"?: number;
+  "rows"?: Array<ModelLevelsfyiSalaryRow>;
+  "total"?: number;
+}
+
+export interface ModelLevelsfyiSitemapEntry {
+  "alternate_links"?: Array<ModelLevelsfyiSitemapLink>;
+  "change_frequency"?: string;
+  "last_modified"?: string;
+  "priority"?: string;
+  "url"?: string;
+}
+
+export interface ModelLevelsfyiSitemapLink {
+  "href"?: string;
+  "hreflang"?: string;
+  "rel"?: string;
+}
+
+export interface ModelLevelsfyiSitemapResponse {
+  "entries"?: Array<ModelLevelsfyiSitemapEntry>;
+  "kind"?: "sitemapindex" | "urlset";
+  "source_url"?: string;
+}
+
+export interface ModelLevelsfyiTopCompaniesResponse {
+  "companies"?: Array<ModelLevelsfyiTopCompany>;
+  "count"?: number;
+  "country_id"?: number;
+  "job_family_slug"?: string;
+}
+
+export interface ModelLevelsfyiTopCompany {
+  "icon"?: string;
+  "name"?: string;
+  "slug"?: string;
+  "total_compensation"?: number;
+}
+
+export interface ModelLevelsfyiCitiesResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCitiesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiCommunitiesResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCommunitiesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiCommunityFeedResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCommunityFeedResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiCommunityThreadResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCommunityThread;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiCompaniesByLevelResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCompaniesByLevelResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiCompanyDefaultCountryResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCompanyDefaultCountry;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiCompanyResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCompanyProfile;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiCompanySearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCompanySearchResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiCurrenciesResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCurrenciesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiFocusTagsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiFocusTagsResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiHistogramResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiHistogramResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiJobFamiliesResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiJobFamiliesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiJobTitlesResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiJobTitlesResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiLocationsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiLocationsResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiSalarySearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiSalarySearchResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiSitemapResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiSitemapResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiTopCompaniesResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiTopCompaniesResponse;
+  "msg"?: unknown;
 }
 
 export interface ModelLichessEnumsResponse {
@@ -51266,6 +55500,11 @@ export interface ModelLimitlessDeckVariant {
   "name"?: string;
 }
 
+export interface ModelLimitlessDeckVariantCount {
+  "count"?: number;
+  "name"?: string;
+}
+
 export interface ModelLimitlessDecklistCard {
   "count"?: number;
   "lang"?: string;
@@ -51360,8 +55599,15 @@ export interface ModelLimitlessFiltersResponse {
   "format_code_pattern"?: string;
   "format_codes"?: Array<ModelLimitlessFormatGroup>;
   "formats"?: Array<ModelLimitlessFilterOption>;
+  "metagame_games"?: Array<string>;
+  "onepiece_card_detail_languages"?: Array<string>;
+  "onepiece_card_languages"?: Array<string>;
+  "onepiece_card_sorts"?: Array<string>;
+  "onepiece_card_unique"?: Array<string>;
   "per_page"?: Array<number>;
   "player_ranks"?: Array<ModelLimitlessFilterOption>;
+  "pocket_card_sorts"?: Array<string>;
+  "pocket_card_unique"?: Array<string>;
   "regions"?: Array<ModelLimitlessFilterOption>;
   "season_pattern"?: string;
   "sources"?: Array<string>;
@@ -51417,10 +55663,131 @@ export interface ModelLimitlessJapanTournamentsResponse {
   "tournaments"?: Array<ModelLimitlessJapanTournamentSummary>;
 }
 
+export interface ModelLimitlessMetagameSetOption {
+  "group"?: string;
+  "label"?: string;
+  "rotation"?: string;
+  "value"?: string;
+}
+
+export interface ModelLimitlessOnePieceCardResponse {
+  "attribute"?: string;
+  "block"?: string;
+  "cardmarket_url"?: string;
+  "category"?: string;
+  "color"?: string;
+  "cost"?: number;
+  "counter"?: number;
+  "database_id"?: number;
+  "effect"?: string;
+  "fetched_at"?: string;
+  "id"?: string;
+  "illustrator"?: string;
+  "language"?: string;
+  "life"?: number;
+  "name"?: string;
+  "number"?: string;
+  "power"?: number;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "rarity"?: string;
+  "release_date"?: string;
+  "set"?: string;
+  "set_name"?: string;
+  "set_slug"?: string;
+  "style"?: string;
+  "tcgplayer_id"?: number;
+  "tcgplayer_slug"?: string;
+  "tcgplayer_url"?: string;
+  "trigger"?: string;
+  "types"?: string;
+  "url"?: string;
+  "variant"?: number;
+}
+
+export interface ModelLimitlessOnePieceCardSummary {
+  "category"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "language"?: string;
+  "name"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "rarity"?: string;
+  "url"?: string;
+  "variant"?: number;
+}
+
+export interface ModelLimitlessOnePieceCardsResponse {
+  "cards"?: Array<ModelLimitlessOnePieceCardSummary>;
+  "fetched_at"?: string;
+  "lang"?: string;
+  "page"?: number;
+  "per_page"?: number;
+  "q"?: string;
+  "sort"?: string;
+  "summary"?: string;
+  "total"?: number;
+  "total_pages"?: number;
+  "unique"?: string;
+}
+
 export interface ModelLimitlessOnlineDeck {
   "icons"?: Array<string>;
   "id"?: string;
   "name"?: string;
+}
+
+export interface ModelLimitlessOnlineMetagameDeck {
+  "count"?: number;
+  "icons"?: Array<string>;
+  "losses"?: number;
+  "matchups_url"?: string;
+  "name"?: string;
+  "rank"?: number;
+  "share"?: number;
+  "share_pct"?: number;
+  "slug"?: string;
+  "ties"?: number;
+  "url"?: string;
+  "win_rate"?: number;
+  "win_rate_pct"?: number;
+  "wins"?: number;
+}
+
+export interface ModelLimitlessOnlineMetagameFiltersResponse {
+  "combine_supported"?: boolean;
+  "default_set"?: string;
+  "fetched_at"?: string;
+  "format"?: string;
+  "formats"?: Array<ModelLimitlessFilterOption>;
+  "game"?: string;
+  "games"?: Array<ModelLimitlessFilterOption>;
+  "rotation_required"?: boolean;
+  "sets"?: Array<ModelLimitlessMetagameSetOption>;
+}
+
+export interface ModelLimitlessOnlineMetagameResponse {
+  "combine"?: boolean;
+  "decks"?: Array<ModelLimitlessOnlineMetagameDeck>;
+  "fetched_at"?: string;
+  "format"?: string;
+  "format_name"?: string;
+  "game"?: string;
+  "game_name"?: string;
+  "match_unit"?: string;
+  "matches"?: number;
+  "players"?: number;
+  "set"?: ModelLimitlessOnlineMetagameSet;
+  "stats_note"?: string;
+  "tournaments"?: number;
+  "url"?: string;
+}
+
+export interface ModelLimitlessOnlineMetagameSet {
+  "code"?: string;
+  "name"?: string;
+  "rotation"?: string;
 }
 
 export interface ModelLimitlessOnlineOrganizer {
@@ -51585,6 +55952,66 @@ export interface ModelLimitlessPlayersResponse {
   "zone"?: string;
 }
 
+export interface ModelLimitlessPocketCardResponse {
+  "abilities"?: Array<ModelLimitlessCardAbility>;
+  "artist"?: string;
+  "attacks"?: Array<ModelLimitlessCardAttack>;
+  "category"?: string;
+  "effect"?: string;
+  "energy_type"?: string;
+  "evolves_from"?: string;
+  "fetched_at"?: string;
+  "flavor"?: string;
+  "hp"?: number;
+  "image_url"?: string;
+  "name"?: string;
+  "number"?: string;
+  "pack"?: string;
+  "rarity"?: string;
+  "retreat"?: number;
+  "rules"?: Array<string>;
+  "set"?: string;
+  "set_name"?: string;
+  "subtype"?: string;
+  "url"?: string;
+  "versions"?: Array<ModelLimitlessPocketCardVersion>;
+  "weakness"?: string;
+}
+
+export interface ModelLimitlessPocketCardSummary {
+  "category"?: string;
+  "energy_type"?: string;
+  "image_url"?: string;
+  "name"?: string;
+  "number"?: string;
+  "rarity"?: string;
+  "set"?: string;
+  "set_name"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessPocketCardVersion {
+  "current"?: boolean;
+  "number"?: string;
+  "rarity"?: string;
+  "set"?: string;
+  "set_name"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessPocketCardsResponse {
+  "cards"?: Array<ModelLimitlessPocketCardSummary>;
+  "fetched_at"?: string;
+  "page"?: number;
+  "per_page"?: number;
+  "q"?: string;
+  "sort"?: string;
+  "summary"?: string;
+  "total"?: number;
+  "total_pages"?: number;
+  "unique"?: string;
+}
+
 export interface ModelLimitlessStanding {
   "deck"?: ModelLimitlessDeckRef;
   "decklist_id"?: string;
@@ -51614,6 +56041,19 @@ export interface ModelLimitlessTopCutStats {
   "total"?: number;
 }
 
+export interface ModelLimitlessTournamentDeckStat {
+  "count"?: number;
+  "icons"?: Array<string>;
+  "id"?: number;
+  "name"?: string;
+  "points"?: number;
+  "rank"?: number;
+  "share_pct"?: number;
+  "url"?: string;
+  "variant_id"?: string;
+  "variants"?: Array<ModelLimitlessDeckVariantCount>;
+}
+
 export interface ModelLimitlessTournamentRef {
   "date"?: string;
   "division"?: string;
@@ -51640,6 +56080,26 @@ export interface ModelLimitlessTournamentResponse {
   "shop"?: string;
   "source"?: string;
   "standings"?: Array<ModelLimitlessStanding>;
+  "url"?: string;
+}
+
+export interface ModelLimitlessTournamentStatisticsResponse {
+  "country"?: string;
+  "country_name"?: string;
+  "coverage_note"?: string;
+  "date"?: string;
+  "decks"?: Array<ModelLimitlessTournamentDeckStat>;
+  "division"?: string;
+  "divisions"?: Array<string>;
+  "fetched_at"?: string;
+  "format"?: ModelLimitlessFormat;
+  "id"?: number;
+  "labs_url"?: string;
+  "name"?: string;
+  "pairings_url"?: string;
+  "players"?: number;
+  "roster_url"?: string;
+  "stream_graphics"?: Array<string>;
   "url"?: string;
 }
 
@@ -51720,6 +56180,30 @@ export interface ModelLimitlessJapanTournamentsResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelLimitlessOnePieceCardResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessOnePieceCardResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessOnePieceCardsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessOnePieceCardsResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessOnlineMetagameFiltersResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessOnlineMetagameFiltersResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessOnlineMetagameResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessOnlineMetagameResponse;
+  "msg"?: string;
+}
+
 export interface ModelLimitlessOnlinePairingsResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessOnlinePairingsResponse;
@@ -51756,9 +56240,27 @@ export interface ModelLimitlessPlayersResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelLimitlessPocketCardResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessPocketCardResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessPocketCardsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessPocketCardsResponse;
+  "msg"?: string;
+}
+
 export interface ModelLimitlessTournamentResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessTournamentResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessTournamentStatisticsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessTournamentStatisticsResponse;
   "msg"?: string;
 }
 
@@ -52708,6 +57210,15 @@ export interface ModelLumaCalendarDetailResponse {
   "upcoming"?: ModelLumaPlaceEventsResponse;
 }
 
+export interface ModelLumaCalendarLocation {
+  "city"?: string;
+  "country"?: string;
+  "country_code"?: string;
+  "place_id"?: string;
+  "region"?: string;
+  "timezone"?: string;
+}
+
 export interface ModelLumaCalendarSummary {
   "api_id"?: string;
   "avatar_url"?: string;
@@ -52762,6 +57273,39 @@ export interface ModelLumaCategoryEntry {
   "num_upcoming_events"?: number;
 }
 
+export interface ModelLumaDiscoverCalendar {
+  "calendar"?: ModelLumaPublicCalendar;
+  "end_date"?: string;
+  "follower_count"?: number;
+  "start_date"?: string;
+  "upcoming_event_count"?: number;
+}
+
+export interface ModelLumaDiscoverCategory {
+  "api_id"?: string;
+  "category"?: ModelLumaCategory;
+  "created_at"?: string;
+  "event_count"?: number;
+  "num_upcoming_events"?: number;
+  "subscriber_count"?: number;
+}
+
+export interface ModelLumaDiscoverFeaturedPlace {
+  "calendars"?: Array<ModelLumaDiscoverCalendar>;
+  "distance_km"?: number;
+  "event_count"?: number;
+  "events"?: Array<ModelLumaEventEntry>;
+  "num_events"?: number;
+  "place"?: ModelLumaPlace;
+}
+
+export interface ModelLumaDiscoverResponse {
+  "calendars"?: Array<ModelLumaDiscoverCalendar>;
+  "categories"?: Array<ModelLumaDiscoverCategory>;
+  "featured_place"?: ModelLumaDiscoverFeaturedPlace;
+  "places"?: Array<ModelLumaPlaceEntry>;
+}
+
 export interface ModelLumaEventDetailResponse {
   "api_id"?: string;
   "calendar"?: ModelLumaCalendarSummary;
@@ -52809,9 +57353,12 @@ export interface ModelLumaPlace {
   "hero_image_mobile_url"?: string;
   "hero_image_square_url"?: string;
   "icon_url"?: string;
+  "is_launched"?: boolean;
   "latitude"?: number;
+  "locales"?: Array<string>;
   "longitude"?: number;
   "name"?: string;
+  "publication_name"?: string;
   "slug"?: string;
   "social_image_url"?: string;
   "timezone"?: string;
@@ -52822,6 +57369,13 @@ export interface ModelLumaPlaceCalendarsResponse {
   "calendars"?: Array<ModelLumaCalendarSummary>;
 }
 
+export interface ModelLumaPlaceEntry {
+  "distance_km"?: number;
+  "event_count"?: number;
+  "num_events"?: number;
+  "place"?: ModelLumaPlace;
+}
+
 export interface ModelLumaPlaceEventsResponse {
   "entries"?: Array<ModelLumaEventEntry>;
   "has_more"?: boolean;
@@ -52830,6 +57384,39 @@ export interface ModelLumaPlaceEventsResponse {
 
 export interface ModelLumaPlaceResponse {
   "place"?: ModelLumaPlace;
+}
+
+export interface ModelLumaPlacesResponse {
+  "ordered_by"?: string;
+  "places"?: Array<ModelLumaPlaceEntry>;
+  "total"?: number;
+}
+
+export interface ModelLumaPublicCalendar {
+  "api_id"?: string;
+  "avatar_url"?: string;
+  "cover_image_url"?: string;
+  "description_short"?: string;
+  "end_date"?: string;
+  "event_submission_restriction"?: string;
+  "instagram_handle"?: string;
+  "is_verified"?: boolean;
+  "latitude"?: number;
+  "launch_status"?: string;
+  "linkedin_handle"?: string;
+  "location"?: ModelLumaCalendarLocation;
+  "longitude"?: number;
+  "name"?: string;
+  "refund_policy"?: string;
+  "slug"?: string;
+  "social_image_url"?: string;
+  "start_date"?: string;
+  "tiktok_handle"?: string;
+  "timezone"?: string;
+  "tint_color"?: string;
+  "twitter_handle"?: string;
+  "website"?: string;
+  "youtube_handle"?: string;
 }
 
 export interface ModelLumaPublicEvent {
@@ -59437,6 +64024,8 @@ export interface ModelNfhsTournamentInfo {
 
 export type ModelNhlGamecenterResponse = Record<string, unknown>;
 
+export type ModelNhlObjectResponse = Record<string, unknown>;
+
 export type ModelNhlScheduleResponse = Record<string, unknown>;
 
 export type ModelNhlStandingsResponse = Record<string, unknown>;
@@ -59444,6 +64033,18 @@ export type ModelNhlStandingsResponse = Record<string, unknown>;
 export interface ModelNhlGamecenterResponseDoc {
   "code"?: number;
   "data"?: ModelNhlGamecenterResponse;
+  "msg"?: string;
+}
+
+export interface ModelNhlObjectResponseDoc {
+  "code"?: number;
+  "data"?: ModelNhlObjectResponse;
+  "msg"?: string;
+}
+
+export interface ModelNhlRosterSeasonsResponseDoc {
+  "code"?: number;
+  "data"?: Array<number>;
   "msg"?: string;
 }
 
@@ -64844,6 +69445,131 @@ export interface ModelPick6Pick6RulesResponseDoc {
 export interface ModelPick6Pick6SportsResponseDoc {
   "code"?: number;
   "data"?: ModelPick6Pick6SportsResponse;
+  "msg"?: string;
+}
+
+export interface ModelPinedramaBanner {
+  "image_url"?: string;
+  "subtitle"?: string;
+  "subtitle_inner_color"?: string;
+  "subtitle_outer_color"?: string;
+  "title"?: string;
+}
+
+export interface ModelPinedramaBrowseResponse {
+  "collections"?: Array<ModelPinedramaCollection>;
+  "cursor"?: string;
+  "has_more"?: boolean;
+}
+
+export interface ModelPinedramaCollection {
+  "categories"?: string;
+  "cover"?: ModelPinedramaCover;
+  "episode_count"?: number;
+  "id"?: string;
+  "label_hot"?: boolean;
+  "label_new"?: boolean;
+  "limited_free"?: boolean;
+  "locale"?: string;
+  "tags"?: Array<ModelPinedramaTag>;
+  "title"?: string;
+  "views"?: number;
+}
+
+export interface ModelPinedramaCover {
+  "height"?: number;
+  "uri"?: string;
+  "url_list"?: Array<string>;
+  "width"?: number;
+}
+
+export interface ModelPinedramaDramaResponse {
+  "collection_id"?: string;
+  "creator_uid"?: string;
+  "episode_count"?: number;
+  "episodes"?: Array<ModelPinedramaEpisode>;
+  "short_cut_num"?: number;
+}
+
+export interface ModelPinedramaEpisode {
+  "has_purchased"?: boolean;
+  "is_intro"?: boolean;
+  "is_paid"?: boolean;
+  "limited_free"?: boolean;
+  "num"?: number;
+  "seq_id"?: number;
+  "video_id"?: string;
+}
+
+export interface ModelPinedramaFilter {
+  "filter_type"?: number;
+  "filters"?: boolean;
+  "id"?: string;
+  "name"?: string;
+  "name_en"?: string;
+  "recent_days"?: number;
+}
+
+export interface ModelPinedramaFilterGroup {
+  "all"?: ModelPinedramaFilter;
+  "key"?: string;
+  "values"?: Array<ModelPinedramaFilter>;
+}
+
+export interface ModelPinedramaHomeResponse {
+  "banner"?: ModelPinedramaBanner;
+  "collections"?: Array<ModelPinedramaCollection>;
+  "cursor"?: string;
+  "has_more"?: boolean;
+  "pagination_note"?: string;
+  "scene"?: number;
+  "scene_name"?: string;
+}
+
+export interface ModelPinedramaScene {
+  "name"?: string;
+  "served"?: boolean;
+  "value"?: number;
+}
+
+export interface ModelPinedramaTag {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelPinedramaTaxonomyResponse {
+  "filtering_note"?: string;
+  "groups"?: Array<ModelPinedramaFilterGroup>;
+  "total_values"?: number;
+}
+
+export interface ModelPinedramaBrowseResponseDoc {
+  "code"?: number;
+  "data"?: ModelPinedramaBrowseResponse;
+  "msg"?: string;
+}
+
+export interface ModelPinedramaDramaResponseDoc {
+  "code"?: number;
+  "data"?: ModelPinedramaDramaResponse;
+  "msg"?: string;
+}
+
+export interface ModelPinedramaFiltersResponseDoc {
+  "code"?: number;
+  "data"?: ModelPinedramaTaxonomyResponse;
+  "msg"?: string;
+}
+
+export interface ModelPinedramaHomeResponseDoc {
+  "code"?: number;
+  "data"?: ModelPinedramaHomeResponse;
+  "msg"?: string;
+}
+
+export interface ModelPinedramaScenesResponseDoc {
+  "code"?: number;
+  "data"?: Array<ModelPinedramaScene>;
   "msg"?: string;
 }
 
@@ -71186,6 +75912,22 @@ export interface ModelRapplerAuthorResponse {
   "url"?: string;
 }
 
+export interface ModelRatemyprofessorsProfessorDepartmentFacet {
+  "field"?: string;
+  "options"?: Array<ModelRatemyprofessorsProfessorDepartmentOption>;
+}
+
+export interface ModelRatemyprofessorsProfessorDepartmentFilters {
+  "filters"?: Array<ModelRatemyprofessorsProfessorDepartmentFacet>;
+}
+
+export interface ModelRatemyprofessorsProfessorDepartmentOption {
+  "id"?: string;
+  "value"?: string;
+}
+
+export type ModelRatemyprofessorsSourceObject = Record<string, unknown>;
+
 export interface ModelRawstoryAuthorArticle {
   "published_at"?: string;
   "title"?: string;
@@ -75712,6 +80454,128 @@ export interface ModelScreenrantAuthorSocialLink {
   "url"?: string;
 }
 
+export interface ModelScryfallAdvancedFilterField {
+  "allows_entry"?: boolean;
+  "allows_exclusion"?: boolean;
+  "kind"?: string;
+  "labels"?: Array<string>;
+  "multiple"?: boolean;
+  "name"?: string;
+  "options"?: Array<ModelScryfallAdvancedFilterOption>;
+  "placeholder"?: string;
+  "section"?: string;
+  "suggestions"?: Array<ModelScryfallAdvancedFilterOption>;
+}
+
+export interface ModelScryfallAdvancedFilterOption {
+  "description"?: string;
+  "disabled"?: boolean;
+  "group"?: string;
+  "item"?: string;
+  "label"?: string;
+  "polarity"?: string;
+  "selected"?: boolean;
+  "value"?: string;
+}
+
+export interface ModelScryfallAdvancedFilterSection {
+  "fields"?: Array<string>;
+  "help"?: string;
+  "label"?: string;
+  "repeatable"?: boolean;
+}
+
+export interface ModelScryfallAdvancedFilters {
+  "fields"?: Array<ModelScryfallAdvancedFilterField>;
+  "sections"?: Array<ModelScryfallAdvancedFilterSection>;
+}
+
+export interface ModelScryfallCollectionIdentifier {
+  "collector_number"?: string;
+  "id"?: string;
+  "illustration_id"?: string;
+  "mtgo_id"?: number;
+  "multiverse_id"?: number;
+  "name"?: string;
+  "oracle_id"?: string;
+  "set"?: string;
+}
+
+export interface ModelScryfallCollectionRequest {
+  "identifiers": Array<ModelScryfallCollectionIdentifier>;
+}
+
+export interface ModelScryfallFilterValues {
+  "autocomplete_formats"?: Array<string>;
+  "bulk_formats"?: Array<string>;
+  "bulk_types"?: Array<string>;
+  "card_formats"?: Array<string>;
+  "card_id_kinds"?: Array<string>;
+  "catalog_names"?: Array<string>;
+  "image_faces"?: Array<string>;
+  "image_versions"?: Array<string>;
+  "languages"?: Array<string>;
+  "manifest_orders"?: Array<string>;
+  "ruling_id_kinds"?: Array<string>;
+  "search_formats"?: Array<string>;
+  "search_orders"?: Array<string>;
+  "search_unique"?: Array<string>;
+  "set_id_kinds"?: Array<string>;
+  "sort_directions"?: Array<string>;
+  "tag_types"?: Array<string>;
+}
+
+export interface ModelScryfallPrintingTag {
+  "card_name_previews"?: Array<string>;
+  "description"?: string;
+  "slug"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelScryfallResponse {
+  "content_type"?: string;
+  "data"?: Record<string, unknown>;
+  "file_url"?: string;
+  "image_url"?: string;
+  "text"?: string;
+}
+
+export interface ModelScryfallTagPage {
+  "next_page"?: number;
+  "page"?: number;
+  "tags"?: Array<Record<string, unknown>>;
+  "total"?: number;
+  "type"?: string;
+  "updated_at"?: string;
+}
+
+export interface ModelScryfallTaggerFilterValues {
+  "groups"?: Array<ModelScryfallTaggerRelationshipGroup>;
+  "relationships"?: Array<ModelScryfallTaggerRelationship>;
+  "tag_kinds"?: Array<ModelScryfallTaggerKind>;
+}
+
+export interface ModelScryfallTaggerKind {
+  "classifier"?: string;
+  "foreign_key"?: string;
+  "label"?: string;
+}
+
+export interface ModelScryfallTaggerRelationship {
+  "classifier"?: string;
+  "foreign_key"?: string;
+  "inverse_classifier"?: string;
+  "label"?: string;
+}
+
+export interface ModelScryfallTaggerRelationshipGroup {
+  "classifiers"?: Array<string>;
+  "foreign_key"?: string;
+  "hidden"?: boolean;
+  "label"?: string;
+}
+
 export interface ModelSeatgeekCategoriesResult {
   "categories"?: Array<ModelSeatgeekCategory>;
   "total"?: number;
@@ -76716,6 +81580,23 @@ export interface ModelSerebiiEventsResponse {
   "source_url"?: string;
 }
 
+export interface ModelSerebiiIndexEntry {
+  "id"?: string;
+  "label"?: string;
+  "url"?: string;
+}
+
+export interface ModelSerebiiIndexGroup {
+  "entries"?: Array<ModelSerebiiIndexEntry>;
+  "label"?: string;
+}
+
+export interface ModelSerebiiIndexResponseDoc {
+  "code"?: number;
+  "data"?: ModelSerebiiReferenceIndexResponse;
+  "msg"?: string;
+}
+
 export interface ModelSerebiiNativeDataCell {
   "column_span"?: number;
   "links"?: Array<ModelSerebiiSourceLink>;
@@ -76740,6 +81621,79 @@ export interface ModelSerebiiNativeEventDetailResponse {
   "page_title"?: string;
   "source_url"?: string;
   "tables"?: Array<ModelSerebiiNativeDataTable>;
+}
+
+export interface ModelSerebiiNewsItem {
+  "department"?: string;
+  "images"?: Array<ModelSerebiiPageImage>;
+  "lines"?: Array<string>;
+  "links"?: Array<ModelSerebiiPageLink>;
+  "title"?: string;
+}
+
+export interface ModelSerebiiNewsPost {
+  "author"?: string;
+  "author_url"?: string;
+  "date_label"?: string;
+  "intro"?: Array<string>;
+  "items"?: Array<ModelSerebiiNewsItem>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelSerebiiNewsResponse {
+  "date"?: string;
+  "month"?: string;
+  "page_title"?: string;
+  "posts"?: Array<ModelSerebiiNewsPost>;
+  "source_url"?: string;
+}
+
+export interface ModelSerebiiNewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSerebiiNewsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSerebiiPageCell {
+  "column_span"?: number;
+  "header"?: boolean;
+  "images"?: Array<ModelSerebiiPageImage>;
+  "lines"?: Array<string>;
+  "links"?: Array<ModelSerebiiPageLink>;
+  "row_span"?: number;
+  "text"?: string;
+}
+
+export interface ModelSerebiiPageImage {
+  "alt"?: string;
+  "url"?: string;
+}
+
+export interface ModelSerebiiPageLink {
+  "text"?: string;
+  "url"?: string;
+}
+
+export interface ModelSerebiiPageRow {
+  "cells"?: Array<ModelSerebiiPageCell>;
+}
+
+export interface ModelSerebiiPageSection {
+  "heading"?: string;
+  "images"?: Array<ModelSerebiiPageImage>;
+  "level"?: string;
+  "lines"?: Array<string>;
+  "links"?: Array<ModelSerebiiPageLink>;
+  "tables"?: Array<ModelSerebiiPageTable>;
+}
+
+export interface ModelSerebiiPageTable {
+  "form"?: string;
+  "game_tab"?: string;
+  "rows"?: Array<ModelSerebiiPageRow>;
+  "section"?: string;
+  "title"?: string;
 }
 
 export interface ModelSerebiiPokemonAvailabilityResponse {
@@ -76776,6 +81730,45 @@ export interface ModelSerebiiPokemonCaptureValue {
 export interface ModelSerebiiPokemonTypeLink {
   "icon_url"?: string;
   "source_url"?: string;
+}
+
+export interface ModelSerebiiReferenceIndexResponse {
+  "edition"?: string;
+  "groups"?: Array<ModelSerebiiIndexGroup>;
+  "ids"?: Array<string>;
+  "resource"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelSerebiiReferencePageResponse {
+  "edition"?: string;
+  "heading"?: string;
+  "id"?: string;
+  "page_title"?: string;
+  "resource"?: string;
+  "source_url"?: string;
+  "tables"?: Array<ModelSerebiiPageTable>;
+}
+
+export interface ModelSerebiiReferencePageResponseDoc {
+  "code"?: number;
+  "data"?: ModelSerebiiReferencePageResponse;
+  "msg"?: string;
+}
+
+export interface ModelSerebiiSectionPageResponse {
+  "game"?: string;
+  "heading"?: string;
+  "page_title"?: string;
+  "resource"?: string;
+  "sections"?: Array<ModelSerebiiPageSection>;
+  "source_url"?: string;
+}
+
+export interface ModelSerebiiSectionPageResponseDoc {
+  "code"?: number;
+  "data"?: ModelSerebiiSectionPageResponse;
+  "msg"?: string;
 }
 
 export interface ModelSerebiiSourceLink {
@@ -77037,6 +82030,39 @@ export interface ModelSevenbrewStore {
 
 export interface ModelSevenbrewStoreResponse {
   "store"?: ModelSevenbrewStore;
+}
+
+export interface ModelSevenbrewStoreReview {
+  "author_name"?: string;
+  "comments"?: Array<ModelSevenbrewStoreReviewComment>;
+  "content"?: string;
+  "date"?: string;
+  "entity_id"?: string;
+  "id"?: string;
+  "locale"?: string;
+  "publisher"?: string;
+  "rating"?: number;
+}
+
+export interface ModelSevenbrewStoreReviewComment {
+  "author_name"?: string;
+  "content"?: string;
+  "date"?: string;
+  "id"?: number;
+}
+
+export interface ModelSevenbrewStoreReviewsResponse {
+  "count"?: number;
+  "displayed"?: boolean;
+  "google_place_id"?: string;
+  "name"?: string;
+  "rating"?: ModelSevenbrewRating;
+  "reviews"?: Array<ModelSevenbrewStoreReview>;
+  "slug"?: string;
+  "store_id"?: string;
+  "title"?: string;
+  "url"?: string;
+  "write_review_url"?: string;
 }
 
 export interface ModelSevenbrewStoreSummary {
@@ -79438,6 +84464,101 @@ export interface ModelSkyscannerCalendarMonth {
   "price"?: number;
 }
 
+export interface ModelSkyscannerCarHireAirportDealsResponse {
+  "airport_code"?: string;
+  "cheapest_months"?: Array<ModelSkyscannerCarHireMonth>;
+  "components"?: Record<string, unknown>;
+  "currency"?: string;
+  "deals"?: Array<ModelSkyscannerCarHireDeal>;
+  "fast_facts"?: Array<ModelSkyscannerCarHireFact>;
+  "fetched_at"?: string;
+  "locale"?: string;
+  "market"?: string;
+  "pickup_locations"?: Record<string, unknown>;
+  "popular_cars"?: Record<string, unknown>;
+  "providers"?: Array<ModelSkyscannerCarHireProvider>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelSkyscannerCarHireAutosuggestResponse {
+  "locale"?: string;
+  "market"?: string;
+  "places"?: Array<ModelSkyscannerCarHirePlace>;
+  "query"?: string;
+  "total"?: number;
+}
+
+export interface ModelSkyscannerCarHireCityDealsResponse {
+  "cheapest_months"?: Array<ModelSkyscannerCarHireMonth>;
+  "components"?: Record<string, unknown>;
+  "currency"?: string;
+  "deals"?: Array<ModelSkyscannerCarHireDeal>;
+  "entity_id"?: string;
+  "fast_facts"?: Array<ModelSkyscannerCarHireFact>;
+  "fetched_at"?: string;
+  "locale"?: string;
+  "market"?: string;
+  "pickup_locations"?: Record<string, unknown>;
+  "popular_cars"?: Record<string, unknown>;
+  "providers"?: Array<ModelSkyscannerCarHireProvider>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelSkyscannerCarHireDeal {
+  "badges"?: Array<Record<string, unknown>>;
+  "car"?: string;
+  "car_type"?: string;
+  "class"?: string;
+  "group_key"?: Record<string, unknown>;
+  "image_url"?: string;
+  "indicative_price"?: number;
+  "policies"?: Array<Record<string, unknown>>;
+  "price"?: string;
+  "price_leading"?: string;
+  "price_trailing"?: string;
+  "results_url"?: string;
+  "supplier"?: string;
+  "supplier_logo"?: string;
+}
+
+export interface ModelSkyscannerCarHireFact {
+  "id"?: string;
+  "label"?: string;
+  "url"?: string;
+  "value"?: string;
+}
+
+export interface ModelSkyscannerCarHireMonth {
+  "formatted_price"?: string;
+  "month"?: string;
+  "month_name"?: string;
+  "price"?: number;
+  "results_url"?: string;
+}
+
+export interface ModelSkyscannerCarHirePlace {
+  "entity_id"?: string;
+  "hierarchy"?: string;
+  "highlight_hierarchy"?: string;
+  "highlight_name"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelSkyscannerCarHireProvider {
+  "cheapest"?: number;
+  "id"?: string;
+  "logo_url"?: string;
+  "name"?: string;
+  "price"?: string;
+  "rating"?: Record<string, unknown>;
+  "results_url"?: string;
+}
+
 export interface ModelSkyscannerCarrier {
   "alliance_id"?: number;
   "alternate_id"?: string;
@@ -79485,6 +84606,128 @@ export interface ModelSkyscannerDefaults {
   "currency"?: string;
   "locale"?: string;
   "market"?: string;
+}
+
+export interface ModelSkyscannerDropDeal {
+  "acceptable_price"?: ModelSkyscannerDropMoney;
+  "badge"?: string;
+  "country"?: string;
+  "dates"?: string;
+  "destination"?: string;
+  "display_legs"?: Array<ModelSkyscannerDropLeg>;
+  "drop_id"?: string;
+  "duration"?: string;
+  "expiry"?: ModelSkyscannerDropTime;
+  "image_url"?: string;
+  "itinerary"?: ModelSkyscannerDropItinerary;
+  "leg_contexts"?: Array<ModelSkyscannerDropLegContext>;
+  "previous_price"?: string;
+  "price"?: string;
+  "price_difference"?: ModelSkyscannerDropPriceDifference;
+  "price_trailing"?: string;
+  "summary"?: string;
+  "tracking_parameters"?: Record<string, unknown>;
+}
+
+export interface ModelSkyscannerDropEmptyState {
+  "button_text"?: string;
+  "description"?: string;
+  "illustration_url"?: string;
+  "title"?: string;
+}
+
+export interface ModelSkyscannerDropFareAttributes {
+  "cabin_bag"?: boolean;
+  "checked_bag"?: boolean;
+}
+
+export interface ModelSkyscannerDropItinerary {
+  "context"?: ModelSkyscannerDropItineraryContext;
+  "itinerary_id"?: string;
+}
+
+export interface ModelSkyscannerDropItineraryContext {
+  "cabin_class"?: string;
+  "fare_attributes"?: ModelSkyscannerDropFareAttributes;
+  "passenger_group"?: ModelSkyscannerDropPassengers;
+  "returns"?: ModelSkyscannerDropReturns;
+}
+
+export interface ModelSkyscannerDropItineraryLeg {
+  "departure_date"?: ModelSkyscannerDropTime;
+  "destination_entity_id"?: string;
+  "leg_index"?: number;
+  "origin_entity_id"?: string;
+}
+
+export interface ModelSkyscannerDropLeg {
+  "destination_airport_iata_code"?: string;
+  "leg_index"?: number;
+  "origin_airport_iata_code"?: string;
+}
+
+export interface ModelSkyscannerDropLegContext {
+  "departure_date_time"?: ModelSkyscannerDropTime;
+  "destination_parent_entity_id"?: string;
+  "leg_index"?: number;
+  "origin_parent_entity_id"?: string;
+  "stop_count"?: number;
+}
+
+export interface ModelSkyscannerDropMoney {
+  "amount"?: number;
+  "currency_code"?: string;
+  "raw_amount"?: string;
+  "unit"?: string;
+}
+
+export interface ModelSkyscannerDropNearbyAlternatives {
+  "destination"?: boolean;
+  "origin"?: boolean;
+}
+
+export interface ModelSkyscannerDropPassengers {
+  "adult_count"?: number;
+  "non_adult_ages"?: Array<number>;
+}
+
+export interface ModelSkyscannerDropPriceDifference {
+  "absolute_price_difference"?: ModelSkyscannerDropMoney;
+  "current_price"?: ModelSkyscannerDropMoney;
+  "percent_difference"?: number;
+  "reference_price"?: ModelSkyscannerDropMoney;
+}
+
+export interface ModelSkyscannerDropReturns {
+  "legs"?: Array<ModelSkyscannerDropItineraryLeg>;
+  "nearby_alternatives"?: ModelSkyscannerDropNearbyAlternatives;
+}
+
+export interface ModelSkyscannerDropTime {
+  "day"?: number;
+  "hour"?: number;
+  "local"?: string;
+  "minute"?: number;
+  "month"?: number;
+  "timezone"?: string;
+  "year"?: number;
+}
+
+export interface ModelSkyscannerDropsResponse {
+  "adults"?: number;
+  "children_ages"?: Array<number>;
+  "currency"?: string;
+  "deals"?: Array<ModelSkyscannerDropDeal>;
+  "empty"?: ModelSkyscannerDropEmptyState;
+  "fetched_at"?: string;
+  "footer"?: string;
+  "header"?: string;
+  "locale"?: string;
+  "market"?: string;
+  "origin"?: string;
+  "should_report_differences"?: boolean;
+  "sub_header"?: string;
+  "total"?: number;
 }
 
 export interface ModelSkyscannerEmissions {
@@ -79557,6 +84800,68 @@ export interface ModelSkyscannerFilterStats {
   "stops"?: Array<ModelSkyscannerStopPrice>;
 }
 
+export interface ModelSkyscannerFlightBoardAirport {
+  "commercial"?: boolean;
+  "entity_id"?: string;
+  "iata_code"?: string;
+  "location"?: Array<ModelSkyscannerFlightBoardPlace>;
+  "name"?: string;
+}
+
+export interface ModelSkyscannerFlightBoardCodeshare {
+  "airline_id"?: string;
+  "airline_name"?: string;
+  "flight_number"?: string;
+}
+
+export interface ModelSkyscannerFlightBoardFlight {
+  "airline_id"?: string;
+  "airline_name"?: string;
+  "arrival_airport_code"?: string;
+  "arrival_airport_name"?: string;
+  "code_share"?: boolean;
+  "codeshares"?: Array<ModelSkyscannerFlightBoardCodeshare>;
+  "departure_airport_code"?: string;
+  "departure_airport_name"?: string;
+  "estimated_departure_time"?: string;
+  "estimated_time"?: string;
+  "flight_number"?: string;
+  "flight_tracker_url"?: string;
+  "gate"?: string;
+  "is_diverted"?: boolean;
+  "local_estimated_departure_time"?: string;
+  "local_estimated_time"?: string;
+  "local_scheduled_departure_time"?: string;
+  "local_scheduled_time"?: string;
+  "operating_flight_number"?: string;
+  "schedule_instance_key"?: string;
+  "scheduled_arrival_airport_code"?: string;
+  "scheduled_arrival_airport_name"?: string;
+  "scheduled_departure_time"?: string;
+  "scheduled_time"?: string;
+  "secondary_flight_number"?: string;
+  "status"?: string;
+  "terminal"?: string;
+  "terminal_localised"?: string;
+}
+
+export interface ModelSkyscannerFlightBoardPlace {
+  "id"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelSkyscannerFlightBoardResponse {
+  "airport"?: ModelSkyscannerFlightBoardAirport;
+  "direction"?: string;
+  "fetched_at"?: string;
+  "flights"?: Array<ModelSkyscannerFlightBoardFlight>;
+  "include_flight_tracker_urls"?: boolean;
+  "locale"?: string;
+  "market"?: string;
+  "total"?: number;
+}
+
 export interface ModelSkyscannerFlightQuery {
   "adults"?: number;
   "bags"?: Array<string>;
@@ -79582,6 +84887,370 @@ export interface ModelSkyscannerFlightSearchResponse {
   "polls"?: number;
   "query"?: ModelSkyscannerFlightQuery;
   "total_results"?: number;
+}
+
+export interface ModelSkyscannerFlightStatus {
+  "actual_arrival"?: string;
+  "actual_departure"?: string;
+  "aircraft_type"?: string;
+  "airline_id"?: string;
+  "airline_name"?: string;
+  "arrival_airport_code"?: string;
+  "arrival_airport_name"?: string;
+  "arrival_gate"?: string;
+  "arrival_terminal"?: string;
+  "baggage_belt"?: string;
+  "boarding_gate"?: string;
+  "check_in_counter"?: string;
+  "codeshares"?: Array<ModelSkyscannerFlightStatusCodeshare>;
+  "departure_airport_code"?: string;
+  "departure_airport_name"?: string;
+  "departure_terminal"?: string;
+  "estimated_arrival"?: string;
+  "estimated_departure"?: string;
+  "flight_number"?: string;
+  "flight_type"?: string;
+  "is_diverted"?: boolean;
+  "local_times"?: ModelSkyscannerFlightStatusLocalTimes;
+  "operating_flight_number"?: string;
+  "schedule_instance_key"?: string;
+  "scheduled_arrival"?: string;
+  "scheduled_arrival_airport_code"?: string;
+  "scheduled_arrival_airport_name"?: string;
+  "scheduled_departure"?: string;
+  "secondary_flight_number"?: string;
+  "status"?: string;
+  "updated_at"?: string;
+}
+
+export interface ModelSkyscannerFlightStatusCodeshare {
+  "airline_id"?: string;
+  "airline_name"?: string;
+  "flight_number"?: string;
+}
+
+export interface ModelSkyscannerFlightStatusLocalTimes {
+  "actual_arrival"?: string;
+  "actual_departure"?: string;
+  "estimated_arrival"?: string;
+  "estimated_departure"?: string;
+  "scheduled_arrival"?: string;
+  "scheduled_departure"?: string;
+}
+
+export interface ModelSkyscannerFlightStatusResponse {
+  "carrier_code"?: string;
+  "fetched_at"?: string;
+  "flight_number"?: string;
+  "flights"?: Array<ModelSkyscannerFlightStatus>;
+  "locale"?: string;
+  "no_results"?: boolean;
+  "numeric_part"?: string;
+  "title"?: string;
+  "total"?: number;
+}
+
+export interface ModelSkyscannerHomeFeedComponent {
+  "component_id"?: string;
+  "content"?: Record<string, unknown>;
+  "creative_id"?: string;
+  "placement_id"?: string;
+  "priority"?: string;
+  "tracking_id"?: string;
+  "type"?: string;
+}
+
+export interface ModelSkyscannerHomeFeedResponse {
+  "components"?: Array<ModelSkyscannerHomeFeedComponent>;
+  "currency"?: string;
+  "fetched_at"?: string;
+  "guid"?: string;
+  "locale"?: string;
+  "market"?: string;
+  "total"?: number;
+}
+
+export interface ModelSkyscannerHotel {
+  "accommodation_specs"?: Record<string, unknown>;
+  "accommodation_type"?: string;
+  "accommodation_type_label"?: string;
+  "ai_label"?: string;
+  "cheapest_price"?: Record<string, unknown>;
+  "debug_info"?: string;
+  "details_url"?: string;
+  "distance"?: Record<string, unknown>;
+  "highlight_amenities"?: Record<string, unknown>;
+  "hotel_context_token"?: string;
+  "hotel_labels"?: Record<string, unknown>;
+  "id"?: string;
+  "images"?: Array<string>;
+  "inbound"?: boolean;
+  "llm_summary"?: Record<string, unknown>;
+  "location"?: Record<string, unknown>;
+  "name"?: string;
+  "partner_offers"?: Array<ModelSkyscannerHotelPartnerOffer>;
+  "partner_price_status"?: string;
+  "pivot"?: boolean;
+  "price_band"?: Record<string, unknown>;
+  "price_per_night"?: number;
+  "price_total"?: number;
+  "review_summary"?: Record<string, unknown>;
+  "stars"?: number;
+  "stars_label"?: string;
+  "upsorted"?: boolean;
+}
+
+export interface ModelSkyscannerHotelAlternativeDate {
+  "checkin"?: string;
+  "checkout"?: string;
+  "label"?: string;
+  "nightly_median_price"?: number;
+  "optimal"?: boolean;
+}
+
+export interface ModelSkyscannerHotelAutosuggestResponse {
+  "locale"?: string;
+  "market"?: string;
+  "places"?: Array<ModelSkyscannerHotelPlace>;
+  "query"?: string;
+  "total"?: number;
+}
+
+export interface ModelSkyscannerHotelDetailsResponse {
+  "accommodation_specs"?: Record<string, unknown>;
+  "accommodation_type"?: string;
+  "amenities"?: Record<string, unknown>;
+  "chain_group"?: Record<string, unknown>;
+  "checkin_time"?: Record<string, unknown>;
+  "checkout_time"?: Record<string, unknown>;
+  "confident_review"?: string;
+  "curation_infos"?: Record<string, unknown>;
+  "currency"?: string;
+  "description"?: Record<string, unknown>;
+  "distance_reference"?: Record<string, unknown>;
+  "fetched_at"?: string;
+  "gallery"?: Record<string, unknown>;
+  "hotel_id"?: string;
+  "image_count"?: number;
+  "llm_summary"?: Record<string, unknown>;
+  "locale"?: string;
+  "location"?: Record<string, unknown>;
+  "market"?: string;
+  "name"?: string;
+  "policies"?: Record<string, unknown>;
+  "review_images"?: Record<string, unknown>;
+  "review_summary"?: Record<string, unknown>;
+  "stars"?: number;
+  "stars_label"?: string;
+}
+
+export interface ModelSkyscannerHotelLimits {
+  "default_adults"?: number;
+  "default_page_limit"?: number;
+  "default_rooms"?: number;
+  "max_adults"?: number;
+  "max_child_age"?: number;
+  "max_children"?: number;
+  "max_days_ahead"?: number;
+  "max_reviews_limit"?: number;
+  "max_rooms"?: number;
+  "max_search_limit"?: number;
+}
+
+export interface ModelSkyscannerHotelOffer {
+  "features"?: Record<string, unknown>;
+  "id"?: string;
+  "offer_price"?: Record<string, unknown>;
+  "official_partner"?: boolean;
+  "original_room_name"?: string;
+  "partner"?: ModelSkyscannerHotelPartner;
+  "partner_ranking"?: number;
+  "price"?: Record<string, unknown>;
+  "price_insights"?: Record<string, unknown>;
+  "price_per_night"?: number;
+  "price_total"?: number;
+  "room_global_id"?: string;
+  "room_name"?: string;
+  "room_name_dimensions"?: Record<string, unknown>;
+  "room_type"?: string;
+  "show_partner_logo"?: boolean;
+  "tags"?: Record<string, unknown>;
+  "url"?: string;
+}
+
+export interface ModelSkyscannerHotelOptionsResponse {
+  "confident_types"?: Array<string>;
+  "defaults"?: ModelSkyscannerDefaults;
+  "discount_types"?: Array<string>;
+  "guest_ratings"?: Array<string>;
+  "hotel_sorts"?: Array<string>;
+  "insight_entity_types"?: Array<string>;
+  "limits"?: ModelSkyscannerHotelLimits;
+  "per_search_filters"?: Record<string, string>;
+  "price_filter_option_keys"?: Array<string>;
+  "price_levels"?: Array<string>;
+  "price_types"?: Array<string>;
+  "review_filter_types"?: Array<string>;
+  "review_guest_types"?: Array<string>;
+  "review_ratings"?: Array<string>;
+  "review_sorts"?: Array<string>;
+  "star_ratings"?: Array<number>;
+}
+
+export interface ModelSkyscannerHotelPartner {
+  "circle_logo"?: string;
+  "id"?: string;
+  "logo"?: string;
+  "name"?: string;
+  "small_logo"?: string;
+}
+
+export interface ModelSkyscannerHotelPartnerOffer {
+  "offers"?: Array<ModelSkyscannerHotelOffer>;
+  "partner"?: ModelSkyscannerHotelPartner;
+}
+
+export interface ModelSkyscannerHotelPlace {
+  "entity_id"?: string;
+  "hierarchy"?: string;
+  "highlight_name"?: string;
+  "label"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "name"?: string;
+  "pois"?: Array<ModelSkyscannerHotelPlacePoi>;
+  "score"?: number;
+  "type"?: string;
+}
+
+export interface ModelSkyscannerHotelPlacePoi {
+  "entity_id"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelSkyscannerHotelPriceInsightsResponse {
+  "alternative_dates"?: Array<ModelSkyscannerHotelAlternativeDate>;
+  "baseline_price"?: number;
+  "checkin"?: string;
+  "checkout"?: string;
+  "currency"?: string;
+  "entity_id"?: string;
+  "entity_type"?: string;
+  "fetched_at"?: string;
+  "locale"?: string;
+  "market"?: string;
+  "price_band"?: Record<string, unknown>;
+  "price_level"?: string;
+  "price_level_insight"?: Record<string, unknown>;
+}
+
+export interface ModelSkyscannerHotelPricesResponse {
+  "complete"?: boolean;
+  "currency"?: string;
+  "details_url"?: string;
+  "fetched_at"?: string;
+  "filtered"?: boolean;
+  "filters"?: Record<string, unknown>;
+  "hotel_context_token"?: string;
+  "hotel_id"?: string;
+  "min_total_price"?: number;
+  "offer_groups"?: Record<string, unknown>;
+  "offers"?: Array<ModelSkyscannerHotelOffer>;
+  "partner_offers"?: Array<ModelSkyscannerHotelPartnerOffer>;
+  "policy_info"?: string;
+  "polls"?: number;
+  "price_type"?: string;
+  "query"?: ModelSkyscannerHotelSearchQuery;
+  "response_filters"?: Record<string, unknown>;
+  "room_filters"?: Record<string, unknown>;
+  "search_id"?: string;
+  "tax_and_fee_policy"?: string;
+  "total"?: number;
+}
+
+export interface ModelSkyscannerHotelReview {
+  "country"?: Record<string, unknown>;
+  "guest_type"?: string;
+  "images"?: Record<string, unknown>;
+  "locale"?: string;
+  "logo"?: string;
+  "partner"?: ModelSkyscannerHotelPartner;
+  "partner_review_id"?: string;
+  "rating"?: number;
+  "replies"?: Record<string, unknown>;
+  "review"?: string;
+  "review_date"?: string;
+  "stay_date"?: string;
+  "title"?: string;
+  "translated"?: boolean;
+  "translation_type"?: string;
+}
+
+export interface ModelSkyscannerHotelReviewsResponse {
+  "available_reviews"?: number;
+  "fetched_at"?: string;
+  "filter_groups"?: Record<string, unknown>;
+  "filters"?: Record<string, unknown>;
+  "hotel_id"?: string;
+  "limit"?: number;
+  "locale"?: string;
+  "offset"?: number;
+  "partners"?: Array<ModelSkyscannerHotelPartner>;
+  "review_detail_link"?: string;
+  "reviews"?: Array<ModelSkyscannerHotelReview>;
+  "sort"?: string;
+  "sorts"?: Record<string, unknown>;
+  "total_pages"?: number;
+  "total_reviews"?: number;
+}
+
+export interface ModelSkyscannerHotelSearchQuery {
+  "adults"?: number;
+  "checkin"?: string;
+  "checkout"?: string;
+  "child_ages"?: Array<number>;
+  "currency"?: string;
+  "entity_id"?: string;
+  "filters"?: Record<string, unknown>;
+  "locale"?: string;
+  "market"?: string;
+  "price_type"?: string;
+  "rooms"?: number;
+  "sort"?: string;
+}
+
+export interface ModelSkyscannerHotelSearchResponse {
+  "complete"?: boolean;
+  "completion_percentage"?: number;
+  "fetched_at"?: string;
+  "filters"?: Record<string, unknown>;
+  "hotels"?: Array<ModelSkyscannerHotel>;
+  "inbound_total"?: number;
+  "limit"?: number;
+  "map"?: Record<string, unknown>;
+  "median_min_price"?: number;
+  "neighbourhoods"?: Record<string, unknown>;
+  "offset"?: number;
+  "open_text_summaries"?: Record<string, unknown>;
+  "partners"?: Array<ModelSkyscannerHotelPartner>;
+  "pois"?: Record<string, unknown>;
+  "polls"?: number;
+  "price_type"?: string;
+  "query"?: ModelSkyscannerHotelSearchQuery;
+  "search_id"?: string;
+  "search_summary"?: Record<string, unknown>;
+  "search_target"?: Record<string, unknown>;
+  "sorts"?: Array<ModelSkyscannerHotelSort>;
+  "tax_and_fee_policy"?: string;
+  "total"?: number;
+}
+
+export interface ModelSkyscannerHotelSort {
+  "label"?: string;
+  "selected"?: boolean;
+  "sort"?: string;
+  "upstream"?: string;
 }
 
 export interface ModelSkyscannerItinerary {
@@ -79729,6 +85398,30 @@ export interface ModelSkyscannerPlace {
   "type"?: string;
 }
 
+export interface ModelSkyscannerPlaceEntitiesResponse {
+  "entities"?: Array<ModelSkyscannerPlaceEntity>;
+  "fetched_at"?: string;
+  "locale"?: string;
+  "total"?: number;
+}
+
+export interface ModelSkyscannerPlaceEntity {
+  "country_code"?: string;
+  "entity_id"?: string;
+  "literals"?: ModelSkyscannerPlaceLiterals;
+  "type"?: string;
+}
+
+export interface ModelSkyscannerPlaceLiteral {
+  "locale"?: string;
+  "names"?: Array<string>;
+}
+
+export interface ModelSkyscannerPlaceLiterals {
+  "alternate"?: Array<ModelSkyscannerPlaceLiteral>;
+  "canonical"?: Array<ModelSkyscannerPlaceLiteral>;
+}
+
 export interface ModelSkyscannerPriceCalendarResponse {
   "cheapest"?: ModelSkyscannerCalendarDay;
   "currency"?: string;
@@ -79760,6 +85453,37 @@ export interface ModelSkyscannerQueryLeg {
   "date"?: string;
   "destination"?: string;
   "origin"?: string;
+}
+
+export interface ModelSkyscannerSavingsGeneratorDestinationsResponse {
+  "fetched_at"?: string;
+  "locale"?: string;
+  "month"?: string;
+  "origin"?: string;
+  "payload"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelSkyscannerSavingsGeneratorInsightsResponse {
+  "currency"?: string;
+  "destination"?: string;
+  "fetched_at"?: string;
+  "locale"?: string;
+  "month"?: string;
+  "origin"?: string;
+  "payload"?: Record<string, unknown>;
+}
+
+export interface ModelSkyscannerSavingsGeneratorOptionsResponse {
+  "currency"?: string;
+  "fetched_at"?: string;
+  "locale"?: string;
+  "payload"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelSkyscannerSavingsGeneratorSettingsResponse {
+  "fetched_at"?: string;
+  "locale"?: string;
+  "payload"?: Record<string, unknown>;
 }
 
 export interface ModelSkyscannerSegment {
@@ -79798,9 +85522,33 @@ export interface ModelSkyscannerAutosuggestResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSkyscannerCarHireAirportDealsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerCarHireAirportDealsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerCarHireAutosuggestResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerCarHireAutosuggestResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerCarHireCityDealsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerCarHireCityDealsResponse;
+  "msg"?: string;
+}
+
 export interface ModelSkyscannerCurrenciesResponseDoc {
   "code"?: number;
   "data"?: ModelSkyscannerCurrenciesResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerDropsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerDropsResponse;
   "msg"?: string;
 }
 
@@ -79810,9 +85558,69 @@ export interface ModelSkyscannerExploreResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSkyscannerFlightBoardResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerFlightBoardResponse;
+  "msg"?: string;
+}
+
 export interface ModelSkyscannerFlightSearchResponseDoc {
   "code"?: number;
   "data"?: ModelSkyscannerFlightSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerFlightStatusResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerFlightStatusResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerHomeFeedResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerHomeFeedResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerHotelAutosuggestResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerHotelAutosuggestResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerHotelDetailsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerHotelDetailsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerHotelOptionsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerHotelOptionsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerHotelPriceInsightsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerHotelPriceInsightsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerHotelPricesResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerHotelPricesResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerHotelReviewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerHotelReviewsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerHotelSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerHotelSearchResponse;
   "msg"?: string;
 }
 
@@ -79840,9 +85648,39 @@ export interface ModelSkyscannerOptionsResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSkyscannerPlaceEntitiesResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerPlaceEntitiesResponse;
+  "msg"?: string;
+}
+
 export interface ModelSkyscannerPriceCalendarResponseDoc {
   "code"?: number;
   "data"?: ModelSkyscannerPriceCalendarResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerSavingsGeneratorDestinationsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerSavingsGeneratorDestinationsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerSavingsGeneratorInsightsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerSavingsGeneratorInsightsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerSavingsGeneratorOptionsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerSavingsGeneratorOptionsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSkyscannerSavingsGeneratorSettingsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSkyscannerSavingsGeneratorSettingsResponse;
   "msg"?: string;
 }
 
@@ -84061,6 +89899,271 @@ export interface ModelSofascoreVenueResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSongkickArtistBiography {
+  "paragraphs"?: Array<string>;
+  "standfirst"?: string;
+}
+
+export interface ModelSongkickArtistCalendarPage {
+  "events"?: Array<Record<string, unknown>>;
+  "next_page"?: number;
+  "past_events_preview"?: Array<Record<string, unknown>>;
+  "resource"?: Record<string, unknown>;
+}
+
+export interface ModelSongkickArtistProfile {
+  "biography"?: ModelSongkickArtistBiography;
+  "events"?: Array<Record<string, unknown>>;
+  "live_reviews"?: Array<ModelSongkickArtistReview>;
+  "more_events_url"?: string;
+  "next_page"?: number;
+  "photos"?: ModelSongkickMediaPreview;
+  "related_artists"?: Array<ModelSongkickArtistRecommendation>;
+  "related_events"?: Array<ModelSongkickEventRecommendation>;
+  "resource"?: Record<string, unknown>;
+  "videos"?: ModelSongkickMediaPreview;
+}
+
+export interface ModelSongkickArtistRecommendation {
+  "id"?: string;
+  "image"?: ModelSongkickMediaImage;
+  "name"?: string;
+}
+
+export interface ModelSongkickArtistReview {
+  "author"?: string;
+  "avatar"?: ModelSongkickMediaImage;
+  "id"?: string;
+  "paragraphs"?: Array<string>;
+}
+
+export interface ModelSongkickCalendar {
+  "events"?: Array<Record<string, unknown>>;
+  "next_page"?: number;
+  "resource"?: Record<string, unknown>;
+}
+
+export interface ModelSongkickCountry {
+  "label"?: string;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickEventRecommendation {
+  "artist"?: string;
+  "date"?: string;
+  "id"?: string;
+  "image"?: ModelSongkickMediaImage;
+  "kind"?: string;
+  "location"?: string;
+  "url"?: string;
+  "venue"?: string;
+}
+
+export interface ModelSongkickFestivalArtistLink {
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickFestivalDirectory {
+  "countries"?: Array<ModelSongkickCountry>;
+  "events"?: Array<Record<string, unknown>>;
+  "next_page"?: number;
+  "popular_festivals"?: ModelSongkickFestivalHighlights;
+  "resource"?: Record<string, unknown>;
+}
+
+export interface ModelSongkickFestivalHighlightCard {
+  "artists"?: Array<ModelSongkickFestivalArtistLink>;
+  "date_label"?: string;
+  "event"?: string;
+  "festival"?: string;
+  "image"?: ModelSongkickMediaImage;
+  "location"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickFestivalHighlights {
+  "cards"?: Array<ModelSongkickFestivalHighlightCard>;
+  "heading"?: string;
+}
+
+export interface ModelSongkickFestivalOccurrence {
+  "date_time"?: string;
+  "primary_detail"?: string;
+  "secondary_detail"?: string;
+  "tertiary_detail"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickFestivalOccurrenceGroup {
+  "heading"?: string;
+  "occurrences"?: Array<ModelSongkickFestivalOccurrence>;
+}
+
+export interface ModelSongkickFestivalPage {
+  "events"?: Array<Record<string, unknown>>;
+  "next_page"?: number;
+  "past"?: ModelSongkickFestivalOccurrenceGroup;
+  "popular_festivals"?: ModelSongkickFestivalHighlights;
+  "resource"?: Record<string, unknown>;
+  "upcoming"?: ModelSongkickFestivalOccurrenceGroup;
+}
+
+export interface ModelSongkickFilterValues {
+  "event_kinds"?: Array<string>;
+  "genre_guides"?: Array<string>;
+  "genres"?: Array<string>;
+  "leaderboards"?: Array<string>;
+  "media_kinds"?: Array<string>;
+  "search_types"?: Array<string>;
+}
+
+export interface ModelSongkickGenreArtistCharts {
+  "charts"?: Array<ModelSongkickGenreGuideSection>;
+  "heading"?: string;
+  "paragraphs"?: Array<string>;
+}
+
+export interface ModelSongkickGenreGuideCard {
+  "image"?: ModelSongkickMediaImage;
+  "name"?: string;
+  "rank"?: string;
+  "review"?: ModelSongkickArtistReview;
+  "text"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickGenreGuidePage {
+  "genre"?: string;
+  "introduction"?: Array<string>;
+  "nearby_concerts"?: ModelSongkickGenreGuideSection;
+  "title"?: string;
+  "top_cities"?: ModelSongkickGenreGuideSection;
+  "top_rated_artists"?: ModelSongkickGenreGuideSection;
+  "top_venues"?: ModelSongkickGenreGuideSection;
+  "trending_artists"?: ModelSongkickGenreArtistCharts;
+  "url"?: string;
+}
+
+export interface ModelSongkickGenreGuideSection {
+  "cards"?: Array<ModelSongkickGenreGuideCard>;
+  "heading"?: string;
+  "paragraphs"?: Array<string>;
+}
+
+export interface ModelSongkickLeaderboardPage {
+  "columns"?: Array<string>;
+  "next_page"?: number;
+  "rows"?: Array<ModelSongkickLeaderboardRow>;
+}
+
+export interface ModelSongkickLeaderboardRow {
+  "artist"?: string;
+  "cells"?: Array<string>;
+  "rank"?: number;
+  "url"?: string;
+}
+
+export interface ModelSongkickMediaDetail {
+  "artist_url"?: string;
+  "attribution"?: string;
+  "caption"?: string;
+  "embed_url"?: string;
+  "id"?: string;
+  "image"?: ModelSongkickMediaImage;
+  "kind"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickMediaImage {
+  "alt"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickMediaItem {
+  "embed_url"?: string;
+  "id"?: string;
+  "thumbnail"?: ModelSongkickMediaImage;
+  "url"?: string;
+}
+
+export interface ModelSongkickMediaPage {
+  "items"?: Array<ModelSongkickMediaItem>;
+  "page"?: number;
+  "per_page"?: number;
+}
+
+export interface ModelSongkickMediaPreview {
+  "featured_embed_url"?: string;
+  "items"?: Array<ModelSongkickMediaItem>;
+  "published_count"?: number;
+}
+
+export interface ModelSongkickMetroCalendarPage {
+  "events"?: Array<Record<string, unknown>>;
+  "genres"?: Array<string>;
+  "next_page"?: number;
+  "periods"?: Array<string>;
+  "resource"?: Record<string, unknown>;
+  "upcoming_count"?: number;
+}
+
+export interface ModelSongkickMetroEntry {
+  "genres"?: Array<string>;
+  "id"?: string;
+  "periods"?: Array<string>;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickSearchHit {
+  "id"?: string;
+  "kind"?: string;
+  "name"?: string;
+  "text"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickSearchPage {
+  "next_page"?: number;
+  "page"?: number;
+  "q"?: string;
+  "results"?: Array<ModelSongkickSearchHit>;
+  "type"?: string;
+}
+
+export interface ModelSongkickSimilarConcertArtist {
+  "id"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelSongkickSimilarConcertSection {
+  "concerts"?: Array<ModelSongkickEventRecommendation>;
+  "description"?: string;
+  "heading"?: string;
+  "kind"?: string;
+}
+
+export interface ModelSongkickSimilarConcertsPage {
+  "artist"?: ModelSongkickSimilarConcertArtist;
+  "heading"?: string;
+  "sections"?: Array<ModelSongkickSimilarConcertSection>;
+  "similar_artists"?: Array<ModelSongkickSimilarConcertArtist>;
+  "url"?: string;
+}
+
+export interface ModelSongkickSitemapEntry {
+  "last_modified"?: string;
+  "url"?: string;
+}
+
+export type ModelSongkickSourceObject = Record<string, unknown>;
+
 export interface ModelSonicAvailabilityChannel {
   "days"?: Array<ModelSonicAvailabilityDay>;
   "service_type"?: string;
@@ -85996,13 +92099,87 @@ export interface ModelSpotheroAddress {
   "street_address"?: string;
 }
 
+export interface ModelSpotheroAirportResponse {
+  "airport"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroAirportSearchResponse {
+  "@next"?: string;
+  "airport"?: Record<string, unknown>;
+  "display"?: Record<string, unknown>;
+  "results"?: Array<Record<string, unknown>>;
+  "tracking"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroAirportsResponse {
+  "airports"?: Array<Record<string, unknown>>;
+  "count"?: number;
+}
+
 export interface ModelSpotheroAvailability {
   "available"?: boolean;
   "available_spaces"?: number;
 }
 
+export interface ModelSpotheroCitiesResponse {
+  "cities"?: Array<Record<string, unknown>>;
+  "count"?: number;
+}
+
+export interface ModelSpotheroCityResponse {
+  "city"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroDestinationCategoriesResponse {
+  "categories"?: Array<ModelSpotheroDestinationCategory>;
+  "count"?: number;
+}
+
+export interface ModelSpotheroDestinationCategory {
+  "id"?: number;
+  "slug"?: string;
+  "title"?: string;
+}
+
+export interface ModelSpotheroDestinationRatesResponse {
+  "rates"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroDestinationResponse {
+  "destination"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroDestinationsResponse {
+  "count"?: number;
+  "destinations"?: Array<Record<string, unknown>>;
+  "has_next"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export interface ModelSpotheroDistance {
   "walking_meters"?: number;
+}
+
+export interface ModelSpotheroEventResponse {
+  "event"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroEventsNearbyResponse {
+  "events"?: Array<Record<string, unknown>>;
+  "resolved_location"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroEventsResponse {
+  "count"?: number;
+  "events"?: Array<Record<string, unknown>>;
+  "has_next"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export interface ModelSpotheroEventsSearchResponse {
+  "events"?: Array<Record<string, unknown>>;
 }
 
 export interface ModelSpotheroFacility {
@@ -86018,19 +92195,38 @@ export interface ModelSpotheroFacilityCommon {
   "title"?: string;
 }
 
+export interface ModelSpotheroFacilityRatesResponse {
+  "result"?: Record<string, unknown>;
+  "tracking"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroFacilityResponse {
+  "facility"?: Record<string, unknown>;
+}
+
 export interface ModelSpotheroRating {
   "average"?: number;
   "count"?: number;
+}
+
+export interface ModelSpotheroSearchParamsResponse {
+  "params"?: Record<string, unknown>;
 }
 
 export interface ModelSpotheroTransientListing {
   "availability"?: ModelSpotheroAvailability;
   "distance"?: ModelSpotheroDistance;
   "facility"?: ModelSpotheroFacility;
+  "options"?: Record<string, unknown>;
+  "rates"?: Array<Record<string, unknown>>;
+  "vehicle"?: Record<string, unknown>;
 }
 
 export interface ModelSpotheroTransientSearchResponse {
+  "@next"?: string;
+  "display"?: Record<string, unknown>;
   "results"?: Array<ModelSpotheroTransientListing>;
+  "tracking"?: Record<string, unknown>;
 }
 
 export interface ModelSpotifyAlbumMeta {
@@ -99080,11 +105276,200 @@ export interface ModelWebretrievalWebSearchHit {
   "url"?: string;
 }
 
+export interface ModelWebtoonCanvasResponse {
+  "genre_tab"?: string;
+  "has_next_page"?: boolean;
+  "label"?: string;
+  "language"?: string;
+  "page"?: number;
+  "per_page"?: number;
+  "requested_page"?: number;
+  "sort"?: string;
+  "titles"?: Array<ModelWebtoonCanvasTitle>;
+}
+
+export interface ModelWebtoonCanvasTitle {
+  "author"?: string;
+  "genre"?: string;
+  "like_count"?: string;
+  "status"?: string;
+  "subscriber_count"?: string;
+  "thumbnail"?: string;
+  "thumbnail_unsuitable_for_children"?: boolean;
+  "title"?: string;
+  "title_no"?: number;
+  "url"?: string;
+}
+
+export interface ModelWebtoonComment {
+  "active_page_owner_reply_count"?: number;
+  "active_reply_count"?: number;
+  "author"?: ModelWebtoonCommentAuthor;
+  "body"?: string;
+  "body_format"?: string;
+  "body_language"?: string;
+  "created_at"?: string;
+  "creation_type"?: string;
+  "depth"?: number;
+  "dislike_count"?: number;
+  "emotions"?: Array<ModelWebtoonCommentEmotion>;
+  "extra"?: Record<string, string>;
+  "id"?: string;
+  "is_pinned"?: boolean;
+  "is_recent_top"?: boolean;
+  "is_top"?: boolean;
+  "like_count"?: number;
+  "page_owner_reply_count"?: number;
+  "parent_id"?: string;
+  "reply_count"?: number;
+  "root_id"?: string;
+  "sections"?: Array<Record<string, unknown>>;
+  "settings"?: Record<string, unknown>;
+  "status"?: string;
+  "updated_at"?: string;
+  "view_count"?: number;
+}
+
+export interface ModelWebtoonCommentAuthor {
+  "badges"?: Array<Record<string, unknown>>;
+  "cuid"?: string;
+  "home_page_status"?: string;
+  "id"?: string;
+  "is_creator"?: boolean;
+  "is_page_owner"?: boolean;
+  "masked_user_id"?: string;
+  "name"?: string;
+  "profile_image"?: Record<string, unknown>;
+  "profile_url"?: string;
+  "publisher_type"?: string;
+  "status"?: string;
+}
+
+export interface ModelWebtoonCommentEmotion {
+  "count"?: number;
+  "type"?: string;
+}
+
+export interface ModelWebtoonCommentRepliesResponse {
+  "active_reply_count"?: number;
+  "comment_id"?: string;
+  "next_cursor"?: string;
+  "replies"?: Array<ModelWebtoonComment>;
+  "reply_count"?: number;
+}
+
+export interface ModelWebtoonCommentsResponse {
+  "active_post_count"?: number;
+  "active_root_count"?: number;
+  "comments"?: Array<ModelWebtoonComment>;
+  "episode_no"?: number;
+  "next_cursor"?: string;
+  "page_id"?: string;
+  "post_count"?: number;
+  "root_count"?: number;
+  "sort"?: string;
+  "title_no"?: number;
+  "top_comments"?: Array<ModelWebtoonComment>;
+  "type"?: string;
+}
+
+export interface ModelWebtoonCreator {
+  "name"?: string;
+  "profile_id"?: string;
+  "url"?: string;
+}
+
+export interface ModelWebtoonCreatorResponse {
+  "badges"?: Array<Record<string, unknown>>;
+  "bio"?: string;
+  "creator_id"?: string;
+  "cuid"?: string;
+  "follower_count"?: number;
+  "is_creator"?: boolean;
+  "language"?: string;
+  "last_post_created_at"?: string;
+  "last_post_updated_at"?: string;
+  "nickname"?: string;
+  "page_url"?: string;
+  "profile_image_url"?: string;
+  "profile_url"?: string;
+  "promotion_urls"?: Array<Record<string, unknown>>;
+  "settings"?: Record<string, unknown>;
+  "sns"?: Array<ModelWebtoonCreatorSns>;
+  "status"?: string;
+  "support_languages"?: Array<string>;
+  "titles"?: Array<ModelWebtoonCreatorTitle>;
+  "titles_language"?: string;
+  "topics"?: Array<Record<string, unknown>>;
+  "total_titles"?: number;
+}
+
+export interface ModelWebtoonCreatorSns {
+  "representative"?: boolean;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelWebtoonCreatorTitle {
+  "authors"?: Array<ModelWebtoonCreatorTitleAuthor>;
+  "genres"?: Array<string>;
+  "grade"?: string;
+  "recent_episode_at"?: string;
+  "registered_at"?: string;
+  "represent_genre"?: string;
+  "rest_termination_status"?: string;
+  "thumbnail"?: string;
+  "title"?: string;
+  "title_no"?: number;
+  "unsuitable_for_children"?: boolean;
+  "url"?: string;
+  "webtoon_type"?: string;
+}
+
+export interface ModelWebtoonCreatorTitleAuthor {
+  "cuid"?: string;
+  "nickname"?: string;
+}
+
 export interface ModelWebtoonEpisode {
   "date"?: string;
   "episode_no"?: number;
   "is_up"?: boolean;
+  "like_count"?: string;
   "thumbnail"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelWebtoonEpisodeLike {
+  "content_id"?: string;
+  "episode_no"?: number;
+  "has_like_record"?: boolean;
+  "like_count"?: number;
+}
+
+export interface ModelWebtoonEpisodeLikesResponse {
+  "episodes"?: Array<ModelWebtoonEpisodeLike>;
+  "title_no"?: number;
+  "type"?: string;
+}
+
+export interface ModelWebtoonEpisodesFeedResponse {
+  "description"?: string;
+  "episodes"?: Array<ModelWebtoonFeedEpisode>;
+  "feed_url"?: string;
+  "image"?: string;
+  "language"?: string;
+  "last_build_at"?: string;
+  "title"?: string;
+  "title_no"?: number;
+  "url"?: string;
+}
+
+export interface ModelWebtoonFeedEpisode {
+  "author"?: string;
+  "episode_no"?: number;
+  "published_at"?: string;
   "title"?: string;
   "url"?: string;
 }
@@ -99098,6 +105483,7 @@ export interface ModelWebtoonGenre {
 export interface ModelWebtoonGenreResponse {
   "genre"?: string;
   "label"?: string;
+  "language"?: string;
   "sort"?: string;
   "titles"?: Array<ModelWebtoonTitle>;
   "total"?: number;
@@ -99105,15 +105491,30 @@ export interface ModelWebtoonGenreResponse {
 
 export interface ModelWebtoonGenresResponse {
   "genres"?: Array<ModelWebtoonGenre>;
+  "language"?: string;
+}
+
+export interface ModelWebtoonLocale {
+  "hreflang"?: string;
+  "language"?: string;
+  "supported"?: boolean;
+  "url"?: string;
+}
+
+export interface ModelWebtoonLocalesResponse {
+  "default"?: string;
+  "locales"?: Array<ModelWebtoonLocale>;
 }
 
 export interface ModelWebtoonOriginalsResponse {
   "day"?: string;
+  "language"?: string;
   "sort"?: string;
   "titles"?: Array<ModelWebtoonTitle>;
 }
 
 export interface ModelWebtoonRankingsResponse {
+  "language"?: string;
   "tab"?: string;
   "titles"?: Array<ModelWebtoonTitle>;
 }
@@ -99121,6 +105522,7 @@ export interface ModelWebtoonRankingsResponse {
 export interface ModelWebtoonSearchResponse {
   "has_next_page"?: boolean;
   "keyword"?: string;
+  "language"?: string;
   "page"?: number;
   "scope"?: string;
   "sections"?: Array<ModelWebtoonSearchSection>;
@@ -99147,10 +105549,12 @@ export interface ModelWebtoonSearchTitle {
 
 export interface ModelWebtoonSeriesResponse {
   "authors"?: Array<string>;
+  "creators"?: Array<ModelWebtoonCreator>;
   "episodes"?: Array<ModelWebtoonEpisode>;
   "genre"?: string;
   "has_next_page"?: boolean;
   "is_up"?: boolean;
+  "language"?: string;
   "page"?: number;
   "per_page"?: number;
   "rss_url"?: string;
@@ -99159,6 +105563,7 @@ export interface ModelWebtoonSeriesResponse {
   "thumbnail"?: string;
   "title"?: string;
   "title_no"?: number;
+  "type"?: string;
   "update_day"?: string;
   "url"?: string;
   "view_count"?: string;
@@ -99176,6 +105581,42 @@ export interface ModelWebtoonTitle {
   "view_count"?: string;
 }
 
+export interface ModelWebtoonCanvasResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonCanvasResponse;
+  "msg"?: string;
+}
+
+export interface ModelWebtoonCommentRepliesResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonCommentRepliesResponse;
+  "msg"?: string;
+}
+
+export interface ModelWebtoonCommentsResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonCommentsResponse;
+  "msg"?: string;
+}
+
+export interface ModelWebtoonCreatorResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonCreatorResponse;
+  "msg"?: string;
+}
+
+export interface ModelWebtoonEpisodeLikesResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonEpisodeLikesResponse;
+  "msg"?: string;
+}
+
+export interface ModelWebtoonEpisodesFeedResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonEpisodesFeedResponse;
+  "msg"?: string;
+}
+
 export interface ModelWebtoonGenreResponseDoc {
   "code"?: number;
   "data"?: ModelWebtoonGenreResponse;
@@ -99185,6 +105626,12 @@ export interface ModelWebtoonGenreResponseDoc {
 export interface ModelWebtoonGenresResponseDoc {
   "code"?: number;
   "data"?: ModelWebtoonGenresResponse;
+  "msg"?: string;
+}
+
+export interface ModelWebtoonLocalesResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonLocalesResponse;
   "msg"?: string;
 }
 
@@ -100474,6 +106921,18 @@ export interface ModelWtaPlayer {
   "fullName"?: string;
   "id"?: number;
   "lastName"?: string;
+}
+
+export interface ModelWtaPlayerListResponseDoc {
+  "code"?: number;
+  "data"?: Array<Record<string, unknown>>;
+  "msg"?: string;
+}
+
+export interface ModelWtaPlayerObjectResponseDoc {
+  "code"?: number;
+  "data"?: Record<string, unknown>;
+  "msg"?: string;
 }
 
 export interface ModelWtaRanking {
@@ -105699,6 +112158,11 @@ export interface Platform7BrewStoreParams {
   "slug": string;
 }
 
+export type Platform7BrewStoreReviewsResponse = CrawloraResponse<ModelSevenbrewStoreReviewsResponse>;
+export interface Platform7BrewStoreReviewsParams {
+  "slug": string;
+}
+
 export type SevenNowCatalogResponse = CrawloraResponse<ModelSevennowCatalogResponseDoc>;
 export interface SevenNowCatalogParams {
   "store_id": string;
@@ -106195,6 +112659,29 @@ export interface AllbirdsSitemapsParams {
 
 export type AllbirdsStoreResponse = CrawloraResponse<ModelShopifybrandsStoreResponseDoc>;
 export interface AllbirdsStoreParams {
+}
+
+export type AllRecipesAllrecipesCategoriesResponse = CrawloraResponse<ModelAllrecipesCategoriesResponseDoc>;
+export interface AllRecipesAllrecipesCategoriesParams {
+}
+
+export type AllRecipesAllrecipesCuisinesResponse = CrawloraResponse<ModelAllrecipesCuisinesResponseDoc>;
+export interface AllRecipesAllrecipesCuisinesParams {
+}
+
+export type AllRecipesAllrecipesRecipeResponse = CrawloraResponse<ModelAllrecipesRecipeResponseDoc>;
+export interface AllRecipesAllrecipesRecipeParams {
+  "url": string;
+}
+
+export type AllRecipesAllrecipesSearchResponse = CrawloraResponse<ModelAllrecipesSearchResponseDoc>;
+export interface AllRecipesAllrecipesSearchParams {
+  "q": string;
+}
+
+export type AllRecipesAllrecipesTaxonomyResponse = CrawloraResponse<ModelAllrecipesTaxonomyResponseDoc>;
+export interface AllRecipesAllrecipesTaxonomyParams {
+  "url": string;
 }
 
 export type AltAssetResponse = CrawloraResponse<ModelAltAssetResponseDoc>;
@@ -107175,38 +113662,58 @@ export interface AudibleSeriesParams {
 
 export type AutoScout24Autoscout24DealerResponse = CrawloraResponse<ModelAutoscout24DealerResponseDoc>;
 export interface AutoScout24Autoscout24DealerParams {
-  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl";
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
   "slug"?: string;
   "url"?: string;
   "page"?: number;
 }
 
+export type AutoScout24Autoscout24FacetsResponse = CrawloraResponse<ModelAutoscout24FacetsResponseDoc>;
+export interface AutoScout24Autoscout24FacetsParams {
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
+  "vehicle_type"?: "car" | "motorbike" | "caravan" | "transporter" | "trailer";
+  "make"?: number;
+  "model"?: number;
+  "category"?: string;
+  "country"?: "A" | "B" | "D" | "E" | "F" | "I" | "L" | "NL";
+  "price_from"?: number;
+  "price_to"?: number;
+  "year_from"?: number;
+  "fuel"?: string;
+  "body"?: string;
+  "offer"?: string;
+}
+
 export type AutoScout24Autoscout24FiltersResponse = CrawloraResponse<ModelAutoscout24FiltersResponseDoc>;
 export interface AutoScout24Autoscout24FiltersParams {
-  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl";
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
+  "vehicle_type"?: "car" | "motorbike" | "caravan" | "transporter" | "trailer";
 }
 
 export type AutoScout24Autoscout24ListingResponse = CrawloraResponse<ModelAutoscout24ListingResponseDoc>;
 export interface AutoScout24Autoscout24ListingParams {
-  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl";
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
   "id"?: string;
   "url"?: string;
 }
 
 export type AutoScout24Autoscout24MakesResponse = CrawloraResponse<ModelAutoscout24MakesResponseDoc>;
 export interface AutoScout24Autoscout24MakesParams {
-  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl";
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
+  "vehicle_type"?: "car" | "motorbike" | "caravan" | "transporter" | "trailer";
 }
 
 export type AutoScout24Autoscout24ModelsResponse = CrawloraResponse<ModelAutoscout24ModelsResponseDoc>;
 export interface AutoScout24Autoscout24ModelsParams {
-  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl";
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
+  "vehicle_type"?: "car" | "motorbike" | "caravan" | "transporter" | "trailer";
   "make": number;
 }
 
 export type AutoScout24Autoscout24SearchResponse = CrawloraResponse<ModelAutoscout24SearchResponseDoc>;
 export interface AutoScout24Autoscout24SearchParams {
-  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl";
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
+  "vehicle_type"?: "car" | "motorbike" | "caravan" | "transporter" | "trailer";
   "make"?: number;
   "model"?: number;
   "model_line"?: number;
@@ -107234,11 +113741,11 @@ export interface AutoScout24Autoscout24SearchParams {
   "doors_to"?: number;
   "seats_from"?: number;
   "seats_to"?: number;
-  "fuel"?: "2" | "3" | "B" | "C" | "D" | "E" | "H" | "L" | "M" | "O";
+  "fuel"?: "2" | "3" | "B" | "C" | "D" | "E" | "H" | "L" | "M" | "O" | "T";
   "gear"?: "A" | "M" | "S";
   "drivetrain"?: "4" | "F" | "R";
   "cylinders"?: "3" | "4" | "6" | "8" | "10plus";
-  "body"?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "12" | "13";
+  "body"?: string;
   "body_color"?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "10" | "11" | "12" | "13" | "14" | "15" | "16";
   "paint"?: "M" | "O";
   "interior_color"?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11";
@@ -107270,14 +113777,32 @@ export interface AutoScout24Autoscout24SearchParams {
   "leasing_available_now"?: boolean;
   "leasing_trade_in_bonus"?: boolean;
   "leasing_environment_bonus"?: boolean;
+  "beds_from"?: number;
+  "beds_to"?: number;
+  "beds"?: string;
+  "axles"?: number;
+  "gross_weight_from"?: number;
+  "gross_weight_to"?: number;
+  "wheelbase_from"?: number;
+  "wheelbase_to"?: number;
+  "length_from"?: number;
+  "length_to"?: number;
   "sort"?: "standard" | "price" | "financerate" | "leasing_rate" | "year" | "model_year" | "mileage" | "power" | "age" | "distance";
   "order"?: "asc" | "desc";
   "page"?: number;
 }
 
+export type AutoScout24Autoscout24SimilarResponse = CrawloraResponse<ModelAutoscout24SimilarResponseDoc>;
+export interface AutoScout24Autoscout24SimilarParams {
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
+  "id"?: string;
+  "url"?: string;
+  "limit"?: number;
+}
+
 export type AutoScout24Autoscout24SuggestResponse = CrawloraResponse<ModelAutoscout24SuggestResponseDoc>;
 export interface AutoScout24Autoscout24SuggestParams {
-  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl";
+  "site"?: "com" | "de" | "at" | "it" | "fr" | "es" | "nl" | "lu" | "be-fr" | "be-nl" | "pl" | "hu" | "bg" | "ro" | "cz" | "hr" | "se" | "tr" | "ua";
   "q": string;
   "category"?: string;
   "limit"?: number;
@@ -107793,6 +114318,16 @@ export interface BillingMePortalParams {
 
 export type BillingMeRejectionsResponse = CrawloraResponse<ModelBillingMyRejectionsResponseDoc>;
 export interface BillingMeRejectionsParams {
+}
+
+export type BillingMeSpendControlsResponse = CrawloraResponse<ModelBillingSpendControlsResponseDoc>;
+export interface BillingMeSpendControlsParams {
+}
+
+export type BillingMeSpendControlsUpdateBody = CrawloraBody<ModelBillingSpendControlsRequest>;
+export type BillingMeSpendControlsUpdateResponse = CrawloraResponse<ModelBillingSpendControlsResponseDoc>;
+export interface BillingMeSpendControlsUpdateParams {
+  "request": BillingMeSpendControlsUpdateBody;
 }
 
 export type BillingMeSubscriptionChangeBody = CrawloraBody<ModelBillingStripeSubscriptionChangeRequestDoc>;
@@ -108434,6 +114969,25 @@ export type BooksyBusinessResponse = CrawloraResponse<ModelBooksyBusinessRespons
 export interface BooksyBusinessParams {
   "id": number;
   "country"?: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za";
+}
+
+export type BooksyBusinessReviewPhotosResponse = CrawloraResponse<ModelBooksyBusinessReviewPhotosResponseDoc>;
+export interface BooksyBusinessReviewPhotosParams {
+  "id": number;
+  "country"?: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BooksyBusinessReviewsResponse = CrawloraResponse<ModelBooksyBusinessReviewsResponseDoc>;
+export interface BooksyBusinessReviewsParams {
+  "id": number;
+  "country"?: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za";
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: "newest" | "oldest" | "highest_rated" | "lowest_rated";
+  "rating"?: string;
+  "staffer_ids"?: string;
 }
 
 export type BooksyBusinessesResponse = CrawloraResponse<ModelBooksyBusinessesResponseDoc>;
@@ -110334,6 +116888,169 @@ export interface CourtListenerCourtlistenerSearchParams {
   "cursor"?: string;
 }
 
+export type CourtyardAssetResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardAssetParams {
+  "proof_of_integrity": string;
+  "view"?: "product" | "native";
+}
+
+export type CourtyardAssetEstimateResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardAssetEstimateParams {
+  "proof_of_integrity": string;
+}
+
+export type CourtyardAssetTransactionsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardAssetTransactionsParams {
+  "proof_of_integrity": string;
+}
+
+export type CourtyardOwnershipResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardOwnershipParams {
+  "owner": string;
+  "wallet_type"?: "internal" | "external" | "both";
+  "offset"?: number;
+  "limit"?: number;
+}
+
+export type CourtyardCollectionAttributesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardCollectionAttributesParams {
+  "collection": string;
+}
+
+export type CourtyardEventsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardEventsParams {
+}
+
+export type CourtyardEventResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardEventParams {
+  "slug": string;
+}
+
+export type CourtyardLeaderboardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardLeaderboardParams {
+  "year"?: number;
+  "month"?: number;
+  "limit"?: number;
+}
+
+export type CourtyardMarketResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardMarketPage }>;
+export interface CourtyardMarketParams {
+}
+
+export type CourtyardActivityResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardActivityParams {
+  "offset"?: number;
+  "limit"?: number;
+  "tx_type"?: "sale" | "mint" | "transfer";
+  "user"?: string;
+  "exclude_user"?: string;
+}
+
+export type CourtyardMarketFacetValuesBody = CrawloraBody<ModelCourtyardMarketFacetValueOptions>;
+export type CourtyardMarketFacetValuesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardMarketFacetValues }>;
+export interface CourtyardMarketFacetValuesParams {
+  "body": CourtyardMarketFacetValuesBody;
+}
+
+export type CourtyardRecentlyListedResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardRecentlyListedParams {
+  "limit"?: number;
+}
+
+export type CourtyardMarketSearchBody = CrawloraBody<ModelCourtyardMarketSearchOptions>;
+export type CourtyardMarketSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardMarketPage }>;
+export interface CourtyardMarketSearchParams {
+  "body": CourtyardMarketSearchBody;
+}
+
+export type CourtyardTransactionResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardTransactionParams {
+  "tx_hash": string;
+}
+
+export type CourtyardPacksResponse = CrawloraResponse<ModelAppResponse & { "data"?: Array<ModelCourtyardPackEntry> }>;
+export interface CourtyardPacksParams {
+}
+
+export type CourtyardPackCatalogResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardPackCatalogParams {
+  "sort"?: "pulls24h";
+  "view"?: "card";
+}
+
+export type CourtyardPackResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardPackParams {
+  "slug": string;
+  "view"?: "product" | "native";
+}
+
+export type CourtyardPackPullsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardPackPullsParams {
+  "slug": string;
+  "limit"?: number;
+}
+
+export type CourtyardPackStockResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardPackStockParams {
+  "slug": string;
+}
+
+export type CourtyardPriceGuideResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardPriceGuidePage }>;
+export interface CourtyardPriceGuideParams {
+}
+
+export type CourtyardPriceCardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardPriceCardPage }>;
+export interface CourtyardPriceCardParams {
+  "category": string;
+  "set": string;
+  "card": string;
+  "grade"?: string;
+}
+
+export type CourtyardPriceCategoriesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardPriceCategories }>;
+export interface CourtyardPriceCategoriesParams {
+}
+
+export type CourtyardPriceCategoryResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardPriceSearchPage }>;
+export interface CourtyardPriceCategoryParams {
+  "category": string;
+  "grader"?: string;
+  "sort"?: "price_desc" | "price_asc";
+  "page"?: number;
+}
+
+export type CourtyardPriceSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardPriceSearchPage }>;
+export interface CourtyardPriceSearchParams {
+  "q": string;
+  "refine"?: string;
+  "category"?: string;
+  "grader"?: string;
+  "sort"?: "relevance" | "sales_desc" | "price_desc" | "price_asc";
+  "page"?: number;
+}
+
+export type CourtyardPriceSetResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardPriceSetPage }>;
+export interface CourtyardPriceSetParams {
+  "category": string;
+  "set": string;
+  "grader"?: string;
+  "sort"?: "value" | "traded";
+  "page"?: number;
+}
+
+export type CourtyardPriceSetsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardPriceSetDirectory }>;
+export interface CourtyardPriceSetsParams {
+  "category": string;
+  "page"?: number;
+}
+
+export type CourtyardRecentPullsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardSourceObject }>;
+export interface CourtyardRecentPullsParams {
+  "limit"?: number;
+  "image_metadata"?: "lqip";
+  "vending_machine_ids"?: Array<string>;
+}
+
 export type CraigslistAreasResponse = CrawloraResponse<ModelCraigslistAreasResponseDoc>;
 export interface CraigslistAreasParams {
   "group"?: "US" | "Canada" | "Europe" | "Asia/Pacific/Middle East" | "Oceania" | "Latin America" | "Africa";
@@ -110795,6 +117512,230 @@ export interface CricinfoVenueMatchesParams {
 export type CricinfoVideosResponse = CrawloraResponse<ModelCricinfoVideosResponseDoc>;
 export interface CricinfoVideosParams {
   "limit"?: number;
+}
+
+export type CrunchyrollBrowseResponse = CrawloraResponse<ModelCrunchyrollBrowseResponseDoc>;
+export interface CrunchyrollBrowseParams {
+  "sort_by"?: "popularity" | "newly_added" | "alphabetical";
+  "type"?: "series" | "movie_listing" | "episode";
+  "categories"?: string;
+  "seasonal_tag"?: string;
+  "is_subbed"?: "true" | "false";
+  "is_dubbed"?: "true" | "false";
+  "filtered_audio_locale"?: string;
+  "filtered_text_locale"?: string;
+  "q"?: string;
+  "n"?: number;
+  "start"?: number;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollBrowseIndexResponse = CrawloraResponse<ModelCrunchyrollBrowseIndexResponseDoc>;
+export interface CrunchyrollBrowseIndexParams {
+  "type"?: "series" | "movie_listing" | "episode";
+  "categories"?: string;
+  "is_subbed"?: "true" | "false";
+  "is_dubbed"?: "true" | "false";
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollCategoriesResponse = CrawloraResponse<ModelCrunchyrollCategoriesResponseDoc>;
+export interface CrunchyrollCategoriesParams {
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollCollectionResponse = CrawloraResponse<ModelCrunchyrollCollectionResponseDoc>;
+export interface CrunchyrollCollectionParams {
+  "collection_id": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollEpisodeResponse = CrawloraResponse<ModelCrunchyrollEpisodeResponseDoc>;
+export interface CrunchyrollEpisodeParams {
+  "id": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollEpisodesResponse = CrawloraResponse<ModelCrunchyrollEpisodesResponseDoc>;
+export interface CrunchyrollEpisodesParams {
+  "season_id": string;
+  "filtered_audio_locale"?: string;
+  "filtered_text_locale"?: string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollHomeFeedResponse = CrawloraResponse<ModelCrunchyrollHomeFeedResponseDoc>;
+export interface CrunchyrollHomeFeedParams {
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollLanguagesResponse = CrawloraResponse<ModelCrunchyrollLanguagesResponseDoc>;
+export interface CrunchyrollLanguagesParams {
+}
+
+export type CrunchyrollMusicArtistConcertsResponse = CrawloraResponse<ModelCrunchyrollMusicListResponseDoc>;
+export interface CrunchyrollMusicArtistConcertsParams {
+  "id": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollMusicArtistVideosResponse = CrawloraResponse<ModelCrunchyrollMusicListResponseDoc>;
+export interface CrunchyrollMusicArtistVideosParams {
+  "id": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollMusicArtistsResponse = CrawloraResponse<ModelCrunchyrollMusicArtistsResponseDoc>;
+export interface CrunchyrollMusicArtistsParams {
+  "ids": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollMusicConcertsResponse = CrawloraResponse<ModelCrunchyrollMusicListResponseDoc>;
+export interface CrunchyrollMusicConcertsParams {
+  "ids": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollMusicFeaturedResponse = CrawloraResponse<ModelCrunchyrollMusicListResponseDoc>;
+export interface CrunchyrollMusicFeaturedParams {
+  "series_id": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollMusicFeedResponse = CrawloraResponse<ModelCrunchyrollMusicFeedResponseDoc>;
+export interface CrunchyrollMusicFeedParams {
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollMusicVideosResponse = CrawloraResponse<ModelCrunchyrollMusicListResponseDoc>;
+export interface CrunchyrollMusicVideosParams {
+  "ids": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollNewsResponse = CrawloraResponse<ModelCrunchyrollNewsResponseDoc>;
+export interface CrunchyrollNewsParams {
+  "top_n"?: number;
+  "latest_n"?: number;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+}
+
+export type CrunchyrollObjectsResponse = CrawloraResponse<ModelCrunchyrollObjectsResponseDoc>;
+export interface CrunchyrollObjectsParams {
+  "ids": string;
+  "preferred_audio_language"?: string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollPreviousEpisodeResponse = CrawloraResponse<ModelCrunchyrollUpNextResponseDoc>;
+export interface CrunchyrollPreviousEpisodeParams {
+  "id": string;
+  "preferred_audio_language"?: string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollRatingResponse = CrawloraResponse<ModelCrunchyrollRatingResponseDoc>;
+export interface CrunchyrollRatingParams {
+  "id": string;
+  "type"?: "series" | "movie_listing" | "episode";
+}
+
+export type CrunchyrollReleaseCalendarResponse = CrawloraResponse<ModelCrunchyrollReleaseCalendarResponseDoc>;
+export interface CrunchyrollReleaseCalendarParams {
+  "from_date": string;
+  "to_date"?: string;
+  "sort_by"?: "newly_added" | "popularity" | "alphabetical";
+  "filtered_audio_locale"?: string;
+  "start"?: number;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollSearchResponse = CrawloraResponse<ModelCrunchyrollSearchResponseDoc>;
+export interface CrunchyrollSearchParams {
+  "q": string;
+  "type"?: string;
+  "n"?: number;
+  "start"?: number;
+  "preferred_audio_language"?: string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollSeasonalTagsResponse = CrawloraResponse<ModelCrunchyrollSeasonalTagsResponseDoc>;
+export interface CrunchyrollSeasonalTagsParams {
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollSeasonsResponse = CrawloraResponse<ModelCrunchyrollSeasonsResponseDoc>;
+export interface CrunchyrollSeasonsParams {
+  "series_id": string;
+  "force_locale"?: string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollSeriesResponse = CrawloraResponse<ModelCrunchyrollSeriesResponseDoc>;
+export interface CrunchyrollSeriesParams {
+  "id": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollSeriesMappingResponse = CrawloraResponse<ModelCrunchyrollSeriesMappingResponseDoc>;
+export interface CrunchyrollSeriesMappingParams {
+  "series_id": string;
+}
+
+export type CrunchyrollSimilarResponse = CrawloraResponse<ModelCrunchyrollSimilarResponseDoc>;
+export interface CrunchyrollSimilarParams {
+  "id": string;
+  "n"?: number;
+  "start"?: number;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollSitemapUrlsResponse = CrawloraResponse<ModelCrunchyrollSitemapUrlsResponseDoc>;
+export interface CrunchyrollSitemapUrlsParams {
+  "url": string;
+}
+
+export type CrunchyrollSitemapsResponse = CrawloraResponse<ModelCrunchyrollSitemapsResponseDoc>;
+export interface CrunchyrollSitemapsParams {
+}
+
+export type CrunchyrollSubCategoriesResponse = CrawloraResponse<ModelCrunchyrollSubCategoriesResponseDoc>;
+export interface CrunchyrollSubCategoriesParams {
+  "category": string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
+}
+
+export type CrunchyrollUpNextResponse = CrawloraResponse<ModelCrunchyrollUpNextResponseDoc>;
+export interface CrunchyrollUpNextParams {
+  "id": string;
+  "preferred_audio_language"?: string;
+  "locale"?: "en-US" | "id-ID" | "de-DE" | "es-419" | "es-ES" | "fr-FR" | "it-IT" | "ko-KR" | "pl-PL" | "pt-BR" | "pt-PT" | "ru-RU" | "ar-SA" | "hi-IN" | "th-TH" | "zh-TW";
+  "country"?: "US" | "GB";
 }
 
 export type CtvNewsCtvnewsArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -113566,6 +120507,41 @@ export interface DiscogsSearchParams {
   "per_page"?: number;
 }
 
+export type DiscordAppResponse = CrawloraResponse<ModelDiscordAppResponse>;
+export interface DiscordAppParams {
+  "app_id": string;
+  "with_localizations"?: boolean;
+}
+
+export type DiscordAppCategoriesResponse = CrawloraResponse<ModelDiscordAppCategoriesResponse>;
+export interface DiscordAppCategoriesParams {
+  "locale"?: "id" | "da" | "de" | "en-GB" | "en-US" | "es-ES" | "es-419" | "fr" | "hr" | "it" | "lt" | "hu" | "nl" | "no" | "pl" | "pt-BR" | "ro" | "fi" | "sv-SE" | "vi" | "tr" | "cs" | "el" | "bg" | "ru" | "uk" | "hi" | "th" | "zh-CN" | "ja" | "zh-TW" | "ko";
+}
+
+export type DiscordAppRpcResponse = CrawloraResponse<ModelDiscordAppRpcresponse>;
+export interface DiscordAppRpcParams {
+  "app_id": string;
+}
+
+export type DiscordAppSimilarResponse = CrawloraResponse<ModelDiscordAppSimilarResponse>;
+export interface DiscordAppSimilarParams {
+  "app_id": string;
+  "page"?: number;
+  "locale"?: "id" | "da" | "de" | "en-GB" | "en-US" | "es-ES" | "es-419" | "fr" | "hr" | "it" | "lt" | "hu" | "nl" | "no" | "pl" | "pt-BR" | "ro" | "fi" | "sv-SE" | "vi" | "tr" | "cs" | "el" | "bg" | "ru" | "uk" | "hi" | "th" | "zh-CN" | "ja" | "zh-TW" | "ko";
+}
+
+export type DiscordAppsResponse = CrawloraResponse<ModelDiscordAppsResponse>;
+export interface DiscordAppsParams {
+  "query"?: string;
+  "category_id"?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
+  "page"?: number;
+  "page_size"?: number;
+  "min_user_install_command_count"?: number;
+  "exclude_apps_with_custom_install_url"?: boolean;
+  "exclude_non_embedded_apps"?: boolean;
+  "exclude_embedded_apps_without_primary_entry_point_app_command"?: boolean;
+}
+
 export type DiscordInviteResponse = CrawloraResponse<ModelDiscordInviteResponse>;
 export interface DiscordInviteParams {
   "code": string;
@@ -115728,12 +122704,14 @@ export interface FastCompanyFastcompanySectionsParams {
 export type FDroidFdroidAntiFeaturesResponse = CrawloraResponse<ModelFdroidAntiFeaturesResponse>;
 export interface FDroidFdroidAntiFeaturesParams {
   "lang"?: string;
+  "repo"?: "main" | "archive";
 }
 
 export type FDroidFdroidAppResponse = CrawloraResponse<ModelFdroidAppResponse>;
 export interface FDroidFdroidAppParams {
   "package": string;
   "lang"?: string;
+  "repo"?: "main" | "archive";
 }
 
 export type FDroidFdroidAppsResponse = CrawloraResponse<ModelFdroidAppsResponse>;
@@ -115749,15 +122727,24 @@ export interface FDroidFdroidAppsParams {
   "page"?: number;
   "page_size"?: number;
   "lang"?: string;
+  "repo"?: "main" | "archive";
+}
+
+export type FDroidFdroidBuildStatusResponse = CrawloraResponse<ModelFdroidBuildStatusResponse>;
+export interface FDroidFdroidBuildStatusParams {
+  "kind"?: "build" | "running" | "update" | "deploy" | "publish" | "gpgsign" | "signindex";
+  "package"?: string;
 }
 
 export type FDroidFdroidCategoriesResponse = CrawloraResponse<ModelFdroidCategoriesResponse>;
 export interface FDroidFdroidCategoriesParams {
   "lang"?: string;
+  "repo"?: "main" | "archive";
 }
 
 export type FDroidFdroidLicensesResponse = CrawloraResponse<ModelFdroidLicensesResponse>;
 export interface FDroidFdroidLicensesParams {
+  "repo"?: "main" | "archive";
 }
 
 export type FDroidFdroidSearchResponse = CrawloraResponse<ModelFdroidSearchResponse>;
@@ -115789,6 +122776,17 @@ export interface FeverPlanParams {
   "plan_id": number;
 }
 
+export type FeverPlanPlacesResponse = CrawloraResponse<ModelFeverPlanPlacesResponseDoc>;
+export interface FeverPlanPlacesParams {
+  "plan_id": number;
+}
+
+export type FeverPlanSimilarResponse = CrawloraResponse<ModelFeverPlanSimilarResponseDoc>;
+export interface FeverPlanSimilarParams {
+  "plan_id": number;
+  "city_code": string;
+}
+
 export type FeverPlansResponse = CrawloraResponse<ModelFeverPlansResponseDoc>;
 export interface FeverPlansParams {
   "city_code": string;
@@ -115802,6 +122800,10 @@ export interface FeverPlansParams {
   "date_start"?: number;
   "date_end"?: number;
   "sort_type"?: "popularity" | "price" | "rating" | "closest_session" | "distance" | "random" | "id";
+  "ne_lat"?: number;
+  "ne_lng"?: number;
+  "sw_lat"?: number;
+  "sw_lng"?: number;
 }
 
 export type FeverTopCitiesResponse = CrawloraResponse<ModelFeverTopCitiesResponseDoc>;
@@ -116540,8 +123542,24 @@ export interface FortniteEcosystemMetricsParams {
   "to"?: string;
 }
 
+export type FortniteEmergencyNoticesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteEmergencyNoticesParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
 export type FortniteEnumsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteEnumsResponse }>;
 export interface FortniteEnumsParams {
+}
+
+export type FortniteGameContentResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteGameContentParams {
+  "key": string;
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
+export type FortniteGameContentKeysResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentKeysResponse }>;
+export interface FortniteGameContentKeysParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
 }
 
 export type FortniteGenreRankingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteResponse }>;
@@ -116592,6 +123610,27 @@ export interface FortniteIslandsParams {
   "after"?: string;
   "before"?: string;
   "size"?: number;
+}
+
+export type FortniteNewsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteNewsParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+  "section"?: "battleroyalenewsv2" | "battleroyalenews" | "creativenewsv2" | "creativenews" | "savetheworldnews";
+}
+
+export type FortnitePlaylistInfoResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortnitePlaylistInfoParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
+export type FortniteShopSectionsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteShopSectionsParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
+}
+
+export type FortniteTournamentInfoResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFortniteGameContentResponse }>;
+export interface FortniteTournamentInfoParams {
+  "lang"?: "en" | "ar" | "de" | "es" | "es-419" | "fr" | "id" | "it" | "ja" | "ko" | "pl" | "pt-BR" | "ru" | "th" | "tr" | "vi" | "zh-CN" | "zh-Hant";
 }
 
 export type FortuneArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -116758,7 +123797,7 @@ export interface FotMobFotmobPlayerInjuriesParams {
   "player_id": string;
 }
 
-export type FotMobFotmobPlayerMatchStatsResponse = CrawloraResponse<ModelFotmobResponseDoc>;
+export type FotMobFotmobPlayerMatchStatsResponse = CrawloraResponse<ModelFotmobPlayerMatchStatsSuccessResponseDoc>;
 export interface FotMobFotmobPlayerMatchStatsParams {
   "player_id": string;
   "match_id": string;
@@ -116952,6 +123991,28 @@ export interface FreshaLandingVenuesParams {
   "treatment_type"?: string;
 }
 
+export type FreshaSearchCountResponse = CrawloraResponse<ModelFreshaSearchCountResponseDoc>;
+export interface FreshaSearchCountParams {
+  "query"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "min_price"?: number;
+  "max_price"?: number;
+  "distance_max_km"?: number;
+  "service_gender"?: string;
+  "awards"?: string;
+  "treatment_category_id"?: string;
+  "treatment_tag_id"?: string;
+  "treatment_type_id"?: string;
+  "verified_only"?: boolean;
+  "has_deals"?: boolean;
+  "has_group_appointments"?: boolean;
+  "availability_date"?: string;
+  "availability_start_time_from"?: string;
+  "availability_start_time_to"?: string;
+  "availability_time_zone"?: string;
+}
+
 export type FreshaSearchVenuesResponse = CrawloraResponse<ModelFreshaSearchVenuesResponseDoc>;
 export interface FreshaSearchVenuesParams {
   "query"?: string;
@@ -116959,11 +124020,20 @@ export interface FreshaSearchVenuesParams {
   "longitude"?: number;
   "sort"?: "DISTANCE" | "RATING" | "RECOMMENDED";
   "min_price"?: number;
-  "service_gender"?: "EVERYONE" | "MALE" | "FEMALE";
-  "awards"?: "BEST_IN_CLASS" | "HIGHLY_RECOMMENDED";
+  "max_price"?: number;
+  "distance_max_km"?: number;
+  "service_gender"?: string;
+  "awards"?: string;
   "treatment_category_id"?: string;
   "treatment_tag_id"?: string;
   "treatment_type_id"?: string;
+  "verified_only"?: boolean;
+  "has_deals"?: boolean;
+  "has_group_appointments"?: boolean;
+  "availability_date"?: string;
+  "availability_start_time_from"?: string;
+  "availability_start_time_to"?: string;
+  "availability_time_zone"?: string;
   "first"?: number;
   "after"?: string;
 }
@@ -116978,6 +124048,19 @@ export interface FreshaTaxonomyParams {
 export type FreshaVenueResponse = CrawloraResponse<ModelFreshaVenueResponseDoc>;
 export interface FreshaVenueParams {
   "slug": string;
+}
+
+export type FreshaVenueReviewsResponse = CrawloraResponse<ModelFreshaVenueReviewsResponseDoc>;
+export interface FreshaVenueReviewsParams {
+  "slug": string;
+  "sort"?: "RELEVANCE" | "LATEST" | "BEST" | "WORST";
+  "ratings"?: string;
+  "reply"?: "WITH_REPLY" | "WITHOUT_REPLY";
+  "service_ids"?: string;
+  "employee_ids"?: string;
+  "search"?: string;
+  "first"?: number;
+  "after"?: string;
 }
 
 export type FtArticleResponse = CrawloraResponse<ModelFtArticleResponseDoc>;
@@ -118881,6 +125964,125 @@ export type GqSectionsResponse = CrawloraResponse<ModelPublicnewsSectionsRespons
 export interface GqSectionsParams {
 }
 
+export type GrabFoodGrabfoodCategoryResponse = CrawloraResponse<ModelGrabfoodCategoryResponseDoc>;
+export interface GrabFoodGrabfoodCategoryParams {
+  "category_shortcut_id": string;
+  "latitude": number;
+  "longitude": number;
+  "country_code"?: string;
+}
+
+export type GrabFoodGrabfoodChainResponse = CrawloraResponse<ModelGrabfoodChainResponseDoc>;
+export interface GrabFoodGrabfoodChainParams {
+  "chain_key": string;
+  "country"?: string;
+  "lang"?: string;
+}
+
+export type GrabFoodGrabfoodCollectionsResponse = CrawloraResponse<ModelGrabfoodCollectionsResponseDoc>;
+export interface GrabFoodGrabfoodCollectionsParams {
+  "latitude": number;
+  "longitude": number;
+  "country_code"?: string;
+}
+
+export type GrabFoodGrabfoodCountryResponse = CrawloraResponse<ModelGrabfoodCountryResponseDoc>;
+export interface GrabFoodGrabfoodCountryParams {
+  "country": string;
+  "lang"?: string;
+}
+
+export type GrabFoodGrabfoodCuisinesResponse = CrawloraResponse<ModelGrabfoodCuisinesResponseDoc>;
+export interface GrabFoodGrabfoodCuisinesParams {
+  "latitude": number;
+  "longitude": number;
+  "country_code"?: string;
+}
+
+export type GrabFoodGrabfoodMerchantResponse = CrawloraResponse<ModelGrabfoodMerchantResponseDoc>;
+export interface GrabFoodGrabfoodMerchantParams {
+  "merchant_id": string;
+}
+
+export type GrabFoodGrabfoodSearchResponse = CrawloraResponse<ModelGrabfoodSearchResponseDoc>;
+export interface GrabFoodGrabfoodSearchParams {
+  "keyword": string;
+  "latitude": number;
+  "longitude": number;
+  "country_code"?: string;
+  "offset"?: number;
+  "page_size"?: number;
+}
+
+export type GrabMartGrabmartCategoriesResponse = CrawloraResponse<ModelGrabmartCategoriesResponseDoc>;
+export interface GrabMartGrabmartCategoriesParams {
+  "country": string;
+  "lang": string;
+  "latitude"?: number;
+  "longitude"?: number;
+}
+
+export type GrabMartGrabmartCategoryResponse = CrawloraResponse<ModelGrabmartCategoryResponseDoc>;
+export interface GrabMartGrabmartCategoryParams {
+  "country": string;
+  "lang": string;
+  "category_id": string;
+  "latitude": number;
+  "longitude": number;
+}
+
+export type GrabMartGrabmartCitiesResponse = CrawloraResponse<ModelGrabmartCitiesResponseDoc>;
+export interface GrabMartGrabmartCitiesParams {
+  "country": string;
+}
+
+export type GrabMartGrabmartHomeResponse = CrawloraResponse<ModelGrabmartHomeResponseDoc>;
+export interface GrabMartGrabmartHomeParams {
+  "country": string;
+  "lang": string;
+  "latitude"?: number;
+  "longitude"?: number;
+}
+
+export type GrabMartGrabmartLocalesResponse = CrawloraResponse<ModelGrabmartLocalesResponseDoc>;
+export interface GrabMartGrabmartLocalesParams {
+}
+
+export type GrabMartGrabmartMerchantResponse = CrawloraResponse<ModelGrabmartMerchantResponseDoc>;
+export interface GrabMartGrabmartMerchantParams {
+  "country": string;
+  "lang": string;
+  "merchant_id": string;
+  "slug": string;
+  "latitude"?: number;
+  "longitude"?: number;
+}
+
+export type GrabMartGrabmartProductsResponse = CrawloraResponse<ModelGrabmartProductsResponseDoc>;
+export interface GrabMartGrabmartProductsParams {
+  "country": string;
+  "city": string;
+  "shard"?: number;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type GrabMartGrabmartShopResponse = CrawloraResponse<ModelGrabmartShopResponseDoc>;
+export interface GrabMartGrabmartShopParams {
+  "country": string;
+  "lang": string;
+  "latitude"?: number;
+  "longitude"?: number;
+}
+
+export type GrabMartGrabmartShopsResponse = CrawloraResponse<ModelGrabmartShopsResponseDoc>;
+export interface GrabMartGrabmartShopsParams {
+  "country": string;
+  "city": string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type GrailedCategoriesResponse = CrawloraResponse<ModelGrailedCategoriesResponseDoc>;
 export interface GrailedCategoriesParams {
 }
@@ -119413,7 +126615,7 @@ export type HearthstoneCardsResponse = CrawloraResponse<ModelHearthstoneCardsLis
 export interface HearthstoneCardsParams {
   "page"?: number;
   "pageSize"?: number;
-  "locale"?: string;
+  "locale"?: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW" | "zh_CN";
   "class"?: string;
   "set"?: string;
   "sort"?: string;
@@ -119448,8 +126650,167 @@ export interface HearthstoneCardsParams {
   "zilliaxMod"?: boolean;
 }
 
+export type HearthstoneDeckResponse = CrawloraResponse<ModelHearthstoneDeckResponseDoc>;
+export interface HearthstoneDeckParams {
+  "code"?: string;
+  "ids"?: Array<string>;
+  "format"?: "wild" | "standard";
+  "hero"?: string;
+  "sideboardCards"?: string;
+  "locale"?: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW";
+}
+
 export type HearthstoneFiltersResponse = CrawloraResponse<ModelHearthstoneCardFiltersResponseDoc>;
 export interface HearthstoneFiltersParams {
+}
+
+export type HearthstoneLeaderboardsResponse = CrawloraResponse<ModelHearthstoneLeaderboardsResponseDoc>;
+export interface HearthstoneLeaderboardsParams {
+  "region"?: "US" | "EU" | "AP";
+  "leaderboardId"?: "standard" | "wild" | "classic" | "twist" | "arena" | "battlegrounds" | "battlegroundsduo" | "mercenaries" | "undergroundarena";
+  "seasonId"?: number;
+  "page"?: number;
+  "locale"?: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW";
+}
+
+export type HearthstoneNewsResponse = CrawloraResponse<ModelHearthstoneNewsResponseDoc>;
+export interface HearthstoneNewsParams {
+  "page"?: number;
+  "pageSize"?: number;
+  "category"?: "all" | "patchnotes" | "featured" | "esports";
+  "locale"?: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW";
+}
+
+export type HemmingsAuctionResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsAuctionPage }>;
+export interface HemmingsAuctionParams {
+  "auction": string;
+  "state"?: "sold";
+}
+
+export type HemmingsPartnerAuctionsResponse = CrawloraResponse<ModelAppResponse & { "data"?: Array<ModelHemmingsPartnerAuction> }>;
+export interface HemmingsPartnerAuctionsParams {
+}
+
+export type HemmingsSoldAuctionsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsSourceObject }>;
+export interface HemmingsSoldAuctionsParams {
+}
+
+export type HemmingsCatalogResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsCatalogPage }>;
+export interface HemmingsCatalogParams {
+  "make"?: string;
+  "model"?: string;
+}
+
+export type HemmingsDealersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsDealerDirectory }>;
+export interface HemmingsDealersParams {
+  "page"?: number;
+  "order_by"?: "title__asc" | "title__desc" | "inventory_count__desc" | "inventory_count__asc";
+}
+
+export type HemmingsDealersByLocationResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsSourceObject }>;
+export interface HemmingsDealersByLocationParams {
+  "location": string;
+}
+
+export type HemmingsDealerShowroomResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsDealerShowroom }>;
+export interface HemmingsDealerShowroomParams {
+}
+
+export type HemmingsFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsFilters }>;
+export interface HemmingsFiltersParams {
+  "metro"?: string;
+  "browse_category"?: string;
+  "dealer"?: string;
+  "make"?: string;
+  "model"?: string;
+}
+
+export type HemmingsListingResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsSourceObject }>;
+export interface HemmingsListingParams {
+  "listing": string;
+}
+
+export type HemmingsSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsSourceObject }>;
+export interface HemmingsSearchParams {
+  "metro"?: string;
+  "browse_category"?: string;
+  "dealer"?: string;
+  "auction_id"?: number;
+  "q"?: string;
+  "make"?: string;
+  "model"?: string;
+  "year"?: number;
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_price"?: number;
+  "max_price"?: number;
+  "category"?: Array<"exotics" | "classics" | "muscle-cars" | "trucks-suv" | "motorcycles" | "performance-cars" | "restomods-customs">;
+  "transmission_type"?: Array<"auto" | "manual">;
+  "seller_type"?: Array<"private_seller" | "dealer">;
+  "condition"?: Array<"excellent" | "fair" | "good" | "mint" | "project">;
+  "listing_type"?: Array<"auction" | "hemmings_auctions_only" | "hemmings_auctions_no_reserve" | "hemmings_auctions_reserve_met" | "classified" | "make_offer">;
+  "listing_status"?: Array<"available" | "sold">;
+  "country"?: Array<string>;
+  "zip"?: string;
+  "distance"?: "10" | "50" | "100" | "250" | "500" | "1500";
+  "images_only"?: boolean;
+  "prices_only"?: boolean;
+  "sort"?: "recommended" | "most_popular" | "newest" | "oldest" | "price_asc" | "price_desc" | "year_asc" | "year_desc";
+  "page"?: number;
+  "per_page"?: "30" | "60" | "90";
+}
+
+export type HemmingsSoldClassifiedsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsSourceObject }>;
+export interface HemmingsSoldClassifiedsParams {
+}
+
+export type HemmingsMetrosResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsMetroDirectory }>;
+export interface HemmingsMetrosParams {
+}
+
+export type HemmingsPartsFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsPartsFilters }>;
+export interface HemmingsPartsFiltersParams {
+  "q"?: string;
+  "category"?: string;
+  "sub_category"?: string;
+  "make"?: string;
+  "model"?: string;
+  "listing_seller_id"?: string;
+  "seller_type"?: "dealer" | "private_seller";
+  "condition"?: "New" | "New Old Stock" | "Refurbished" | "Used";
+  "is_buynow"?: boolean;
+}
+
+export type HemmingsPartResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsSourceObject }>;
+export interface HemmingsPartParams {
+  "url": string;
+}
+
+export type HemmingsPartsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsPartsPage }>;
+export interface HemmingsPartsParams {
+  "q"?: string;
+  "category"?: string;
+  "sub_category"?: string;
+  "make"?: string;
+  "model"?: string;
+  "listing_seller_id"?: string;
+  "seller_type"?: "dealer" | "private_seller";
+  "condition"?: "New" | "New Old Stock" | "Refurbished" | "Used";
+  "is_buynow"?: boolean;
+  "sort"?: "recommended" | "date_new_to_old" | "date_old_to_new" | "price_low_to_high" | "price_high_to_low" | "price_shipping_low_to_high" | "price_shipping_high_to_low";
+  "page"?: number;
+}
+
+export type HemmingsPriceGuideResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsPriceGuideSummary }>;
+export interface HemmingsPriceGuideParams {
+  "year"?: number;
+  "make"?: string;
+  "model"?: string;
+}
+
+export type HemmingsPriceGuideSelectorsResponse = CrawloraResponse<ModelAppResponse & { "data"?: Array<ModelHemmingsSourceObject> }>;
+export interface HemmingsPriceGuideSelectorsParams {
+  "make"?: string;
 }
 
 export type HermesCategoriesResponse = CrawloraResponse<ModelHermesCategoriesResponseDoc>;
@@ -119602,6 +126963,16 @@ export interface HltvMatchParams {
 
 export type HltvMatchesResponse = CrawloraResponse<ModelHltvMatchesResponseDoc>;
 export interface HltvMatchesParams {
+}
+
+export type HltvNewsResponse = CrawloraResponse<ModelHltvNewsFeedResponseDoc>;
+export interface HltvNewsParams {
+}
+
+export type HltvNewsArticleResponse = CrawloraResponse<ModelHltvNewsArticleResponseDoc>;
+export interface HltvNewsArticleParams {
+  "id": number;
+  "slug"?: string;
 }
 
 export type HltvPlayerResponse = CrawloraResponse<ModelHltvPlayerResponseDoc>;
@@ -120459,6 +127830,11 @@ export type IolSectionsResponse = CrawloraResponse<ModelPublicnewsSectionsRespon
 export interface IolSectionsParams {
 }
 
+export type IpIntelligenceIpinfoLookupResponse = CrawloraResponse<ModelIpinfoLookupResponseDoc>;
+export interface IpIntelligenceIpinfoLookupParams {
+  "ip": string;
+}
+
 export type IrishIndependentIrishindependentArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
 export interface IrishIndependentIrishindependentArticleParams {
   "url": string;
@@ -120516,9 +127892,27 @@ export interface ItchIoItchioBrowseOptionsParams {
   "path": string;
 }
 
+export type ItchIoItchioBundleResponse = CrawloraResponse<ModelItchioBundleResponseDoc>;
+export interface ItchIoItchioBundleParams {
+  "path": string;
+}
+
 export type ItchIoItchioCatalogResponse = CrawloraResponse<ModelItchioListingResponseDoc>;
 export interface ItchIoItchioCatalogParams {
   "classification": "games" | "tools" | "game-assets" | "comics" | "books" | "physical-games" | "soundtracks" | "game-mods" | "misc";
+}
+
+export type ItchIoItchioCreatorResponse = CrawloraResponse<ModelItchioCreatorResponseDoc>;
+export interface ItchIoItchioCreatorParams {
+  "url": string;
+}
+
+export type ItchIoItchioDevlogsResponse = CrawloraResponse<ModelItchioDevlogsResponseDoc>;
+export interface ItchIoItchioDevlogsParams {
+  "sort"?: "new-and-popular" | "most-recent" | "most-popular";
+  "project_type"?: "games" | "game-assets" | "physical-games" | "tools" | "comics" | "books";
+  "post_type"?: "major-update" | "postmortems" | "game-design" | "tech-discussion" | "tutorials" | "post_type-announcement" | "culture" | "marketing";
+  "page"?: number;
 }
 
 export type ItchIoItchioTopRatedResponse = CrawloraResponse<ModelItchioListingResponseDoc>;
@@ -120570,6 +127964,35 @@ export interface ItchIoItchioJamsSubmissionParams {
 export type ItchIoItchioProjectResponse = CrawloraResponse<ModelItchioProjectResponseDoc>;
 export interface ItchIoItchioProjectParams {
   "url": string;
+}
+
+export type ItchIoItchioProjectDataResponse = CrawloraResponse<ModelItchioTagsResponseDoc>;
+export interface ItchIoItchioProjectDataParams {
+  "url": string;
+}
+
+export type ItchIoItchioProjectDevlogResponse = CrawloraResponse<ModelItchioProjectDevlogResponseDoc>;
+export interface ItchIoItchioProjectDevlogParams {
+  "url": string;
+}
+
+export type ItchIoItchioSaleResponse = CrawloraResponse<ModelItchioSaleResponseDoc>;
+export interface ItchIoItchioSaleParams {
+  "path": string;
+}
+
+export type ItchIoItchioSalesResponse = CrawloraResponse<ModelItchioSalesResponseDoc>;
+export interface ItchIoItchioSalesParams {
+  "type"?: "sales" | "bundles" | "co-op";
+  "goal"?: "all" | "with-goal";
+}
+
+export type ItchIoItchioSearchResponse = CrawloraResponse<ModelItchioSearchResponseDoc>;
+export interface ItchIoItchioSearchParams {
+  "q": string;
+  "type"?: "projects" | "jams";
+  "facets"?: string;
+  "jam_state"?: "before" | "during_submit" | "during_voting" | "finished";
 }
 
 export type ItchIoItchioTagsResponse = CrawloraResponse<ModelItchioTagsResponseDoc>;
@@ -121908,6 +129331,15 @@ export interface LetterboxdFilmParams {
   "slug": string;
 }
 
+export type LetterboxdFilmMembersResponse = CrawloraResponse<ModelLetterboxdFilmMembersResponseDoc>;
+export interface LetterboxdFilmMembersParams {
+  "slug": string;
+  "type"?: "members" | "fans" | "likes";
+  "sort"?: "date" | "date-earliest" | "name" | "popular";
+  "rating"?: string;
+  "page"?: number;
+}
+
 export type LetterboxdFilmRatingHistogramResponse = CrawloraResponse<ModelLetterboxdRatingHistogramResponseDoc>;
 export interface LetterboxdFilmRatingHistogramParams {
   "slug": string;
@@ -121917,6 +129349,9 @@ export type LetterboxdFilmReviewsResponse = CrawloraResponse<ModelLetterboxdRevi
 export interface LetterboxdFilmReviewsParams {
   "slug": string;
   "limit"?: number;
+  "sort"?: "activity" | "added" | "added-earliest" | "entry-rating" | "entry-rating-lowest";
+  "rating"?: string;
+  "page"?: number;
 }
 
 export type LetterboxdFilmSimilarResponse = CrawloraResponse<ModelLetterboxdSimilarResponseDoc>;
@@ -121928,6 +129363,16 @@ export interface LetterboxdFilmSimilarParams {
 export type LetterboxdMemberResponse = CrawloraResponse<ModelLetterboxdMemberResponseDoc>;
 export interface LetterboxdMemberParams {
   "username": string;
+}
+
+export type LetterboxdMemberFilmActivityResponse = CrawloraResponse<ModelLetterboxdMemberFilmActivityResponseDoc>;
+export interface LetterboxdMemberFilmActivityParams {
+  "username": string;
+  "slug": string;
+}
+
+export type LetterboxdOptionsResponse = CrawloraResponse<ModelLetterboxdOptionsResponseDoc>;
+export interface LetterboxdOptionsParams {
 }
 
 export type LetterboxdPersonResponse = CrawloraResponse<ModelLetterboxdPersonResponseDoc>;
@@ -121950,6 +129395,96 @@ export interface LetterboxdSearchParams {
   "q": string;
   "type"?: "film";
   "limit"?: number;
+}
+
+export type LevelsFyiLevelsfyiCitiesResponse = CrawloraResponse<ModelLevelsfyiCitiesResponseDoc>;
+export interface LevelsFyiLevelsfyiCitiesParams {
+  "query": string;
+}
+
+export type LevelsFyiLevelsfyiCommunitiesResponse = CrawloraResponse<ModelLevelsfyiCommunitiesResponseDoc>;
+export interface LevelsFyiLevelsfyiCommunitiesParams {
+}
+
+export type LevelsFyiLevelsfyiCommunityFeedResponse = CrawloraResponse<ModelLevelsfyiCommunityFeedResponseDoc>;
+export interface LevelsFyiLevelsfyiCommunityFeedParams {
+  "type": "trending" | "new";
+  "community_id"?: number;
+  "search"?: string;
+  "limit"?: number;
+}
+
+export type LevelsFyiLevelsfyiCommunityThreadResponse = CrawloraResponse<ModelLevelsfyiCommunityThreadResponseDoc>;
+export interface LevelsFyiLevelsfyiCommunityThreadParams {
+  "id": number;
+}
+
+export type LevelsFyiLevelsfyiCompaniesByLevelResponse = CrawloraResponse<ModelLevelsfyiCompaniesByLevelResponseDoc>;
+export interface LevelsFyiLevelsfyiCompaniesByLevelParams {
+  "job_family_slug"?: string;
+}
+
+export type LevelsFyiLevelsfyiCompanyResponse = CrawloraResponse<ModelLevelsfyiCompanyResponseDoc>;
+export interface LevelsFyiLevelsfyiCompanyParams {
+  "slug": string;
+}
+
+export type LevelsFyiLevelsfyiCompanyDefaultCountryResponse = CrawloraResponse<ModelLevelsfyiCompanyDefaultCountryResponseDoc>;
+export interface LevelsFyiLevelsfyiCompanyDefaultCountryParams {
+  "slug": string;
+}
+
+export type LevelsFyiLevelsfyiCompanySearchResponse = CrawloraResponse<ModelLevelsfyiCompanySearchResponseDoc>;
+export interface LevelsFyiLevelsfyiCompanySearchParams {
+  "query": string;
+}
+
+export type LevelsFyiLevelsfyiCurrenciesResponse = CrawloraResponse<ModelLevelsfyiCurrenciesResponseDoc>;
+export interface LevelsFyiLevelsfyiCurrenciesParams {
+}
+
+export type LevelsFyiLevelsfyiFocusTagsResponse = CrawloraResponse<ModelLevelsfyiFocusTagsResponseDoc>;
+export interface LevelsFyiLevelsfyiFocusTagsParams {
+}
+
+export type LevelsFyiLevelsfyiHistogramResponse = CrawloraResponse<ModelLevelsfyiHistogramResponseDoc>;
+export interface LevelsFyiLevelsfyiHistogramParams {
+  "job_family_slug": string;
+  "location_slug": string;
+}
+
+export type LevelsFyiLevelsfyiJobFamiliesResponse = CrawloraResponse<ModelLevelsfyiJobFamiliesResponseDoc>;
+export interface LevelsFyiLevelsfyiJobFamiliesParams {
+}
+
+export type LevelsFyiLevelsfyiJobTitlesResponse = CrawloraResponse<ModelLevelsfyiJobTitlesResponseDoc>;
+export interface LevelsFyiLevelsfyiJobTitlesParams {
+}
+
+export type LevelsFyiLevelsfyiLocationsResponse = CrawloraResponse<ModelLevelsfyiLocationsResponseDoc>;
+export interface LevelsFyiLevelsfyiLocationsParams {
+  "slugs": string;
+}
+
+export type LevelsFyiLevelsfyiSalariesResponse = CrawloraResponse<ModelLevelsfyiSalarySearchResponseDoc>;
+export interface LevelsFyiLevelsfyiSalariesParams {
+  "job_family_slug": string;
+  "country_ids"?: string;
+  "currency"?: string;
+  "company_slug"?: string;
+  "focus_tag_slug"?: string;
+  "limit"?: number;
+}
+
+export type LevelsFyiLevelsfyiSitemapResponse = CrawloraResponse<ModelLevelsfyiSitemapResponseDoc>;
+export interface LevelsFyiLevelsfyiSitemapParams {
+  "url"?: string;
+}
+
+export type LevelsFyiLevelsfyiTopCompaniesResponse = CrawloraResponse<ModelLevelsfyiTopCompaniesResponseDoc>;
+export interface LevelsFyiLevelsfyiTopCompaniesParams {
+  "job_family_slug": string;
+  "country_id": number;
 }
 
 export type LichessCloudEvalResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLichessResponse }>;
@@ -122077,6 +129612,38 @@ export type LimitlessTcgLimitlessGamesResponse = CrawloraResponse<ModelLimitless
 export interface LimitlessTcgLimitlessGamesParams {
 }
 
+export type LimitlessTcgLimitlessOnepieceCardResponse = CrawloraResponse<ModelLimitlessOnePieceCardResponseDoc>;
+export interface LimitlessTcgLimitlessOnepieceCardParams {
+  "id": string;
+  "variant"?: number;
+  "lang"?: "en" | "jp";
+}
+
+export type LimitlessTcgLimitlessOnepieceCardsResponse = CrawloraResponse<ModelLimitlessOnePieceCardsResponseDoc>;
+export interface LimitlessTcgLimitlessOnepieceCardsParams {
+  "q": string;
+  "lang"?: "en" | "jp" | "all";
+  "unique"?: "prints" | "cards" | "text";
+  "sort"?: "set" | "id" | "name" | "category" | "color" | "cost" | "power" | "rarity" | "usd" | "eur";
+  "page"?: number;
+  "per_page"?: "25" | "50" | "100";
+}
+
+export type LimitlessTcgLimitlessOnlineMetagameResponse = CrawloraResponse<ModelLimitlessOnlineMetagameResponseDoc>;
+export interface LimitlessTcgLimitlessOnlineMetagameParams {
+  "game"?: "PTCG" | "OP" | "DCG" | "POCKET";
+  "format"?: string;
+  "set"?: string;
+  "rotation"?: string;
+  "combine"?: boolean;
+}
+
+export type LimitlessTcgLimitlessOnlineMetagameFiltersResponse = CrawloraResponse<ModelLimitlessOnlineMetagameFiltersResponseDoc>;
+export interface LimitlessTcgLimitlessOnlineMetagameFiltersParams {
+  "game"?: "PTCG" | "OP" | "DCG" | "POCKET";
+  "format"?: string;
+}
+
 export type LimitlessTcgLimitlessOnlinePairingsResponse = CrawloraResponse<ModelLimitlessOnlinePairingsResponseDoc>;
 export interface LimitlessTcgLimitlessOnlinePairingsParams {
   "id": string;
@@ -122127,10 +129694,31 @@ export interface LimitlessTcgLimitlessPlayersParams {
   "per_page"?: "25" | "50" | "100";
 }
 
+export type LimitlessTcgLimitlessPocketCardResponse = CrawloraResponse<ModelLimitlessPocketCardResponseDoc>;
+export interface LimitlessTcgLimitlessPocketCardParams {
+  "set": string;
+  "number": string;
+}
+
+export type LimitlessTcgLimitlessPocketCardsResponse = CrawloraResponse<ModelLimitlessPocketCardsResponseDoc>;
+export interface LimitlessTcgLimitlessPocketCardsParams {
+  "q": string;
+  "unique"?: "prints" | "cards";
+  "sort"?: "set" | "name" | "type" | "rarity" | "pokedex";
+  "page"?: number;
+  "per_page"?: "25" | "50" | "100";
+}
+
 export type LimitlessTcgLimitlessTournamentResponse = CrawloraResponse<ModelLimitlessTournamentResponseDoc>;
 export interface LimitlessTcgLimitlessTournamentParams {
   "id": string;
   "source"?: "global" | "japan";
+  "division"?: "masters" | "seniors" | "juniors";
+}
+
+export type LimitlessTcgLimitlessTournamentStatisticsResponse = CrawloraResponse<ModelLimitlessTournamentStatisticsResponseDoc>;
+export interface LimitlessTcgLimitlessTournamentStatisticsParams {
+  "id": string;
   "division"?: "masters" | "seniors" | "juniors";
 }
 
@@ -122153,6 +129741,7 @@ export interface LimitlessTcgLimitlessTournamentsJapanParams {
 
 export type LimitlessTcgLimitlessTournamentsUpcomingResponse = CrawloraResponse<ModelLimitlessTournamentsResponseDoc>;
 export interface LimitlessTcgLimitlessTournamentsUpcomingParams {
+  "time"?: string;
   "type"?: Array<"regional" | "international" | "worlds" | "special" | "national" | "cl" | "rl" | "pbl" | "mbl" | "online" | "players_cup" | "invitational">;
   "format"?: string;
   "region"?: Array<"eu" | "na" | "la" | "oc" | "asia" | "other">;
@@ -122256,6 +129845,19 @@ export interface LiquipediaCategoryMembersParams {
   "cmendsortkeyprefix"?: string;
 }
 
+export type LiquipediaEmbeddedinResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLiquipediaResponse }>;
+export interface LiquipediaEmbeddedinParams {
+  "wiki": string;
+  "eititle"?: string;
+  "eipageid"?: number;
+  "einamespace"?: Array<string>;
+  "eidir"?: "ascending" | "descending";
+  "eifilterredir"?: "all" | "nonredirects" | "redirects";
+  "eilimit"?: string;
+  "eicontinue"?: string;
+  "continue"?: string;
+}
+
 export type LiquipediaEnumsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLiquipediaResponse }>;
 export interface LiquipediaEnumsParams {
   "wiki": string;
@@ -122305,7 +129907,7 @@ export interface LiquipediaRecentChangesParams {
   "rcdir"?: "newer" | "older";
   "rcnamespace"?: Array<string>;
   "rctag"?: string;
-  "rcprop"?: Array<"flags" | "ids" | "redirect" | "sha1" | "sizes" | "tags" | "timestamp" | "title">;
+  "rcprop"?: Array<"comment" | "flags" | "ids" | "loginfo" | "parsedcomment" | "redirect" | "sha1" | "sizes" | "tags" | "timestamp" | "title" | "user" | "userid">;
   "rcshow"?: Array<"!anon" | "!autopatrolled" | "!bot" | "!minor" | "!patrolled" | "!redirect" | "anon" | "autopatrolled" | "bot" | "minor" | "patrolled" | "redirect" | "unpatrolled">;
   "rclimit"?: string;
   "rctype"?: Array<"categorize" | "edit" | "external" | "log" | "new">;
@@ -122345,6 +129947,29 @@ export interface LiquipediaTagsParams {
 
 export type LiquipediaWikisResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLiquipediaResponse }>;
 export interface LiquipediaWikisParams {
+}
+
+export type LiquipediaWikitextResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLiquipediaResponse }>;
+export interface LiquipediaWikitextParams {
+  "wiki": string;
+  "titles"?: Array<string>;
+  "pageids"?: Array<number>;
+  "revids"?: Array<number>;
+  "rvprop"?: Array<"comment" | "content" | "contentmodel" | "flagged" | "flags" | "ids" | "parsedcomment" | "parsetree" | "roles" | "sha1" | "size" | "slotsha1" | "slotsize" | "tags" | "timestamp" | "user" | "userid">;
+  "rvsection"?: string;
+  "rvlimit"?: string;
+  "rvstartid"?: number;
+  "rvendid"?: number;
+  "rvstart"?: string;
+  "rvend"?: string;
+  "rvdir"?: "newer" | "older";
+  "rvuser"?: string;
+  "rvexcludeuser"?: string;
+  "rvtag"?: string;
+  "rvcontinue"?: string;
+  "continue"?: string;
+  "redirects"?: boolean;
+  "infobox"?: boolean;
 }
 
 export type MintLivemintArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -122663,6 +130288,12 @@ export interface LumaCategoryEventsParams {
   "longitude"?: number;
 }
 
+export type LumaDiscoverResponse = CrawloraResponse<ModelLumaDiscoverResponse>;
+export interface LumaDiscoverParams {
+  "latitude": number;
+  "longitude": number;
+}
+
 export type LumaEventResponse = CrawloraResponse<ModelLumaEventDetailResponse>;
 export interface LumaEventParams {
   "event_api_id": string;
@@ -122684,6 +130315,12 @@ export interface LumaPlaceEventsParams {
   "query"?: string;
   "pagination_limit"?: number;
   "pagination_cursor"?: string;
+}
+
+export type LumaPlacesResponse = CrawloraResponse<ModelLumaPlacesResponse>;
+export interface LumaPlacesParams {
+  "latitude"?: number;
+  "longitude"?: number;
 }
 
 export type MacRumorsMacrumorsArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -124807,6 +132444,26 @@ export interface MotoGpMotogpEventsParams {
   "is_finished"?: boolean;
 }
 
+export type MotoGpMotogpRidersResponse = CrawloraResponse<ModelMotogpArrayResponseDoc>;
+export interface MotoGpMotogpRidersParams {
+  "category_uuid"?: string;
+}
+
+export type MotoGpMotogpRiderResponse = CrawloraResponse<ModelMotogpObjectResponseDoc>;
+export interface MotoGpMotogpRiderParams {
+  "id": string;
+}
+
+export type MotoGpMotogpRiderStatisticsResponse = CrawloraResponse<ModelMotogpArrayResponseDoc>;
+export interface MotoGpMotogpRiderStatisticsParams {
+  "id": number;
+}
+
+export type MotoGpMotogpRiderStatsResponse = CrawloraResponse<ModelMotogpObjectResponseDoc>;
+export interface MotoGpMotogpRiderStatsParams {
+  "id": number;
+}
+
 export type MotoGpMotogpSeasonsResponse = CrawloraResponse<ModelMotogpArrayResponseDoc>;
 export interface MotoGpMotogpSeasonsParams {
 }
@@ -124834,6 +132491,12 @@ export interface MotoGpMotogpStartingGridParams {
   "season_year": number;
   "shortname": string;
   "category_name": string;
+}
+
+export type MotoGpMotogpTeamsResponse = CrawloraResponse<ModelMotogpArrayResponseDoc>;
+export interface MotoGpMotogpTeamsParams {
+  "season_year": number;
+  "category_uuid": string;
 }
 
 export type MotoGpMotogpWorldStandingsResponse = CrawloraResponse<ModelMotogpWorldStandingsResponseDoc>;
@@ -124952,6 +132615,53 @@ export type NascarLiveFeedResponse = CrawloraResponse<ModelNascarResponseDoc>;
 export interface NascarLiveFeedParams {
 }
 
+export type NascarLivePointsResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarLivePointsParams {
+}
+
+export type NascarLapAveragesResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarLapAveragesParams {
+  "season": number;
+  "series": number;
+  "race": number;
+}
+
+export type NascarLapNotesResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarLapNotesParams {
+  "season": number;
+  "series": number;
+  "race": number;
+}
+
+export type NascarLapTimesResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarLapTimesParams {
+  "season": number;
+  "series": number;
+  "race": number;
+  "driver_id"?: number;
+}
+
+export type NascarRaceLiveFeedResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarRaceLiveFeedParams {
+  "season": number;
+  "series": number;
+  "race": number;
+}
+
+export type NascarLoopDataResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarLoopDataParams {
+  "season": number;
+  "series": number;
+  "race": number;
+}
+
+export type NascarPitStopsResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarPitStopsParams {
+  "season": number;
+  "series": number;
+  "race": number;
+}
+
 export type NascarRacesResponse = CrawloraResponse<ModelNascarResponseDoc>;
 export interface NascarRacesParams {
 }
@@ -124961,9 +132671,36 @@ export interface NascarSeasonRacesParams {
   "season": number;
 }
 
+export type NascarScheduleResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarScheduleParams {
+  "season": number;
+  "series": number;
+}
+
 export type NascarSeriesResponse = CrawloraResponse<ModelNascarSeriesResponseDoc>;
 export interface NascarSeriesParams {
   "season"?: number;
+}
+
+export type NascarDriverStandingsResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarDriverStandingsParams {
+  "series": number;
+}
+
+export type NascarManufacturerStandingsResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarManufacturerStandingsParams {
+  "season": number;
+  "series": number;
+}
+
+export type NascarOwnerStandingsResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarOwnerStandingsParams {
+  "season": number;
+  "series": number;
+}
+
+export type NascarTracksResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarTracksParams {
 }
 
 export type NascarRaceWeekendResponse = CrawloraResponse<ModelNascarResponseDoc>;
@@ -126003,8 +133740,50 @@ export interface NfhsSuggestParams {
   "size"?: number;
 }
 
+export type NhlCountriesResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlCountriesParams {
+}
+
+export type NhlDraftPicksResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlDraftPicksParams {
+  "year"?: string;
+  "round"?: string;
+}
+
+export type NhlDraftRankingsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlDraftRankingsParams {
+  "year"?: string;
+  "category"?: "1" | "2" | "3" | "4";
+}
+
+export type NhlEdgeGoalieResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlEdgeGoalieParams {
+  "player_id": string;
+  "season"?: string;
+  "game_type"?: "2" | "3";
+}
+
+export type NhlEdgeSkaterResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlEdgeSkaterParams {
+  "player_id": string;
+  "season"?: string;
+  "game_type"?: "2" | "3";
+}
+
+export type NhlEdgeTeamResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlEdgeTeamParams {
+  "team_id": string;
+  "season"?: string;
+  "game_type"?: "2" | "3";
+}
+
 export type NhlGamecenterBoxscoreResponse = CrawloraResponse<ModelNhlGamecenterResponseDoc>;
 export interface NhlGamecenterBoxscoreParams {
+  "game_id": string;
+}
+
+export type NhlGamecenterLandingResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlGamecenterLandingParams {
   "game_id": string;
 }
 
@@ -126013,8 +133792,67 @@ export interface NhlGamecenterPlayByPlayParams {
   "game_id": string;
 }
 
+export type NhlGamecenterRightRailResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlGamecenterRightRailParams {
+  "game_id": string;
+}
+
+export type NhlGamecenterShiftsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlGamecenterShiftsParams {
+  "game_id": string;
+}
+
+export type NhlLeadersGoaliesResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlLeadersGoaliesParams {
+  "season"?: string;
+  "game_type"?: "2" | "3";
+  "categories"?: Array<"goalsAgainstAverage" | "savePctg" | "shutouts" | "wins">;
+  "limit"?: number;
+}
+
+export type NhlLeadersSkatersResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlLeadersSkatersParams {
+  "season"?: string;
+  "game_type"?: "2" | "3";
+  "categories"?: Array<"assists" | "faceoffLeaders" | "goals" | "goalsPp" | "goalsSh" | "penaltyMins" | "plusMinus" | "points" | "toi">;
+  "limit"?: number;
+}
+
+export type NhlPlayerResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlPlayerParams {
+  "player_id": string;
+}
+
+export type NhlPlayerGameLogResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlPlayerGameLogParams {
+  "player_id": string;
+  "season"?: string;
+  "game_type"?: "2" | "3";
+}
+
+export type NhlPlayoffBracketResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlPlayoffBracketParams {
+  "year": string;
+}
+
+export type NhlRosterResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlRosterParams {
+  "team": string;
+  "season"?: string;
+}
+
+export type NhlRosterSeasonsResponse = CrawloraResponse<ModelNhlRosterSeasonsResponseDoc>;
+export interface NhlRosterSeasonsParams {
+  "team": string;
+}
+
 export type NhlScheduleResponse = CrawloraResponse<ModelNhlScheduleResponseDoc>;
 export interface NhlScheduleParams {
+  "date"?: string;
+}
+
+export type NhlScoresResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlScoresParams {
   "date"?: string;
 }
 
@@ -126025,6 +133863,42 @@ export interface NhlSeasonsParams {
 export type NhlStandingsResponse = CrawloraResponse<ModelNhlStandingsResponseDoc>;
 export interface NhlStandingsParams {
   "date"?: string;
+}
+
+export type NhlStatsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlStatsParams {
+  "entity": "skater" | "goalie" | "team";
+  "report": string;
+  "report_type"?: "season" | "game";
+  "aggregate"?: boolean;
+  "season_from": string;
+  "season_to"?: string;
+  "game_type"?: "2" | "3";
+  "position"?: "C" | "L" | "R" | "D" | "F";
+  "nationality"?: string;
+  "shoots_catches"?: "L" | "R";
+  "franchise_id"?: string;
+  "team_id"?: string;
+  "player_id"?: string;
+  "rookie"?: boolean;
+  "active"?: boolean;
+  "home_road"?: "H" | "R";
+  "opponent_franchise_id"?: string;
+  "date_from"?: string;
+  "date_to"?: string;
+  "decision"?: "W" | "L" | "O";
+  "filter"?: Array<string>;
+  "sort"?: Array<string>;
+  "start"?: number;
+  "limit"?: number;
+}
+
+export type NhlStatsConfigResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlStatsConfigParams {
+}
+
+export type NhlTeamsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlTeamsParams {
 }
 
 export type NikeCategoriesResponse = CrawloraResponse<ModelNikeCategoriesResponseDoc>;
@@ -127814,6 +135688,33 @@ export interface PgaTourPgatourPlayersParams {
   "tour"?: "R" | "S" | "H" | "Y";
 }
 
+export type PgaTourPgatourPlayerResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourPlayerParams {
+  "player_id": string;
+}
+
+export type PgaTourPgatourPlayerCareerResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourPlayerCareerParams {
+  "player_id": string;
+}
+
+export type PgaTourPgatourPlayerResultsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourPlayerResultsParams {
+  "player_id": string;
+  "type"?: "season" | "tournament" | "course" | "majors" | "career";
+  "tour"?: string;
+  "season"?: string;
+  "tournament_id"?: string;
+  "course_id"?: string;
+}
+
+export type PgaTourPgatourPlayerStatsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourPlayerStatsParams {
+  "player_id": string;
+  "tour"?: string;
+  "season"?: string;
+}
+
 export type PgaTourPgatourScheduleResponse = CrawloraResponse<ModelPgatourResponseDoc>;
 export interface PgaTourPgatourScheduleParams {
   "tour"?: "R" | "S" | "H" | "Y";
@@ -127823,6 +135724,25 @@ export interface PgaTourPgatourScheduleParams {
 export type PgaTourPgatourScheduleSeasonsResponse = CrawloraResponse<ModelPgatourScheduleSeasonsResponseDoc>;
 export interface PgaTourPgatourScheduleSeasonsParams {
   "tour"?: "R" | "S" | "H" | "Y";
+}
+
+export type PgaTourPgatourScorecardResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourScorecardParams {
+  "tournament_id": string;
+  "player_id": string;
+}
+
+export type PgaTourPgatourScorecardStatsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourScorecardStatsParams {
+  "tournament_id": string;
+  "player_id": string;
+}
+
+export type PgaTourPgatourShotDetailsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourShotDetailsParams {
+  "tournament_id": string;
+  "player_id": string;
+  "round": number;
 }
 
 export type PgaTourPgatourStatsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
@@ -127987,6 +135907,38 @@ export interface PhysOrgPhysorgNewsParams {
 
 export type PhysOrgPhysorgSectionsResponse = CrawloraResponse<ModelPublicnewsSectionsResponseDoc>;
 export interface PhysOrgPhysorgSectionsParams {
+}
+
+export type PineDramaPinedramaBrowseResponse = CrawloraResponse<ModelPinedramaBrowseResponseDoc>;
+export interface PineDramaPinedramaBrowseParams {
+  "cursor"?: string;
+  "count"?: number;
+}
+
+export type PineDramaPinedramaDramaResponse = CrawloraResponse<ModelPinedramaDramaResponseDoc>;
+export interface PineDramaPinedramaDramaParams {
+  "collection_id": string;
+}
+
+export type PineDramaPinedramaFiltersResponse = CrawloraResponse<ModelPinedramaFiltersResponseDoc>;
+export interface PineDramaPinedramaFiltersParams {
+}
+
+export type PineDramaPinedramaHomeResponse = CrawloraResponse<ModelPinedramaHomeResponseDoc>;
+export interface PineDramaPinedramaHomeParams {
+  "scene"?: "1" | "5";
+  "cursor"?: string;
+}
+
+export type PineDramaPinedramaRecentResponse = CrawloraResponse<ModelPinedramaBrowseResponseDoc>;
+export interface PineDramaPinedramaRecentParams {
+  "days"?: "7" | "30";
+  "cursor"?: string;
+  "count"?: number;
+}
+
+export type PineDramaPinedramaScenesResponse = CrawloraResponse<ModelPinedramaScenesResponseDoc>;
+export interface PineDramaPinedramaScenesParams {
 }
 
 export type MetaPingResponse = CrawloraResponse<ModelApiPingResponseDoc>;
@@ -129538,6 +137490,79 @@ export type RapplerSectionsResponse = CrawloraResponse<ModelPublicnewsSectionsRe
 export interface RapplerSectionsParams {
 }
 
+export type RateMyProfessorsRatemyprofessorsProfessorCoursesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsProfessorCoursesParams {
+  "professor_id": string;
+}
+
+export type RateMyProfessorsRatemyprofessorsProfessorProfileResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsProfessorProfileParams {
+  "professor_id": string;
+}
+
+export type RateMyProfessorsRatemyprofessorsProfessorRatingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsProfessorRatingsParams {
+  "professor_id": string;
+  "first"?: number;
+  "after"?: string;
+  "course"?: string;
+}
+
+export type RateMyProfessorsRatemyprofessorsRelatedProfessorsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsRelatedProfessorsParams {
+  "professor_id": string;
+  "first"?: number;
+  "after"?: string;
+  "last"?: number;
+  "before"?: string;
+}
+
+export type RateMyProfessorsRatemyprofessorsProfessorSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsProfessorSearchParams {
+  "q"?: string;
+  "school_id"?: string;
+  "department_id"?: string;
+  "fallback"?: boolean;
+  "first"?: number;
+  "after"?: string;
+  "last"?: number;
+  "before"?: string;
+}
+
+export type RateMyProfessorsRatemyprofessorsProfessorDepartmentFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsProfessorDepartmentFilters }>;
+export interface RateMyProfessorsRatemyprofessorsProfessorDepartmentFiltersParams {
+}
+
+export type RateMyProfessorsRatemyprofessorsRatingTagsResponse = CrawloraResponse<ModelAppResponse & { "data"?: Array<ModelRatemyprofessorsSourceObject> }>;
+export interface RateMyProfessorsRatemyprofessorsRatingTagsParams {
+}
+
+export type RateMyProfessorsRatemyprofessorsSchoolDepartmentsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsSchoolDepartmentsParams {
+  "school_id": string;
+}
+
+export type RateMyProfessorsRatemyprofessorsSchoolProfileResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsSchoolProfileParams {
+  "school_id": string;
+}
+
+export type RateMyProfessorsRatemyprofessorsSchoolRatingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsSchoolRatingsParams {
+  "school_id": string;
+  "first"?: number;
+  "after"?: string;
+}
+
+export type RateMyProfessorsRatemyprofessorsSchoolSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelRatemyprofessorsSourceObject }>;
+export interface RateMyProfessorsRatemyprofessorsSchoolSearchParams {
+  "q": string;
+  "first"?: number;
+  "after"?: string;
+  "last"?: number;
+  "before"?: string;
+}
+
 export type RawStoryRawstoryArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
 export interface RawStoryRawstoryArticleParams {
   "url": string;
@@ -130931,6 +138956,165 @@ export type ScreenRantScreenrantSectionsResponse = CrawloraResponse<ModelPublicn
 export interface ScreenRantScreenrantSectionsParams {
 }
 
+export type ScryfallBulkIndexResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallBulkIndexParams {
+  "pretty"?: boolean;
+}
+
+export type ScryfallBulkResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallBulkParams {
+  "type"?: "oracle_cards" | "unique_artwork" | "default_cards" | "all_cards" | "rulings" | "art_tags" | "oracle_tags";
+  "id"?: string;
+  "format"?: "json" | "file";
+  "pretty"?: boolean;
+}
+
+export type ScryfallAutocompleteResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallAutocompleteParams {
+  "q": string;
+  "include_extras"?: boolean;
+  "format"?: "json";
+  "pretty"?: boolean;
+}
+
+export type ScryfallCollectionBody = CrawloraBody<ModelScryfallCollectionRequest>;
+export type ScryfallCollectionResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallCollectionParams {
+  "request": ScryfallCollectionBody;
+  "pretty"?: boolean;
+}
+
+export type ScryfallCardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallCardParams {
+  "kind": "id" | "collector" | "multiverse" | "mtgo" | "arena" | "tcgplayer" | "cardmarket";
+  "id"?: string;
+  "set"?: string;
+  "collector_number"?: string;
+  "lang"?: "en" | "es" | "fr" | "de" | "it" | "pt" | "ja" | "ko" | "ru" | "zhs" | "zht" | "he" | "la" | "grc" | "ar" | "sa" | "ph" | "qya" | "dw" | "tlh";
+  "format"?: "json" | "text" | "image";
+  "face"?: "back";
+  "version"?: "png" | "small" | "normal" | "large" | "border_crop" | "art_crop" | "thumb" | "grid" | "display" | "crop" | "art";
+  "pretty"?: boolean;
+}
+
+export type ScryfallManifestResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallManifestParams {
+  "lang"?: "en" | "es" | "fr" | "de" | "it" | "pt" | "ja" | "ko" | "ru" | "zhs" | "zht" | "he" | "la" | "grc" | "ar" | "sa" | "ph" | "qya" | "dw" | "tlh";
+  "order"?: "released" | "imageupdated";
+  "page"?: number;
+}
+
+export type ScryfallNamedResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallNamedParams {
+  "exact"?: string;
+  "fuzzy"?: string;
+  "set"?: string;
+  "format"?: "json" | "text" | "image";
+  "face"?: "back";
+  "version"?: "png" | "small" | "normal" | "large" | "border_crop" | "art_crop" | "thumb" | "grid" | "display" | "crop" | "art";
+  "pretty"?: boolean;
+}
+
+export type ScryfallRandomResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallRandomParams {
+  "q"?: string;
+  "format"?: "json" | "text" | "image";
+  "face"?: "back";
+  "version"?: "png" | "small" | "normal" | "large" | "border_crop" | "art_crop" | "thumb" | "grid" | "display" | "crop" | "art";
+  "pretty"?: boolean;
+}
+
+export type ScryfallRulingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallRulingsParams {
+  "kind": "id" | "collector" | "multiverse" | "mtgo" | "arena";
+  "id"?: string;
+  "set"?: string;
+  "collector_number"?: string;
+  "pretty"?: boolean;
+}
+
+export type ScryfallSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallSearchParams {
+  "q": string;
+  "unique"?: "cards" | "art" | "prints";
+  "order"?: "name" | "set" | "released" | "rarity" | "color" | "usd" | "tix" | "eur" | "cmc" | "power" | "toughness" | "edhrec" | "penny" | "artist" | "review";
+  "dir"?: "auto" | "asc" | "desc";
+  "include_extras"?: boolean;
+  "include_multilingual"?: boolean;
+  "include_variations"?: boolean;
+  "page"?: number;
+  "format"?: "json" | "csv";
+  "pretty"?: boolean;
+}
+
+export type ScryfallAdvancedFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallAdvancedFilters }>;
+export interface ScryfallAdvancedFiltersParams {
+}
+
+export type ScryfallCatalogResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallCatalogParams {
+  "name": "card-names" | "artist-names" | "word-bank" | "supertypes" | "card-types" | "artifact-types" | "battle-types" | "creature-types" | "enchantment-types" | "land-types" | "planeswalker-types" | "spell-types" | "powers" | "toughnesses" | "loyalties" | "keyword-abilities" | "keyword-actions" | "ability-words" | "flavor-words" | "watermarks";
+  "pretty"?: boolean;
+}
+
+export type ScryfallFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallFilterValues }>;
+export interface ScryfallFiltersParams {
+}
+
+export type ScryfallMigrationsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallMigrationsParams {
+  "page"?: number;
+  "pretty"?: boolean;
+}
+
+export type ScryfallMigrationResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallMigrationParams {
+  "id": string;
+  "pretty"?: boolean;
+}
+
+export type ScryfallSetsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallSetsParams {
+  "pretty"?: boolean;
+}
+
+export type ScryfallSetResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallSetParams {
+  "kind": "code" | "id" | "tcgplayer";
+  "id": string;
+  "pretty"?: boolean;
+}
+
+export type ScryfallSymbologyResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallSymbologyParams {
+  "pretty"?: boolean;
+}
+
+export type ScryfallParseManaResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallResponse }>;
+export interface ScryfallParseManaParams {
+  "cost": string;
+  "pretty"?: boolean;
+}
+
+export type ScryfallTaggerFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallTaggerFilterValues }>;
+export interface ScryfallTaggerFiltersParams {
+}
+
+export type ScryfallPrintingTagResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallPrintingTag }>;
+export interface ScryfallPrintingTagParams {
+  "slug": string;
+}
+
+export type ScryfallTagsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelScryfallTagPage }>;
+export interface ScryfallTagsParams {
+  "type": "art_tags" | "oracle_tags";
+  "id"?: string;
+  "slug"?: string;
+  "alias"?: string;
+  "page"?: number;
+  "per_page"?: number;
+}
+
 export type SeatGeekSeatgeekCategoriesResponse = CrawloraResponse<ModelSeatgeekCategoriesResponseDoc>;
 export interface SeatGeekSeatgeekCategoriesParams {
 }
@@ -131169,6 +139353,52 @@ export interface SephoraSuggestParams {
   "query": string;
 }
 
+export type SerebiiAbilitydexAbilityResponse = CrawloraResponse<ModelSerebiiReferencePageResponseDoc>;
+export interface SerebiiAbilitydexAbilityParams {
+  "ability": string;
+}
+
+export type SerebiiAbilitydexAbilityListResponse = CrawloraResponse<ModelSerebiiIndexResponseDoc>;
+export interface SerebiiAbilitydexAbilityListParams {
+}
+
+export type SerebiiAttackdexMoveResponse = CrawloraResponse<ModelSerebiiReferencePageResponseDoc>;
+export interface SerebiiAttackdexMoveParams {
+  "edition": "rby" | "gs" | "rs" | "dp" | "bw" | "xy" | "sm" | "swsh" | "sv" | "champions";
+  "move": string;
+}
+
+export type SerebiiAttackdexMoveListResponse = CrawloraResponse<ModelSerebiiIndexResponseDoc>;
+export interface SerebiiAttackdexMoveListParams {
+  "edition": "rby" | "gs" | "rs" | "dp" | "bw" | "xy" | "sm" | "swsh" | "sv" | "champions";
+}
+
+export type SerebiiItemdexItemResponse = CrawloraResponse<ModelSerebiiReferencePageResponseDoc>;
+export interface SerebiiItemdexItemParams {
+  "item": string;
+}
+
+export type SerebiiItemdexItemListResponse = CrawloraResponse<ModelSerebiiIndexResponseDoc>;
+export interface SerebiiItemdexItemListParams {
+}
+
+export type SerebiiNewsResponse = CrawloraResponse<ModelSerebiiNewsResponseDoc>;
+export interface SerebiiNewsParams {
+  "month"?: string;
+  "date"?: string;
+}
+
+export type SerebiiPokedexPokemonResponse = CrawloraResponse<ModelSerebiiReferencePageResponseDoc>;
+export interface SerebiiPokedexPokemonParams {
+  "edition": "rby" | "gs" | "rs" | "dp" | "bw" | "xy" | "sm" | "swsh" | "sv" | "champions";
+  "pokemon": string;
+}
+
+export type SerebiiPokedexPokemonListResponse = CrawloraResponse<ModelSerebiiIndexResponseDoc>;
+export interface SerebiiPokedexPokemonListParams {
+  "edition": "rby" | "gs" | "rs" | "dp" | "bw" | "xy" | "sm" | "swsh" | "sv" | "champions";
+}
+
 export type SerebiiPokemongoEventDetailCommunityDayResponse = CrawloraResponse<ModelSerebiiNativeEventDetailResponse>;
 export interface SerebiiPokemongoEventDetailCommunityDayParams {
   "filename": string;
@@ -131220,6 +139450,15 @@ export interface SerebiiPokemongoEventDetailMaxBattleDayParams {
   "filename": string;
 }
 
+export type SerebiiPokemongoPokemonResponse = CrawloraResponse<ModelSerebiiReferencePageResponseDoc>;
+export interface SerebiiPokemongoPokemonParams {
+  "number": string;
+}
+
+export type SerebiiPokemongoPokemonListResponse = CrawloraResponse<ModelSerebiiIndexResponseDoc>;
+export interface SerebiiPokemongoPokemonListParams {
+}
+
 export type SerebiiPokemongoRaidBossesResponse = CrawloraResponse<ModelSerebiiAvailabilityResponseDoc>;
 export interface SerebiiPokemongoRaidBossesParams {
 }
@@ -131238,6 +139477,10 @@ export type SerebiiPokemongoSpotlightHoursResponse = CrawloraResponse<ModelSereb
 export interface SerebiiPokemongoSpotlightHoursParams {
 }
 
+export type SerebiiPokemongoTeamGoRocketResponse = CrawloraResponse<ModelSerebiiSectionPageResponseDoc>;
+export interface SerebiiPokemongoTeamGoRocketParams {
+}
+
 export type SerebiiPokemongoEventDetailTicketResponse = CrawloraResponse<ModelSerebiiNativeEventDetailResponse>;
 export interface SerebiiPokemongoEventDetailTicketParams {
   "filename": string;
@@ -131245,6 +139488,15 @@ export interface SerebiiPokemongoEventDetailTicketParams {
 
 export type SerebiiPokemongoUnownEventsResponse = CrawloraResponse<ModelSerebiiUnownEventsResponse>;
 export interface SerebiiPokemongoUnownEventsParams {
+}
+
+export type SerebiiScarletvioletTeraRaidEventsResponse = CrawloraResponse<ModelSerebiiSectionPageResponseDoc>;
+export interface SerebiiScarletvioletTeraRaidEventsParams {
+}
+
+export type SerebiiSerialCodesResponse = CrawloraResponse<ModelSerebiiSectionPageResponseDoc>;
+export interface SerebiiSerialCodesParams {
+  "game": "scarletviolet" | "legendsz-a" | "pokemonchampions" | "pokemonpokopia" | "swordshield" | "brilliantdiamondshiningpearl" | "legendsarceus" | "letsgopikachueevee" | "ultrasunultramoon" | "sunmoon" | "xy";
 }
 
 export type SevenNewsAustraliaArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -131792,8 +140044,46 @@ export type SkyNewsSkynewsVideosResponse = CrawloraResponse<ModelPublicnewsSkyNe
 export interface SkyNewsSkynewsVideosParams {
 }
 
+export type SkyscannerCarhireAirportDealsResponse = CrawloraResponse<ModelSkyscannerCarHireAirportDealsResponseDoc>;
+export interface SkyscannerCarhireAirportDealsParams {
+  "airport_code": string;
+  "slug": string;
+}
+
+export type SkyscannerCarhireAutosuggestResponse = CrawloraResponse<ModelSkyscannerCarHireAutosuggestResponseDoc>;
+export interface SkyscannerCarhireAutosuggestParams {
+  "query": string;
+  "market"?: string;
+  "locale"?: string;
+}
+
+export type SkyscannerCarhireCityDealsResponse = CrawloraResponse<ModelSkyscannerCarHireCityDealsResponseDoc>;
+export interface SkyscannerCarhireCityDealsParams {
+  "entity_id": string;
+  "slug"?: string;
+}
+
 export type SkyscannerCurrenciesResponse = CrawloraResponse<ModelSkyscannerCurrenciesResponseDoc>;
 export interface SkyscannerCurrenciesParams {
+}
+
+export type SkyscannerDropsResponse = CrawloraResponse<ModelSkyscannerDropsResponseDoc>;
+export interface SkyscannerDropsParams {
+  "origin": string;
+  "adults"?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8";
+  "children_ages"?: string;
+  "market"?: string;
+  "locale"?: string;
+  "currency"?: string;
+}
+
+export type SkyscannerFlightBoardResponse = CrawloraResponse<ModelSkyscannerFlightBoardResponseDoc>;
+export interface SkyscannerFlightBoardParams {
+  "airport": string;
+  "direction": "arrivals" | "departures";
+  "market"?: string;
+  "locale"?: string;
+  "include_flight_tracker_urls"?: boolean;
 }
 
 export type SkyscannerFlightsExploreResponse = CrawloraResponse<ModelSkyscannerExploreResponseDoc>;
@@ -131868,12 +140158,135 @@ export interface SkyscannerFlightsSearchParams {
   "offset"?: number;
 }
 
+export type SkyscannerFlightStatusResponse = CrawloraResponse<ModelSkyscannerFlightStatusResponseDoc>;
+export interface SkyscannerFlightStatusParams {
+  "flight_number": string;
+}
+
+export type SkyscannerHomeFeedResponse = CrawloraResponse<ModelSkyscannerHomeFeedResponseDoc>;
+export interface SkyscannerHomeFeedParams {
+  "market"?: string;
+  "locale"?: string;
+  "currency"?: string;
+  "last_origin"?: string;
+  "last_destination"?: string;
+  "personalised"?: boolean;
+  "sponsored_preview_id"?: string;
+}
+
+export type SkyscannerHotelsAutosuggestResponse = CrawloraResponse<ModelSkyscannerHotelAutosuggestResponseDoc>;
+export interface SkyscannerHotelsAutosuggestParams {
+  "query": string;
+  "market"?: string;
+  "locale"?: string;
+}
+
+export type SkyscannerHotelsDetailResponse = CrawloraResponse<ModelSkyscannerHotelDetailsResponseDoc>;
+export interface SkyscannerHotelsDetailParams {
+  "hotel_id": string;
+  "market"?: string;
+  "locale"?: string;
+  "currency"?: string;
+}
+
+export type SkyscannerHotelsOptionsResponse = CrawloraResponse<ModelSkyscannerHotelOptionsResponseDoc>;
+export interface SkyscannerHotelsOptionsParams {
+}
+
+export type SkyscannerHotelsPriceInsightsResponse = CrawloraResponse<ModelSkyscannerHotelPriceInsightsResponseDoc>;
+export interface SkyscannerHotelsPriceInsightsParams {
+  "entity_id": string;
+  "entity_type"?: "City" | "District" | "Airport" | "Hotel";
+  "checkin": string;
+  "checkout": string;
+  "baseline_price"?: number;
+  "market"?: string;
+  "locale"?: string;
+  "currency"?: string;
+}
+
+export type SkyscannerHotelsPricesResponse = CrawloraResponse<ModelSkyscannerHotelPricesResponseDoc>;
+export interface SkyscannerHotelsPricesParams {
+  "hotel_id": string;
+  "entity_id"?: string;
+  "checkin": string;
+  "checkout": string;
+  "adults"?: number;
+  "rooms"?: number;
+  "child_ages"?: string;
+  "market"?: string;
+  "locale"?: string;
+  "currency"?: string;
+  "price_type"?: "per_night" | "total";
+  "providers"?: string;
+  "room_types"?: string;
+  "bed_types"?: string;
+  "meal_plans"?: string;
+  "free_cancellation"?: boolean;
+  "family_friendly"?: boolean;
+  "price_min"?: number;
+  "price_max"?: number;
+}
+
+export type SkyscannerHotelsReviewsResponse = CrawloraResponse<ModelSkyscannerHotelReviewsResponseDoc>;
+export interface SkyscannerHotelsReviewsParams {
+  "hotel_id": string;
+  "locale"?: string;
+  "sort"?: "recommended" | "rating_desc" | "rating_asc" | "most_recent";
+  "rating"?: "rating_excellent" | "rating_good" | "rating_average" | "rating_below_average";
+  "language"?: string;
+  "guest_type"?: "family" | "couple" | "business" | "solo" | "group" | "other";
+  "source"?: string;
+  "tag"?: string;
+  "limit"?: number;
+  "offset"?: number;
+}
+
+export type SkyscannerHotelsSearchResponse = CrawloraResponse<ModelSkyscannerHotelSearchResponseDoc>;
+export interface SkyscannerHotelsSearchParams {
+  "entity_id": string;
+  "checkin": string;
+  "checkout": string;
+  "adults"?: number;
+  "rooms"?: number;
+  "child_ages"?: string;
+  "market"?: string;
+  "locale"?: string;
+  "currency"?: string;
+  "sort"?: "best" | "price_asc" | "price_desc" | "distance" | "guest_rating" | "stars_desc" | "stars_asc";
+  "price_type"?: "per_night" | "total";
+  "stars"?: string;
+  "guest_rating"?: "3" | "3.5" | "4" | "4.5" | "5";
+  "price_min"?: number;
+  "price_max"?: number;
+  "free_cancellation"?: boolean;
+  "breakfast_included"?: boolean;
+  "accommodation_types"?: string;
+  "amenities"?: string;
+  "meal_plans"?: string;
+  "guest_types"?: string;
+  "room_types"?: string;
+  "chains"?: string;
+  "districts"?: string;
+  "partners"?: string;
+  "labels"?: string;
+  "discounts_only"?: boolean;
+  "limit"?: number;
+  "offset"?: number;
+}
+
 export type SkyscannerLocalesResponse = CrawloraResponse<ModelSkyscannerLocalesResponseDoc>;
 export interface SkyscannerLocalesParams {
 }
 
 export type SkyscannerMarketsResponse = CrawloraResponse<ModelSkyscannerMarketsResponseDoc>;
 export interface SkyscannerMarketsParams {
+  "locale"?: string;
+}
+
+export type SkyscannerPlaceEntitiesResponse = CrawloraResponse<ModelSkyscannerPlaceEntitiesResponseDoc>;
+export interface SkyscannerPlaceEntitiesParams {
+  "entity_ids": string;
   "locale"?: string;
 }
 
@@ -131884,6 +140297,36 @@ export interface SkyscannerPlacesAutosuggestParams {
   "cities_airports_only"?: boolean;
   "market"?: string;
   "locale"?: string;
+}
+
+export type SkyscannerSavingsGeneratorDestinationsResponse = CrawloraResponse<ModelSkyscannerSavingsGeneratorDestinationsResponseDoc>;
+export interface SkyscannerSavingsGeneratorDestinationsParams {
+  "origin": string;
+  "month": "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11";
+  "locale"?: "en-US" | "fr-FR" | "nl-NL" | "de-DE" | "es-ES" | "it-IT" | "ar-AE" | "en-GB" | "en-CA" | "en-AU" | "ko-KR" | "en-SG" | "en-IN";
+}
+
+export type SkyscannerSavingsGeneratorInsightsResponse = CrawloraResponse<ModelSkyscannerSavingsGeneratorInsightsResponseDoc>;
+export interface SkyscannerSavingsGeneratorInsightsParams {
+  "origin": string;
+  "destination": string;
+  "month": "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11";
+  "locale"?: "en-US" | "fr-FR" | "nl-NL" | "de-DE" | "es-ES" | "it-IT" | "ar-AE" | "en-GB" | "en-CA" | "en-AU" | "ko-KR" | "en-SG" | "en-IN";
+  "currency"?: "GBP" | "USD" | "EUR" | "SAR" | "CAD" | "AED" | "KRW" | "SGD" | "INR" | "AUD";
+}
+
+export type SkyscannerSavingsGeneratorMonthsResponse = CrawloraResponse<ModelSkyscannerSavingsGeneratorOptionsResponseDoc>;
+export interface SkyscannerSavingsGeneratorMonthsParams {
+  "locale"?: "en-US" | "fr-FR" | "nl-NL" | "de-DE" | "es-ES" | "it-IT" | "ar-AE" | "en-GB" | "en-CA" | "en-AU" | "ko-KR" | "en-SG" | "en-IN";
+}
+
+export type SkyscannerSavingsGeneratorOriginsResponse = CrawloraResponse<ModelSkyscannerSavingsGeneratorOptionsResponseDoc>;
+export interface SkyscannerSavingsGeneratorOriginsParams {
+  "locale"?: "en-US" | "fr-FR" | "nl-NL" | "de-DE" | "es-ES" | "it-IT" | "ar-AE" | "en-GB" | "en-CA" | "en-AU" | "ko-KR" | "en-SG" | "en-IN";
+}
+
+export type SkyscannerSavingsGeneratorSettingsResponse = CrawloraResponse<ModelSkyscannerSavingsGeneratorSettingsResponseDoc>;
+export interface SkyscannerSavingsGeneratorSettingsParams {
 }
 
 export type SkySportsSkysportsArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -132790,6 +141233,130 @@ export interface SofaScoreSofascoreVenueEventsParams {
   "season"?: string;
 }
 
+export type SongkickArtistCalendarResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickArtistCalendarPage }>;
+export interface SongkickArtistCalendarParams {
+  "artist": string;
+  "page"?: number;
+}
+
+export type SongkickArtistGigographyResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickCalendar }>;
+export interface SongkickArtistGigographyParams {
+  "artist": string;
+  "page"?: number;
+}
+
+export type SongkickLeaderboardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickLeaderboardPage }>;
+export interface SongkickLeaderboardParams {
+  "board": "trending_artists" | "popular_artists";
+  "page"?: number;
+}
+
+export type SongkickArtistMediaResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickMediaPage }>;
+export interface SongkickArtistMediaParams {
+  "artist": string;
+  "kind": "photo" | "video";
+  "page"?: number;
+  "per_page"?: number;
+}
+
+export type SongkickArtistResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickArtistProfile }>;
+export interface SongkickArtistParams {
+  "artist": string;
+}
+
+export type SongkickSimilarConcertsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickSimilarConcertsPage }>;
+export interface SongkickSimilarConcertsParams {
+  "artist": string;
+}
+
+export type SongkickEventResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickSourceObject }>;
+export interface SongkickEventParams {
+  "kind": "concert" | "festival" | "livestream";
+  "event": string;
+  "festival"?: string;
+}
+
+export type SongkickFestivalsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickFestivalDirectory }>;
+export interface SongkickFestivalsParams {
+  "country"?: string;
+}
+
+export type SongkickFestivalResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickFestivalPage }>;
+export interface SongkickFestivalParams {
+  "festival": string;
+}
+
+export type SongkickFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickFilterValues }>;
+export interface SongkickFiltersParams {
+}
+
+export type SongkickGenreGuideResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickGenreGuidePage }>;
+export interface SongkickGenreGuideParams {
+  "genre": "rock" | "hip-hop" | "pop" | "metal" | "electronic" | "country" | "comedy";
+}
+
+export type SongkickLivestreamsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickCalendar }>;
+export interface SongkickLivestreamsParams {
+}
+
+export type SongkickMediaResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickMediaDetail }>;
+export interface SongkickMediaParams {
+  "kind": "photo" | "video";
+  "id": string;
+}
+
+export type SongkickMetrosResponse = CrawloraResponse<ModelAppResponse & { "data"?: Array<ModelSongkickMetroEntry> }>;
+export interface SongkickMetrosParams {
+}
+
+export type SongkickMetroCalendarResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickMetroCalendarPage }>;
+export interface SongkickMetroCalendarParams {
+  "metro": string;
+  "genre"?: "rock" | "comedy" | "pop" | "hip-hop" | "r-and-b" | "indie-alternative" | "electronic" | "country" | "classical" | "metal" | "latin" | "folk" | "jazz" | "funk-soul" | "reggae";
+  "period"?: string;
+  "min_date"?: string;
+  "max_date"?: string;
+  "page"?: number;
+}
+
+export type SongkickSearchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickSearchPage }>;
+export interface SongkickSearchParams {
+  "q": string;
+  "type"?: "events" | "past_events" | "artists" | "venues" | "cities";
+  "page"?: number;
+}
+
+export type SongkickSitemapResponse = CrawloraResponse<ModelAppResponse & { "data"?: Array<ModelSongkickSitemapEntry> }>;
+export interface SongkickSitemapParams {
+}
+
+export type SongkickSitemapFileResponse = CrawloraResponse<ModelAppResponse & { "data"?: Array<ModelSongkickSitemapEntry> }>;
+export interface SongkickSitemapFileParams {
+  "path": string;
+}
+
+export type SongkickSuggestionsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickSourceObject }>;
+export interface SongkickSuggestionsParams {
+  "q": string;
+}
+
+export type SongkickVenueCalendarResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickCalendar }>;
+export interface SongkickVenueCalendarParams {
+  "venue": string;
+  "page"?: number;
+}
+
+export type SongkickVenueGigographyResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickCalendar }>;
+export interface SongkickVenueGigographyParams {
+  "venue": string;
+  "page"?: number;
+}
+
+export type SongkickVenueResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickCalendar }>;
+export interface SongkickVenueParams {
+  "venue": string;
+}
+
 export type SonicAvailabilityResponse = CrawloraResponse<ModelSonicAvailabilityResponseDoc>;
 export interface SonicAvailabilityParams {
   "store_id": string;
@@ -133020,6 +141587,11 @@ export interface SpeedrunComSpeedrunRecordsParams {
   "embed"?: Array<"game" | "category" | "level" | "platforms" | "regions" | "variables">;
 }
 
+export type SpeedrunComSpeedrunGameSummaryResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
+export interface SpeedrunComSpeedrunGameSummaryParams {
+  "id": string;
+}
+
 export type SpeedrunComSpeedrunVariablesResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
 export interface SpeedrunComSpeedrunVariablesParams {
   "id": string;
@@ -133120,6 +141692,43 @@ export type SpeedrunComSpeedrunRunResponse = CrawloraResponse<ModelSpeedrunRespo
 export interface SpeedrunComSpeedrunRunParams {
   "id": string;
   "embed"?: Array<"game" | "category" | "level" | "platform" | "region">;
+}
+
+export type SpeedrunComSpeedrunSeriesResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
+export interface SpeedrunComSpeedrunSeriesParams {
+  "name"?: string;
+  "abbreviation"?: string;
+  "orderby"?: "name.int" | "name.jap" | "abbreviation" | "created";
+  "direction"?: "asc" | "desc";
+  "max"?: number;
+  "offset"?: number;
+}
+
+export type SpeedrunComSpeedrunSeriesDetailResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
+export interface SpeedrunComSpeedrunSeriesDetailParams {
+  "id": string;
+}
+
+export type SpeedrunComSpeedrunSeriesGamesResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
+export interface SpeedrunComSpeedrunSeriesGamesParams {
+  "id": string;
+  "name"?: string;
+  "abbreviation"?: string;
+  "released"?: number;
+  "platform"?: string;
+  "region"?: string;
+  "gametype"?: string;
+  "genre"?: string;
+  "engine"?: string;
+  "developer"?: string;
+  "publisher"?: string;
+  "orderby"?: "name.int" | "name.jap" | "abbreviation" | "released" | "created" | "similarity";
+  "direction"?: "asc" | "desc";
+  "_bulk"?: boolean;
+  "romhack"?: boolean;
+  "embed"?: Array<"categories" | "levels" | "variables" | "platforms" | "regions" | "gametypes" | "genres" | "engines" | "developers" | "publishers">;
+  "max"?: number;
+  "offset"?: number;
 }
 
 export type SportingNewsSportingnewsArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -133483,29 +142092,153 @@ export interface SportskeedaWikiSummaryParams {
   "slug": string;
 }
 
-export type SpotHeroSpotheroMonthlySearchResponse = CrawloraResponse<ModelSpotheroTransientSearchResponse>;
-export interface SpotHeroSpotheroMonthlySearchParams {
-  "oversize"?: string;
-  "page_size"?: string;
-  "include_walking_distance"?: string;
-  "sort_by"?: string;
+export type SpotHeroSpotheroAirportSearchResponse = CrawloraResponse<ModelSpotheroAirportSearchResponse>;
+export interface SpotHeroSpotheroAirportSearchParams {
+  "iata": string;
+  "starts"?: string;
+  "ends"?: string;
+  "oversize"?: boolean;
+  "page_size"?: number;
+  "after"?: string;
+}
+
+export type SpotHeroSpotheroAirportsResponse = CrawloraResponse<ModelSpotheroAirportsResponse>;
+export interface SpotHeroSpotheroAirportsParams {
+}
+
+export type SpotHeroSpotheroAirportResponse = CrawloraResponse<ModelSpotheroAirportResponse>;
+export interface SpotHeroSpotheroAirportParams {
+  "iata": string;
+}
+
+export type SpotHeroSpotheroCitiesResponse = CrawloraResponse<ModelSpotheroCitiesResponse>;
+export interface SpotHeroSpotheroCitiesParams {
   "lat"?: string;
   "lon"?: string;
+  "order"?: "asc" | "desc";
+  "limit"?: number;
+}
+
+export type SpotHeroSpotheroCityResponse = CrawloraResponse<ModelSpotheroCityResponse>;
+export interface SpotHeroSpotheroCityParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroCityDestinationResponse = CrawloraResponse<ModelSpotheroDestinationResponse>;
+export interface SpotHeroSpotheroCityDestinationParams {
+  "city": string;
+  "slug": string;
+}
+
+export type SpotHeroSpotheroDestinationCategoriesResponse = CrawloraResponse<ModelSpotheroDestinationCategoriesResponse>;
+export interface SpotHeroSpotheroDestinationCategoriesParams {
+}
+
+export type SpotHeroSpotheroDestinationsResponse = CrawloraResponse<ModelSpotheroDestinationsResponse>;
+export interface SpotHeroSpotheroDestinationsParams {
+  "city_id"?: number;
+  "category"?: "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11" | "12" | "13" | "14" | "47" | "48" | "49" | "82" | "83" | "84" | "117" | "150" | "neighborhood" | "theaters-and-venues" | "landmark" | "airport" | "hotel" | "restaurant" | "points-of-interest" | "university-parking" | "stadium" | "festival" | "office-buildings" | "boroughs" | "businesses" | "fitness" | "condo-buildings" | "intersections" | "parking-spots" | "addresses" | "zip-codes" | "travel" | "cities" | "Cruise";
+  "title"?: string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type SpotHeroSpotheroDestinationResponse = CrawloraResponse<ModelSpotheroDestinationResponse>;
+export interface SpotHeroSpotheroDestinationParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroDestinationRatesResponse = CrawloraResponse<ModelSpotheroDestinationRatesResponse>;
+export interface SpotHeroSpotheroDestinationRatesParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroEventsResponse = CrawloraResponse<ModelSpotheroEventsResponse>;
+export interface SpotHeroSpotheroEventsParams {
+  "destination_id": number;
   "starts"?: string;
-  "show_unavailable"?: string;
-  "max_distance_meters"?: string;
+  "ends"?: string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type SpotHeroSpotheroEventsNearbyResponse = CrawloraResponse<ModelSpotheroEventsNearbyResponse>;
+export interface SpotHeroSpotheroEventsNearbyParams {
+  "lat": string;
+  "lon": string;
+  "country"?: "us" | "ca";
+  "limit"?: number;
+}
+
+export type SpotHeroSpotheroEventsSearchResponse = CrawloraResponse<ModelSpotheroEventsSearchResponse>;
+export interface SpotHeroSpotheroEventsSearchParams {
+  "query": string;
+  "lat"?: string;
+  "lon"?: string;
+  "limit"?: number;
+}
+
+export type SpotHeroSpotheroEventResponse = CrawloraResponse<ModelSpotheroEventResponse>;
+export interface SpotHeroSpotheroEventParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroFacilityResponse = CrawloraResponse<ModelSpotheroFacilityResponse>;
+export interface SpotHeroSpotheroFacilityParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroFacilityMonthlyResponse = CrawloraResponse<ModelSpotheroFacilityRatesResponse>;
+export interface SpotHeroSpotheroFacilityMonthlyParams {
+  "id": number;
+  "starts"?: string;
+}
+
+export type SpotHeroSpotheroFacilityTransientResponse = CrawloraResponse<ModelSpotheroFacilityRatesResponse>;
+export interface SpotHeroSpotheroFacilityTransientParams {
+  "id": number;
+  "starts"?: string;
+  "ends"?: string;
+  "oversize"?: boolean;
+}
+
+export type SpotHeroSpotheroMonthlySearchResponse = CrawloraResponse<ModelSpotheroTransientSearchResponse>;
+export interface SpotHeroSpotheroMonthlySearchParams {
+  "lat": string;
+  "lon": string;
+  "starts"?: string;
+  "page_size"?: number;
+  "oversize"?: "true" | "false";
+  "max_distance_meters"?: number;
+  "include_walking_distance"?: "true" | "false";
+  "show_unavailable"?: "true" | "false";
+  "sort_by"?: "relevance";
+  "after"?: string;
+}
+
+export type SpotHeroSpotheroSearchParamsResponse = CrawloraResponse<ModelSpotheroSearchParamsResponse>;
+export interface SpotHeroSpotheroSearchParamsParams {
+  "query"?: string;
+  "lat"?: string;
+  "lon"?: string;
+  "monthly"?: boolean;
+  "starts"?: string;
+  "ends"?: string;
 }
 
 export type SpotHeroSpotheroTransientSearchResponse = CrawloraResponse<ModelSpotheroTransientSearchResponse>;
 export interface SpotHeroSpotheroTransientSearchParams {
-  "oversize"?: string;
-  "page_size"?: string;
-  "max_distance_meters"?: string;
-  "lat"?: string;
-  "lon"?: string;
-  "include_walking_distance"?: string;
+  "lat": string;
+  "lon": string;
   "starts"?: string;
   "ends"?: string;
+  "page_size"?: number;
+  "oversize"?: "true" | "false";
+  "max_distance_meters"?: number;
+  "include_walking_distance"?: "true" | "false";
+  "show_unavailable"?: "true" | "false";
+  "after"?: string;
+  "overflow_candidates"?: string;
 }
 
 export type SpotifyPodcastsCategoriesResponse = CrawloraResponse<ModelSpotifyBrowsePageResponseDoc>;
@@ -135685,11 +144418,6 @@ export interface TiktokCreativeCenterHashtagsParams {
   "industry_id"?: "10000000000" | "11000000000" | "12000000000" | "13000000000" | "14000000000" | "15000000000" | "17000000000" | "18000000000" | "19000000000" | "21000000000" | "22000000000" | "23000000000" | "24000000000" | "25000000000" | "26000000000" | "27000000000" | "28000000000" | "29000000000";
 }
 
-export type TiktokCreativeCenterTopContentResponse = CrawloraResponse<ModelCreativecenterTopContentResponseDoc>;
-export interface TiktokCreativeCenterTopContentParams {
-  "include_comments"?: boolean;
-}
-
 export type TiktokCreativeCenterVideosResponse = CrawloraResponse<ModelCreativecenterTrendingVideosResponseDoc>;
 export interface TiktokCreativeCenterVideosParams {
   "country_code": string;
@@ -137688,25 +146416,76 @@ export interface WebTechstackParams {
   "request": WebTechstackBody;
 }
 
+export type WebtoonCanvasResponse = CrawloraResponse<ModelWebtoonCanvasResponseDoc>;
+export interface WebtoonCanvasParams {
+  "genre_tab"?: "ALL" | "ACTION" | "ALL_AGES" | "ANIMALS" | "BL_GL" | "COMEDY" | "CRIME_MYSTERY" | "DRAMA" | "FANTASY" | "HEARTWARMING" | "HISTORICAL" | "HORROR" | "INSPIRATIONAL" | "POST_APOCALYPTIC" | "ROMANCE" | "ROMANTIC_FANTASY" | "SCHOOL" | "SF" | "SHORT_STORY" | "SLICE_OF_LIFE" | "SPORTS" | "SUPERNATURAL" | "SUPER_HERO" | "THRILLER" | "TIPTOON" | "ZOMBIES";
+  "sort"?: "MANA" | "LIKEIT" | "UPDATE";
+  "page"?: number;
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
+}
+
+export type WebtoonCommentRepliesResponse = CrawloraResponse<ModelWebtoonCommentRepliesResponseDoc>;
+export interface WebtoonCommentRepliesParams {
+  "comment_id": string;
+  "limit"?: number;
+  "cursor"?: string;
+}
+
+export type WebtoonCommentsResponse = CrawloraResponse<ModelWebtoonCommentsResponseDoc>;
+export interface WebtoonCommentsParams {
+  "title_no": number;
+  "episode_no": number;
+  "type"?: "originals" | "canvas";
+  "sort"?: "newest" | "top";
+  "limit"?: number;
+  "cursor"?: string;
+}
+
+export type WebtoonCreatorResponse = CrawloraResponse<ModelWebtoonCreatorResponseDoc>;
+export interface WebtoonCreatorParams {
+  "creator_id": string;
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
+}
+
+export type WebtoonEpisodeLikesResponse = CrawloraResponse<ModelWebtoonEpisodeLikesResponseDoc>;
+export interface WebtoonEpisodeLikesParams {
+  "title_no": number;
+  "episodes": string;
+  "type"?: "originals" | "canvas";
+}
+
+export type WebtoonEpisodesFeedResponse = CrawloraResponse<ModelWebtoonEpisodesFeedResponseDoc>;
+export interface WebtoonEpisodesFeedParams {
+  "title_no": number;
+}
+
 export type WebtoonGenreResponse = CrawloraResponse<ModelWebtoonGenreResponseDoc>;
 export interface WebtoonGenreParams {
-  "genre": "action" | "comedy" | "drama" | "fantasy" | "graphic_novel" | "heartwarming" | "historical" | "horror" | "mystery" | "romance" | "sf" | "slice_of_life" | "super_hero" | "sports" | "supernatural" | "thriller" | "tiptoon";
+  "genre": string;
   "sort"?: "MANA" | "LIKEIT" | "UPDATE";
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
 }
 
 export type WebtoonGenresResponse = CrawloraResponse<ModelWebtoonGenresResponseDoc>;
 export interface WebtoonGenresParams {
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
+}
+
+export type WebtoonLocalesResponse = CrawloraResponse<ModelWebtoonLocalesResponseDoc>;
+export interface WebtoonLocalesParams {
 }
 
 export type WebtoonOriginalsResponse = CrawloraResponse<ModelWebtoonOriginalsResponseDoc>;
 export interface WebtoonOriginalsParams {
   "day": "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" | "complete";
   "sort"?: "MANA" | "LIKEIT" | "UPDATE";
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
 }
 
 export type WebtoonRankingsResponse = CrawloraResponse<ModelWebtoonRankingsResponseDoc>;
 export interface WebtoonRankingsParams {
   "tab"?: "trending" | "popular" | "originals" | "canvas";
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
 }
 
 export type WebtoonSearchResponse = CrawloraResponse<ModelWebtoonSearchResponseDoc>;
@@ -137714,12 +146493,14 @@ export interface WebtoonSearchParams {
   "keyword": string;
   "scope"?: "all" | "originals" | "canvas";
   "page"?: number;
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
 }
 
 export type WebtoonSeriesResponse = CrawloraResponse<ModelWebtoonSeriesResponseDoc>;
 export interface WebtoonSeriesParams {
   "title_no": number;
   "page"?: number;
+  "type"?: "originals" | "canvas";
 }
 
 export type WendysCategoriesResponse = CrawloraResponse<ModelWendysCategoriesResponseDoc>;
@@ -137969,12 +146750,100 @@ export interface WallStreetJournalWsjAuthorParams {
   "url"?: string;
 }
 
+export type WtaCoachesResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaCoachesParams {
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: "asc" | "desc";
+}
+
+export type WtaCoachResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaCoachParams {
+  "id": number;
+}
+
 export type WtaCountriesResponse = CrawloraResponse<ModelWtaCountriesResponseDoc>;
 export interface WtaCountriesParams {
 }
 
 export type WtaMatchStatesResponse = CrawloraResponse<ModelWtaMatchStatesResponseDoc>;
 export interface WtaMatchStatesParams {
+}
+
+export type WtaPlayerSearchResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerSearchParams {
+  "q"?: string;
+  "nationality"?: string;
+  "sort"?: "asc" | "desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type WtaPlayerResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerParams {
+  "id": number;
+}
+
+export type WtaPlayerDetailedResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerDetailedParams {
+  "id": number;
+}
+
+export type WtaPlayerHeadToHeadResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerHeadToHeadParams {
+  "id": number;
+  "opponent_id": number;
+  "sort"?: "asc" | "desc";
+  "surface"?: "hard" | "clay" | "grass" | "carpet";
+  "finals_only"?: boolean;
+}
+
+export type WtaPlayerMatchesResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerMatchesParams {
+  "id": number;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: "asc" | "desc";
+  "type"?: "S" | "D";
+  "year"?: number;
+  "tournament_group_id"?: number;
+  "surface"?: "hard" | "clay" | "grass" | "carpet";
+  "finals_only"?: boolean;
+}
+
+export type WtaPlayerPerformanceResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerPerformanceParams {
+  "id": number;
+}
+
+export type WtaPlayerRankingHistoryResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerRankingHistoryParams {
+  "id": number;
+  "from"?: string;
+  "to"?: string;
+  "aggregation"?: Array<"weekly" | "yearly" | "yearlyTopRank">;
+}
+
+export type WtaPlayerRecordsResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerRecordsParams {
+  "id": number;
+  "type"?: "S" | "D";
+  "surface"?: "hard" | "clay" | "grass" | "carpet";
+  "level"?: "Grand Slam" | "WTA 1000" | "WTA 500" | "WTA 250" | "WTA 125" | "Finals" | "Other";
+}
+
+export type WtaPlayerTournamentGroupsResponse = CrawloraResponse<ModelWtaPlayerListResponseDoc>;
+export interface WtaPlayerTournamentGroupsParams {
+  "id": number;
+  "year"?: number;
+}
+
+export type WtaPlayerYearResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaPlayerYearParams {
+  "id": number;
+  "year": number;
+  "surface"?: "hard" | "clay" | "grass";
+  "finals_only"?: boolean;
 }
 
 export type WtaRankingsResponse = CrawloraResponse<ModelWtaRankingsResponseDoc>;
@@ -138016,6 +146885,12 @@ export interface WtaTournamentsParams {
   "page"?: number;
 }
 
+export type WtaTournamentWinnersResponse = CrawloraResponse<ModelWtaPlayerListResponseDoc>;
+export interface WtaTournamentWinnersParams {
+  "group_id": number;
+  "year"?: number;
+}
+
 export type WtaTournamentResponse = CrawloraResponse<ModelWtaTournamentResourceResponseDoc>;
 export interface WtaTournamentParams {
   "group_id": number;
@@ -138043,6 +146918,12 @@ export interface WtaTournamentOrderOfPlayParams {
 
 export type WtaTournamentPlayersResponse = CrawloraResponse<ModelWtaTournamentResourceResponseDoc>;
 export interface WtaTournamentPlayersParams {
+  "group_id": number;
+  "year": number;
+}
+
+export type WtaTournamentStandingsResponse = CrawloraResponse<ModelWtaPlayerObjectResponseDoc>;
+export interface WtaTournamentStandingsParams {
   "group_id": number;
   "year": number;
 }
@@ -139409,6 +148290,7 @@ export interface Platform7BrewService {
   nearby<T = Platform7BrewNearbyResponse>(params?: Platform7BrewNearbyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   options<T = Platform7BrewOptionsResponse>(params?: Platform7BrewOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   store<T = Platform7BrewStoreResponse>(params: Platform7BrewStoreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  storeReviews<T = Platform7BrewStoreReviewsResponse>(params: Platform7BrewStoreReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface SevenNowService {
@@ -139522,6 +148404,14 @@ export interface AllbirdsService {
   sitemapUrls<T = AllbirdsSitemapUrlsResponse>(params?: AllbirdsSitemapUrlsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sitemaps<T = AllbirdsSitemapsResponse>(params?: AllbirdsSitemapsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   store<T = AllbirdsStoreResponse>(params?: AllbirdsStoreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface AllRecipesService {
+  allrecipesCategories<T = AllRecipesAllrecipesCategoriesResponse>(params?: AllRecipesAllrecipesCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  allrecipesCuisines<T = AllRecipesAllrecipesCuisinesResponse>(params?: AllRecipesAllrecipesCuisinesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  allrecipesRecipe<T = AllRecipesAllrecipesRecipeResponse>(params: AllRecipesAllrecipesRecipeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  allrecipesSearch<T = AllRecipesAllrecipesSearchResponse>(params: AllRecipesAllrecipesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  allrecipesTaxonomy<T = AllRecipesAllrecipesTaxonomyResponse>(params: AllRecipesAllrecipesTaxonomyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface AltService {
@@ -139713,11 +148603,13 @@ export interface AudibleService {
 
 export interface AutoScout24Service {
   autoscout24Dealer<T = AutoScout24Autoscout24DealerResponse>(params?: AutoScout24Autoscout24DealerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  autoscout24Facets<T = AutoScout24Autoscout24FacetsResponse>(params?: AutoScout24Autoscout24FacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   autoscout24Filters<T = AutoScout24Autoscout24FiltersResponse>(params?: AutoScout24Autoscout24FiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   autoscout24Listing<T = AutoScout24Autoscout24ListingResponse>(params?: AutoScout24Autoscout24ListingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   autoscout24Makes<T = AutoScout24Autoscout24MakesResponse>(params?: AutoScout24Autoscout24MakesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   autoscout24Models<T = AutoScout24Autoscout24ModelsResponse>(params: AutoScout24Autoscout24ModelsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   autoscout24Search<T = AutoScout24Autoscout24SearchResponse>(params?: AutoScout24Autoscout24SearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  autoscout24Similar<T = AutoScout24Autoscout24SimilarResponse>(params?: AutoScout24Autoscout24SimilarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   autoscout24Suggest<T = AutoScout24Autoscout24SuggestResponse>(params: AutoScout24Autoscout24SuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -139849,6 +148741,8 @@ export interface BillingService {
   mePeriodStatementDownload<T = BillingMePeriodStatementDownloadResponse>(params: BillingMePeriodStatementDownloadParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   mePortal<T = BillingMePortalResponse>(params: BillingMePortalParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   meRejections<T = BillingMeRejectionsResponse>(params?: BillingMeRejectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  meSpendControls<T = BillingMeSpendControlsResponse>(params?: BillingMeSpendControlsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  meSpendControlsUpdate<T = BillingMeSpendControlsUpdateResponse>(params: BillingMeSpendControlsUpdateParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   meSubscriptionChange<T = BillingMeSubscriptionChangeResponse>(params: BillingMeSubscriptionChangeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   meSubscriptionChangeCancel<T = BillingMeSubscriptionChangeCancelResponse>(params?: BillingMeSubscriptionChangeCancelParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   meSubscriptionPreview<T = BillingMeSubscriptionPreviewResponse>(params: BillingMeSubscriptionPreviewParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -139970,6 +148864,8 @@ export interface BookingService {
 
 export interface BooksyService {
   business<T = BooksyBusinessResponse>(params: BooksyBusinessParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  businessReviewPhotos<T = BooksyBusinessReviewPhotosResponse>(params: BooksyBusinessReviewPhotosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  businessReviews<T = BooksyBusinessReviewsResponse>(params: BooksyBusinessReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   businesses<T = BooksyBusinessesResponse>(params?: BooksyBusinessesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = BooksyCategoriesResponse>(params?: BooksyCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   treatmentHints<T = BooksyTreatmentHintsResponse>(params: BooksyTreatmentHintsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -140395,6 +149291,36 @@ export interface CourtListenerService {
   courtlistenerSearch<T = CourtListenerCourtlistenerSearchResponse>(params: CourtListenerCourtlistenerSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface CourtyardService {
+  asset<T = CourtyardAssetResponse>(params: CourtyardAssetParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  assetEstimate<T = CourtyardAssetEstimateResponse>(params: CourtyardAssetEstimateParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  assetTransactions<T = CourtyardAssetTransactionsResponse>(params: CourtyardAssetTransactionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ownership<T = CourtyardOwnershipResponse>(params: CourtyardOwnershipParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  collectionAttributes<T = CourtyardCollectionAttributesResponse>(params: CourtyardCollectionAttributesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  events<T = CourtyardEventsResponse>(params?: CourtyardEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  event<T = CourtyardEventResponse>(params: CourtyardEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leaderboard<T = CourtyardLeaderboardResponse>(params?: CourtyardLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  market<T = CourtyardMarketResponse>(params?: CourtyardMarketParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  activity<T = CourtyardActivityResponse>(params?: CourtyardActivityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  marketFacetValues<T = CourtyardMarketFacetValuesResponse>(params: CourtyardMarketFacetValuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  recentlyListed<T = CourtyardRecentlyListedResponse>(params?: CourtyardRecentlyListedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  marketSearch<T = CourtyardMarketSearchResponse>(params: CourtyardMarketSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  transaction<T = CourtyardTransactionResponse>(params: CourtyardTransactionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  packs<T = CourtyardPacksResponse>(params?: CourtyardPacksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  packCatalog<T = CourtyardPackCatalogResponse>(params?: CourtyardPackCatalogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pack<T = CourtyardPackResponse>(params: CourtyardPackParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  packPulls<T = CourtyardPackPullsResponse>(params: CourtyardPackPullsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  packStock<T = CourtyardPackStockResponse>(params: CourtyardPackStockParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceGuide<T = CourtyardPriceGuideResponse>(params?: CourtyardPriceGuideParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceCard<T = CourtyardPriceCardResponse>(params: CourtyardPriceCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceCategories<T = CourtyardPriceCategoriesResponse>(params?: CourtyardPriceCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceCategory<T = CourtyardPriceCategoryResponse>(params: CourtyardPriceCategoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceSearch<T = CourtyardPriceSearchResponse>(params: CourtyardPriceSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceSet<T = CourtyardPriceSetResponse>(params: CourtyardPriceSetParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceSets<T = CourtyardPriceSetsResponse>(params: CourtyardPriceSetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  recentPulls<T = CourtyardRecentPullsResponse>(params?: CourtyardRecentPullsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface CraigslistService {
   areas<T = CraigslistAreasResponse>(params?: CraigslistAreasParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = CraigslistCategoriesResponse>(params?: CraigslistCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -140475,6 +149401,39 @@ export interface CricinfoService {
   venue<T = CricinfoVenueResponse>(params: CricinfoVenueParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   venueMatches<T = CricinfoVenueMatchesResponse>(params: CricinfoVenueMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   videos<T = CricinfoVideosResponse>(params?: CricinfoVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface CrunchyrollService {
+  browse<T = CrunchyrollBrowseResponse>(params?: CrunchyrollBrowseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  browseIndex<T = CrunchyrollBrowseIndexResponse>(params?: CrunchyrollBrowseIndexParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  categories<T = CrunchyrollCategoriesResponse>(params?: CrunchyrollCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  collection<T = CrunchyrollCollectionResponse>(params: CrunchyrollCollectionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  episode<T = CrunchyrollEpisodeResponse>(params: CrunchyrollEpisodeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  episodes<T = CrunchyrollEpisodesResponse>(params: CrunchyrollEpisodesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  homeFeed<T = CrunchyrollHomeFeedResponse>(params?: CrunchyrollHomeFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  languages<T = CrunchyrollLanguagesResponse>(params?: CrunchyrollLanguagesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicArtistConcerts<T = CrunchyrollMusicArtistConcertsResponse>(params: CrunchyrollMusicArtistConcertsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicArtistVideos<T = CrunchyrollMusicArtistVideosResponse>(params: CrunchyrollMusicArtistVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicArtists<T = CrunchyrollMusicArtistsResponse>(params: CrunchyrollMusicArtistsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicConcerts<T = CrunchyrollMusicConcertsResponse>(params: CrunchyrollMusicConcertsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicFeatured<T = CrunchyrollMusicFeaturedResponse>(params: CrunchyrollMusicFeaturedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicFeed<T = CrunchyrollMusicFeedResponse>(params?: CrunchyrollMusicFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicVideos<T = CrunchyrollMusicVideosResponse>(params: CrunchyrollMusicVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  news<T = CrunchyrollNewsResponse>(params?: CrunchyrollNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  objects<T = CrunchyrollObjectsResponse>(params: CrunchyrollObjectsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  previousEpisode<T = CrunchyrollPreviousEpisodeResponse>(params: CrunchyrollPreviousEpisodeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  rating<T = CrunchyrollRatingResponse>(params: CrunchyrollRatingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  releaseCalendar<T = CrunchyrollReleaseCalendarResponse>(params: CrunchyrollReleaseCalendarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = CrunchyrollSearchResponse>(params: CrunchyrollSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  seasonalTags<T = CrunchyrollSeasonalTagsResponse>(params?: CrunchyrollSeasonalTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  seasons<T = CrunchyrollSeasonsResponse>(params: CrunchyrollSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  series<T = CrunchyrollSeriesResponse>(params: CrunchyrollSeriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  seriesMapping<T = CrunchyrollSeriesMappingResponse>(params: CrunchyrollSeriesMappingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  similar<T = CrunchyrollSimilarResponse>(params: CrunchyrollSimilarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sitemapUrls<T = CrunchyrollSitemapUrlsResponse>(params: CrunchyrollSitemapUrlsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sitemaps<T = CrunchyrollSitemapsResponse>(params?: CrunchyrollSitemapsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  subCategories<T = CrunchyrollSubCategoriesResponse>(params: CrunchyrollSubCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  upNext<T = CrunchyrollUpNextResponse>(params: CrunchyrollUpNextParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface CtvNewsService {
@@ -140809,6 +149768,11 @@ export interface DiscogsService {
 }
 
 export interface DiscordService {
+  app<T = DiscordAppResponse>(params: DiscordAppParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appCategories<T = DiscordAppCategoriesResponse>(params?: DiscordAppCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appRpc<T = DiscordAppRpcResponse>(params: DiscordAppRpcParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appSimilar<T = DiscordAppSimilarResponse>(params: DiscordAppSimilarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  apps<T = DiscordAppsResponse>(params?: DiscordAppsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   invite<T = DiscordInviteResponse>(params: DiscordInviteParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   server<T = DiscordServerResponse>(params: DiscordServerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   servers<T = DiscordServersResponse>(params?: DiscordServersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -141272,6 +150236,7 @@ export interface FDroidService {
   fdroidAntiFeatures<T = FDroidFdroidAntiFeaturesResponse>(params?: FDroidFdroidAntiFeaturesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fdroidApp<T = FDroidFdroidAppResponse>(params: FDroidFdroidAppParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fdroidApps<T = FDroidFdroidAppsResponse>(params?: FDroidFdroidAppsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fdroidBuildStatus<T = FDroidFdroidBuildStatusResponse>(params?: FDroidFdroidBuildStatusParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fdroidCategories<T = FDroidFdroidCategoriesResponse>(params?: FDroidFdroidCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fdroidLicenses<T = FDroidFdroidLicensesResponse>(params?: FDroidFdroidLicensesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fdroidSearch<T = FDroidFdroidSearchResponse>(params: FDroidFdroidSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -141282,6 +150247,8 @@ export interface FeverService {
   feed<T = FeverFeedResponse>(params: FeverFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filters<T = FeverFiltersResponse>(params: FeverFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   plan<T = FeverPlanResponse>(params: FeverPlanParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  planPlaces<T = FeverPlanPlacesResponse>(params: FeverPlanPlacesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  planSimilar<T = FeverPlanSimilarResponse>(params: FeverPlanSimilarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   plans<T = FeverPlansResponse>(params: FeverPlansParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   topCities<T = FeverTopCitiesResponse>(params?: FeverTopCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -141444,7 +150411,10 @@ export interface Formula1Service {
 export interface FortniteService {
   ecosystemMetric<T = FortniteEcosystemMetricResponse>(params: FortniteEcosystemMetricParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   ecosystemMetrics<T = FortniteEcosystemMetricsResponse>(params: FortniteEcosystemMetricsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  emergencyNotices<T = FortniteEmergencyNoticesResponse>(params?: FortniteEmergencyNoticesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   enums<T = FortniteEnumsResponse>(params?: FortniteEnumsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gameContent<T = FortniteGameContentResponse>(params: FortniteGameContentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gameContentKeys<T = FortniteGameContentKeysResponse>(params?: FortniteGameContentKeysParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   genreRankings<T = FortniteGenreRankingsResponse>(params: FortniteGenreRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   genres<T = FortniteGenresResponse>(params?: FortniteGenresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   island<T = FortniteIslandResponse>(params: FortniteIslandParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -141452,6 +150422,10 @@ export interface FortniteService {
   islandMetrics<T = FortniteIslandMetricsResponse>(params: FortniteIslandMetricsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   islandRankings<T = FortniteIslandRankingsResponse>(params: FortniteIslandRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   islands<T = FortniteIslandsResponse>(params?: FortniteIslandsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  news<T = FortniteNewsResponse>(params?: FortniteNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playlistInfo<T = FortnitePlaylistInfoResponse>(params?: FortnitePlaylistInfoParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  shopSections<T = FortniteShopSectionsResponse>(params?: FortniteShopSectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournamentInfo<T = FortniteTournamentInfoResponse>(params?: FortniteTournamentInfoParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface FortuneService {
@@ -141536,9 +150510,11 @@ export interface FreeMalaysiaTodayService {
 
 export interface FreshaService {
   landingVenues<T = FreshaLandingVenuesResponse>(params: FreshaLandingVenuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchCount<T = FreshaSearchCountResponse>(params?: FreshaSearchCountParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchVenues<T = FreshaSearchVenuesResponse>(params?: FreshaSearchVenuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   taxonomy<T = FreshaTaxonomyResponse>(params?: FreshaTaxonomyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   venue<T = FreshaVenueResponse>(params: FreshaVenueParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  venueReviews<T = FreshaVenueReviewsResponse>(params: FreshaVenueReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface FtService {
@@ -141904,6 +150880,28 @@ export interface GqService {
   sections<T = GqSectionsResponse>(params?: GqSectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface GrabFoodService {
+  grabfoodCategory<T = GrabFoodGrabfoodCategoryResponse>(params: GrabFoodGrabfoodCategoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabfoodChain<T = GrabFoodGrabfoodChainResponse>(params: GrabFoodGrabfoodChainParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabfoodCollections<T = GrabFoodGrabfoodCollectionsResponse>(params: GrabFoodGrabfoodCollectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabfoodCountry<T = GrabFoodGrabfoodCountryResponse>(params: GrabFoodGrabfoodCountryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabfoodCuisines<T = GrabFoodGrabfoodCuisinesResponse>(params: GrabFoodGrabfoodCuisinesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabfoodMerchant<T = GrabFoodGrabfoodMerchantResponse>(params: GrabFoodGrabfoodMerchantParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabfoodSearch<T = GrabFoodGrabfoodSearchResponse>(params: GrabFoodGrabfoodSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface GrabMartService {
+  grabmartCategories<T = GrabMartGrabmartCategoriesResponse>(params: GrabMartGrabmartCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabmartCategory<T = GrabMartGrabmartCategoryResponse>(params: GrabMartGrabmartCategoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabmartCities<T = GrabMartGrabmartCitiesResponse>(params: GrabMartGrabmartCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabmartHome<T = GrabMartGrabmartHomeResponse>(params: GrabMartGrabmartHomeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabmartLocales<T = GrabMartGrabmartLocalesResponse>(params?: GrabMartGrabmartLocalesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabmartMerchant<T = GrabMartGrabmartMerchantResponse>(params: GrabMartGrabmartMerchantParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabmartProducts<T = GrabMartGrabmartProductsResponse>(params: GrabMartGrabmartProductsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabmartShop<T = GrabMartGrabmartShopResponse>(params: GrabMartGrabmartShopParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  grabmartShops<T = GrabMartGrabmartShopsResponse>(params: GrabMartGrabmartShopsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface GrailedService {
   categories<T = GrailedCategoriesResponse>(params?: GrailedCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   collection<T = GrailedCollectionResponse>(params: GrailedCollectionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -142013,7 +151011,30 @@ export interface HealthgradesService {
 export interface HearthstoneService {
   card<T = HearthstoneCardResponse>(params: HearthstoneCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   cards<T = HearthstoneCardsResponse>(params?: HearthstoneCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  deck<T = HearthstoneDeckResponse>(params?: HearthstoneDeckParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filters<T = HearthstoneFiltersResponse>(params?: HearthstoneFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leaderboards<T = HearthstoneLeaderboardsResponse>(params?: HearthstoneLeaderboardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  news<T = HearthstoneNewsResponse>(params?: HearthstoneNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface HemmingsService {
+  auction<T = HemmingsAuctionResponse>(params: HemmingsAuctionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  partnerAuctions<T = HemmingsPartnerAuctionsResponse>(params?: HemmingsPartnerAuctionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  soldAuctions<T = HemmingsSoldAuctionsResponse>(params?: HemmingsSoldAuctionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  catalog<T = HemmingsCatalogResponse>(params?: HemmingsCatalogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  dealers<T = HemmingsDealersResponse>(params?: HemmingsDealersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  dealersByLocation<T = HemmingsDealersByLocationResponse>(params: HemmingsDealersByLocationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  dealerShowroom<T = HemmingsDealerShowroomResponse>(params?: HemmingsDealerShowroomParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  filters<T = HemmingsFiltersResponse>(params?: HemmingsFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  listing<T = HemmingsListingResponse>(params: HemmingsListingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = HemmingsSearchResponse>(params?: HemmingsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  soldClassifieds<T = HemmingsSoldClassifiedsResponse>(params?: HemmingsSoldClassifiedsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  metros<T = HemmingsMetrosResponse>(params?: HemmingsMetrosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  partsFilters<T = HemmingsPartsFiltersResponse>(params?: HemmingsPartsFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  part<T = HemmingsPartResponse>(params: HemmingsPartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  parts<T = HemmingsPartsResponse>(params?: HemmingsPartsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceGuide<T = HemmingsPriceGuideResponse>(params?: HemmingsPriceGuideParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  priceGuideSelectors<T = HemmingsPriceGuideSelectorsResponse>(params?: HemmingsPriceGuideSelectorsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface HermesService {
@@ -142049,6 +151070,8 @@ export interface HltvService {
   events<T = HltvEventsResponse>(params?: HltvEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   match<T = HltvMatchResponse>(params: HltvMatchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   matches<T = HltvMatchesResponse>(params?: HltvMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  news<T = HltvNewsResponse>(params?: HltvNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  newsArticle<T = HltvNewsArticleResponse>(params: HltvNewsArticleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   player<T = HltvPlayerResponse>(params: HltvPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   rankings<T = HltvRankingsResponse>(params?: HltvRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   results<T = HltvResultsResponse>(params?: HltvResultsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -142267,6 +151290,10 @@ export interface IolService {
   sections<T = IolSectionsResponse>(params?: IolSectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface IpIntelligenceService {
+  ipinfoLookup<T = IpIntelligenceIpinfoLookupResponse>(params: IpIntelligenceIpinfoLookupParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface IrishIndependentService {
   irishindependentArticle<T = IrishIndependentIrishindependentArticleResponse>(params: IrishIndependentIrishindependentArticleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   irishindependentAuthor<T = IrishIndependentIrishindependentAuthorResponse>(params: IrishIndependentIrishindependentAuthorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -142286,7 +151313,10 @@ export interface IrishTimesService {
 export interface ItchIoService {
   itchioBrowse<T = ItchIoItchioBrowseResponse>(params: ItchIoItchioBrowseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itchioBrowseOptions<T = ItchIoItchioBrowseOptionsResponse>(params: ItchIoItchioBrowseOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itchioBundle<T = ItchIoItchioBundleResponse>(params: ItchIoItchioBundleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itchioCatalog<T = ItchIoItchioCatalogResponse>(params: ItchIoItchioCatalogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itchioCreator<T = ItchIoItchioCreatorResponse>(params: ItchIoItchioCreatorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itchioDevlogs<T = ItchIoItchioDevlogsResponse>(params?: ItchIoItchioDevlogsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itchioTopRated<T = ItchIoItchioTopRatedResponse>(params?: ItchIoItchioTopRatedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itchioJamsBrowse<T = ItchIoItchioJamsBrowseResponse>(params?: ItchIoItchioJamsBrowseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itchioJamCalendar<T = ItchIoItchioJamCalendarResponse>(params?: ItchIoItchioJamCalendarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -142297,6 +151327,11 @@ export interface ItchIoService {
   itchioJamsResultsOptions<T = ItchIoItchioJamsResultsOptionsResponse>(params: ItchIoItchioJamsResultsOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itchioJamsSubmission<T = ItchIoItchioJamsSubmissionResponse>(params: ItchIoItchioJamsSubmissionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itchioProject<T = ItchIoItchioProjectResponse>(params: ItchIoItchioProjectParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itchioProjectData<T = ItchIoItchioProjectDataResponse>(params: ItchIoItchioProjectDataParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itchioProjectDevlog<T = ItchIoItchioProjectDevlogResponse>(params: ItchIoItchioProjectDevlogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itchioSale<T = ItchIoItchioSaleResponse>(params: ItchIoItchioSaleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itchioSales<T = ItchIoItchioSalesResponse>(params?: ItchIoItchioSalesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itchioSearch<T = ItchIoItchioSearchResponse>(params: ItchIoItchioSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itchioTags<T = ItchIoItchioTagsResponse>(params: ItchIoItchioTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -142569,13 +151604,36 @@ export interface LeboncoinService {
 
 export interface LetterboxdService {
   film<T = LetterboxdFilmResponse>(params: LetterboxdFilmParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  filmMembers<T = LetterboxdFilmMembersResponse>(params: LetterboxdFilmMembersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filmRatingHistogram<T = LetterboxdFilmRatingHistogramResponse>(params: LetterboxdFilmRatingHistogramParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filmReviews<T = LetterboxdFilmReviewsResponse>(params: LetterboxdFilmReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filmSimilar<T = LetterboxdFilmSimilarResponse>(params: LetterboxdFilmSimilarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   member<T = LetterboxdMemberResponse>(params: LetterboxdMemberParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  memberFilmActivity<T = LetterboxdMemberFilmActivityResponse>(params: LetterboxdMemberFilmActivityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  options<T = LetterboxdOptionsResponse>(params?: LetterboxdOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   person<T = LetterboxdPersonResponse>(params: LetterboxdPersonParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   popular<T = LetterboxdPopularResponse>(params?: LetterboxdPopularParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = LetterboxdSearchResponse>(params: LetterboxdSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface LevelsFyiService {
+  levelsfyiCities<T = LevelsFyiLevelsfyiCitiesResponse>(params: LevelsFyiLevelsfyiCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCommunities<T = LevelsFyiLevelsfyiCommunitiesResponse>(params?: LevelsFyiLevelsfyiCommunitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCommunityFeed<T = LevelsFyiLevelsfyiCommunityFeedResponse>(params: LevelsFyiLevelsfyiCommunityFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCommunityThread<T = LevelsFyiLevelsfyiCommunityThreadResponse>(params: LevelsFyiLevelsfyiCommunityThreadParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCompaniesByLevel<T = LevelsFyiLevelsfyiCompaniesByLevelResponse>(params?: LevelsFyiLevelsfyiCompaniesByLevelParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCompany<T = LevelsFyiLevelsfyiCompanyResponse>(params: LevelsFyiLevelsfyiCompanyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCompanyDefaultCountry<T = LevelsFyiLevelsfyiCompanyDefaultCountryResponse>(params: LevelsFyiLevelsfyiCompanyDefaultCountryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCompanySearch<T = LevelsFyiLevelsfyiCompanySearchResponse>(params: LevelsFyiLevelsfyiCompanySearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCurrencies<T = LevelsFyiLevelsfyiCurrenciesResponse>(params?: LevelsFyiLevelsfyiCurrenciesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiFocusTags<T = LevelsFyiLevelsfyiFocusTagsResponse>(params?: LevelsFyiLevelsfyiFocusTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiHistogram<T = LevelsFyiLevelsfyiHistogramResponse>(params: LevelsFyiLevelsfyiHistogramParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiJobFamilies<T = LevelsFyiLevelsfyiJobFamiliesResponse>(params?: LevelsFyiLevelsfyiJobFamiliesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiJobTitles<T = LevelsFyiLevelsfyiJobTitlesResponse>(params?: LevelsFyiLevelsfyiJobTitlesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiLocations<T = LevelsFyiLevelsfyiLocationsResponse>(params: LevelsFyiLevelsfyiLocationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiSalaries<T = LevelsFyiLevelsfyiSalariesResponse>(params: LevelsFyiLevelsfyiSalariesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiSitemap<T = LevelsFyiLevelsfyiSitemapResponse>(params?: LevelsFyiLevelsfyiSitemapParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiTopCompanies<T = LevelsFyiLevelsfyiTopCompaniesResponse>(params: LevelsFyiLevelsfyiTopCompaniesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface LichessService {
@@ -142601,13 +151659,20 @@ export interface LimitlessTcgService {
   limitlessDecks<T = LimitlessTcgLimitlessDecksResponse>(params?: LimitlessTcgLimitlessDecksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessFilters<T = LimitlessTcgLimitlessFiltersResponse>(params?: LimitlessTcgLimitlessFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessGames<T = LimitlessTcgLimitlessGamesResponse>(params?: LimitlessTcgLimitlessGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessOnepieceCard<T = LimitlessTcgLimitlessOnepieceCardResponse>(params: LimitlessTcgLimitlessOnepieceCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessOnepieceCards<T = LimitlessTcgLimitlessOnepieceCardsResponse>(params: LimitlessTcgLimitlessOnepieceCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessOnlineMetagame<T = LimitlessTcgLimitlessOnlineMetagameResponse>(params?: LimitlessTcgLimitlessOnlineMetagameParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessOnlineMetagameFilters<T = LimitlessTcgLimitlessOnlineMetagameFiltersResponse>(params?: LimitlessTcgLimitlessOnlineMetagameFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlinePairings<T = LimitlessTcgLimitlessOnlinePairingsResponse>(params: LimitlessTcgLimitlessOnlinePairingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineStandings<T = LimitlessTcgLimitlessOnlineStandingsResponse>(params: LimitlessTcgLimitlessOnlineStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineTournament<T = LimitlessTcgLimitlessOnlineTournamentResponse>(params: LimitlessTcgLimitlessOnlineTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineTournaments<T = LimitlessTcgLimitlessOnlineTournamentsResponse>(params?: LimitlessTcgLimitlessOnlineTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessPlayer<T = LimitlessTcgLimitlessPlayerResponse>(params: LimitlessTcgLimitlessPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessPlayers<T = LimitlessTcgLimitlessPlayersResponse>(params?: LimitlessTcgLimitlessPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessPocketCard<T = LimitlessTcgLimitlessPocketCardResponse>(params: LimitlessTcgLimitlessPocketCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessPocketCards<T = LimitlessTcgLimitlessPocketCardsResponse>(params: LimitlessTcgLimitlessPocketCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournament<T = LimitlessTcgLimitlessTournamentResponse>(params: LimitlessTcgLimitlessTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessTournamentStatistics<T = LimitlessTcgLimitlessTournamentStatisticsResponse>(params: LimitlessTcgLimitlessTournamentStatisticsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournaments<T = LimitlessTcgLimitlessTournamentsResponse>(params?: LimitlessTcgLimitlessTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournamentsJapan<T = LimitlessTcgLimitlessTournamentsJapanResponse>(params?: LimitlessTcgLimitlessTournamentsJapanParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournamentsUpcoming<T = LimitlessTcgLimitlessTournamentsUpcomingResponse>(params?: LimitlessTcgLimitlessTournamentsUpcomingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -142626,6 +151691,7 @@ export interface LiquipediaService {
   backlinks<T = LiquipediaBacklinksResponse>(params: LiquipediaBacklinksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = LiquipediaCategoriesResponse>(params: LiquipediaCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categoryMembers<T = LiquipediaCategoryMembersResponse>(params: LiquipediaCategoryMembersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  embeddedin<T = LiquipediaEmbeddedinResponse>(params: LiquipediaEmbeddedinParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   enums<T = LiquipediaEnumsResponse>(params: LiquipediaEnumsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   links<T = LiquipediaLinksResponse>(params: LiquipediaLinksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   page<T = LiquipediaPageResponse>(params: LiquipediaPageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -142634,6 +151700,7 @@ export interface LiquipediaService {
   search<T = LiquipediaSearchResponse>(params: LiquipediaSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tags<T = LiquipediaTagsResponse>(params: LiquipediaTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   wikis<T = LiquipediaWikisResponse>(params?: LiquipediaWikisParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  wikitext<T = LiquipediaWikitextResponse>(params: LiquipediaWikitextParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface MintService {
@@ -142709,10 +151776,12 @@ export interface LumaService {
   categories<T = LumaCategoriesResponse>(params?: LumaCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   category<T = LumaCategoryResponse>(params: LumaCategoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categoryEvents<T = LumaCategoryEventsResponse>(params: LumaCategoryEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  discover<T = LumaDiscoverResponse>(params: LumaDiscoverParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   event<T = LumaEventResponse>(params: LumaEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   place<T = LumaPlaceResponse>(params: LumaPlaceParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   placeCalendars<T = LumaPlaceCalendarsResponse>(params: LumaPlaceCalendarsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   placeEvents<T = LumaPlaceEventsResponse>(params: LumaPlaceEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  places<T = LumaPlacesResponse>(params?: LumaPlacesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface MacRumorsService {
@@ -143066,11 +152135,16 @@ export interface MotoGpService {
   motogpEntryGridOptions<T = MotoGpMotogpEntryGridOptionsResponse>(params: MotoGpMotogpEntryGridOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpEventFiles<T = MotoGpMotogpEventFilesResponse>(params: MotoGpMotogpEventFilesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpEvents<T = MotoGpMotogpEventsResponse>(params: MotoGpMotogpEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  motogpRiders<T = MotoGpMotogpRidersResponse>(params?: MotoGpMotogpRidersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  motogpRider<T = MotoGpMotogpRiderResponse>(params: MotoGpMotogpRiderParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  motogpRiderStatistics<T = MotoGpMotogpRiderStatisticsResponse>(params: MotoGpMotogpRiderStatisticsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  motogpRiderStats<T = MotoGpMotogpRiderStatsResponse>(params: MotoGpMotogpRiderStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpSeasons<T = MotoGpMotogpSeasonsResponse>(params?: MotoGpMotogpSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpSessions<T = MotoGpMotogpSessionsResponse>(params: MotoGpMotogpSessionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpStandings<T = MotoGpMotogpStandingsResponse>(params: MotoGpMotogpStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpStandingsFiles<T = MotoGpMotogpStandingsFilesResponse>(params: MotoGpMotogpStandingsFilesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpStartingGrid<T = MotoGpMotogpStartingGridResponse>(params: MotoGpMotogpStartingGridParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  motogpTeams<T = MotoGpMotogpTeamsResponse>(params: MotoGpMotogpTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpWorldStandings<T = MotoGpMotogpWorldStandingsResponse>(params: MotoGpMotogpWorldStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -143095,9 +152169,21 @@ export interface MtggoldfishService {
 
 export interface NascarService {
   liveFeed<T = NascarLiveFeedResponse>(params?: NascarLiveFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  livePoints<T = NascarLivePointsResponse>(params?: NascarLivePointsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  lapAverages<T = NascarLapAveragesResponse>(params: NascarLapAveragesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  lapNotes<T = NascarLapNotesResponse>(params: NascarLapNotesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  lapTimes<T = NascarLapTimesResponse>(params: NascarLapTimesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  raceLiveFeed<T = NascarRaceLiveFeedResponse>(params: NascarRaceLiveFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  loopData<T = NascarLoopDataResponse>(params: NascarLoopDataParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pitStops<T = NascarPitStopsResponse>(params: NascarPitStopsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   races<T = NascarRacesResponse>(params?: NascarRacesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   seasonRaces<T = NascarSeasonRacesResponse>(params: NascarSeasonRacesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  schedule<T = NascarScheduleResponse>(params: NascarScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   series<T = NascarSeriesResponse>(params?: NascarSeriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  driverStandings<T = NascarDriverStandingsResponse>(params: NascarDriverStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  manufacturerStandings<T = NascarManufacturerStandingsResponse>(params: NascarManufacturerStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ownerStandings<T = NascarOwnerStandingsResponse>(params: NascarOwnerStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tracks<T = NascarTracksResponse>(params?: NascarTracksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   raceWeekend<T = NascarRaceWeekendResponse>(params: NascarRaceWeekendParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -143300,11 +152386,31 @@ export interface NfhsService {
 }
 
 export interface NhlService {
+  countries<T = NhlCountriesResponse>(params?: NhlCountriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  draftPicks<T = NhlDraftPicksResponse>(params?: NhlDraftPicksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  draftRankings<T = NhlDraftRankingsResponse>(params?: NhlDraftRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  edgeGoalie<T = NhlEdgeGoalieResponse>(params: NhlEdgeGoalieParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  edgeSkater<T = NhlEdgeSkaterResponse>(params: NhlEdgeSkaterParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  edgeTeam<T = NhlEdgeTeamResponse>(params: NhlEdgeTeamParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gamecenterBoxscore<T = NhlGamecenterBoxscoreResponse>(params: NhlGamecenterBoxscoreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gamecenterLanding<T = NhlGamecenterLandingResponse>(params: NhlGamecenterLandingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gamecenterPlayByPlay<T = NhlGamecenterPlayByPlayResponse>(params: NhlGamecenterPlayByPlayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gamecenterRightRail<T = NhlGamecenterRightRailResponse>(params: NhlGamecenterRightRailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gamecenterShifts<T = NhlGamecenterShiftsResponse>(params: NhlGamecenterShiftsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leadersGoalies<T = NhlLeadersGoaliesResponse>(params?: NhlLeadersGoaliesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leadersSkaters<T = NhlLeadersSkatersResponse>(params?: NhlLeadersSkatersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  player<T = NhlPlayerResponse>(params: NhlPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerGameLog<T = NhlPlayerGameLogResponse>(params: NhlPlayerGameLogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playoffBracket<T = NhlPlayoffBracketResponse>(params: NhlPlayoffBracketParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  roster<T = NhlRosterResponse>(params: NhlRosterParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  rosterSeasons<T = NhlRosterSeasonsResponse>(params: NhlRosterSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   schedule<T = NhlScheduleResponse>(params?: NhlScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  scores<T = NhlScoresResponse>(params?: NhlScoresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   seasons<T = NhlSeasonsResponse>(params?: NhlSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   standings<T = NhlStandingsResponse>(params?: NhlStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  stats<T = NhlStatsResponse>(params: NhlStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  statsConfig<T = NhlStatsConfigResponse>(params?: NhlStatsConfigParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teams<T = NhlTeamsResponse>(params?: NhlTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface NikeService {
@@ -143683,8 +152789,15 @@ export interface PgaTourService {
   pgatourCupOptions<T = PgaTourPgatourCupOptionsResponse>(params: PgaTourPgatourCupOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourLeaderboard<T = PgaTourPgatourLeaderboardResponse>(params?: PgaTourPgatourLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayers<T = PgaTourPgatourPlayersResponse>(params?: PgaTourPgatourPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourPlayer<T = PgaTourPgatourPlayerResponse>(params: PgaTourPgatourPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourPlayerCareer<T = PgaTourPgatourPlayerCareerResponse>(params: PgaTourPgatourPlayerCareerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourPlayerResults<T = PgaTourPgatourPlayerResultsResponse>(params: PgaTourPgatourPlayerResultsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourPlayerStats<T = PgaTourPgatourPlayerStatsResponse>(params: PgaTourPgatourPlayerStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourSchedule<T = PgaTourPgatourScheduleResponse>(params?: PgaTourPgatourScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourScheduleSeasons<T = PgaTourPgatourScheduleSeasonsResponse>(params?: PgaTourPgatourScheduleSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourScorecard<T = PgaTourPgatourScorecardResponse>(params: PgaTourPgatourScorecardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourScorecardStats<T = PgaTourPgatourScorecardStatsResponse>(params: PgaTourPgatourScorecardStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourShotDetails<T = PgaTourPgatourShotDetailsResponse>(params: PgaTourPgatourShotDetailsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStats<T = PgaTourPgatourStatsResponse>(params?: PgaTourPgatourStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStatDetail<T = PgaTourPgatourStatDetailResponse>(params: PgaTourPgatourStatDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStatOptions<T = PgaTourPgatourStatOptionsResponse>(params: PgaTourPgatourStatOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -143727,6 +152840,15 @@ export interface PhysOrgService {
   physorgHeadlines<T = PhysOrgPhysorgHeadlinesResponse>(params: PhysOrgPhysorgHeadlinesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   physorgNews<T = PhysOrgPhysorgNewsResponse>(params?: PhysOrgPhysorgNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   physorgSections<T = PhysOrgPhysorgSectionsResponse>(params?: PhysOrgPhysorgSectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface PineDramaService {
+  pinedramaBrowse<T = PineDramaPinedramaBrowseResponse>(params?: PineDramaPinedramaBrowseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pinedramaDrama<T = PineDramaPinedramaDramaResponse>(params: PineDramaPinedramaDramaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pinedramaFilters<T = PineDramaPinedramaFiltersResponse>(params?: PineDramaPinedramaFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pinedramaHome<T = PineDramaPinedramaHomeResponse>(params?: PineDramaPinedramaHomeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pinedramaRecent<T = PineDramaPinedramaRecentResponse>(params?: PineDramaPinedramaRecentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pinedramaScenes<T = PineDramaPinedramaScenesResponse>(params?: PineDramaPinedramaScenesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface MetaService {
@@ -144053,6 +153175,20 @@ export interface RapplerService {
   sections<T = RapplerSectionsResponse>(params?: RapplerSectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface RateMyProfessorsService {
+  ratemyprofessorsProfessorCourses<T = RateMyProfessorsRatemyprofessorsProfessorCoursesResponse>(params: RateMyProfessorsRatemyprofessorsProfessorCoursesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsProfessorProfile<T = RateMyProfessorsRatemyprofessorsProfessorProfileResponse>(params: RateMyProfessorsRatemyprofessorsProfessorProfileParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsProfessorRatings<T = RateMyProfessorsRatemyprofessorsProfessorRatingsResponse>(params: RateMyProfessorsRatemyprofessorsProfessorRatingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsRelatedProfessors<T = RateMyProfessorsRatemyprofessorsRelatedProfessorsResponse>(params: RateMyProfessorsRatemyprofessorsRelatedProfessorsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsProfessorSearch<T = RateMyProfessorsRatemyprofessorsProfessorSearchResponse>(params?: RateMyProfessorsRatemyprofessorsProfessorSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsProfessorDepartmentFilters<T = RateMyProfessorsRatemyprofessorsProfessorDepartmentFiltersResponse>(params?: RateMyProfessorsRatemyprofessorsProfessorDepartmentFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsRatingTags<T = RateMyProfessorsRatemyprofessorsRatingTagsResponse>(params?: RateMyProfessorsRatemyprofessorsRatingTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsSchoolDepartments<T = RateMyProfessorsRatemyprofessorsSchoolDepartmentsResponse>(params: RateMyProfessorsRatemyprofessorsSchoolDepartmentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsSchoolProfile<T = RateMyProfessorsRatemyprofessorsSchoolProfileResponse>(params: RateMyProfessorsRatemyprofessorsSchoolProfileParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsSchoolRatings<T = RateMyProfessorsRatemyprofessorsSchoolRatingsResponse>(params: RateMyProfessorsRatemyprofessorsSchoolRatingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ratemyprofessorsSchoolSearch<T = RateMyProfessorsRatemyprofessorsSchoolSearchResponse>(params: RateMyProfessorsRatemyprofessorsSchoolSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface RawStoryService {
   rawstoryArticle<T = RawStoryRawstoryArticleResponse>(params: RawStoryRawstoryArticleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   rawstoryAuthor<T = RawStoryRawstoryAuthorResponse>(params?: RawStoryRawstoryAuthorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -144357,6 +153493,31 @@ export interface ScreenRantService {
   screenrantSections<T = ScreenRantScreenrantSectionsResponse>(params?: ScreenRantScreenrantSectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface ScryfallService {
+  bulkIndex<T = ScryfallBulkIndexResponse>(params?: ScryfallBulkIndexParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  bulk<T = ScryfallBulkResponse>(params?: ScryfallBulkParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  autocomplete<T = ScryfallAutocompleteResponse>(params: ScryfallAutocompleteParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  collection<T = ScryfallCollectionResponse>(params: ScryfallCollectionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  card<T = ScryfallCardResponse>(params: ScryfallCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  manifest<T = ScryfallManifestResponse>(params?: ScryfallManifestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  named<T = ScryfallNamedResponse>(params?: ScryfallNamedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  random<T = ScryfallRandomResponse>(params?: ScryfallRandomParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  rulings<T = ScryfallRulingsResponse>(params: ScryfallRulingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = ScryfallSearchResponse>(params: ScryfallSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  advancedFilters<T = ScryfallAdvancedFiltersResponse>(params?: ScryfallAdvancedFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  catalog<T = ScryfallCatalogResponse>(params: ScryfallCatalogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  filters<T = ScryfallFiltersResponse>(params?: ScryfallFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  migrations<T = ScryfallMigrationsResponse>(params?: ScryfallMigrationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  migration<T = ScryfallMigrationResponse>(params: ScryfallMigrationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sets<T = ScryfallSetsResponse>(params?: ScryfallSetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  set<T = ScryfallSetResponse>(params: ScryfallSetParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  symbology<T = ScryfallSymbologyResponse>(params?: ScryfallSymbologyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  parseMana<T = ScryfallParseManaResponse>(params: ScryfallParseManaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  taggerFilters<T = ScryfallTaggerFiltersResponse>(params?: ScryfallTaggerFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  printingTag<T = ScryfallPrintingTagResponse>(params: ScryfallPrintingTagParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tags<T = ScryfallTagsResponse>(params: ScryfallTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface SeatGeekService {
   seatgeekCategories<T = SeatGeekSeatgeekCategoriesResponse>(params?: SeatGeekSeatgeekCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   seatgeekCities<T = SeatGeekSeatgeekCitiesResponse>(params?: SeatGeekSeatgeekCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -144405,6 +153566,15 @@ export interface SephoraService {
 }
 
 export interface SerebiiService {
+  abilitydexAbility<T = SerebiiAbilitydexAbilityResponse>(params: SerebiiAbilitydexAbilityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  abilitydexAbilityList<T = SerebiiAbilitydexAbilityListResponse>(params?: SerebiiAbilitydexAbilityListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  attackdexMove<T = SerebiiAttackdexMoveResponse>(params: SerebiiAttackdexMoveParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  attackdexMoveList<T = SerebiiAttackdexMoveListResponse>(params: SerebiiAttackdexMoveListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itemdexItem<T = SerebiiItemdexItemResponse>(params: SerebiiItemdexItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  itemdexItemList<T = SerebiiItemdexItemListResponse>(params?: SerebiiItemdexItemListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  news<T = SerebiiNewsResponse>(params?: SerebiiNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pokedexPokemon<T = SerebiiPokedexPokemonResponse>(params: SerebiiPokedexPokemonParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pokedexPokemonList<T = SerebiiPokedexPokemonListResponse>(params: SerebiiPokedexPokemonListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoEventDetailCommunityDay<T = SerebiiPokemongoEventDetailCommunityDayResponse>(params: SerebiiPokemongoEventDetailCommunityDayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoEggs<T = SerebiiPokemongoEggsResponse>(params?: SerebiiPokemongoEggsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoEventCategories<T = SerebiiPokemongoEventCategoriesResponse>(params?: SerebiiPokemongoEventCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -144416,12 +153586,17 @@ export interface SerebiiService {
   pokemongoEventDetailIncenseDay<T = SerebiiPokemongoEventDetailIncenseDayResponse>(params: SerebiiPokemongoEventDetailIncenseDayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoEventDetailResearchDay<T = SerebiiPokemongoEventDetailResearchDayResponse>(params: SerebiiPokemongoEventDetailResearchDayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoEventDetailMaxBattleDay<T = SerebiiPokemongoEventDetailMaxBattleDayResponse>(params: SerebiiPokemongoEventDetailMaxBattleDayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pokemongoPokemon<T = SerebiiPokemongoPokemonResponse>(params: SerebiiPokemongoPokemonParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pokemongoPokemonList<T = SerebiiPokemongoPokemonListResponse>(params?: SerebiiPokemongoPokemonListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoRaidBosses<T = SerebiiPokemongoRaidBossesResponse>(params?: SerebiiPokemongoRaidBossesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoEventDetailRaidDay<T = SerebiiPokemongoEventDetailRaidDayResponse>(params: SerebiiPokemongoEventDetailRaidDayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoEventDetailRealLife<T = SerebiiPokemongoEventDetailRealLifeResponse>(params: SerebiiPokemongoEventDetailRealLifeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoSpotlightHours<T = SerebiiPokemongoSpotlightHoursResponse>(params?: SerebiiPokemongoSpotlightHoursParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pokemongoTeamGoRocket<T = SerebiiPokemongoTeamGoRocketResponse>(params?: SerebiiPokemongoTeamGoRocketParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoEventDetailTicket<T = SerebiiPokemongoEventDetailTicketResponse>(params: SerebiiPokemongoEventDetailTicketParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pokemongoUnownEvents<T = SerebiiPokemongoUnownEventsResponse>(params?: SerebiiPokemongoUnownEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  scarletvioletTeraRaidEvents<T = SerebiiScarletvioletTeraRaidEventsResponse>(params?: SerebiiScarletvioletTeraRaidEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  serialCodes<T = SerebiiSerialCodesResponse>(params: SerebiiSerialCodesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface SevenNewsAustraliaService {
@@ -144547,15 +153722,35 @@ export interface SkyNewsService {
 }
 
 export interface SkyscannerService {
+  carhireAirportDeals<T = SkyscannerCarhireAirportDealsResponse>(params: SkyscannerCarhireAirportDealsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  carhireAutosuggest<T = SkyscannerCarhireAutosuggestResponse>(params: SkyscannerCarhireAutosuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  carhireCityDeals<T = SkyscannerCarhireCityDealsResponse>(params: SkyscannerCarhireCityDealsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   currencies<T = SkyscannerCurrenciesResponse>(params?: SkyscannerCurrenciesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  drops<T = SkyscannerDropsResponse>(params: SkyscannerDropsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  flightBoard<T = SkyscannerFlightBoardResponse>(params: SkyscannerFlightBoardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   flightsExplore<T = SkyscannerFlightsExploreResponse>(params: SkyscannerFlightsExploreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   flightsOptions<T = SkyscannerFlightsOptionsResponse>(params?: SkyscannerFlightsOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   flightsPriceCalendar<T = SkyscannerFlightsPriceCalendarResponse>(params: SkyscannerFlightsPriceCalendarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   flightsPriceCalendarMonths<T = SkyscannerFlightsPriceCalendarMonthsResponse>(params: SkyscannerFlightsPriceCalendarMonthsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   flightsSearch<T = SkyscannerFlightsSearchResponse>(params?: SkyscannerFlightsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  flightStatus<T = SkyscannerFlightStatusResponse>(params: SkyscannerFlightStatusParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  homeFeed<T = SkyscannerHomeFeedResponse>(params?: SkyscannerHomeFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hotelsAutosuggest<T = SkyscannerHotelsAutosuggestResponse>(params: SkyscannerHotelsAutosuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hotelsDetail<T = SkyscannerHotelsDetailResponse>(params: SkyscannerHotelsDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hotelsOptions<T = SkyscannerHotelsOptionsResponse>(params?: SkyscannerHotelsOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hotelsPriceInsights<T = SkyscannerHotelsPriceInsightsResponse>(params: SkyscannerHotelsPriceInsightsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hotelsPrices<T = SkyscannerHotelsPricesResponse>(params: SkyscannerHotelsPricesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hotelsReviews<T = SkyscannerHotelsReviewsResponse>(params: SkyscannerHotelsReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hotelsSearch<T = SkyscannerHotelsSearchResponse>(params: SkyscannerHotelsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   locales<T = SkyscannerLocalesResponse>(params?: SkyscannerLocalesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   markets<T = SkyscannerMarketsResponse>(params?: SkyscannerMarketsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  placeEntities<T = SkyscannerPlaceEntitiesResponse>(params: SkyscannerPlaceEntitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   placesAutosuggest<T = SkyscannerPlacesAutosuggestResponse>(params: SkyscannerPlacesAutosuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  savingsGeneratorDestinations<T = SkyscannerSavingsGeneratorDestinationsResponse>(params: SkyscannerSavingsGeneratorDestinationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  savingsGeneratorInsights<T = SkyscannerSavingsGeneratorInsightsResponse>(params: SkyscannerSavingsGeneratorInsightsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  savingsGeneratorMonths<T = SkyscannerSavingsGeneratorMonthsResponse>(params?: SkyscannerSavingsGeneratorMonthsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  savingsGeneratorOrigins<T = SkyscannerSavingsGeneratorOriginsResponse>(params?: SkyscannerSavingsGeneratorOriginsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  savingsGeneratorSettings<T = SkyscannerSavingsGeneratorSettingsResponse>(params?: SkyscannerSavingsGeneratorSettingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface SkySportsService {
@@ -144733,6 +153928,31 @@ export interface SofaScoreService {
   sofascoreVenueEvents<T = SofaScoreSofascoreVenueEventsResponse>(params: SofaScoreSofascoreVenueEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface SongkickService {
+  artistCalendar<T = SongkickArtistCalendarResponse>(params: SongkickArtistCalendarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  artistGigography<T = SongkickArtistGigographyResponse>(params: SongkickArtistGigographyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  leaderboard<T = SongkickLeaderboardResponse>(params: SongkickLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  artistMedia<T = SongkickArtistMediaResponse>(params: SongkickArtistMediaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  artist<T = SongkickArtistResponse>(params: SongkickArtistParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  similarConcerts<T = SongkickSimilarConcertsResponse>(params: SongkickSimilarConcertsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  event<T = SongkickEventResponse>(params: SongkickEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  festivals<T = SongkickFestivalsResponse>(params?: SongkickFestivalsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  festival<T = SongkickFestivalResponse>(params: SongkickFestivalParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  filters<T = SongkickFiltersResponse>(params?: SongkickFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  genreGuide<T = SongkickGenreGuideResponse>(params: SongkickGenreGuideParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  livestreams<T = SongkickLivestreamsResponse>(params?: SongkickLivestreamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  media<T = SongkickMediaResponse>(params: SongkickMediaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  metros<T = SongkickMetrosResponse>(params?: SongkickMetrosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  metroCalendar<T = SongkickMetroCalendarResponse>(params: SongkickMetroCalendarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = SongkickSearchResponse>(params: SongkickSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sitemap<T = SongkickSitemapResponse>(params?: SongkickSitemapParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sitemapFile<T = SongkickSitemapFileResponse>(params: SongkickSitemapFileParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  suggestions<T = SongkickSuggestionsResponse>(params: SongkickSuggestionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  venueCalendar<T = SongkickVenueCalendarResponse>(params: SongkickVenueCalendarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  venueGigography<T = SongkickVenueGigographyResponse>(params: SongkickVenueGigographyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  venue<T = SongkickVenueResponse>(params: SongkickVenueParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface SonicService {
   availability<T = SonicAvailabilityResponse>(params: SonicAvailabilityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = SonicCategoriesResponse>(params?: SonicCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -144781,6 +154001,7 @@ export interface SpeedrunComService {
   speedrunCategories<T = SpeedrunComSpeedrunCategoriesResponse>(params: SpeedrunComSpeedrunCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunLevels<T = SpeedrunComSpeedrunLevelsResponse>(params: SpeedrunComSpeedrunLevelsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunRecords<T = SpeedrunComSpeedrunRecordsResponse>(params: SpeedrunComSpeedrunRecordsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  speedrunGameSummary<T = SpeedrunComSpeedrunGameSummaryResponse>(params: SpeedrunComSpeedrunGameSummaryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunVariables<T = SpeedrunComSpeedrunVariablesResponse>(params: SpeedrunComSpeedrunVariablesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunGameLeaderboard<T = SpeedrunComSpeedrunGameLeaderboardResponse>(params: SpeedrunComSpeedrunGameLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunLevelLeaderboard<T = SpeedrunComSpeedrunLevelLeaderboardResponse>(params: SpeedrunComSpeedrunLevelLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -144792,6 +154013,9 @@ export interface SpeedrunComService {
   speedrunRuns<T = SpeedrunComSpeedrunRunsResponse>(params?: SpeedrunComSpeedrunRunsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunRunsOptions<T = SpeedrunComSpeedrunRunsOptionsResponse>(params?: SpeedrunComSpeedrunRunsOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunRun<T = SpeedrunComSpeedrunRunResponse>(params: SpeedrunComSpeedrunRunParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  speedrunSeries<T = SpeedrunComSpeedrunSeriesResponse>(params?: SpeedrunComSpeedrunSeriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  speedrunSeriesDetail<T = SpeedrunComSpeedrunSeriesDetailResponse>(params: SpeedrunComSpeedrunSeriesDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  speedrunSeriesGames<T = SpeedrunComSpeedrunSeriesGamesResponse>(params: SpeedrunComSpeedrunSeriesGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface SportingNewsService {
@@ -144863,8 +154087,26 @@ export interface SportskeedaService {
 }
 
 export interface SpotHeroService {
-  spotheroMonthlySearch<T = SpotHeroSpotheroMonthlySearchResponse>(params?: SpotHeroSpotheroMonthlySearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  spotheroTransientSearch<T = SpotHeroSpotheroTransientSearchResponse>(params?: SpotHeroSpotheroTransientSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroAirportSearch<T = SpotHeroSpotheroAirportSearchResponse>(params: SpotHeroSpotheroAirportSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroAirports<T = SpotHeroSpotheroAirportsResponse>(params?: SpotHeroSpotheroAirportsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroAirport<T = SpotHeroSpotheroAirportResponse>(params: SpotHeroSpotheroAirportParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroCities<T = SpotHeroSpotheroCitiesResponse>(params?: SpotHeroSpotheroCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroCity<T = SpotHeroSpotheroCityResponse>(params: SpotHeroSpotheroCityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroCityDestination<T = SpotHeroSpotheroCityDestinationResponse>(params: SpotHeroSpotheroCityDestinationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroDestinationCategories<T = SpotHeroSpotheroDestinationCategoriesResponse>(params?: SpotHeroSpotheroDestinationCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroDestinations<T = SpotHeroSpotheroDestinationsResponse>(params?: SpotHeroSpotheroDestinationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroDestination<T = SpotHeroSpotheroDestinationResponse>(params: SpotHeroSpotheroDestinationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroDestinationRates<T = SpotHeroSpotheroDestinationRatesResponse>(params: SpotHeroSpotheroDestinationRatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroEvents<T = SpotHeroSpotheroEventsResponse>(params: SpotHeroSpotheroEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroEventsNearby<T = SpotHeroSpotheroEventsNearbyResponse>(params: SpotHeroSpotheroEventsNearbyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroEventsSearch<T = SpotHeroSpotheroEventsSearchResponse>(params: SpotHeroSpotheroEventsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroEvent<T = SpotHeroSpotheroEventResponse>(params: SpotHeroSpotheroEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacility<T = SpotHeroSpotheroFacilityResponse>(params: SpotHeroSpotheroFacilityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacilityMonthly<T = SpotHeroSpotheroFacilityMonthlyResponse>(params: SpotHeroSpotheroFacilityMonthlyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacilityTransient<T = SpotHeroSpotheroFacilityTransientResponse>(params: SpotHeroSpotheroFacilityTransientParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroMonthlySearch<T = SpotHeroSpotheroMonthlySearchResponse>(params: SpotHeroSpotheroMonthlySearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroSearchParams<T = SpotHeroSpotheroSearchParamsResponse>(params?: SpotHeroSpotheroSearchParamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroTransientSearch<T = SpotHeroSpotheroTransientSearchResponse>(params: SpotHeroSpotheroTransientSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface SpotifyPodcastsService {
@@ -145345,7 +154587,6 @@ export interface TiktokService {
   videoComments<T = TiktokVideoCommentsResponse>(params: TiktokVideoCommentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creativeCenterFilters<T = TiktokCreativeCenterFiltersResponse>(params?: TiktokCreativeCenterFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creativeCenterHashtags<T = TiktokCreativeCenterHashtagsResponse>(params: TiktokCreativeCenterHashtagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  creativeCenterTopContent<T = TiktokCreativeCenterTopContentResponse>(params?: TiktokCreativeCenterTopContentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creativeCenterVideos<T = TiktokCreativeCenterVideosResponse>(params: TiktokCreativeCenterVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   explore<T = TiktokExploreResponse>(params: TiktokExploreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   challenge<T = TiktokChallengeResponse>(params: TiktokChallengeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -145805,8 +155046,15 @@ export interface WccftechService {
 }
 
 export interface WebtoonService {
+  canvas<T = WebtoonCanvasResponse>(params?: WebtoonCanvasParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  commentReplies<T = WebtoonCommentRepliesResponse>(params: WebtoonCommentRepliesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  comments<T = WebtoonCommentsResponse>(params: WebtoonCommentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  creator<T = WebtoonCreatorResponse>(params: WebtoonCreatorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  episodeLikes<T = WebtoonEpisodeLikesResponse>(params: WebtoonEpisodeLikesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  episodesFeed<T = WebtoonEpisodesFeedResponse>(params: WebtoonEpisodesFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   genre<T = WebtoonGenreResponse>(params: WebtoonGenreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   genres<T = WebtoonGenresResponse>(params?: WebtoonGenresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  locales<T = WebtoonLocalesResponse>(params?: WebtoonLocalesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   originals<T = WebtoonOriginalsResponse>(params: WebtoonOriginalsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   rankings<T = WebtoonRankingsResponse>(params?: WebtoonRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = WebtoonSearchResponse>(params: WebtoonSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -145881,18 +155129,32 @@ export interface WallStreetJournalService {
 }
 
 export interface WtaService {
+  coaches<T = WtaCoachesResponse>(params?: WtaCoachesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  coach<T = WtaCoachResponse>(params: WtaCoachParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   countries<T = WtaCountriesResponse>(params?: WtaCountriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   matchStates<T = WtaMatchStatesResponse>(params?: WtaMatchStatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerSearch<T = WtaPlayerSearchResponse>(params?: WtaPlayerSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  player<T = WtaPlayerResponse>(params: WtaPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerDetailed<T = WtaPlayerDetailedResponse>(params: WtaPlayerDetailedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerHeadToHead<T = WtaPlayerHeadToHeadResponse>(params: WtaPlayerHeadToHeadParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerMatches<T = WtaPlayerMatchesResponse>(params: WtaPlayerMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerPerformance<T = WtaPlayerPerformanceResponse>(params: WtaPlayerPerformanceParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerRankingHistory<T = WtaPlayerRankingHistoryResponse>(params: WtaPlayerRankingHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerRecords<T = WtaPlayerRecordsResponse>(params: WtaPlayerRecordsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerTournamentGroups<T = WtaPlayerTournamentGroupsResponse>(params: WtaPlayerTournamentGroupsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playerYear<T = WtaPlayerYearResponse>(params: WtaPlayerYearParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   rankings<T = WtaRankingsResponse>(params: WtaRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   seasonStatsOptions<T = WtaSeasonStatsOptionsResponse>(params?: WtaSeasonStatsOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   seasonStats<T = WtaSeasonStatsResponse>(params: WtaSeasonStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentSeasons<T = WtaTournamentSeasonsResponse>(params?: WtaTournamentSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournaments<T = WtaTournamentsResponse>(params?: WtaTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournamentWinners<T = WtaTournamentWinnersResponse>(params: WtaTournamentWinnersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournament<T = WtaTournamentResponse>(params: WtaTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentDraws<T = WtaTournamentDrawsResponse>(params: WtaTournamentDrawsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentMatches<T = WtaTournamentMatchesResponse>(params: WtaTournamentMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentOrderOfPlay<T = WtaTournamentOrderOfPlayResponse>(params: WtaTournamentOrderOfPlayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentPlayers<T = WtaTournamentPlayersResponse>(params: WtaTournamentPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tournamentStandings<T = WtaTournamentStandingsResponse>(params: WtaTournamentStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface XService {
@@ -146218,6 +155480,7 @@ export interface CrawloraGeneratedGroups {
   aliExpress: AliExpressService;
   alJazeera: AlJazeeraService;
   allbirds: AllbirdsService;
+  allRecipes: AllRecipesService;
   alt: AltService;
   amazonJobs: AmazonJobsService;
   amazon: AmazonService;
@@ -146303,9 +155566,11 @@ export interface CrawloraGeneratedGroups {
   copart: CopartService;
   costco: CostcoService;
   courtListener: CourtListenerService;
+  courtyard: CourtyardService;
   craigslist: CraigslistService;
   cricbuzz: CricbuzzService;
   cricinfo: CricinfoService;
+  crunchyroll: CrunchyrollService;
   ctvNews: CtvNewsService;
   culvers: CulversService;
   cvs: CvsService;
@@ -146407,6 +155672,8 @@ export interface CrawloraGeneratedGroups {
   googlePlay: GooglePlayService;
   gosuGamers: GosuGamersService;
   gq: GqService;
+  grabFood: GrabFoodService;
+  grabMart: GrabMartService;
   grailed: GrailedService;
   greystar: GreystarService;
   grubhub: GrubhubService;
@@ -146417,6 +155684,7 @@ export interface CrawloraGeneratedGroups {
   harvardBusinessReview: HarvardBusinessReviewService;
   healthgrades: HealthgradesService;
   hearthstone: HearthstoneService;
+  hemmings: HemmingsService;
   hermes: HermesService;
   hindustanTimes: HindustanTimesService;
   howLongToBeat: HowLongToBeatService;
@@ -146444,6 +155712,7 @@ export interface CrawloraGeneratedGroups {
   instagram: InstagramService;
   investopedia: InvestopediaService;
   iol: IolService;
+  ipIntelligence: IpIntelligenceService;
   irishIndependent: IrishIndependentService;
   irishTimes: IrishTimesService;
   itchIo: ItchIoService;
@@ -146469,6 +155738,7 @@ export interface CrawloraGeneratedGroups {
   lazada: LazadaService;
   leboncoin: LeboncoinService;
   letterboxd: LetterboxdService;
+  levelsFyi: LevelsFyiService;
   lichess: LichessService;
   limitlessTcg: LimitlessTcgService;
   linkedIn: LinkedInService;
@@ -146561,6 +155831,7 @@ export interface CrawloraGeneratedGroups {
   philstar: PhilstarService;
   phoneArena: PhoneArenaService;
   physOrg: PhysOrgService;
+  pineDrama: PineDramaService;
   meta: MetaService;
   pinterest: PinterestService;
   pitchBook: PitchBookService;
@@ -146587,6 +155858,7 @@ export interface CrawloraGeneratedGroups {
   qwant: QwantService;
   raisingCaneS: RaisingCaneSService;
   rappler: RapplerService;
+  rateMyProfessors: RateMyProfessorsService;
   rawStory: RawStoryService;
   rebag: RebagService;
   reddit: RedditService;
@@ -146614,6 +155886,7 @@ export interface CrawloraGeneratedGroups {
   scienceAlert: ScienceAlertService;
   scmp: ScmpService;
   screenRant: ScreenRantService;
+  scryfall: ScryfallService;
   seatGeek: SeatGeekService;
   seattleTimes: SeattleTimesService;
   secEdgar: SecEdgarService;
@@ -146637,6 +155910,7 @@ export interface CrawloraGeneratedGroups {
   theSydneyMorningHerald: TheSydneyMorningHeraldService;
   snkrdunk: SnkrdunkService;
   sofaScore: SofaScoreService;
+  songkick: SongkickService;
   sonic: SonicService;
   soundCloud: SoundCloudService;
   space: SpaceService;
@@ -146787,6 +156061,7 @@ export interface OperationParamsMap {
   "7brew-nearby": Platform7BrewNearbyParams;
   "7brew-options": Platform7BrewOptionsParams;
   "7brew-store": Platform7BrewStoreParams;
+  "7brew-store-reviews": Platform7BrewStoreReviewsParams;
   "7now-catalog": SevenNowCatalogParams;
   "7now-categories": SevenNowCategoriesParams;
   "7now-category": SevenNowCategoryParams;
@@ -146867,6 +156142,11 @@ export interface OperationParamsMap {
   "allbirds-sitemap-urls": AllbirdsSitemapUrlsParams;
   "allbirds-sitemaps": AllbirdsSitemapsParams;
   "allbirds-store": AllbirdsStoreParams;
+  "allrecipes-categories": AllRecipesAllrecipesCategoriesParams;
+  "allrecipes-cuisines": AllRecipesAllrecipesCuisinesParams;
+  "allrecipes-recipe": AllRecipesAllrecipesRecipeParams;
+  "allrecipes-search": AllRecipesAllrecipesSearchParams;
+  "allrecipes-taxonomy": AllRecipesAllrecipesTaxonomyParams;
   "alt-asset": AltAssetParams;
   "alt-auctions": AltAuctionsParams;
   "alt-card-search": AltCardSearchParams;
@@ -147004,11 +156284,13 @@ export interface OperationParamsMap {
   "audible-search": AudibleSearchParams;
   "audible-series": AudibleSeriesParams;
   "autoscout24-dealer": AutoScout24Autoscout24DealerParams;
+  "autoscout24-facets": AutoScout24Autoscout24FacetsParams;
   "autoscout24-filters": AutoScout24Autoscout24FiltersParams;
   "autoscout24-listing": AutoScout24Autoscout24ListingParams;
   "autoscout24-makes": AutoScout24Autoscout24MakesParams;
   "autoscout24-models": AutoScout24Autoscout24ModelsParams;
   "autoscout24-search": AutoScout24Autoscout24SearchParams;
+  "autoscout24-similar": AutoScout24Autoscout24SimilarParams;
   "autoscout24-suggest": AutoScout24Autoscout24SuggestParams;
   "autotrader-dealer": AutotraderDealerParams;
   "autotrader-search": AutotraderSearchParams;
@@ -147098,6 +156380,8 @@ export interface OperationParamsMap {
   "billing-me-period-statement-download": BillingMePeriodStatementDownloadParams;
   "billing-me-portal": BillingMePortalParams;
   "billing-me-rejections": BillingMeRejectionsParams;
+  "billing-me-spend-controls": BillingMeSpendControlsParams;
+  "billing-me-spend-controls-update": BillingMeSpendControlsUpdateParams;
   "billing-me-subscription-change": BillingMeSubscriptionChangeParams;
   "billing-me-subscription-change-cancel": BillingMeSubscriptionChangeCancelParams;
   "billing-me-subscription-preview": BillingMeSubscriptionPreviewParams;
@@ -147189,6 +156473,8 @@ export interface OperationParamsMap {
   "booking-reviews": BookingReviewsParams;
   "booking-search": BookingSearchParams;
   "booksy-business": BooksyBusinessParams;
+  "booksy-business-review-photos": BooksyBusinessReviewPhotosParams;
+  "booksy-business-reviews": BooksyBusinessReviewsParams;
   "booksy-businesses": BooksyBusinessesParams;
   "booksy-categories": BooksyCategoriesParams;
   "booksy-treatment-hints": BooksyTreatmentHintsParams;
@@ -147478,6 +156764,33 @@ export interface OperationParamsMap {
   "courtlistener-courts": CourtListenerCourtlistenerCourtsParams;
   "courtlistener-people": CourtListenerCourtlistenerPeopleParams;
   "courtlistener-search": CourtListenerCourtlistenerSearchParams;
+  "courtyard-asset": CourtyardAssetParams;
+  "courtyard-asset-estimate": CourtyardAssetEstimateParams;
+  "courtyard-asset-transactions": CourtyardAssetTransactionsParams;
+  "courtyard-ownership": CourtyardOwnershipParams;
+  "courtyard-collection-attributes": CourtyardCollectionAttributesParams;
+  "courtyard-events": CourtyardEventsParams;
+  "courtyard-event": CourtyardEventParams;
+  "courtyard-leaderboard": CourtyardLeaderboardParams;
+  "courtyard-market": CourtyardMarketParams;
+  "courtyard-activity": CourtyardActivityParams;
+  "courtyard-market-facet-values": CourtyardMarketFacetValuesParams;
+  "courtyard-recently-listed": CourtyardRecentlyListedParams;
+  "courtyard-market-search": CourtyardMarketSearchParams;
+  "courtyard-transaction": CourtyardTransactionParams;
+  "courtyard-packs": CourtyardPacksParams;
+  "courtyard-pack-catalog": CourtyardPackCatalogParams;
+  "courtyard-pack": CourtyardPackParams;
+  "courtyard-pack-pulls": CourtyardPackPullsParams;
+  "courtyard-pack-stock": CourtyardPackStockParams;
+  "courtyard-price-guide": CourtyardPriceGuideParams;
+  "courtyard-price-card": CourtyardPriceCardParams;
+  "courtyard-price-categories": CourtyardPriceCategoriesParams;
+  "courtyard-price-category": CourtyardPriceCategoryParams;
+  "courtyard-price-search": CourtyardPriceSearchParams;
+  "courtyard-price-set": CourtyardPriceSetParams;
+  "courtyard-price-sets": CourtyardPriceSetsParams;
+  "courtyard-recent-pulls": CourtyardRecentPullsParams;
   "craigslist-areas": CraigslistAreasParams;
   "craigslist-categories": CraigslistCategoriesParams;
   "craigslist-category-counts": CraigslistCategoryCountsParams;
@@ -147551,6 +156864,36 @@ export interface OperationParamsMap {
   "cricinfo-venue": CricinfoVenueParams;
   "cricinfo-venue-matches": CricinfoVenueMatchesParams;
   "cricinfo-videos": CricinfoVideosParams;
+  "crunchyroll-browse": CrunchyrollBrowseParams;
+  "crunchyroll-browse-index": CrunchyrollBrowseIndexParams;
+  "crunchyroll-categories": CrunchyrollCategoriesParams;
+  "crunchyroll-collection": CrunchyrollCollectionParams;
+  "crunchyroll-episode": CrunchyrollEpisodeParams;
+  "crunchyroll-episodes": CrunchyrollEpisodesParams;
+  "crunchyroll-home-feed": CrunchyrollHomeFeedParams;
+  "crunchyroll-languages": CrunchyrollLanguagesParams;
+  "crunchyroll-music-artist-concerts": CrunchyrollMusicArtistConcertsParams;
+  "crunchyroll-music-artist-videos": CrunchyrollMusicArtistVideosParams;
+  "crunchyroll-music-artists": CrunchyrollMusicArtistsParams;
+  "crunchyroll-music-concerts": CrunchyrollMusicConcertsParams;
+  "crunchyroll-music-featured": CrunchyrollMusicFeaturedParams;
+  "crunchyroll-music-feed": CrunchyrollMusicFeedParams;
+  "crunchyroll-music-videos": CrunchyrollMusicVideosParams;
+  "crunchyroll-news": CrunchyrollNewsParams;
+  "crunchyroll-objects": CrunchyrollObjectsParams;
+  "crunchyroll-previous-episode": CrunchyrollPreviousEpisodeParams;
+  "crunchyroll-rating": CrunchyrollRatingParams;
+  "crunchyroll-release-calendar": CrunchyrollReleaseCalendarParams;
+  "crunchyroll-search": CrunchyrollSearchParams;
+  "crunchyroll-seasonal-tags": CrunchyrollSeasonalTagsParams;
+  "crunchyroll-seasons": CrunchyrollSeasonsParams;
+  "crunchyroll-series": CrunchyrollSeriesParams;
+  "crunchyroll-series-mapping": CrunchyrollSeriesMappingParams;
+  "crunchyroll-similar": CrunchyrollSimilarParams;
+  "crunchyroll-sitemap-urls": CrunchyrollSitemapUrlsParams;
+  "crunchyroll-sitemaps": CrunchyrollSitemapsParams;
+  "crunchyroll-sub-categories": CrunchyrollSubCategoriesParams;
+  "crunchyroll-up-next": CrunchyrollUpNextParams;
   "ctvnews-article": CtvNewsCtvnewsArticleParams;
   "ctvnews-author": CtvNewsCtvnewsAuthorParams;
   "ctvnews-headlines": CtvNewsCtvnewsHeadlinesParams;
@@ -147819,6 +157162,11 @@ export interface OperationParamsMap {
   "discogs-master": DiscogsMasterParams;
   "discogs-release": DiscogsReleaseParams;
   "discogs-search": DiscogsSearchParams;
+  "discord-app": DiscordAppParams;
+  "discord-app-categories": DiscordAppCategoriesParams;
+  "discord-app-rpc": DiscordAppRpcParams;
+  "discord-app-similar": DiscordAppSimilarParams;
+  "discord-apps": DiscordAppsParams;
   "discord-invite": DiscordInviteParams;
   "discord-server": DiscordServerParams;
   "discord-servers": DiscordServersParams;
@@ -148173,6 +157521,7 @@ export interface OperationParamsMap {
   "fdroid-anti-features": FDroidFdroidAntiFeaturesParams;
   "fdroid-app": FDroidFdroidAppParams;
   "fdroid-apps": FDroidFdroidAppsParams;
+  "fdroid-build-status": FDroidFdroidBuildStatusParams;
   "fdroid-categories": FDroidFdroidCategoriesParams;
   "fdroid-licenses": FDroidFdroidLicensesParams;
   "fdroid-search": FDroidFdroidSearchParams;
@@ -148180,6 +157529,8 @@ export interface OperationParamsMap {
   "fever-feed": FeverFeedParams;
   "fever-filters": FeverFiltersParams;
   "fever-plan": FeverPlanParams;
+  "fever-plan-places": FeverPlanPlacesParams;
+  "fever-plan-similar": FeverPlanSimilarParams;
   "fever-plans": FeverPlansParams;
   "fever-top-cities": FeverTopCitiesParams;
   "fiveguys-directory": FiveGuysFiveguysDirectoryParams;
@@ -148312,7 +157663,10 @@ export interface OperationParamsMap {
   "formula1-team-standings": Formula1TeamStandingsParams;
   "fortnite-ecosystem-metric": FortniteEcosystemMetricParams;
   "fortnite-ecosystem-metrics": FortniteEcosystemMetricsParams;
+  "fortnite-emergency-notices": FortniteEmergencyNoticesParams;
   "fortnite-enums": FortniteEnumsParams;
+  "fortnite-game-content": FortniteGameContentParams;
+  "fortnite-game-content-keys": FortniteGameContentKeysParams;
   "fortnite-genre-rankings": FortniteGenreRankingsParams;
   "fortnite-genres": FortniteGenresParams;
   "fortnite-island": FortniteIslandParams;
@@ -148320,6 +157674,10 @@ export interface OperationParamsMap {
   "fortnite-island-metrics": FortniteIslandMetricsParams;
   "fortnite-island-rankings": FortniteIslandRankingsParams;
   "fortnite-islands": FortniteIslandsParams;
+  "fortnite-news": FortniteNewsParams;
+  "fortnite-playlist-info": FortnitePlaylistInfoParams;
+  "fortnite-shop-sections": FortniteShopSectionsParams;
+  "fortnite-tournament-info": FortniteTournamentInfoParams;
   "fortune-article": FortuneArticleParams;
   "fortune-author": FortuneAuthorParams;
   "fortune-companies": FortuneCompaniesParams;
@@ -148383,9 +157741,11 @@ export interface OperationParamsMap {
   "freemalaysiatoday-news": FreeMalaysiaTodayFreemalaysiatodayNewsParams;
   "freemalaysiatoday-sections": FreeMalaysiaTodayFreemalaysiatodaySectionsParams;
   "fresha-landing-venues": FreshaLandingVenuesParams;
+  "fresha-search-count": FreshaSearchCountParams;
   "fresha-search-venues": FreshaSearchVenuesParams;
   "fresha-taxonomy": FreshaTaxonomyParams;
   "fresha-venue": FreshaVenueParams;
+  "fresha-venue-reviews": FreshaVenueReviewsParams;
   "ft-article": FtArticleParams;
   "ft-author": FtAuthorParams;
   "ft-categories": FtCategoriesParams;
@@ -148671,6 +158031,22 @@ export interface OperationParamsMap {
   "gq-headlines": GqHeadlinesParams;
   "gq-news": GqNewsParams;
   "gq-sections": GqSectionsParams;
+  "grabfood-category": GrabFoodGrabfoodCategoryParams;
+  "grabfood-chain": GrabFoodGrabfoodChainParams;
+  "grabfood-collections": GrabFoodGrabfoodCollectionsParams;
+  "grabfood-country": GrabFoodGrabfoodCountryParams;
+  "grabfood-cuisines": GrabFoodGrabfoodCuisinesParams;
+  "grabfood-merchant": GrabFoodGrabfoodMerchantParams;
+  "grabfood-search": GrabFoodGrabfoodSearchParams;
+  "grabmart-categories": GrabMartGrabmartCategoriesParams;
+  "grabmart-category": GrabMartGrabmartCategoryParams;
+  "grabmart-cities": GrabMartGrabmartCitiesParams;
+  "grabmart-home": GrabMartGrabmartHomeParams;
+  "grabmart-locales": GrabMartGrabmartLocalesParams;
+  "grabmart-merchant": GrabMartGrabmartMerchantParams;
+  "grabmart-products": GrabMartGrabmartProductsParams;
+  "grabmart-shop": GrabMartGrabmartShopParams;
+  "grabmart-shops": GrabMartGrabmartShopsParams;
   "grailed-categories": GrailedCategoriesParams;
   "grailed-collection": GrailedCollectionParams;
   "grailed-collections": GrailedCollectionsParams;
@@ -148752,7 +158128,27 @@ export interface OperationParamsMap {
   "healthgrades-top-searches": HealthgradesTopSearchesParams;
   "hearthstone-card": HearthstoneCardParams;
   "hearthstone-cards": HearthstoneCardsParams;
+  "hearthstone-deck": HearthstoneDeckParams;
   "hearthstone-filters": HearthstoneFiltersParams;
+  "hearthstone-leaderboards": HearthstoneLeaderboardsParams;
+  "hearthstone-news": HearthstoneNewsParams;
+  "hemmings-auction": HemmingsAuctionParams;
+  "hemmings-partner-auctions": HemmingsPartnerAuctionsParams;
+  "hemmings-sold-auctions": HemmingsSoldAuctionsParams;
+  "hemmings-catalog": HemmingsCatalogParams;
+  "hemmings-dealers": HemmingsDealersParams;
+  "hemmings-dealers-by-location": HemmingsDealersByLocationParams;
+  "hemmings-dealer-showroom": HemmingsDealerShowroomParams;
+  "hemmings-filters": HemmingsFiltersParams;
+  "hemmings-listing": HemmingsListingParams;
+  "hemmings-search": HemmingsSearchParams;
+  "hemmings-sold-classifieds": HemmingsSoldClassifiedsParams;
+  "hemmings-metros": HemmingsMetrosParams;
+  "hemmings-parts-filters": HemmingsPartsFiltersParams;
+  "hemmings-part": HemmingsPartParams;
+  "hemmings-parts": HemmingsPartsParams;
+  "hemmings-price-guide": HemmingsPriceGuideParams;
+  "hemmings-price-guide-selectors": HemmingsPriceGuideSelectorsParams;
   "hermes-categories": HermesCategoriesParams;
   "hermes-category": HermesCategoryParams;
   "hermes-product": HermesProductParams;
@@ -148776,6 +158172,8 @@ export interface OperationParamsMap {
   "hltv-events": HltvEventsParams;
   "hltv-match": HltvMatchParams;
   "hltv-matches": HltvMatchesParams;
+  "hltv-news": HltvNewsParams;
+  "hltv-news-article": HltvNewsArticleParams;
   "hltv-player": HltvPlayerParams;
   "hltv-rankings": HltvRankingsParams;
   "hltv-results": HltvResultsParams;
@@ -148923,6 +158321,7 @@ export interface OperationParamsMap {
   "iol-headlines": IolHeadlinesParams;
   "iol-news": IolNewsParams;
   "iol-sections": IolSectionsParams;
+  "ipinfo-lookup": IpIntelligenceIpinfoLookupParams;
   "irishindependent-article": IrishIndependentIrishindependentArticleParams;
   "irishindependent-author": IrishIndependentIrishindependentAuthorParams;
   "irishindependent-headlines": IrishIndependentIrishindependentHeadlinesParams;
@@ -148935,7 +158334,10 @@ export interface OperationParamsMap {
   "irishtimes-sections": IrishTimesIrishtimesSectionsParams;
   "itchio-browse": ItchIoItchioBrowseParams;
   "itchio-browse-options": ItchIoItchioBrowseOptionsParams;
+  "itchio-bundle": ItchIoItchioBundleParams;
   "itchio-catalog": ItchIoItchioCatalogParams;
+  "itchio-creator": ItchIoItchioCreatorParams;
+  "itchio-devlogs": ItchIoItchioDevlogsParams;
   "itchio-top-rated": ItchIoItchioTopRatedParams;
   "itchio-jams-browse": ItchIoItchioJamsBrowseParams;
   "itchio-jam-calendar": ItchIoItchioJamCalendarParams;
@@ -148946,6 +158348,11 @@ export interface OperationParamsMap {
   "itchio-jams-results-options": ItchIoItchioJamsResultsOptionsParams;
   "itchio-jams-submission": ItchIoItchioJamsSubmissionParams;
   "itchio-project": ItchIoItchioProjectParams;
+  "itchio-project-data": ItchIoItchioProjectDataParams;
+  "itchio-project-devlog": ItchIoItchioProjectDevlogParams;
+  "itchio-sale": ItchIoItchioSaleParams;
+  "itchio-sales": ItchIoItchioSalesParams;
+  "itchio-search": ItchIoItchioSearchParams;
   "itchio-tags": ItchIoItchioTagsParams;
   "japantimes-article": TheJapanTimesJapantimesArticleParams;
   "japantimes-author": TheJapanTimesJapantimesAuthorParams;
@@ -149152,13 +158559,33 @@ export interface OperationParamsMap {
   "leboncoin-listing": LeboncoinListingParams;
   "leboncoin-search": LeboncoinSearchParams;
   "letterboxd-film": LetterboxdFilmParams;
+  "letterboxd-film-members": LetterboxdFilmMembersParams;
   "letterboxd-film-rating-histogram": LetterboxdFilmRatingHistogramParams;
   "letterboxd-film-reviews": LetterboxdFilmReviewsParams;
   "letterboxd-film-similar": LetterboxdFilmSimilarParams;
   "letterboxd-member": LetterboxdMemberParams;
+  "letterboxd-member-film-activity": LetterboxdMemberFilmActivityParams;
+  "letterboxd-options": LetterboxdOptionsParams;
   "letterboxd-person": LetterboxdPersonParams;
   "letterboxd-popular": LetterboxdPopularParams;
   "letterboxd-search": LetterboxdSearchParams;
+  "levelsfyi-cities": LevelsFyiLevelsfyiCitiesParams;
+  "levelsfyi-communities": LevelsFyiLevelsfyiCommunitiesParams;
+  "levelsfyi-community-feed": LevelsFyiLevelsfyiCommunityFeedParams;
+  "levelsfyi-community-thread": LevelsFyiLevelsfyiCommunityThreadParams;
+  "levelsfyi-companies-by-level": LevelsFyiLevelsfyiCompaniesByLevelParams;
+  "levelsfyi-company": LevelsFyiLevelsfyiCompanyParams;
+  "levelsfyi-company-default-country": LevelsFyiLevelsfyiCompanyDefaultCountryParams;
+  "levelsfyi-company-search": LevelsFyiLevelsfyiCompanySearchParams;
+  "levelsfyi-currencies": LevelsFyiLevelsfyiCurrenciesParams;
+  "levelsfyi-focus-tags": LevelsFyiLevelsfyiFocusTagsParams;
+  "levelsfyi-histogram": LevelsFyiLevelsfyiHistogramParams;
+  "levelsfyi-job-families": LevelsFyiLevelsfyiJobFamiliesParams;
+  "levelsfyi-job-titles": LevelsFyiLevelsfyiJobTitlesParams;
+  "levelsfyi-locations": LevelsFyiLevelsfyiLocationsParams;
+  "levelsfyi-salaries": LevelsFyiLevelsfyiSalariesParams;
+  "levelsfyi-sitemap": LevelsFyiLevelsfyiSitemapParams;
+  "levelsfyi-top-companies": LevelsFyiLevelsfyiTopCompaniesParams;
   "lichess-cloud-eval": LichessCloudEvalParams;
   "lichess-enums": LichessEnumsParams;
   "lichess-puzzle": LichessPuzzleParams;
@@ -149178,13 +158605,20 @@ export interface OperationParamsMap {
   "limitless-decks": LimitlessTcgLimitlessDecksParams;
   "limitless-filters": LimitlessTcgLimitlessFiltersParams;
   "limitless-games": LimitlessTcgLimitlessGamesParams;
+  "limitless-onepiece-card": LimitlessTcgLimitlessOnepieceCardParams;
+  "limitless-onepiece-cards": LimitlessTcgLimitlessOnepieceCardsParams;
+  "limitless-online-metagame": LimitlessTcgLimitlessOnlineMetagameParams;
+  "limitless-online-metagame-filters": LimitlessTcgLimitlessOnlineMetagameFiltersParams;
   "limitless-online-pairings": LimitlessTcgLimitlessOnlinePairingsParams;
   "limitless-online-standings": LimitlessTcgLimitlessOnlineStandingsParams;
   "limitless-online-tournament": LimitlessTcgLimitlessOnlineTournamentParams;
   "limitless-online-tournaments": LimitlessTcgLimitlessOnlineTournamentsParams;
   "limitless-player": LimitlessTcgLimitlessPlayerParams;
   "limitless-players": LimitlessTcgLimitlessPlayersParams;
+  "limitless-pocket-card": LimitlessTcgLimitlessPocketCardParams;
+  "limitless-pocket-cards": LimitlessTcgLimitlessPocketCardsParams;
   "limitless-tournament": LimitlessTcgLimitlessTournamentParams;
+  "limitless-tournament-statistics": LimitlessTcgLimitlessTournamentStatisticsParams;
   "limitless-tournaments": LimitlessTcgLimitlessTournamentsParams;
   "limitless-tournaments-japan": LimitlessTcgLimitlessTournamentsJapanParams;
   "limitless-tournaments-upcoming": LimitlessTcgLimitlessTournamentsUpcomingParams;
@@ -149197,6 +158631,7 @@ export interface OperationParamsMap {
   "liquipedia-backlinks": LiquipediaBacklinksParams;
   "liquipedia-categories": LiquipediaCategoriesParams;
   "liquipedia-category-members": LiquipediaCategoryMembersParams;
+  "liquipedia-embeddedin": LiquipediaEmbeddedinParams;
   "liquipedia-enums": LiquipediaEnumsParams;
   "liquipedia-links": LiquipediaLinksParams;
   "liquipedia-page": LiquipediaPageParams;
@@ -149205,6 +158640,7 @@ export interface OperationParamsMap {
   "liquipedia-search": LiquipediaSearchParams;
   "liquipedia-tags": LiquipediaTagsParams;
   "liquipedia-wikis": LiquipediaWikisParams;
+  "liquipedia-wikitext": LiquipediaWikitextParams;
   "livemint-article": MintLivemintArticleParams;
   "livemint-author": MintLivemintAuthorParams;
   "livemint-headlines": MintLivemintHeadlinesParams;
@@ -149259,10 +158695,12 @@ export interface OperationParamsMap {
   "luma-categories": LumaCategoriesParams;
   "luma-category": LumaCategoryParams;
   "luma-category-events": LumaCategoryEventsParams;
+  "luma-discover": LumaDiscoverParams;
   "luma-event": LumaEventParams;
   "luma-place": LumaPlaceParams;
   "luma-place-calendars": LumaPlaceCalendarsParams;
   "luma-place-events": LumaPlaceEventsParams;
+  "luma-places": LumaPlacesParams;
   "macrumors-article": MacRumorsMacrumorsArticleParams;
   "macrumors-author": MacRumorsMacrumorsAuthorParams;
   "macrumors-headlines": MacRumorsMacrumorsHeadlinesParams;
@@ -149532,11 +158970,16 @@ export interface OperationParamsMap {
   "motogp-entry-grid-options": MotoGpMotogpEntryGridOptionsParams;
   "motogp-event-files": MotoGpMotogpEventFilesParams;
   "motogp-events": MotoGpMotogpEventsParams;
+  "motogp-riders": MotoGpMotogpRidersParams;
+  "motogp-rider": MotoGpMotogpRiderParams;
+  "motogp-rider-statistics": MotoGpMotogpRiderStatisticsParams;
+  "motogp-rider-stats": MotoGpMotogpRiderStatsParams;
   "motogp-seasons": MotoGpMotogpSeasonsParams;
   "motogp-sessions": MotoGpMotogpSessionsParams;
   "motogp-standings": MotoGpMotogpStandingsParams;
   "motogp-standings-files": MotoGpMotogpStandingsFilesParams;
   "motogp-starting-grid": MotoGpMotogpStartingGridParams;
+  "motogp-teams": MotoGpMotogpTeamsParams;
   "motogp-world-standings": MotoGpMotogpWorldStandingsParams;
   "mtggoldfish-archetype": MtggoldfishArchetypeParams;
   "mtggoldfish-autocomplete": MtggoldfishAutocompleteParams;
@@ -149555,9 +158998,21 @@ export interface OperationParamsMap {
   "mtggoldfish-tournament": MtggoldfishTournamentParams;
   "mtggoldfish-tournaments": MtggoldfishTournamentsParams;
   "nascar-live-feed": NascarLiveFeedParams;
+  "nascar-live-points": NascarLivePointsParams;
+  "nascar-lap-averages": NascarLapAveragesParams;
+  "nascar-lap-notes": NascarLapNotesParams;
+  "nascar-lap-times": NascarLapTimesParams;
+  "nascar-race-live-feed": NascarRaceLiveFeedParams;
+  "nascar-loop-data": NascarLoopDataParams;
+  "nascar-pit-stops": NascarPitStopsParams;
   "nascar-races": NascarRacesParams;
   "nascar-season-races": NascarSeasonRacesParams;
+  "nascar-schedule": NascarScheduleParams;
   "nascar-series": NascarSeriesParams;
+  "nascar-driver-standings": NascarDriverStandingsParams;
+  "nascar-manufacturer-standings": NascarManufacturerStandingsParams;
+  "nascar-owner-standings": NascarOwnerStandingsParams;
+  "nascar-tracks": NascarTracksParams;
   "nascar-race-weekend": NascarRaceWeekendParams;
   "nationafrica-article": NationAfricaNationafricaArticleParams;
   "nationafrica-author": NationAfricaNationafricaAuthorParams;
@@ -149715,11 +159170,31 @@ export interface OperationParamsMap {
   "nfhs-sports": NfhsSportsParams;
   "nfhs-states": NfhsStatesParams;
   "nfhs-suggest": NfhsSuggestParams;
+  "nhl-countries": NhlCountriesParams;
+  "nhl-draft-picks": NhlDraftPicksParams;
+  "nhl-draft-rankings": NhlDraftRankingsParams;
+  "nhl-edge-goalie": NhlEdgeGoalieParams;
+  "nhl-edge-skater": NhlEdgeSkaterParams;
+  "nhl-edge-team": NhlEdgeTeamParams;
   "nhl-gamecenter-boxscore": NhlGamecenterBoxscoreParams;
+  "nhl-gamecenter-landing": NhlGamecenterLandingParams;
   "nhl-gamecenter-play-by-play": NhlGamecenterPlayByPlayParams;
+  "nhl-gamecenter-right-rail": NhlGamecenterRightRailParams;
+  "nhl-gamecenter-shifts": NhlGamecenterShiftsParams;
+  "nhl-leaders-goalies": NhlLeadersGoaliesParams;
+  "nhl-leaders-skaters": NhlLeadersSkatersParams;
+  "nhl-player": NhlPlayerParams;
+  "nhl-player-game-log": NhlPlayerGameLogParams;
+  "nhl-playoff-bracket": NhlPlayoffBracketParams;
+  "nhl-roster": NhlRosterParams;
+  "nhl-roster-seasons": NhlRosterSeasonsParams;
   "nhl-schedule": NhlScheduleParams;
+  "nhl-scores": NhlScoresParams;
   "nhl-seasons": NhlSeasonsParams;
   "nhl-standings": NhlStandingsParams;
+  "nhl-stats": NhlStatsParams;
+  "nhl-stats-config": NhlStatsConfigParams;
+  "nhl-teams": NhlTeamsParams;
   "nike-categories": NikeCategoriesParams;
   "nike-product": NikeProductParams;
   "nike-product-availability": NikeProductAvailabilityParams;
@@ -150002,8 +159477,15 @@ export interface OperationParamsMap {
   "pgatour-cup-options": PgaTourPgatourCupOptionsParams;
   "pgatour-leaderboard": PgaTourPgatourLeaderboardParams;
   "pgatour-players": PgaTourPgatourPlayersParams;
+  "pgatour-player": PgaTourPgatourPlayerParams;
+  "pgatour-player-career": PgaTourPgatourPlayerCareerParams;
+  "pgatour-player-results": PgaTourPgatourPlayerResultsParams;
+  "pgatour-player-stats": PgaTourPgatourPlayerStatsParams;
   "pgatour-schedule": PgaTourPgatourScheduleParams;
   "pgatour-schedule-seasons": PgaTourPgatourScheduleSeasonsParams;
+  "pgatour-scorecard": PgaTourPgatourScorecardParams;
+  "pgatour-scorecard-stats": PgaTourPgatourScorecardStatsParams;
+  "pgatour-shot-details": PgaTourPgatourShotDetailsParams;
   "pgatour-stats": PgaTourPgatourStatsParams;
   "pgatour-stat-detail": PgaTourPgatourStatDetailParams;
   "pgatour-stat-options": PgaTourPgatourStatOptionsParams;
@@ -150034,6 +159516,12 @@ export interface OperationParamsMap {
   "physorg-headlines": PhysOrgPhysorgHeadlinesParams;
   "physorg-news": PhysOrgPhysorgNewsParams;
   "physorg-sections": PhysOrgPhysorgSectionsParams;
+  "pinedrama-browse": PineDramaPinedramaBrowseParams;
+  "pinedrama-drama": PineDramaPinedramaDramaParams;
+  "pinedrama-filters": PineDramaPinedramaFiltersParams;
+  "pinedrama-home": PineDramaPinedramaHomeParams;
+  "pinedrama-recent": PineDramaPinedramaRecentParams;
+  "pinedrama-scenes": PineDramaPinedramaScenesParams;
   "ping": MetaPingParams;
   "pinterest-board": PinterestBoardParams;
   "pinterest-categories": PinterestCategoriesParams;
@@ -150279,6 +159767,17 @@ export interface OperationParamsMap {
   "rappler-headlines": RapplerHeadlinesParams;
   "rappler-news": RapplerNewsParams;
   "rappler-sections": RapplerSectionsParams;
+  "ratemyprofessors-professor-courses": RateMyProfessorsRatemyprofessorsProfessorCoursesParams;
+  "ratemyprofessors-professor-profile": RateMyProfessorsRatemyprofessorsProfessorProfileParams;
+  "ratemyprofessors-professor-ratings": RateMyProfessorsRatemyprofessorsProfessorRatingsParams;
+  "ratemyprofessors-related-professors": RateMyProfessorsRatemyprofessorsRelatedProfessorsParams;
+  "ratemyprofessors-professor-search": RateMyProfessorsRatemyprofessorsProfessorSearchParams;
+  "ratemyprofessors-professor-department-filters": RateMyProfessorsRatemyprofessorsProfessorDepartmentFiltersParams;
+  "ratemyprofessors-rating-tags": RateMyProfessorsRatemyprofessorsRatingTagsParams;
+  "ratemyprofessors-school-departments": RateMyProfessorsRatemyprofessorsSchoolDepartmentsParams;
+  "ratemyprofessors-school-profile": RateMyProfessorsRatemyprofessorsSchoolProfileParams;
+  "ratemyprofessors-school-ratings": RateMyProfessorsRatemyprofessorsSchoolRatingsParams;
+  "ratemyprofessors-school-search": RateMyProfessorsRatemyprofessorsSchoolSearchParams;
   "rawstory-article": RawStoryRawstoryArticleParams;
   "rawstory-author": RawStoryRawstoryAuthorParams;
   "rawstory-headlines": RawStoryRawstoryHeadlinesParams;
@@ -150503,6 +160002,28 @@ export interface OperationParamsMap {
   "screenrant-headlines": ScreenRantScreenrantHeadlinesParams;
   "screenrant-news": ScreenRantScreenrantNewsParams;
   "screenrant-sections": ScreenRantScreenrantSectionsParams;
+  "scryfall-bulk-index": ScryfallBulkIndexParams;
+  "scryfall-bulk": ScryfallBulkParams;
+  "scryfall-autocomplete": ScryfallAutocompleteParams;
+  "scryfall-collection": ScryfallCollectionParams;
+  "scryfall-card": ScryfallCardParams;
+  "scryfall-manifest": ScryfallManifestParams;
+  "scryfall-named": ScryfallNamedParams;
+  "scryfall-random": ScryfallRandomParams;
+  "scryfall-rulings": ScryfallRulingsParams;
+  "scryfall-search": ScryfallSearchParams;
+  "scryfall-advanced-filters": ScryfallAdvancedFiltersParams;
+  "scryfall-catalog": ScryfallCatalogParams;
+  "scryfall-filters": ScryfallFiltersParams;
+  "scryfall-migrations": ScryfallMigrationsParams;
+  "scryfall-migration": ScryfallMigrationParams;
+  "scryfall-sets": ScryfallSetsParams;
+  "scryfall-set": ScryfallSetParams;
+  "scryfall-symbology": ScryfallSymbologyParams;
+  "scryfall-parse-mana": ScryfallParseManaParams;
+  "scryfall-tagger-filters": ScryfallTaggerFiltersParams;
+  "scryfall-printing-tag": ScryfallPrintingTagParams;
+  "scryfall-tags": ScryfallTagsParams;
   "seatgeek-categories": SeatGeekSeatgeekCategoriesParams;
   "seatgeek-cities": SeatGeekSeatgeekCitiesParams;
   "seatgeek-event": SeatGeekSeatgeekEventParams;
@@ -150538,6 +160059,15 @@ export interface OperationParamsMap {
   "sephora-search": SephoraSearchParams;
   "sephora-stores": SephoraStoresParams;
   "sephora-suggest": SephoraSuggestParams;
+  "serebii-abilitydex-ability": SerebiiAbilitydexAbilityParams;
+  "serebii-abilitydex-ability-list": SerebiiAbilitydexAbilityListParams;
+  "serebii-attackdex-move": SerebiiAttackdexMoveParams;
+  "serebii-attackdex-move-list": SerebiiAttackdexMoveListParams;
+  "serebii-itemdex-item": SerebiiItemdexItemParams;
+  "serebii-itemdex-item-list": SerebiiItemdexItemListParams;
+  "serebii-news": SerebiiNewsParams;
+  "serebii-pokedex-pokemon": SerebiiPokedexPokemonParams;
+  "serebii-pokedex-pokemon-list": SerebiiPokedexPokemonListParams;
   "serebii-pokemongo-event-detail-community-day": SerebiiPokemongoEventDetailCommunityDayParams;
   "serebii-pokemongo-eggs": SerebiiPokemongoEggsParams;
   "serebii-pokemongo-event-categories": SerebiiPokemongoEventCategoriesParams;
@@ -150549,12 +160079,17 @@ export interface OperationParamsMap {
   "serebii-pokemongo-event-detail-incense-day": SerebiiPokemongoEventDetailIncenseDayParams;
   "serebii-pokemongo-event-detail-research-day": SerebiiPokemongoEventDetailResearchDayParams;
   "serebii-pokemongo-event-detail-max-battle-day": SerebiiPokemongoEventDetailMaxBattleDayParams;
+  "serebii-pokemongo-pokemon": SerebiiPokemongoPokemonParams;
+  "serebii-pokemongo-pokemon-list": SerebiiPokemongoPokemonListParams;
   "serebii-pokemongo-raid-bosses": SerebiiPokemongoRaidBossesParams;
   "serebii-pokemongo-event-detail-raid-day": SerebiiPokemongoEventDetailRaidDayParams;
   "serebii-pokemongo-event-detail-real-life": SerebiiPokemongoEventDetailRealLifeParams;
   "serebii-pokemongo-spotlight-hours": SerebiiPokemongoSpotlightHoursParams;
+  "serebii-pokemongo-team-go-rocket": SerebiiPokemongoTeamGoRocketParams;
   "serebii-pokemongo-event-detail-ticket": SerebiiPokemongoEventDetailTicketParams;
   "serebii-pokemongo-unown-events": SerebiiPokemongoUnownEventsParams;
+  "serebii-scarletviolet-tera-raid-events": SerebiiScarletvioletTeraRaidEventsParams;
+  "serebii-serial-codes": SerebiiSerialCodesParams;
   "sevennewsau-article": SevenNewsAustraliaArticleParams;
   "sevennewsau-author": SevenNewsAustraliaAuthorParams;
   "sevennewsau-headlines": SevenNewsAustraliaHeadlinesParams;
@@ -150647,15 +160182,35 @@ export interface OperationParamsMap {
   "skynews-sections": SkyNewsSkynewsSectionsParams;
   "skynews-video": SkyNewsSkynewsVideoParams;
   "skynews-videos": SkyNewsSkynewsVideosParams;
+  "skyscanner-carhire-airport-deals": SkyscannerCarhireAirportDealsParams;
+  "skyscanner-carhire-autosuggest": SkyscannerCarhireAutosuggestParams;
+  "skyscanner-carhire-city-deals": SkyscannerCarhireCityDealsParams;
   "skyscanner-currencies": SkyscannerCurrenciesParams;
+  "skyscanner-drops": SkyscannerDropsParams;
+  "skyscanner-flight-board": SkyscannerFlightBoardParams;
   "skyscanner-flights-explore": SkyscannerFlightsExploreParams;
   "skyscanner-flights-options": SkyscannerFlightsOptionsParams;
   "skyscanner-flights-price-calendar": SkyscannerFlightsPriceCalendarParams;
   "skyscanner-flights-price-calendar-months": SkyscannerFlightsPriceCalendarMonthsParams;
   "skyscanner-flights-search": SkyscannerFlightsSearchParams;
+  "skyscanner-flight-status": SkyscannerFlightStatusParams;
+  "skyscanner-home-feed": SkyscannerHomeFeedParams;
+  "skyscanner-hotels-autosuggest": SkyscannerHotelsAutosuggestParams;
+  "skyscanner-hotels-detail": SkyscannerHotelsDetailParams;
+  "skyscanner-hotels-options": SkyscannerHotelsOptionsParams;
+  "skyscanner-hotels-price-insights": SkyscannerHotelsPriceInsightsParams;
+  "skyscanner-hotels-prices": SkyscannerHotelsPricesParams;
+  "skyscanner-hotels-reviews": SkyscannerHotelsReviewsParams;
+  "skyscanner-hotels-search": SkyscannerHotelsSearchParams;
   "skyscanner-locales": SkyscannerLocalesParams;
   "skyscanner-markets": SkyscannerMarketsParams;
+  "skyscanner-place-entities": SkyscannerPlaceEntitiesParams;
   "skyscanner-places-autosuggest": SkyscannerPlacesAutosuggestParams;
+  "skyscanner-savings-generator-destinations": SkyscannerSavingsGeneratorDestinationsParams;
+  "skyscanner-savings-generator-insights": SkyscannerSavingsGeneratorInsightsParams;
+  "skyscanner-savings-generator-months": SkyscannerSavingsGeneratorMonthsParams;
+  "skyscanner-savings-generator-origins": SkyscannerSavingsGeneratorOriginsParams;
+  "skyscanner-savings-generator-settings": SkyscannerSavingsGeneratorSettingsParams;
   "skysports-article": SkySportsSkysportsArticleParams;
   "skysports-author": SkySportsSkysportsAuthorParams;
   "skysports-headlines": SkySportsSkysportsHeadlinesParams;
@@ -150810,6 +160365,28 @@ export interface OperationParamsMap {
   "sofascore-trending-players": SofaScoreSofascoreTrendingPlayersParams;
   "sofascore-venue": SofaScoreSofascoreVenueParams;
   "sofascore-venue-events": SofaScoreSofascoreVenueEventsParams;
+  "songkick-artist-calendar": SongkickArtistCalendarParams;
+  "songkick-artist-gigography": SongkickArtistGigographyParams;
+  "songkick-leaderboard": SongkickLeaderboardParams;
+  "songkick-artist-media": SongkickArtistMediaParams;
+  "songkick-artist": SongkickArtistParams;
+  "songkick-similar-concerts": SongkickSimilarConcertsParams;
+  "songkick-event": SongkickEventParams;
+  "songkick-festivals": SongkickFestivalsParams;
+  "songkick-festival": SongkickFestivalParams;
+  "songkick-filters": SongkickFiltersParams;
+  "songkick-genre-guide": SongkickGenreGuideParams;
+  "songkick-livestreams": SongkickLivestreamsParams;
+  "songkick-media": SongkickMediaParams;
+  "songkick-metros": SongkickMetrosParams;
+  "songkick-metro-calendar": SongkickMetroCalendarParams;
+  "songkick-search": SongkickSearchParams;
+  "songkick-sitemap": SongkickSitemapParams;
+  "songkick-sitemap-file": SongkickSitemapFileParams;
+  "songkick-suggestions": SongkickSuggestionsParams;
+  "songkick-venue-calendar": SongkickVenueCalendarParams;
+  "songkick-venue-gigography": SongkickVenueGigographyParams;
+  "songkick-venue": SongkickVenueParams;
   "sonic-availability": SonicAvailabilityParams;
   "sonic-categories": SonicCategoriesParams;
   "sonic-deals": SonicDealsParams;
@@ -150845,6 +160422,7 @@ export interface OperationParamsMap {
   "speedrun-categories": SpeedrunComSpeedrunCategoriesParams;
   "speedrun-levels": SpeedrunComSpeedrunLevelsParams;
   "speedrun-records": SpeedrunComSpeedrunRecordsParams;
+  "speedrun-game-summary": SpeedrunComSpeedrunGameSummaryParams;
   "speedrun-variables": SpeedrunComSpeedrunVariablesParams;
   "speedrun-game-leaderboard": SpeedrunComSpeedrunGameLeaderboardParams;
   "speedrun-level-leaderboard": SpeedrunComSpeedrunLevelLeaderboardParams;
@@ -150856,6 +160434,9 @@ export interface OperationParamsMap {
   "speedrun-runs": SpeedrunComSpeedrunRunsParams;
   "speedrun-runs-options": SpeedrunComSpeedrunRunsOptionsParams;
   "speedrun-run": SpeedrunComSpeedrunRunParams;
+  "speedrun-series": SpeedrunComSpeedrunSeriesParams;
+  "speedrun-series-detail": SpeedrunComSpeedrunSeriesDetailParams;
+  "speedrun-series-games": SpeedrunComSpeedrunSeriesGamesParams;
   "sportingnews-article": SportingNewsSportingnewsArticleParams;
   "sportingnews-author": SportingNewsSportingnewsAuthorParams;
   "sportingnews-headlines": SportingNewsSportingnewsHeadlinesParams;
@@ -150915,7 +160496,25 @@ export interface OperationParamsMap {
   "sportskeeda-wiki-options": SportskeedaWikiOptionsParams;
   "sportskeeda-wiki-pages": SportskeedaWikiPagesParams;
   "sportskeeda-wiki-summary": SportskeedaWikiSummaryParams;
+  "spothero-airport-search": SpotHeroSpotheroAirportSearchParams;
+  "spothero-airports": SpotHeroSpotheroAirportsParams;
+  "spothero-airport": SpotHeroSpotheroAirportParams;
+  "spothero-cities": SpotHeroSpotheroCitiesParams;
+  "spothero-city": SpotHeroSpotheroCityParams;
+  "spothero-city-destination": SpotHeroSpotheroCityDestinationParams;
+  "spothero-destination-categories": SpotHeroSpotheroDestinationCategoriesParams;
+  "spothero-destinations": SpotHeroSpotheroDestinationsParams;
+  "spothero-destination": SpotHeroSpotheroDestinationParams;
+  "spothero-destination-rates": SpotHeroSpotheroDestinationRatesParams;
+  "spothero-events": SpotHeroSpotheroEventsParams;
+  "spothero-events-nearby": SpotHeroSpotheroEventsNearbyParams;
+  "spothero-events-search": SpotHeroSpotheroEventsSearchParams;
+  "spothero-event": SpotHeroSpotheroEventParams;
+  "spothero-facility": SpotHeroSpotheroFacilityParams;
+  "spothero-facility-monthly": SpotHeroSpotheroFacilityMonthlyParams;
+  "spothero-facility-transient": SpotHeroSpotheroFacilityTransientParams;
   "spothero-monthly-search": SpotHeroSpotheroMonthlySearchParams;
+  "spothero-search-params": SpotHeroSpotheroSearchParamsParams;
   "spothero-transient-search": SpotHeroSpotheroTransientSearchParams;
   "spotify-podcasts-categories": SpotifyPodcastsCategoriesParams;
   "spotify-podcasts-charts": SpotifyPodcastsChartsParams;
@@ -151256,7 +160855,6 @@ export interface OperationParamsMap {
   "tiktok-video-comments": TiktokVideoCommentsParams;
   "tiktok-creative-center-filters": TiktokCreativeCenterFiltersParams;
   "tiktok-creative-center-hashtags": TiktokCreativeCenterHashtagsParams;
-  "tiktok-creative-center-top-content": TiktokCreativeCenterTopContentParams;
   "tiktok-creative-center-videos": TiktokCreativeCenterVideosParams;
   "tiktok-explore": TiktokExploreParams;
   "tiktok-challenge": TiktokChallengeParams;
@@ -151593,8 +161191,15 @@ export interface OperationParamsMap {
   "web-scrape": WebScrapeParams;
   "web-search": RetrievalWebSearchParams;
   "web-techstack": WebTechstackParams;
+  "webtoon-canvas": WebtoonCanvasParams;
+  "webtoon-comment-replies": WebtoonCommentRepliesParams;
+  "webtoon-comments": WebtoonCommentsParams;
+  "webtoon-creator": WebtoonCreatorParams;
+  "webtoon-episode-likes": WebtoonEpisodeLikesParams;
+  "webtoon-episodes-feed": WebtoonEpisodesFeedParams;
   "webtoon-genre": WebtoonGenreParams;
   "webtoon-genres": WebtoonGenresParams;
+  "webtoon-locales": WebtoonLocalesParams;
   "webtoon-originals": WebtoonOriginalsParams;
   "webtoon-rankings": WebtoonRankingsParams;
   "webtoon-search": WebtoonSearchParams;
@@ -151642,18 +161247,32 @@ export interface OperationParamsMap {
   "wolt-search-filters": WoltSearchFiltersParams;
   "wsj-article": WallStreetJournalWsjArticleParams;
   "wsj-author": WallStreetJournalWsjAuthorParams;
+  "wta-coaches": WtaCoachesParams;
+  "wta-coach": WtaCoachParams;
   "wta-countries": WtaCountriesParams;
   "wta-match-states": WtaMatchStatesParams;
+  "wta-player-search": WtaPlayerSearchParams;
+  "wta-player": WtaPlayerParams;
+  "wta-player-detailed": WtaPlayerDetailedParams;
+  "wta-player-head-to-head": WtaPlayerHeadToHeadParams;
+  "wta-player-matches": WtaPlayerMatchesParams;
+  "wta-player-performance": WtaPlayerPerformanceParams;
+  "wta-player-ranking-history": WtaPlayerRankingHistoryParams;
+  "wta-player-records": WtaPlayerRecordsParams;
+  "wta-player-tournament-groups": WtaPlayerTournamentGroupsParams;
+  "wta-player-year": WtaPlayerYearParams;
   "wta-rankings": WtaRankingsParams;
   "wta-season-stats-options": WtaSeasonStatsOptionsParams;
   "wta-season-stats": WtaSeasonStatsParams;
   "wta-tournament-seasons": WtaTournamentSeasonsParams;
   "wta-tournaments": WtaTournamentsParams;
+  "wta-tournament-winners": WtaTournamentWinnersParams;
   "wta-tournament": WtaTournamentParams;
   "wta-tournament-draws": WtaTournamentDrawsParams;
   "wta-tournament-matches": WtaTournamentMatchesParams;
   "wta-tournament-order-of-play": WtaTournamentOrderOfPlayParams;
   "wta-tournament-players": WtaTournamentPlayersParams;
+  "wta-tournament-standings": WtaTournamentStandingsParams;
   "x-post": XPostParams;
   "x-post-detail": XPostDetailParams;
   "x-profile": XProfileParams;
@@ -151896,6 +161515,7 @@ export interface OperationResponseMap {
   "7brew-nearby": Platform7BrewNearbyResponse;
   "7brew-options": Platform7BrewOptionsResponse;
   "7brew-store": Platform7BrewStoreResponse;
+  "7brew-store-reviews": Platform7BrewStoreReviewsResponse;
   "7now-catalog": SevenNowCatalogResponse;
   "7now-categories": SevenNowCategoriesResponse;
   "7now-category": SevenNowCategoryResponse;
@@ -151976,6 +161596,11 @@ export interface OperationResponseMap {
   "allbirds-sitemap-urls": AllbirdsSitemapUrlsResponse;
   "allbirds-sitemaps": AllbirdsSitemapsResponse;
   "allbirds-store": AllbirdsStoreResponse;
+  "allrecipes-categories": AllRecipesAllrecipesCategoriesResponse;
+  "allrecipes-cuisines": AllRecipesAllrecipesCuisinesResponse;
+  "allrecipes-recipe": AllRecipesAllrecipesRecipeResponse;
+  "allrecipes-search": AllRecipesAllrecipesSearchResponse;
+  "allrecipes-taxonomy": AllRecipesAllrecipesTaxonomyResponse;
   "alt-asset": AltAssetResponse;
   "alt-auctions": AltAuctionsResponse;
   "alt-card-search": AltCardSearchResponse;
@@ -152113,11 +161738,13 @@ export interface OperationResponseMap {
   "audible-search": AudibleSearchResponse;
   "audible-series": AudibleSeriesResponse;
   "autoscout24-dealer": AutoScout24Autoscout24DealerResponse;
+  "autoscout24-facets": AutoScout24Autoscout24FacetsResponse;
   "autoscout24-filters": AutoScout24Autoscout24FiltersResponse;
   "autoscout24-listing": AutoScout24Autoscout24ListingResponse;
   "autoscout24-makes": AutoScout24Autoscout24MakesResponse;
   "autoscout24-models": AutoScout24Autoscout24ModelsResponse;
   "autoscout24-search": AutoScout24Autoscout24SearchResponse;
+  "autoscout24-similar": AutoScout24Autoscout24SimilarResponse;
   "autoscout24-suggest": AutoScout24Autoscout24SuggestResponse;
   "autotrader-dealer": AutotraderDealerResponse;
   "autotrader-search": AutotraderSearchResponse;
@@ -152207,6 +161834,8 @@ export interface OperationResponseMap {
   "billing-me-period-statement-download": BillingMePeriodStatementDownloadResponse;
   "billing-me-portal": BillingMePortalResponse;
   "billing-me-rejections": BillingMeRejectionsResponse;
+  "billing-me-spend-controls": BillingMeSpendControlsResponse;
+  "billing-me-spend-controls-update": BillingMeSpendControlsUpdateResponse;
   "billing-me-subscription-change": BillingMeSubscriptionChangeResponse;
   "billing-me-subscription-change-cancel": BillingMeSubscriptionChangeCancelResponse;
   "billing-me-subscription-preview": BillingMeSubscriptionPreviewResponse;
@@ -152298,6 +161927,8 @@ export interface OperationResponseMap {
   "booking-reviews": BookingReviewsResponse;
   "booking-search": BookingSearchResponse;
   "booksy-business": BooksyBusinessResponse;
+  "booksy-business-review-photos": BooksyBusinessReviewPhotosResponse;
+  "booksy-business-reviews": BooksyBusinessReviewsResponse;
   "booksy-businesses": BooksyBusinessesResponse;
   "booksy-categories": BooksyCategoriesResponse;
   "booksy-treatment-hints": BooksyTreatmentHintsResponse;
@@ -152587,6 +162218,33 @@ export interface OperationResponseMap {
   "courtlistener-courts": CourtListenerCourtlistenerCourtsResponse;
   "courtlistener-people": CourtListenerCourtlistenerPeopleResponse;
   "courtlistener-search": CourtListenerCourtlistenerSearchResponse;
+  "courtyard-asset": CourtyardAssetResponse;
+  "courtyard-asset-estimate": CourtyardAssetEstimateResponse;
+  "courtyard-asset-transactions": CourtyardAssetTransactionsResponse;
+  "courtyard-ownership": CourtyardOwnershipResponse;
+  "courtyard-collection-attributes": CourtyardCollectionAttributesResponse;
+  "courtyard-events": CourtyardEventsResponse;
+  "courtyard-event": CourtyardEventResponse;
+  "courtyard-leaderboard": CourtyardLeaderboardResponse;
+  "courtyard-market": CourtyardMarketResponse;
+  "courtyard-activity": CourtyardActivityResponse;
+  "courtyard-market-facet-values": CourtyardMarketFacetValuesResponse;
+  "courtyard-recently-listed": CourtyardRecentlyListedResponse;
+  "courtyard-market-search": CourtyardMarketSearchResponse;
+  "courtyard-transaction": CourtyardTransactionResponse;
+  "courtyard-packs": CourtyardPacksResponse;
+  "courtyard-pack-catalog": CourtyardPackCatalogResponse;
+  "courtyard-pack": CourtyardPackResponse;
+  "courtyard-pack-pulls": CourtyardPackPullsResponse;
+  "courtyard-pack-stock": CourtyardPackStockResponse;
+  "courtyard-price-guide": CourtyardPriceGuideResponse;
+  "courtyard-price-card": CourtyardPriceCardResponse;
+  "courtyard-price-categories": CourtyardPriceCategoriesResponse;
+  "courtyard-price-category": CourtyardPriceCategoryResponse;
+  "courtyard-price-search": CourtyardPriceSearchResponse;
+  "courtyard-price-set": CourtyardPriceSetResponse;
+  "courtyard-price-sets": CourtyardPriceSetsResponse;
+  "courtyard-recent-pulls": CourtyardRecentPullsResponse;
   "craigslist-areas": CraigslistAreasResponse;
   "craigslist-categories": CraigslistCategoriesResponse;
   "craigslist-category-counts": CraigslistCategoryCountsResponse;
@@ -152660,6 +162318,36 @@ export interface OperationResponseMap {
   "cricinfo-venue": CricinfoVenueResponse;
   "cricinfo-venue-matches": CricinfoVenueMatchesResponse;
   "cricinfo-videos": CricinfoVideosResponse;
+  "crunchyroll-browse": CrunchyrollBrowseResponse;
+  "crunchyroll-browse-index": CrunchyrollBrowseIndexResponse;
+  "crunchyroll-categories": CrunchyrollCategoriesResponse;
+  "crunchyroll-collection": CrunchyrollCollectionResponse;
+  "crunchyroll-episode": CrunchyrollEpisodeResponse;
+  "crunchyroll-episodes": CrunchyrollEpisodesResponse;
+  "crunchyroll-home-feed": CrunchyrollHomeFeedResponse;
+  "crunchyroll-languages": CrunchyrollLanguagesResponse;
+  "crunchyroll-music-artist-concerts": CrunchyrollMusicArtistConcertsResponse;
+  "crunchyroll-music-artist-videos": CrunchyrollMusicArtistVideosResponse;
+  "crunchyroll-music-artists": CrunchyrollMusicArtistsResponse;
+  "crunchyroll-music-concerts": CrunchyrollMusicConcertsResponse;
+  "crunchyroll-music-featured": CrunchyrollMusicFeaturedResponse;
+  "crunchyroll-music-feed": CrunchyrollMusicFeedResponse;
+  "crunchyroll-music-videos": CrunchyrollMusicVideosResponse;
+  "crunchyroll-news": CrunchyrollNewsResponse;
+  "crunchyroll-objects": CrunchyrollObjectsResponse;
+  "crunchyroll-previous-episode": CrunchyrollPreviousEpisodeResponse;
+  "crunchyroll-rating": CrunchyrollRatingResponse;
+  "crunchyroll-release-calendar": CrunchyrollReleaseCalendarResponse;
+  "crunchyroll-search": CrunchyrollSearchResponse;
+  "crunchyroll-seasonal-tags": CrunchyrollSeasonalTagsResponse;
+  "crunchyroll-seasons": CrunchyrollSeasonsResponse;
+  "crunchyroll-series": CrunchyrollSeriesResponse;
+  "crunchyroll-series-mapping": CrunchyrollSeriesMappingResponse;
+  "crunchyroll-similar": CrunchyrollSimilarResponse;
+  "crunchyroll-sitemap-urls": CrunchyrollSitemapUrlsResponse;
+  "crunchyroll-sitemaps": CrunchyrollSitemapsResponse;
+  "crunchyroll-sub-categories": CrunchyrollSubCategoriesResponse;
+  "crunchyroll-up-next": CrunchyrollUpNextResponse;
   "ctvnews-article": CtvNewsCtvnewsArticleResponse;
   "ctvnews-author": CtvNewsCtvnewsAuthorResponse;
   "ctvnews-headlines": CtvNewsCtvnewsHeadlinesResponse;
@@ -152928,6 +162616,11 @@ export interface OperationResponseMap {
   "discogs-master": DiscogsMasterResponse;
   "discogs-release": DiscogsReleaseResponse;
   "discogs-search": DiscogsSearchResponse;
+  "discord-app": DiscordAppResponse;
+  "discord-app-categories": DiscordAppCategoriesResponse;
+  "discord-app-rpc": DiscordAppRpcResponse;
+  "discord-app-similar": DiscordAppSimilarResponse;
+  "discord-apps": DiscordAppsResponse;
   "discord-invite": DiscordInviteResponse;
   "discord-server": DiscordServerResponse;
   "discord-servers": DiscordServersResponse;
@@ -153282,6 +162975,7 @@ export interface OperationResponseMap {
   "fdroid-anti-features": FDroidFdroidAntiFeaturesResponse;
   "fdroid-app": FDroidFdroidAppResponse;
   "fdroid-apps": FDroidFdroidAppsResponse;
+  "fdroid-build-status": FDroidFdroidBuildStatusResponse;
   "fdroid-categories": FDroidFdroidCategoriesResponse;
   "fdroid-licenses": FDroidFdroidLicensesResponse;
   "fdroid-search": FDroidFdroidSearchResponse;
@@ -153289,6 +162983,8 @@ export interface OperationResponseMap {
   "fever-feed": FeverFeedResponse;
   "fever-filters": FeverFiltersResponse;
   "fever-plan": FeverPlanResponse;
+  "fever-plan-places": FeverPlanPlacesResponse;
+  "fever-plan-similar": FeverPlanSimilarResponse;
   "fever-plans": FeverPlansResponse;
   "fever-top-cities": FeverTopCitiesResponse;
   "fiveguys-directory": FiveGuysFiveguysDirectoryResponse;
@@ -153421,7 +163117,10 @@ export interface OperationResponseMap {
   "formula1-team-standings": Formula1TeamStandingsResponse;
   "fortnite-ecosystem-metric": FortniteEcosystemMetricResponse;
   "fortnite-ecosystem-metrics": FortniteEcosystemMetricsResponse;
+  "fortnite-emergency-notices": FortniteEmergencyNoticesResponse;
   "fortnite-enums": FortniteEnumsResponse;
+  "fortnite-game-content": FortniteGameContentResponse;
+  "fortnite-game-content-keys": FortniteGameContentKeysResponse;
   "fortnite-genre-rankings": FortniteGenreRankingsResponse;
   "fortnite-genres": FortniteGenresResponse;
   "fortnite-island": FortniteIslandResponse;
@@ -153429,6 +163128,10 @@ export interface OperationResponseMap {
   "fortnite-island-metrics": FortniteIslandMetricsResponse;
   "fortnite-island-rankings": FortniteIslandRankingsResponse;
   "fortnite-islands": FortniteIslandsResponse;
+  "fortnite-news": FortniteNewsResponse;
+  "fortnite-playlist-info": FortnitePlaylistInfoResponse;
+  "fortnite-shop-sections": FortniteShopSectionsResponse;
+  "fortnite-tournament-info": FortniteTournamentInfoResponse;
   "fortune-article": FortuneArticleResponse;
   "fortune-author": FortuneAuthorResponse;
   "fortune-companies": FortuneCompaniesResponse;
@@ -153492,9 +163195,11 @@ export interface OperationResponseMap {
   "freemalaysiatoday-news": FreeMalaysiaTodayFreemalaysiatodayNewsResponse;
   "freemalaysiatoday-sections": FreeMalaysiaTodayFreemalaysiatodaySectionsResponse;
   "fresha-landing-venues": FreshaLandingVenuesResponse;
+  "fresha-search-count": FreshaSearchCountResponse;
   "fresha-search-venues": FreshaSearchVenuesResponse;
   "fresha-taxonomy": FreshaTaxonomyResponse;
   "fresha-venue": FreshaVenueResponse;
+  "fresha-venue-reviews": FreshaVenueReviewsResponse;
   "ft-article": FtArticleResponse;
   "ft-author": FtAuthorResponse;
   "ft-categories": FtCategoriesResponse;
@@ -153780,6 +163485,22 @@ export interface OperationResponseMap {
   "gq-headlines": GqHeadlinesResponse;
   "gq-news": GqNewsResponse;
   "gq-sections": GqSectionsResponse;
+  "grabfood-category": GrabFoodGrabfoodCategoryResponse;
+  "grabfood-chain": GrabFoodGrabfoodChainResponse;
+  "grabfood-collections": GrabFoodGrabfoodCollectionsResponse;
+  "grabfood-country": GrabFoodGrabfoodCountryResponse;
+  "grabfood-cuisines": GrabFoodGrabfoodCuisinesResponse;
+  "grabfood-merchant": GrabFoodGrabfoodMerchantResponse;
+  "grabfood-search": GrabFoodGrabfoodSearchResponse;
+  "grabmart-categories": GrabMartGrabmartCategoriesResponse;
+  "grabmart-category": GrabMartGrabmartCategoryResponse;
+  "grabmart-cities": GrabMartGrabmartCitiesResponse;
+  "grabmart-home": GrabMartGrabmartHomeResponse;
+  "grabmart-locales": GrabMartGrabmartLocalesResponse;
+  "grabmart-merchant": GrabMartGrabmartMerchantResponse;
+  "grabmart-products": GrabMartGrabmartProductsResponse;
+  "grabmart-shop": GrabMartGrabmartShopResponse;
+  "grabmart-shops": GrabMartGrabmartShopsResponse;
   "grailed-categories": GrailedCategoriesResponse;
   "grailed-collection": GrailedCollectionResponse;
   "grailed-collections": GrailedCollectionsResponse;
@@ -153861,7 +163582,27 @@ export interface OperationResponseMap {
   "healthgrades-top-searches": HealthgradesTopSearchesResponse;
   "hearthstone-card": HearthstoneCardResponse;
   "hearthstone-cards": HearthstoneCardsResponse;
+  "hearthstone-deck": HearthstoneDeckResponse;
   "hearthstone-filters": HearthstoneFiltersResponse;
+  "hearthstone-leaderboards": HearthstoneLeaderboardsResponse;
+  "hearthstone-news": HearthstoneNewsResponse;
+  "hemmings-auction": HemmingsAuctionResponse;
+  "hemmings-partner-auctions": HemmingsPartnerAuctionsResponse;
+  "hemmings-sold-auctions": HemmingsSoldAuctionsResponse;
+  "hemmings-catalog": HemmingsCatalogResponse;
+  "hemmings-dealers": HemmingsDealersResponse;
+  "hemmings-dealers-by-location": HemmingsDealersByLocationResponse;
+  "hemmings-dealer-showroom": HemmingsDealerShowroomResponse;
+  "hemmings-filters": HemmingsFiltersResponse;
+  "hemmings-listing": HemmingsListingResponse;
+  "hemmings-search": HemmingsSearchResponse;
+  "hemmings-sold-classifieds": HemmingsSoldClassifiedsResponse;
+  "hemmings-metros": HemmingsMetrosResponse;
+  "hemmings-parts-filters": HemmingsPartsFiltersResponse;
+  "hemmings-part": HemmingsPartResponse;
+  "hemmings-parts": HemmingsPartsResponse;
+  "hemmings-price-guide": HemmingsPriceGuideResponse;
+  "hemmings-price-guide-selectors": HemmingsPriceGuideSelectorsResponse;
   "hermes-categories": HermesCategoriesResponse;
   "hermes-category": HermesCategoryResponse;
   "hermes-product": HermesProductResponse;
@@ -153885,6 +163626,8 @@ export interface OperationResponseMap {
   "hltv-events": HltvEventsResponse;
   "hltv-match": HltvMatchResponse;
   "hltv-matches": HltvMatchesResponse;
+  "hltv-news": HltvNewsResponse;
+  "hltv-news-article": HltvNewsArticleResponse;
   "hltv-player": HltvPlayerResponse;
   "hltv-rankings": HltvRankingsResponse;
   "hltv-results": HltvResultsResponse;
@@ -154032,6 +163775,7 @@ export interface OperationResponseMap {
   "iol-headlines": IolHeadlinesResponse;
   "iol-news": IolNewsResponse;
   "iol-sections": IolSectionsResponse;
+  "ipinfo-lookup": IpIntelligenceIpinfoLookupResponse;
   "irishindependent-article": IrishIndependentIrishindependentArticleResponse;
   "irishindependent-author": IrishIndependentIrishindependentAuthorResponse;
   "irishindependent-headlines": IrishIndependentIrishindependentHeadlinesResponse;
@@ -154044,7 +163788,10 @@ export interface OperationResponseMap {
   "irishtimes-sections": IrishTimesIrishtimesSectionsResponse;
   "itchio-browse": ItchIoItchioBrowseResponse;
   "itchio-browse-options": ItchIoItchioBrowseOptionsResponse;
+  "itchio-bundle": ItchIoItchioBundleResponse;
   "itchio-catalog": ItchIoItchioCatalogResponse;
+  "itchio-creator": ItchIoItchioCreatorResponse;
+  "itchio-devlogs": ItchIoItchioDevlogsResponse;
   "itchio-top-rated": ItchIoItchioTopRatedResponse;
   "itchio-jams-browse": ItchIoItchioJamsBrowseResponse;
   "itchio-jam-calendar": ItchIoItchioJamCalendarResponse;
@@ -154055,6 +163802,11 @@ export interface OperationResponseMap {
   "itchio-jams-results-options": ItchIoItchioJamsResultsOptionsResponse;
   "itchio-jams-submission": ItchIoItchioJamsSubmissionResponse;
   "itchio-project": ItchIoItchioProjectResponse;
+  "itchio-project-data": ItchIoItchioProjectDataResponse;
+  "itchio-project-devlog": ItchIoItchioProjectDevlogResponse;
+  "itchio-sale": ItchIoItchioSaleResponse;
+  "itchio-sales": ItchIoItchioSalesResponse;
+  "itchio-search": ItchIoItchioSearchResponse;
   "itchio-tags": ItchIoItchioTagsResponse;
   "japantimes-article": TheJapanTimesJapantimesArticleResponse;
   "japantimes-author": TheJapanTimesJapantimesAuthorResponse;
@@ -154261,13 +164013,33 @@ export interface OperationResponseMap {
   "leboncoin-listing": LeboncoinListingResponse;
   "leboncoin-search": LeboncoinSearchResponse;
   "letterboxd-film": LetterboxdFilmResponse;
+  "letterboxd-film-members": LetterboxdFilmMembersResponse;
   "letterboxd-film-rating-histogram": LetterboxdFilmRatingHistogramResponse;
   "letterboxd-film-reviews": LetterboxdFilmReviewsResponse;
   "letterboxd-film-similar": LetterboxdFilmSimilarResponse;
   "letterboxd-member": LetterboxdMemberResponse;
+  "letterboxd-member-film-activity": LetterboxdMemberFilmActivityResponse;
+  "letterboxd-options": LetterboxdOptionsResponse;
   "letterboxd-person": LetterboxdPersonResponse;
   "letterboxd-popular": LetterboxdPopularResponse;
   "letterboxd-search": LetterboxdSearchResponse;
+  "levelsfyi-cities": LevelsFyiLevelsfyiCitiesResponse;
+  "levelsfyi-communities": LevelsFyiLevelsfyiCommunitiesResponse;
+  "levelsfyi-community-feed": LevelsFyiLevelsfyiCommunityFeedResponse;
+  "levelsfyi-community-thread": LevelsFyiLevelsfyiCommunityThreadResponse;
+  "levelsfyi-companies-by-level": LevelsFyiLevelsfyiCompaniesByLevelResponse;
+  "levelsfyi-company": LevelsFyiLevelsfyiCompanyResponse;
+  "levelsfyi-company-default-country": LevelsFyiLevelsfyiCompanyDefaultCountryResponse;
+  "levelsfyi-company-search": LevelsFyiLevelsfyiCompanySearchResponse;
+  "levelsfyi-currencies": LevelsFyiLevelsfyiCurrenciesResponse;
+  "levelsfyi-focus-tags": LevelsFyiLevelsfyiFocusTagsResponse;
+  "levelsfyi-histogram": LevelsFyiLevelsfyiHistogramResponse;
+  "levelsfyi-job-families": LevelsFyiLevelsfyiJobFamiliesResponse;
+  "levelsfyi-job-titles": LevelsFyiLevelsfyiJobTitlesResponse;
+  "levelsfyi-locations": LevelsFyiLevelsfyiLocationsResponse;
+  "levelsfyi-salaries": LevelsFyiLevelsfyiSalariesResponse;
+  "levelsfyi-sitemap": LevelsFyiLevelsfyiSitemapResponse;
+  "levelsfyi-top-companies": LevelsFyiLevelsfyiTopCompaniesResponse;
   "lichess-cloud-eval": LichessCloudEvalResponse;
   "lichess-enums": LichessEnumsResponse;
   "lichess-puzzle": LichessPuzzleResponse;
@@ -154287,13 +164059,20 @@ export interface OperationResponseMap {
   "limitless-decks": LimitlessTcgLimitlessDecksResponse;
   "limitless-filters": LimitlessTcgLimitlessFiltersResponse;
   "limitless-games": LimitlessTcgLimitlessGamesResponse;
+  "limitless-onepiece-card": LimitlessTcgLimitlessOnepieceCardResponse;
+  "limitless-onepiece-cards": LimitlessTcgLimitlessOnepieceCardsResponse;
+  "limitless-online-metagame": LimitlessTcgLimitlessOnlineMetagameResponse;
+  "limitless-online-metagame-filters": LimitlessTcgLimitlessOnlineMetagameFiltersResponse;
   "limitless-online-pairings": LimitlessTcgLimitlessOnlinePairingsResponse;
   "limitless-online-standings": LimitlessTcgLimitlessOnlineStandingsResponse;
   "limitless-online-tournament": LimitlessTcgLimitlessOnlineTournamentResponse;
   "limitless-online-tournaments": LimitlessTcgLimitlessOnlineTournamentsResponse;
   "limitless-player": LimitlessTcgLimitlessPlayerResponse;
   "limitless-players": LimitlessTcgLimitlessPlayersResponse;
+  "limitless-pocket-card": LimitlessTcgLimitlessPocketCardResponse;
+  "limitless-pocket-cards": LimitlessTcgLimitlessPocketCardsResponse;
   "limitless-tournament": LimitlessTcgLimitlessTournamentResponse;
+  "limitless-tournament-statistics": LimitlessTcgLimitlessTournamentStatisticsResponse;
   "limitless-tournaments": LimitlessTcgLimitlessTournamentsResponse;
   "limitless-tournaments-japan": LimitlessTcgLimitlessTournamentsJapanResponse;
   "limitless-tournaments-upcoming": LimitlessTcgLimitlessTournamentsUpcomingResponse;
@@ -154306,6 +164085,7 @@ export interface OperationResponseMap {
   "liquipedia-backlinks": LiquipediaBacklinksResponse;
   "liquipedia-categories": LiquipediaCategoriesResponse;
   "liquipedia-category-members": LiquipediaCategoryMembersResponse;
+  "liquipedia-embeddedin": LiquipediaEmbeddedinResponse;
   "liquipedia-enums": LiquipediaEnumsResponse;
   "liquipedia-links": LiquipediaLinksResponse;
   "liquipedia-page": LiquipediaPageResponse;
@@ -154314,6 +164094,7 @@ export interface OperationResponseMap {
   "liquipedia-search": LiquipediaSearchResponse;
   "liquipedia-tags": LiquipediaTagsResponse;
   "liquipedia-wikis": LiquipediaWikisResponse;
+  "liquipedia-wikitext": LiquipediaWikitextResponse;
   "livemint-article": MintLivemintArticleResponse;
   "livemint-author": MintLivemintAuthorResponse;
   "livemint-headlines": MintLivemintHeadlinesResponse;
@@ -154368,10 +164149,12 @@ export interface OperationResponseMap {
   "luma-categories": LumaCategoriesResponse;
   "luma-category": LumaCategoryResponse;
   "luma-category-events": LumaCategoryEventsResponse;
+  "luma-discover": LumaDiscoverResponse;
   "luma-event": LumaEventResponse;
   "luma-place": LumaPlaceResponse;
   "luma-place-calendars": LumaPlaceCalendarsResponse;
   "luma-place-events": LumaPlaceEventsResponse;
+  "luma-places": LumaPlacesResponse;
   "macrumors-article": MacRumorsMacrumorsArticleResponse;
   "macrumors-author": MacRumorsMacrumorsAuthorResponse;
   "macrumors-headlines": MacRumorsMacrumorsHeadlinesResponse;
@@ -154641,11 +164424,16 @@ export interface OperationResponseMap {
   "motogp-entry-grid-options": MotoGpMotogpEntryGridOptionsResponse;
   "motogp-event-files": MotoGpMotogpEventFilesResponse;
   "motogp-events": MotoGpMotogpEventsResponse;
+  "motogp-riders": MotoGpMotogpRidersResponse;
+  "motogp-rider": MotoGpMotogpRiderResponse;
+  "motogp-rider-statistics": MotoGpMotogpRiderStatisticsResponse;
+  "motogp-rider-stats": MotoGpMotogpRiderStatsResponse;
   "motogp-seasons": MotoGpMotogpSeasonsResponse;
   "motogp-sessions": MotoGpMotogpSessionsResponse;
   "motogp-standings": MotoGpMotogpStandingsResponse;
   "motogp-standings-files": MotoGpMotogpStandingsFilesResponse;
   "motogp-starting-grid": MotoGpMotogpStartingGridResponse;
+  "motogp-teams": MotoGpMotogpTeamsResponse;
   "motogp-world-standings": MotoGpMotogpWorldStandingsResponse;
   "mtggoldfish-archetype": MtggoldfishArchetypeResponse;
   "mtggoldfish-autocomplete": MtggoldfishAutocompleteResponse;
@@ -154664,9 +164452,21 @@ export interface OperationResponseMap {
   "mtggoldfish-tournament": MtggoldfishTournamentResponse;
   "mtggoldfish-tournaments": MtggoldfishTournamentsResponse;
   "nascar-live-feed": NascarLiveFeedResponse;
+  "nascar-live-points": NascarLivePointsResponse;
+  "nascar-lap-averages": NascarLapAveragesResponse;
+  "nascar-lap-notes": NascarLapNotesResponse;
+  "nascar-lap-times": NascarLapTimesResponse;
+  "nascar-race-live-feed": NascarRaceLiveFeedResponse;
+  "nascar-loop-data": NascarLoopDataResponse;
+  "nascar-pit-stops": NascarPitStopsResponse;
   "nascar-races": NascarRacesResponse;
   "nascar-season-races": NascarSeasonRacesResponse;
+  "nascar-schedule": NascarScheduleResponse;
   "nascar-series": NascarSeriesResponse;
+  "nascar-driver-standings": NascarDriverStandingsResponse;
+  "nascar-manufacturer-standings": NascarManufacturerStandingsResponse;
+  "nascar-owner-standings": NascarOwnerStandingsResponse;
+  "nascar-tracks": NascarTracksResponse;
   "nascar-race-weekend": NascarRaceWeekendResponse;
   "nationafrica-article": NationAfricaNationafricaArticleResponse;
   "nationafrica-author": NationAfricaNationafricaAuthorResponse;
@@ -154824,11 +164624,31 @@ export interface OperationResponseMap {
   "nfhs-sports": NfhsSportsResponse;
   "nfhs-states": NfhsStatesResponse;
   "nfhs-suggest": NfhsSuggestResponse;
+  "nhl-countries": NhlCountriesResponse;
+  "nhl-draft-picks": NhlDraftPicksResponse;
+  "nhl-draft-rankings": NhlDraftRankingsResponse;
+  "nhl-edge-goalie": NhlEdgeGoalieResponse;
+  "nhl-edge-skater": NhlEdgeSkaterResponse;
+  "nhl-edge-team": NhlEdgeTeamResponse;
   "nhl-gamecenter-boxscore": NhlGamecenterBoxscoreResponse;
+  "nhl-gamecenter-landing": NhlGamecenterLandingResponse;
   "nhl-gamecenter-play-by-play": NhlGamecenterPlayByPlayResponse;
+  "nhl-gamecenter-right-rail": NhlGamecenterRightRailResponse;
+  "nhl-gamecenter-shifts": NhlGamecenterShiftsResponse;
+  "nhl-leaders-goalies": NhlLeadersGoaliesResponse;
+  "nhl-leaders-skaters": NhlLeadersSkatersResponse;
+  "nhl-player": NhlPlayerResponse;
+  "nhl-player-game-log": NhlPlayerGameLogResponse;
+  "nhl-playoff-bracket": NhlPlayoffBracketResponse;
+  "nhl-roster": NhlRosterResponse;
+  "nhl-roster-seasons": NhlRosterSeasonsResponse;
   "nhl-schedule": NhlScheduleResponse;
+  "nhl-scores": NhlScoresResponse;
   "nhl-seasons": NhlSeasonsResponse;
   "nhl-standings": NhlStandingsResponse;
+  "nhl-stats": NhlStatsResponse;
+  "nhl-stats-config": NhlStatsConfigResponse;
+  "nhl-teams": NhlTeamsResponse;
   "nike-categories": NikeCategoriesResponse;
   "nike-product": NikeProductResponse;
   "nike-product-availability": NikeProductAvailabilityResponse;
@@ -155111,8 +164931,15 @@ export interface OperationResponseMap {
   "pgatour-cup-options": PgaTourPgatourCupOptionsResponse;
   "pgatour-leaderboard": PgaTourPgatourLeaderboardResponse;
   "pgatour-players": PgaTourPgatourPlayersResponse;
+  "pgatour-player": PgaTourPgatourPlayerResponse;
+  "pgatour-player-career": PgaTourPgatourPlayerCareerResponse;
+  "pgatour-player-results": PgaTourPgatourPlayerResultsResponse;
+  "pgatour-player-stats": PgaTourPgatourPlayerStatsResponse;
   "pgatour-schedule": PgaTourPgatourScheduleResponse;
   "pgatour-schedule-seasons": PgaTourPgatourScheduleSeasonsResponse;
+  "pgatour-scorecard": PgaTourPgatourScorecardResponse;
+  "pgatour-scorecard-stats": PgaTourPgatourScorecardStatsResponse;
+  "pgatour-shot-details": PgaTourPgatourShotDetailsResponse;
   "pgatour-stats": PgaTourPgatourStatsResponse;
   "pgatour-stat-detail": PgaTourPgatourStatDetailResponse;
   "pgatour-stat-options": PgaTourPgatourStatOptionsResponse;
@@ -155143,6 +164970,12 @@ export interface OperationResponseMap {
   "physorg-headlines": PhysOrgPhysorgHeadlinesResponse;
   "physorg-news": PhysOrgPhysorgNewsResponse;
   "physorg-sections": PhysOrgPhysorgSectionsResponse;
+  "pinedrama-browse": PineDramaPinedramaBrowseResponse;
+  "pinedrama-drama": PineDramaPinedramaDramaResponse;
+  "pinedrama-filters": PineDramaPinedramaFiltersResponse;
+  "pinedrama-home": PineDramaPinedramaHomeResponse;
+  "pinedrama-recent": PineDramaPinedramaRecentResponse;
+  "pinedrama-scenes": PineDramaPinedramaScenesResponse;
   "ping": MetaPingResponse;
   "pinterest-board": PinterestBoardResponse;
   "pinterest-categories": PinterestCategoriesResponse;
@@ -155388,6 +165221,17 @@ export interface OperationResponseMap {
   "rappler-headlines": RapplerHeadlinesResponse;
   "rappler-news": RapplerNewsResponse;
   "rappler-sections": RapplerSectionsResponse;
+  "ratemyprofessors-professor-courses": RateMyProfessorsRatemyprofessorsProfessorCoursesResponse;
+  "ratemyprofessors-professor-profile": RateMyProfessorsRatemyprofessorsProfessorProfileResponse;
+  "ratemyprofessors-professor-ratings": RateMyProfessorsRatemyprofessorsProfessorRatingsResponse;
+  "ratemyprofessors-related-professors": RateMyProfessorsRatemyprofessorsRelatedProfessorsResponse;
+  "ratemyprofessors-professor-search": RateMyProfessorsRatemyprofessorsProfessorSearchResponse;
+  "ratemyprofessors-professor-department-filters": RateMyProfessorsRatemyprofessorsProfessorDepartmentFiltersResponse;
+  "ratemyprofessors-rating-tags": RateMyProfessorsRatemyprofessorsRatingTagsResponse;
+  "ratemyprofessors-school-departments": RateMyProfessorsRatemyprofessorsSchoolDepartmentsResponse;
+  "ratemyprofessors-school-profile": RateMyProfessorsRatemyprofessorsSchoolProfileResponse;
+  "ratemyprofessors-school-ratings": RateMyProfessorsRatemyprofessorsSchoolRatingsResponse;
+  "ratemyprofessors-school-search": RateMyProfessorsRatemyprofessorsSchoolSearchResponse;
   "rawstory-article": RawStoryRawstoryArticleResponse;
   "rawstory-author": RawStoryRawstoryAuthorResponse;
   "rawstory-headlines": RawStoryRawstoryHeadlinesResponse;
@@ -155612,6 +165456,28 @@ export interface OperationResponseMap {
   "screenrant-headlines": ScreenRantScreenrantHeadlinesResponse;
   "screenrant-news": ScreenRantScreenrantNewsResponse;
   "screenrant-sections": ScreenRantScreenrantSectionsResponse;
+  "scryfall-bulk-index": ScryfallBulkIndexResponse;
+  "scryfall-bulk": ScryfallBulkResponse;
+  "scryfall-autocomplete": ScryfallAutocompleteResponse;
+  "scryfall-collection": ScryfallCollectionResponse;
+  "scryfall-card": ScryfallCardResponse;
+  "scryfall-manifest": ScryfallManifestResponse;
+  "scryfall-named": ScryfallNamedResponse;
+  "scryfall-random": ScryfallRandomResponse;
+  "scryfall-rulings": ScryfallRulingsResponse;
+  "scryfall-search": ScryfallSearchResponse;
+  "scryfall-advanced-filters": ScryfallAdvancedFiltersResponse;
+  "scryfall-catalog": ScryfallCatalogResponse;
+  "scryfall-filters": ScryfallFiltersResponse;
+  "scryfall-migrations": ScryfallMigrationsResponse;
+  "scryfall-migration": ScryfallMigrationResponse;
+  "scryfall-sets": ScryfallSetsResponse;
+  "scryfall-set": ScryfallSetResponse;
+  "scryfall-symbology": ScryfallSymbologyResponse;
+  "scryfall-parse-mana": ScryfallParseManaResponse;
+  "scryfall-tagger-filters": ScryfallTaggerFiltersResponse;
+  "scryfall-printing-tag": ScryfallPrintingTagResponse;
+  "scryfall-tags": ScryfallTagsResponse;
   "seatgeek-categories": SeatGeekSeatgeekCategoriesResponse;
   "seatgeek-cities": SeatGeekSeatgeekCitiesResponse;
   "seatgeek-event": SeatGeekSeatgeekEventResponse;
@@ -155647,6 +165513,15 @@ export interface OperationResponseMap {
   "sephora-search": SephoraSearchResponse;
   "sephora-stores": SephoraStoresResponse;
   "sephora-suggest": SephoraSuggestResponse;
+  "serebii-abilitydex-ability": SerebiiAbilitydexAbilityResponse;
+  "serebii-abilitydex-ability-list": SerebiiAbilitydexAbilityListResponse;
+  "serebii-attackdex-move": SerebiiAttackdexMoveResponse;
+  "serebii-attackdex-move-list": SerebiiAttackdexMoveListResponse;
+  "serebii-itemdex-item": SerebiiItemdexItemResponse;
+  "serebii-itemdex-item-list": SerebiiItemdexItemListResponse;
+  "serebii-news": SerebiiNewsResponse;
+  "serebii-pokedex-pokemon": SerebiiPokedexPokemonResponse;
+  "serebii-pokedex-pokemon-list": SerebiiPokedexPokemonListResponse;
   "serebii-pokemongo-event-detail-community-day": SerebiiPokemongoEventDetailCommunityDayResponse;
   "serebii-pokemongo-eggs": SerebiiPokemongoEggsResponse;
   "serebii-pokemongo-event-categories": SerebiiPokemongoEventCategoriesResponse;
@@ -155658,12 +165533,17 @@ export interface OperationResponseMap {
   "serebii-pokemongo-event-detail-incense-day": SerebiiPokemongoEventDetailIncenseDayResponse;
   "serebii-pokemongo-event-detail-research-day": SerebiiPokemongoEventDetailResearchDayResponse;
   "serebii-pokemongo-event-detail-max-battle-day": SerebiiPokemongoEventDetailMaxBattleDayResponse;
+  "serebii-pokemongo-pokemon": SerebiiPokemongoPokemonResponse;
+  "serebii-pokemongo-pokemon-list": SerebiiPokemongoPokemonListResponse;
   "serebii-pokemongo-raid-bosses": SerebiiPokemongoRaidBossesResponse;
   "serebii-pokemongo-event-detail-raid-day": SerebiiPokemongoEventDetailRaidDayResponse;
   "serebii-pokemongo-event-detail-real-life": SerebiiPokemongoEventDetailRealLifeResponse;
   "serebii-pokemongo-spotlight-hours": SerebiiPokemongoSpotlightHoursResponse;
+  "serebii-pokemongo-team-go-rocket": SerebiiPokemongoTeamGoRocketResponse;
   "serebii-pokemongo-event-detail-ticket": SerebiiPokemongoEventDetailTicketResponse;
   "serebii-pokemongo-unown-events": SerebiiPokemongoUnownEventsResponse;
+  "serebii-scarletviolet-tera-raid-events": SerebiiScarletvioletTeraRaidEventsResponse;
+  "serebii-serial-codes": SerebiiSerialCodesResponse;
   "sevennewsau-article": SevenNewsAustraliaArticleResponse;
   "sevennewsau-author": SevenNewsAustraliaAuthorResponse;
   "sevennewsau-headlines": SevenNewsAustraliaHeadlinesResponse;
@@ -155756,15 +165636,35 @@ export interface OperationResponseMap {
   "skynews-sections": SkyNewsSkynewsSectionsResponse;
   "skynews-video": SkyNewsSkynewsVideoResponse;
   "skynews-videos": SkyNewsSkynewsVideosResponse;
+  "skyscanner-carhire-airport-deals": SkyscannerCarhireAirportDealsResponse;
+  "skyscanner-carhire-autosuggest": SkyscannerCarhireAutosuggestResponse;
+  "skyscanner-carhire-city-deals": SkyscannerCarhireCityDealsResponse;
   "skyscanner-currencies": SkyscannerCurrenciesResponse;
+  "skyscanner-drops": SkyscannerDropsResponse;
+  "skyscanner-flight-board": SkyscannerFlightBoardResponse;
   "skyscanner-flights-explore": SkyscannerFlightsExploreResponse;
   "skyscanner-flights-options": SkyscannerFlightsOptionsResponse;
   "skyscanner-flights-price-calendar": SkyscannerFlightsPriceCalendarResponse;
   "skyscanner-flights-price-calendar-months": SkyscannerFlightsPriceCalendarMonthsResponse;
   "skyscanner-flights-search": SkyscannerFlightsSearchResponse;
+  "skyscanner-flight-status": SkyscannerFlightStatusResponse;
+  "skyscanner-home-feed": SkyscannerHomeFeedResponse;
+  "skyscanner-hotels-autosuggest": SkyscannerHotelsAutosuggestResponse;
+  "skyscanner-hotels-detail": SkyscannerHotelsDetailResponse;
+  "skyscanner-hotels-options": SkyscannerHotelsOptionsResponse;
+  "skyscanner-hotels-price-insights": SkyscannerHotelsPriceInsightsResponse;
+  "skyscanner-hotels-prices": SkyscannerHotelsPricesResponse;
+  "skyscanner-hotels-reviews": SkyscannerHotelsReviewsResponse;
+  "skyscanner-hotels-search": SkyscannerHotelsSearchResponse;
   "skyscanner-locales": SkyscannerLocalesResponse;
   "skyscanner-markets": SkyscannerMarketsResponse;
+  "skyscanner-place-entities": SkyscannerPlaceEntitiesResponse;
   "skyscanner-places-autosuggest": SkyscannerPlacesAutosuggestResponse;
+  "skyscanner-savings-generator-destinations": SkyscannerSavingsGeneratorDestinationsResponse;
+  "skyscanner-savings-generator-insights": SkyscannerSavingsGeneratorInsightsResponse;
+  "skyscanner-savings-generator-months": SkyscannerSavingsGeneratorMonthsResponse;
+  "skyscanner-savings-generator-origins": SkyscannerSavingsGeneratorOriginsResponse;
+  "skyscanner-savings-generator-settings": SkyscannerSavingsGeneratorSettingsResponse;
   "skysports-article": SkySportsSkysportsArticleResponse;
   "skysports-author": SkySportsSkysportsAuthorResponse;
   "skysports-headlines": SkySportsSkysportsHeadlinesResponse;
@@ -155919,6 +165819,28 @@ export interface OperationResponseMap {
   "sofascore-trending-players": SofaScoreSofascoreTrendingPlayersResponse;
   "sofascore-venue": SofaScoreSofascoreVenueResponse;
   "sofascore-venue-events": SofaScoreSofascoreVenueEventsResponse;
+  "songkick-artist-calendar": SongkickArtistCalendarResponse;
+  "songkick-artist-gigography": SongkickArtistGigographyResponse;
+  "songkick-leaderboard": SongkickLeaderboardResponse;
+  "songkick-artist-media": SongkickArtistMediaResponse;
+  "songkick-artist": SongkickArtistResponse;
+  "songkick-similar-concerts": SongkickSimilarConcertsResponse;
+  "songkick-event": SongkickEventResponse;
+  "songkick-festivals": SongkickFestivalsResponse;
+  "songkick-festival": SongkickFestivalResponse;
+  "songkick-filters": SongkickFiltersResponse;
+  "songkick-genre-guide": SongkickGenreGuideResponse;
+  "songkick-livestreams": SongkickLivestreamsResponse;
+  "songkick-media": SongkickMediaResponse;
+  "songkick-metros": SongkickMetrosResponse;
+  "songkick-metro-calendar": SongkickMetroCalendarResponse;
+  "songkick-search": SongkickSearchResponse;
+  "songkick-sitemap": SongkickSitemapResponse;
+  "songkick-sitemap-file": SongkickSitemapFileResponse;
+  "songkick-suggestions": SongkickSuggestionsResponse;
+  "songkick-venue-calendar": SongkickVenueCalendarResponse;
+  "songkick-venue-gigography": SongkickVenueGigographyResponse;
+  "songkick-venue": SongkickVenueResponse;
   "sonic-availability": SonicAvailabilityResponse;
   "sonic-categories": SonicCategoriesResponse;
   "sonic-deals": SonicDealsResponse;
@@ -155954,6 +165876,7 @@ export interface OperationResponseMap {
   "speedrun-categories": SpeedrunComSpeedrunCategoriesResponse;
   "speedrun-levels": SpeedrunComSpeedrunLevelsResponse;
   "speedrun-records": SpeedrunComSpeedrunRecordsResponse;
+  "speedrun-game-summary": SpeedrunComSpeedrunGameSummaryResponse;
   "speedrun-variables": SpeedrunComSpeedrunVariablesResponse;
   "speedrun-game-leaderboard": SpeedrunComSpeedrunGameLeaderboardResponse;
   "speedrun-level-leaderboard": SpeedrunComSpeedrunLevelLeaderboardResponse;
@@ -155965,6 +165888,9 @@ export interface OperationResponseMap {
   "speedrun-runs": SpeedrunComSpeedrunRunsResponse;
   "speedrun-runs-options": SpeedrunComSpeedrunRunsOptionsResponse;
   "speedrun-run": SpeedrunComSpeedrunRunResponse;
+  "speedrun-series": SpeedrunComSpeedrunSeriesResponse;
+  "speedrun-series-detail": SpeedrunComSpeedrunSeriesDetailResponse;
+  "speedrun-series-games": SpeedrunComSpeedrunSeriesGamesResponse;
   "sportingnews-article": SportingNewsSportingnewsArticleResponse;
   "sportingnews-author": SportingNewsSportingnewsAuthorResponse;
   "sportingnews-headlines": SportingNewsSportingnewsHeadlinesResponse;
@@ -156024,7 +165950,25 @@ export interface OperationResponseMap {
   "sportskeeda-wiki-options": SportskeedaWikiOptionsResponse;
   "sportskeeda-wiki-pages": SportskeedaWikiPagesResponse;
   "sportskeeda-wiki-summary": SportskeedaWikiSummaryResponse;
+  "spothero-airport-search": SpotHeroSpotheroAirportSearchResponse;
+  "spothero-airports": SpotHeroSpotheroAirportsResponse;
+  "spothero-airport": SpotHeroSpotheroAirportResponse;
+  "spothero-cities": SpotHeroSpotheroCitiesResponse;
+  "spothero-city": SpotHeroSpotheroCityResponse;
+  "spothero-city-destination": SpotHeroSpotheroCityDestinationResponse;
+  "spothero-destination-categories": SpotHeroSpotheroDestinationCategoriesResponse;
+  "spothero-destinations": SpotHeroSpotheroDestinationsResponse;
+  "spothero-destination": SpotHeroSpotheroDestinationResponse;
+  "spothero-destination-rates": SpotHeroSpotheroDestinationRatesResponse;
+  "spothero-events": SpotHeroSpotheroEventsResponse;
+  "spothero-events-nearby": SpotHeroSpotheroEventsNearbyResponse;
+  "spothero-events-search": SpotHeroSpotheroEventsSearchResponse;
+  "spothero-event": SpotHeroSpotheroEventResponse;
+  "spothero-facility": SpotHeroSpotheroFacilityResponse;
+  "spothero-facility-monthly": SpotHeroSpotheroFacilityMonthlyResponse;
+  "spothero-facility-transient": SpotHeroSpotheroFacilityTransientResponse;
   "spothero-monthly-search": SpotHeroSpotheroMonthlySearchResponse;
+  "spothero-search-params": SpotHeroSpotheroSearchParamsResponse;
   "spothero-transient-search": SpotHeroSpotheroTransientSearchResponse;
   "spotify-podcasts-categories": SpotifyPodcastsCategoriesResponse;
   "spotify-podcasts-charts": SpotifyPodcastsChartsResponse;
@@ -156365,7 +166309,6 @@ export interface OperationResponseMap {
   "tiktok-video-comments": TiktokVideoCommentsResponse;
   "tiktok-creative-center-filters": TiktokCreativeCenterFiltersResponse;
   "tiktok-creative-center-hashtags": TiktokCreativeCenterHashtagsResponse;
-  "tiktok-creative-center-top-content": TiktokCreativeCenterTopContentResponse;
   "tiktok-creative-center-videos": TiktokCreativeCenterVideosResponse;
   "tiktok-explore": TiktokExploreResponse;
   "tiktok-challenge": TiktokChallengeResponse;
@@ -156702,8 +166645,15 @@ export interface OperationResponseMap {
   "web-scrape": WebScrapeResponse;
   "web-search": RetrievalWebSearchResponse;
   "web-techstack": WebTechstackResponse;
+  "webtoon-canvas": WebtoonCanvasResponse;
+  "webtoon-comment-replies": WebtoonCommentRepliesResponse;
+  "webtoon-comments": WebtoonCommentsResponse;
+  "webtoon-creator": WebtoonCreatorResponse;
+  "webtoon-episode-likes": WebtoonEpisodeLikesResponse;
+  "webtoon-episodes-feed": WebtoonEpisodesFeedResponse;
   "webtoon-genre": WebtoonGenreResponse;
   "webtoon-genres": WebtoonGenresResponse;
+  "webtoon-locales": WebtoonLocalesResponse;
   "webtoon-originals": WebtoonOriginalsResponse;
   "webtoon-rankings": WebtoonRankingsResponse;
   "webtoon-search": WebtoonSearchResponse;
@@ -156751,18 +166701,32 @@ export interface OperationResponseMap {
   "wolt-search-filters": WoltSearchFiltersResponse;
   "wsj-article": WallStreetJournalWsjArticleResponse;
   "wsj-author": WallStreetJournalWsjAuthorResponse;
+  "wta-coaches": WtaCoachesResponse;
+  "wta-coach": WtaCoachResponse;
   "wta-countries": WtaCountriesResponse;
   "wta-match-states": WtaMatchStatesResponse;
+  "wta-player-search": WtaPlayerSearchResponse;
+  "wta-player": WtaPlayerResponse;
+  "wta-player-detailed": WtaPlayerDetailedResponse;
+  "wta-player-head-to-head": WtaPlayerHeadToHeadResponse;
+  "wta-player-matches": WtaPlayerMatchesResponse;
+  "wta-player-performance": WtaPlayerPerformanceResponse;
+  "wta-player-ranking-history": WtaPlayerRankingHistoryResponse;
+  "wta-player-records": WtaPlayerRecordsResponse;
+  "wta-player-tournament-groups": WtaPlayerTournamentGroupsResponse;
+  "wta-player-year": WtaPlayerYearResponse;
   "wta-rankings": WtaRankingsResponse;
   "wta-season-stats-options": WtaSeasonStatsOptionsResponse;
   "wta-season-stats": WtaSeasonStatsResponse;
   "wta-tournament-seasons": WtaTournamentSeasonsResponse;
   "wta-tournaments": WtaTournamentsResponse;
+  "wta-tournament-winners": WtaTournamentWinnersResponse;
   "wta-tournament": WtaTournamentResponse;
   "wta-tournament-draws": WtaTournamentDrawsResponse;
   "wta-tournament-matches": WtaTournamentMatchesResponse;
   "wta-tournament-order-of-play": WtaTournamentOrderOfPlayResponse;
   "wta-tournament-players": WtaTournamentPlayersResponse;
+  "wta-tournament-standings": WtaTournamentStandingsResponse;
   "x-post": XPostResponse;
   "x-post-detail": XPostDetailResponse;
   "x-profile": XProfileResponse;
@@ -157005,6 +166969,7 @@ export interface OperationRequiredParamsMap {
   "7brew-nearby": false;
   "7brew-options": false;
   "7brew-store": true;
+  "7brew-store-reviews": true;
   "7now-catalog": true;
   "7now-categories": true;
   "7now-category": true;
@@ -157085,6 +167050,11 @@ export interface OperationRequiredParamsMap {
   "allbirds-sitemap-urls": false;
   "allbirds-sitemaps": false;
   "allbirds-store": false;
+  "allrecipes-categories": false;
+  "allrecipes-cuisines": false;
+  "allrecipes-recipe": true;
+  "allrecipes-search": true;
+  "allrecipes-taxonomy": true;
   "alt-asset": true;
   "alt-auctions": false;
   "alt-card-search": false;
@@ -157222,11 +167192,13 @@ export interface OperationRequiredParamsMap {
   "audible-search": false;
   "audible-series": true;
   "autoscout24-dealer": false;
+  "autoscout24-facets": false;
   "autoscout24-filters": false;
   "autoscout24-listing": false;
   "autoscout24-makes": false;
   "autoscout24-models": true;
   "autoscout24-search": false;
+  "autoscout24-similar": false;
   "autoscout24-suggest": true;
   "autotrader-dealer": true;
   "autotrader-search": false;
@@ -157316,6 +167288,8 @@ export interface OperationRequiredParamsMap {
   "billing-me-period-statement-download": true;
   "billing-me-portal": true;
   "billing-me-rejections": false;
+  "billing-me-spend-controls": false;
+  "billing-me-spend-controls-update": true;
   "billing-me-subscription-change": true;
   "billing-me-subscription-change-cancel": false;
   "billing-me-subscription-preview": true;
@@ -157407,6 +167381,8 @@ export interface OperationRequiredParamsMap {
   "booking-reviews": true;
   "booking-search": true;
   "booksy-business": true;
+  "booksy-business-review-photos": true;
+  "booksy-business-reviews": true;
   "booksy-businesses": false;
   "booksy-categories": false;
   "booksy-treatment-hints": true;
@@ -157696,6 +167672,33 @@ export interface OperationRequiredParamsMap {
   "courtlistener-courts": false;
   "courtlistener-people": false;
   "courtlistener-search": true;
+  "courtyard-asset": true;
+  "courtyard-asset-estimate": true;
+  "courtyard-asset-transactions": true;
+  "courtyard-ownership": true;
+  "courtyard-collection-attributes": true;
+  "courtyard-events": false;
+  "courtyard-event": true;
+  "courtyard-leaderboard": false;
+  "courtyard-market": false;
+  "courtyard-activity": false;
+  "courtyard-market-facet-values": true;
+  "courtyard-recently-listed": false;
+  "courtyard-market-search": true;
+  "courtyard-transaction": true;
+  "courtyard-packs": false;
+  "courtyard-pack-catalog": false;
+  "courtyard-pack": true;
+  "courtyard-pack-pulls": true;
+  "courtyard-pack-stock": true;
+  "courtyard-price-guide": false;
+  "courtyard-price-card": true;
+  "courtyard-price-categories": false;
+  "courtyard-price-category": true;
+  "courtyard-price-search": true;
+  "courtyard-price-set": true;
+  "courtyard-price-sets": true;
+  "courtyard-recent-pulls": false;
   "craigslist-areas": false;
   "craigslist-categories": false;
   "craigslist-category-counts": true;
@@ -157769,6 +167772,36 @@ export interface OperationRequiredParamsMap {
   "cricinfo-venue": true;
   "cricinfo-venue-matches": true;
   "cricinfo-videos": false;
+  "crunchyroll-browse": false;
+  "crunchyroll-browse-index": false;
+  "crunchyroll-categories": false;
+  "crunchyroll-collection": true;
+  "crunchyroll-episode": true;
+  "crunchyroll-episodes": true;
+  "crunchyroll-home-feed": false;
+  "crunchyroll-languages": false;
+  "crunchyroll-music-artist-concerts": true;
+  "crunchyroll-music-artist-videos": true;
+  "crunchyroll-music-artists": true;
+  "crunchyroll-music-concerts": true;
+  "crunchyroll-music-featured": true;
+  "crunchyroll-music-feed": false;
+  "crunchyroll-music-videos": true;
+  "crunchyroll-news": false;
+  "crunchyroll-objects": true;
+  "crunchyroll-previous-episode": true;
+  "crunchyroll-rating": true;
+  "crunchyroll-release-calendar": true;
+  "crunchyroll-search": true;
+  "crunchyroll-seasonal-tags": false;
+  "crunchyroll-seasons": true;
+  "crunchyroll-series": true;
+  "crunchyroll-series-mapping": true;
+  "crunchyroll-similar": true;
+  "crunchyroll-sitemap-urls": true;
+  "crunchyroll-sitemaps": false;
+  "crunchyroll-sub-categories": true;
+  "crunchyroll-up-next": true;
   "ctvnews-article": true;
   "ctvnews-author": true;
   "ctvnews-headlines": true;
@@ -158037,6 +168070,11 @@ export interface OperationRequiredParamsMap {
   "discogs-master": true;
   "discogs-release": true;
   "discogs-search": true;
+  "discord-app": true;
+  "discord-app-categories": false;
+  "discord-app-rpc": true;
+  "discord-app-similar": true;
+  "discord-apps": false;
   "discord-invite": true;
   "discord-server": true;
   "discord-servers": false;
@@ -158391,6 +168429,7 @@ export interface OperationRequiredParamsMap {
   "fdroid-anti-features": false;
   "fdroid-app": true;
   "fdroid-apps": false;
+  "fdroid-build-status": false;
   "fdroid-categories": false;
   "fdroid-licenses": false;
   "fdroid-search": true;
@@ -158398,6 +168437,8 @@ export interface OperationRequiredParamsMap {
   "fever-feed": true;
   "fever-filters": true;
   "fever-plan": true;
+  "fever-plan-places": true;
+  "fever-plan-similar": true;
   "fever-plans": true;
   "fever-top-cities": false;
   "fiveguys-directory": false;
@@ -158530,7 +168571,10 @@ export interface OperationRequiredParamsMap {
   "formula1-team-standings": false;
   "fortnite-ecosystem-metric": true;
   "fortnite-ecosystem-metrics": true;
+  "fortnite-emergency-notices": false;
   "fortnite-enums": false;
+  "fortnite-game-content": true;
+  "fortnite-game-content-keys": false;
   "fortnite-genre-rankings": true;
   "fortnite-genres": false;
   "fortnite-island": true;
@@ -158538,6 +168582,10 @@ export interface OperationRequiredParamsMap {
   "fortnite-island-metrics": true;
   "fortnite-island-rankings": true;
   "fortnite-islands": false;
+  "fortnite-news": false;
+  "fortnite-playlist-info": false;
+  "fortnite-shop-sections": false;
+  "fortnite-tournament-info": false;
   "fortune-article": true;
   "fortune-author": false;
   "fortune-companies": false;
@@ -158601,9 +168649,11 @@ export interface OperationRequiredParamsMap {
   "freemalaysiatoday-news": false;
   "freemalaysiatoday-sections": false;
   "fresha-landing-venues": true;
+  "fresha-search-count": false;
   "fresha-search-venues": false;
   "fresha-taxonomy": false;
   "fresha-venue": true;
+  "fresha-venue-reviews": true;
   "ft-article": true;
   "ft-author": false;
   "ft-categories": false;
@@ -158889,6 +168939,22 @@ export interface OperationRequiredParamsMap {
   "gq-headlines": true;
   "gq-news": false;
   "gq-sections": false;
+  "grabfood-category": true;
+  "grabfood-chain": true;
+  "grabfood-collections": true;
+  "grabfood-country": true;
+  "grabfood-cuisines": true;
+  "grabfood-merchant": true;
+  "grabfood-search": true;
+  "grabmart-categories": true;
+  "grabmart-category": true;
+  "grabmart-cities": true;
+  "grabmart-home": true;
+  "grabmart-locales": false;
+  "grabmart-merchant": true;
+  "grabmart-products": true;
+  "grabmart-shop": true;
+  "grabmart-shops": true;
   "grailed-categories": false;
   "grailed-collection": true;
   "grailed-collections": false;
@@ -158970,7 +169036,27 @@ export interface OperationRequiredParamsMap {
   "healthgrades-top-searches": false;
   "hearthstone-card": true;
   "hearthstone-cards": false;
+  "hearthstone-deck": false;
   "hearthstone-filters": false;
+  "hearthstone-leaderboards": false;
+  "hearthstone-news": false;
+  "hemmings-auction": true;
+  "hemmings-partner-auctions": false;
+  "hemmings-sold-auctions": false;
+  "hemmings-catalog": false;
+  "hemmings-dealers": false;
+  "hemmings-dealers-by-location": true;
+  "hemmings-dealer-showroom": false;
+  "hemmings-filters": false;
+  "hemmings-listing": true;
+  "hemmings-search": false;
+  "hemmings-sold-classifieds": false;
+  "hemmings-metros": false;
+  "hemmings-parts-filters": false;
+  "hemmings-part": true;
+  "hemmings-parts": false;
+  "hemmings-price-guide": false;
+  "hemmings-price-guide-selectors": false;
   "hermes-categories": false;
   "hermes-category": true;
   "hermes-product": true;
@@ -158994,6 +169080,8 @@ export interface OperationRequiredParamsMap {
   "hltv-events": false;
   "hltv-match": true;
   "hltv-matches": false;
+  "hltv-news": false;
+  "hltv-news-article": true;
   "hltv-player": true;
   "hltv-rankings": false;
   "hltv-results": false;
@@ -159141,6 +169229,7 @@ export interface OperationRequiredParamsMap {
   "iol-headlines": true;
   "iol-news": false;
   "iol-sections": false;
+  "ipinfo-lookup": true;
   "irishindependent-article": true;
   "irishindependent-author": true;
   "irishindependent-headlines": true;
@@ -159153,7 +169242,10 @@ export interface OperationRequiredParamsMap {
   "irishtimes-sections": false;
   "itchio-browse": true;
   "itchio-browse-options": true;
+  "itchio-bundle": true;
   "itchio-catalog": true;
+  "itchio-creator": true;
+  "itchio-devlogs": false;
   "itchio-top-rated": false;
   "itchio-jams-browse": false;
   "itchio-jam-calendar": false;
@@ -159164,6 +169256,11 @@ export interface OperationRequiredParamsMap {
   "itchio-jams-results-options": true;
   "itchio-jams-submission": true;
   "itchio-project": true;
+  "itchio-project-data": true;
+  "itchio-project-devlog": true;
+  "itchio-sale": true;
+  "itchio-sales": false;
+  "itchio-search": true;
   "itchio-tags": true;
   "japantimes-article": true;
   "japantimes-author": true;
@@ -159370,13 +169467,33 @@ export interface OperationRequiredParamsMap {
   "leboncoin-listing": true;
   "leboncoin-search": true;
   "letterboxd-film": true;
+  "letterboxd-film-members": true;
   "letterboxd-film-rating-histogram": true;
   "letterboxd-film-reviews": true;
   "letterboxd-film-similar": true;
   "letterboxd-member": true;
+  "letterboxd-member-film-activity": true;
+  "letterboxd-options": false;
   "letterboxd-person": true;
   "letterboxd-popular": false;
   "letterboxd-search": true;
+  "levelsfyi-cities": true;
+  "levelsfyi-communities": false;
+  "levelsfyi-community-feed": true;
+  "levelsfyi-community-thread": true;
+  "levelsfyi-companies-by-level": false;
+  "levelsfyi-company": true;
+  "levelsfyi-company-default-country": true;
+  "levelsfyi-company-search": true;
+  "levelsfyi-currencies": false;
+  "levelsfyi-focus-tags": false;
+  "levelsfyi-histogram": true;
+  "levelsfyi-job-families": false;
+  "levelsfyi-job-titles": false;
+  "levelsfyi-locations": true;
+  "levelsfyi-salaries": true;
+  "levelsfyi-sitemap": false;
+  "levelsfyi-top-companies": true;
   "lichess-cloud-eval": true;
   "lichess-enums": false;
   "lichess-puzzle": true;
@@ -159396,13 +169513,20 @@ export interface OperationRequiredParamsMap {
   "limitless-decks": false;
   "limitless-filters": false;
   "limitless-games": false;
+  "limitless-onepiece-card": true;
+  "limitless-onepiece-cards": true;
+  "limitless-online-metagame": false;
+  "limitless-online-metagame-filters": false;
   "limitless-online-pairings": true;
   "limitless-online-standings": true;
   "limitless-online-tournament": true;
   "limitless-online-tournaments": false;
   "limitless-player": true;
   "limitless-players": false;
+  "limitless-pocket-card": true;
+  "limitless-pocket-cards": true;
   "limitless-tournament": true;
+  "limitless-tournament-statistics": true;
   "limitless-tournaments": false;
   "limitless-tournaments-japan": false;
   "limitless-tournaments-upcoming": false;
@@ -159415,6 +169539,7 @@ export interface OperationRequiredParamsMap {
   "liquipedia-backlinks": true;
   "liquipedia-categories": true;
   "liquipedia-category-members": true;
+  "liquipedia-embeddedin": true;
   "liquipedia-enums": true;
   "liquipedia-links": true;
   "liquipedia-page": true;
@@ -159423,6 +169548,7 @@ export interface OperationRequiredParamsMap {
   "liquipedia-search": true;
   "liquipedia-tags": true;
   "liquipedia-wikis": false;
+  "liquipedia-wikitext": true;
   "livemint-article": true;
   "livemint-author": true;
   "livemint-headlines": true;
@@ -159477,10 +169603,12 @@ export interface OperationRequiredParamsMap {
   "luma-categories": false;
   "luma-category": true;
   "luma-category-events": true;
+  "luma-discover": true;
   "luma-event": true;
   "luma-place": true;
   "luma-place-calendars": true;
   "luma-place-events": true;
+  "luma-places": false;
   "macrumors-article": true;
   "macrumors-author": false;
   "macrumors-headlines": true;
@@ -159750,11 +169878,16 @@ export interface OperationRequiredParamsMap {
   "motogp-entry-grid-options": true;
   "motogp-event-files": true;
   "motogp-events": true;
+  "motogp-riders": false;
+  "motogp-rider": true;
+  "motogp-rider-statistics": true;
+  "motogp-rider-stats": true;
   "motogp-seasons": false;
   "motogp-sessions": true;
   "motogp-standings": true;
   "motogp-standings-files": true;
   "motogp-starting-grid": true;
+  "motogp-teams": true;
   "motogp-world-standings": true;
   "mtggoldfish-archetype": true;
   "mtggoldfish-autocomplete": true;
@@ -159773,9 +169906,21 @@ export interface OperationRequiredParamsMap {
   "mtggoldfish-tournament": true;
   "mtggoldfish-tournaments": false;
   "nascar-live-feed": false;
+  "nascar-live-points": false;
+  "nascar-lap-averages": true;
+  "nascar-lap-notes": true;
+  "nascar-lap-times": true;
+  "nascar-race-live-feed": true;
+  "nascar-loop-data": true;
+  "nascar-pit-stops": true;
   "nascar-races": false;
   "nascar-season-races": true;
+  "nascar-schedule": true;
   "nascar-series": false;
+  "nascar-driver-standings": true;
+  "nascar-manufacturer-standings": true;
+  "nascar-owner-standings": true;
+  "nascar-tracks": false;
   "nascar-race-weekend": true;
   "nationafrica-article": true;
   "nationafrica-author": false;
@@ -159933,11 +170078,31 @@ export interface OperationRequiredParamsMap {
   "nfhs-sports": false;
   "nfhs-states": false;
   "nfhs-suggest": true;
+  "nhl-countries": false;
+  "nhl-draft-picks": false;
+  "nhl-draft-rankings": false;
+  "nhl-edge-goalie": true;
+  "nhl-edge-skater": true;
+  "nhl-edge-team": true;
   "nhl-gamecenter-boxscore": true;
+  "nhl-gamecenter-landing": true;
   "nhl-gamecenter-play-by-play": true;
+  "nhl-gamecenter-right-rail": true;
+  "nhl-gamecenter-shifts": true;
+  "nhl-leaders-goalies": false;
+  "nhl-leaders-skaters": false;
+  "nhl-player": true;
+  "nhl-player-game-log": true;
+  "nhl-playoff-bracket": true;
+  "nhl-roster": true;
+  "nhl-roster-seasons": true;
   "nhl-schedule": false;
+  "nhl-scores": false;
   "nhl-seasons": false;
   "nhl-standings": false;
+  "nhl-stats": true;
+  "nhl-stats-config": false;
+  "nhl-teams": false;
   "nike-categories": false;
   "nike-product": true;
   "nike-product-availability": true;
@@ -160220,8 +170385,15 @@ export interface OperationRequiredParamsMap {
   "pgatour-cup-options": true;
   "pgatour-leaderboard": false;
   "pgatour-players": false;
+  "pgatour-player": true;
+  "pgatour-player-career": true;
+  "pgatour-player-results": true;
+  "pgatour-player-stats": true;
   "pgatour-schedule": false;
   "pgatour-schedule-seasons": false;
+  "pgatour-scorecard": true;
+  "pgatour-scorecard-stats": true;
+  "pgatour-shot-details": true;
   "pgatour-stats": false;
   "pgatour-stat-detail": true;
   "pgatour-stat-options": true;
@@ -160252,6 +170424,12 @@ export interface OperationRequiredParamsMap {
   "physorg-headlines": true;
   "physorg-news": false;
   "physorg-sections": false;
+  "pinedrama-browse": false;
+  "pinedrama-drama": true;
+  "pinedrama-filters": false;
+  "pinedrama-home": false;
+  "pinedrama-recent": false;
+  "pinedrama-scenes": false;
   "ping": false;
   "pinterest-board": true;
   "pinterest-categories": false;
@@ -160497,6 +170675,17 @@ export interface OperationRequiredParamsMap {
   "rappler-headlines": true;
   "rappler-news": false;
   "rappler-sections": false;
+  "ratemyprofessors-professor-courses": true;
+  "ratemyprofessors-professor-profile": true;
+  "ratemyprofessors-professor-ratings": true;
+  "ratemyprofessors-related-professors": true;
+  "ratemyprofessors-professor-search": false;
+  "ratemyprofessors-professor-department-filters": false;
+  "ratemyprofessors-rating-tags": false;
+  "ratemyprofessors-school-departments": true;
+  "ratemyprofessors-school-profile": true;
+  "ratemyprofessors-school-ratings": true;
+  "ratemyprofessors-school-search": true;
   "rawstory-article": true;
   "rawstory-author": false;
   "rawstory-headlines": true;
@@ -160721,6 +170910,28 @@ export interface OperationRequiredParamsMap {
   "screenrant-headlines": true;
   "screenrant-news": false;
   "screenrant-sections": false;
+  "scryfall-bulk-index": false;
+  "scryfall-bulk": false;
+  "scryfall-autocomplete": true;
+  "scryfall-collection": true;
+  "scryfall-card": true;
+  "scryfall-manifest": false;
+  "scryfall-named": false;
+  "scryfall-random": false;
+  "scryfall-rulings": true;
+  "scryfall-search": true;
+  "scryfall-advanced-filters": false;
+  "scryfall-catalog": true;
+  "scryfall-filters": false;
+  "scryfall-migrations": false;
+  "scryfall-migration": true;
+  "scryfall-sets": false;
+  "scryfall-set": true;
+  "scryfall-symbology": false;
+  "scryfall-parse-mana": true;
+  "scryfall-tagger-filters": false;
+  "scryfall-printing-tag": true;
+  "scryfall-tags": true;
   "seatgeek-categories": false;
   "seatgeek-cities": false;
   "seatgeek-event": true;
@@ -160756,6 +170967,15 @@ export interface OperationRequiredParamsMap {
   "sephora-search": true;
   "sephora-stores": true;
   "sephora-suggest": true;
+  "serebii-abilitydex-ability": true;
+  "serebii-abilitydex-ability-list": false;
+  "serebii-attackdex-move": true;
+  "serebii-attackdex-move-list": true;
+  "serebii-itemdex-item": true;
+  "serebii-itemdex-item-list": false;
+  "serebii-news": false;
+  "serebii-pokedex-pokemon": true;
+  "serebii-pokedex-pokemon-list": true;
   "serebii-pokemongo-event-detail-community-day": true;
   "serebii-pokemongo-eggs": false;
   "serebii-pokemongo-event-categories": false;
@@ -160767,12 +170987,17 @@ export interface OperationRequiredParamsMap {
   "serebii-pokemongo-event-detail-incense-day": true;
   "serebii-pokemongo-event-detail-research-day": true;
   "serebii-pokemongo-event-detail-max-battle-day": true;
+  "serebii-pokemongo-pokemon": true;
+  "serebii-pokemongo-pokemon-list": false;
   "serebii-pokemongo-raid-bosses": false;
   "serebii-pokemongo-event-detail-raid-day": true;
   "serebii-pokemongo-event-detail-real-life": true;
   "serebii-pokemongo-spotlight-hours": false;
+  "serebii-pokemongo-team-go-rocket": false;
   "serebii-pokemongo-event-detail-ticket": true;
   "serebii-pokemongo-unown-events": false;
+  "serebii-scarletviolet-tera-raid-events": false;
+  "serebii-serial-codes": true;
   "sevennewsau-article": true;
   "sevennewsau-author": false;
   "sevennewsau-headlines": true;
@@ -160865,15 +171090,35 @@ export interface OperationRequiredParamsMap {
   "skynews-sections": false;
   "skynews-video": true;
   "skynews-videos": false;
+  "skyscanner-carhire-airport-deals": true;
+  "skyscanner-carhire-autosuggest": true;
+  "skyscanner-carhire-city-deals": true;
   "skyscanner-currencies": false;
+  "skyscanner-drops": true;
+  "skyscanner-flight-board": true;
   "skyscanner-flights-explore": true;
   "skyscanner-flights-options": false;
   "skyscanner-flights-price-calendar": true;
   "skyscanner-flights-price-calendar-months": true;
   "skyscanner-flights-search": false;
+  "skyscanner-flight-status": true;
+  "skyscanner-home-feed": false;
+  "skyscanner-hotels-autosuggest": true;
+  "skyscanner-hotels-detail": true;
+  "skyscanner-hotels-options": false;
+  "skyscanner-hotels-price-insights": true;
+  "skyscanner-hotels-prices": true;
+  "skyscanner-hotels-reviews": true;
+  "skyscanner-hotels-search": true;
   "skyscanner-locales": false;
   "skyscanner-markets": false;
+  "skyscanner-place-entities": true;
   "skyscanner-places-autosuggest": true;
+  "skyscanner-savings-generator-destinations": true;
+  "skyscanner-savings-generator-insights": true;
+  "skyscanner-savings-generator-months": false;
+  "skyscanner-savings-generator-origins": false;
+  "skyscanner-savings-generator-settings": false;
   "skysports-article": true;
   "skysports-author": true;
   "skysports-headlines": true;
@@ -161028,6 +171273,28 @@ export interface OperationRequiredParamsMap {
   "sofascore-trending-players": true;
   "sofascore-venue": true;
   "sofascore-venue-events": true;
+  "songkick-artist-calendar": true;
+  "songkick-artist-gigography": true;
+  "songkick-leaderboard": true;
+  "songkick-artist-media": true;
+  "songkick-artist": true;
+  "songkick-similar-concerts": true;
+  "songkick-event": true;
+  "songkick-festivals": false;
+  "songkick-festival": true;
+  "songkick-filters": false;
+  "songkick-genre-guide": true;
+  "songkick-livestreams": false;
+  "songkick-media": true;
+  "songkick-metros": false;
+  "songkick-metro-calendar": true;
+  "songkick-search": true;
+  "songkick-sitemap": false;
+  "songkick-sitemap-file": true;
+  "songkick-suggestions": true;
+  "songkick-venue-calendar": true;
+  "songkick-venue-gigography": true;
+  "songkick-venue": true;
   "sonic-availability": true;
   "sonic-categories": false;
   "sonic-deals": false;
@@ -161063,6 +171330,7 @@ export interface OperationRequiredParamsMap {
   "speedrun-categories": true;
   "speedrun-levels": true;
   "speedrun-records": true;
+  "speedrun-game-summary": true;
   "speedrun-variables": true;
   "speedrun-game-leaderboard": true;
   "speedrun-level-leaderboard": true;
@@ -161074,6 +171342,9 @@ export interface OperationRequiredParamsMap {
   "speedrun-runs": false;
   "speedrun-runs-options": false;
   "speedrun-run": true;
+  "speedrun-series": false;
+  "speedrun-series-detail": true;
+  "speedrun-series-games": true;
   "sportingnews-article": true;
   "sportingnews-author": false;
   "sportingnews-headlines": true;
@@ -161133,8 +171404,26 @@ export interface OperationRequiredParamsMap {
   "sportskeeda-wiki-options": false;
   "sportskeeda-wiki-pages": true;
   "sportskeeda-wiki-summary": true;
-  "spothero-monthly-search": false;
-  "spothero-transient-search": false;
+  "spothero-airport-search": true;
+  "spothero-airports": false;
+  "spothero-airport": true;
+  "spothero-cities": false;
+  "spothero-city": true;
+  "spothero-city-destination": true;
+  "spothero-destination-categories": false;
+  "spothero-destinations": false;
+  "spothero-destination": true;
+  "spothero-destination-rates": true;
+  "spothero-events": true;
+  "spothero-events-nearby": true;
+  "spothero-events-search": true;
+  "spothero-event": true;
+  "spothero-facility": true;
+  "spothero-facility-monthly": true;
+  "spothero-facility-transient": true;
+  "spothero-monthly-search": true;
+  "spothero-search-params": false;
+  "spothero-transient-search": true;
   "spotify-podcasts-categories": false;
   "spotify-podcasts-charts": false;
   "spotify-podcasts-episode": false;
@@ -161474,7 +171763,6 @@ export interface OperationRequiredParamsMap {
   "tiktok-video-comments": true;
   "tiktok-creative-center-filters": false;
   "tiktok-creative-center-hashtags": true;
-  "tiktok-creative-center-top-content": false;
   "tiktok-creative-center-videos": true;
   "tiktok-explore": true;
   "tiktok-challenge": true;
@@ -161811,8 +172099,15 @@ export interface OperationRequiredParamsMap {
   "web-scrape": true;
   "web-search": true;
   "web-techstack": true;
+  "webtoon-canvas": false;
+  "webtoon-comment-replies": true;
+  "webtoon-comments": true;
+  "webtoon-creator": true;
+  "webtoon-episode-likes": true;
+  "webtoon-episodes-feed": true;
   "webtoon-genre": true;
   "webtoon-genres": false;
+  "webtoon-locales": false;
   "webtoon-originals": true;
   "webtoon-rankings": false;
   "webtoon-search": true;
@@ -161860,18 +172155,32 @@ export interface OperationRequiredParamsMap {
   "wolt-search-filters": true;
   "wsj-article": true;
   "wsj-author": false;
+  "wta-coaches": false;
+  "wta-coach": true;
   "wta-countries": false;
   "wta-match-states": false;
+  "wta-player-search": false;
+  "wta-player": true;
+  "wta-player-detailed": true;
+  "wta-player-head-to-head": true;
+  "wta-player-matches": true;
+  "wta-player-performance": true;
+  "wta-player-ranking-history": true;
+  "wta-player-records": true;
+  "wta-player-tournament-groups": true;
+  "wta-player-year": true;
   "wta-rankings": true;
   "wta-season-stats-options": false;
   "wta-season-stats": true;
   "wta-tournament-seasons": false;
   "wta-tournaments": false;
+  "wta-tournament-winners": true;
   "wta-tournament": true;
   "wta-tournament-draws": true;
   "wta-tournament-matches": true;
   "wta-tournament-order-of-play": true;
   "wta-tournament-players": true;
+  "wta-tournament-standings": true;
   "x-post": true;
   "x-post-detail": true;
   "x-profile": true;
@@ -162121,6 +172430,7 @@ export type OperationIdLiteral =
   | "7brew-nearby"
   | "7brew-options"
   | "7brew-store"
+  | "7brew-store-reviews"
   | "7now-catalog"
   | "7now-categories"
   | "7now-category"
@@ -162201,6 +172511,11 @@ export type OperationIdLiteral =
   | "allbirds-sitemap-urls"
   | "allbirds-sitemaps"
   | "allbirds-store"
+  | "allrecipes-categories"
+  | "allrecipes-cuisines"
+  | "allrecipes-recipe"
+  | "allrecipes-search"
+  | "allrecipes-taxonomy"
   | "alt-asset"
   | "alt-auctions"
   | "alt-card-search"
@@ -162338,11 +172653,13 @@ export type OperationIdLiteral =
   | "audible-search"
   | "audible-series"
   | "autoscout24-dealer"
+  | "autoscout24-facets"
   | "autoscout24-filters"
   | "autoscout24-listing"
   | "autoscout24-makes"
   | "autoscout24-models"
   | "autoscout24-search"
+  | "autoscout24-similar"
   | "autoscout24-suggest"
   | "autotrader-dealer"
   | "autotrader-search"
@@ -162432,6 +172749,8 @@ export type OperationIdLiteral =
   | "billing-me-period-statement-download"
   | "billing-me-portal"
   | "billing-me-rejections"
+  | "billing-me-spend-controls"
+  | "billing-me-spend-controls-update"
   | "billing-me-subscription-change"
   | "billing-me-subscription-change-cancel"
   | "billing-me-subscription-preview"
@@ -162523,6 +172842,8 @@ export type OperationIdLiteral =
   | "booking-reviews"
   | "booking-search"
   | "booksy-business"
+  | "booksy-business-review-photos"
+  | "booksy-business-reviews"
   | "booksy-businesses"
   | "booksy-categories"
   | "booksy-treatment-hints"
@@ -162812,6 +173133,33 @@ export type OperationIdLiteral =
   | "courtlistener-courts"
   | "courtlistener-people"
   | "courtlistener-search"
+  | "courtyard-asset"
+  | "courtyard-asset-estimate"
+  | "courtyard-asset-transactions"
+  | "courtyard-ownership"
+  | "courtyard-collection-attributes"
+  | "courtyard-events"
+  | "courtyard-event"
+  | "courtyard-leaderboard"
+  | "courtyard-market"
+  | "courtyard-activity"
+  | "courtyard-market-facet-values"
+  | "courtyard-recently-listed"
+  | "courtyard-market-search"
+  | "courtyard-transaction"
+  | "courtyard-packs"
+  | "courtyard-pack-catalog"
+  | "courtyard-pack"
+  | "courtyard-pack-pulls"
+  | "courtyard-pack-stock"
+  | "courtyard-price-guide"
+  | "courtyard-price-card"
+  | "courtyard-price-categories"
+  | "courtyard-price-category"
+  | "courtyard-price-search"
+  | "courtyard-price-set"
+  | "courtyard-price-sets"
+  | "courtyard-recent-pulls"
   | "craigslist-areas"
   | "craigslist-categories"
   | "craigslist-category-counts"
@@ -162885,6 +173233,36 @@ export type OperationIdLiteral =
   | "cricinfo-venue"
   | "cricinfo-venue-matches"
   | "cricinfo-videos"
+  | "crunchyroll-browse"
+  | "crunchyroll-browse-index"
+  | "crunchyroll-categories"
+  | "crunchyroll-collection"
+  | "crunchyroll-episode"
+  | "crunchyroll-episodes"
+  | "crunchyroll-home-feed"
+  | "crunchyroll-languages"
+  | "crunchyroll-music-artist-concerts"
+  | "crunchyroll-music-artist-videos"
+  | "crunchyroll-music-artists"
+  | "crunchyroll-music-concerts"
+  | "crunchyroll-music-featured"
+  | "crunchyroll-music-feed"
+  | "crunchyroll-music-videos"
+  | "crunchyroll-news"
+  | "crunchyroll-objects"
+  | "crunchyroll-previous-episode"
+  | "crunchyroll-rating"
+  | "crunchyroll-release-calendar"
+  | "crunchyroll-search"
+  | "crunchyroll-seasonal-tags"
+  | "crunchyroll-seasons"
+  | "crunchyroll-series"
+  | "crunchyroll-series-mapping"
+  | "crunchyroll-similar"
+  | "crunchyroll-sitemap-urls"
+  | "crunchyroll-sitemaps"
+  | "crunchyroll-sub-categories"
+  | "crunchyroll-up-next"
   | "ctvnews-article"
   | "ctvnews-author"
   | "ctvnews-headlines"
@@ -163153,6 +173531,11 @@ export type OperationIdLiteral =
   | "discogs-master"
   | "discogs-release"
   | "discogs-search"
+  | "discord-app"
+  | "discord-app-categories"
+  | "discord-app-rpc"
+  | "discord-app-similar"
+  | "discord-apps"
   | "discord-invite"
   | "discord-server"
   | "discord-servers"
@@ -163507,6 +173890,7 @@ export type OperationIdLiteral =
   | "fdroid-anti-features"
   | "fdroid-app"
   | "fdroid-apps"
+  | "fdroid-build-status"
   | "fdroid-categories"
   | "fdroid-licenses"
   | "fdroid-search"
@@ -163514,6 +173898,8 @@ export type OperationIdLiteral =
   | "fever-feed"
   | "fever-filters"
   | "fever-plan"
+  | "fever-plan-places"
+  | "fever-plan-similar"
   | "fever-plans"
   | "fever-top-cities"
   | "fiveguys-directory"
@@ -163646,7 +174032,10 @@ export type OperationIdLiteral =
   | "formula1-team-standings"
   | "fortnite-ecosystem-metric"
   | "fortnite-ecosystem-metrics"
+  | "fortnite-emergency-notices"
   | "fortnite-enums"
+  | "fortnite-game-content"
+  | "fortnite-game-content-keys"
   | "fortnite-genre-rankings"
   | "fortnite-genres"
   | "fortnite-island"
@@ -163654,6 +174043,10 @@ export type OperationIdLiteral =
   | "fortnite-island-metrics"
   | "fortnite-island-rankings"
   | "fortnite-islands"
+  | "fortnite-news"
+  | "fortnite-playlist-info"
+  | "fortnite-shop-sections"
+  | "fortnite-tournament-info"
   | "fortune-article"
   | "fortune-author"
   | "fortune-companies"
@@ -163717,9 +174110,11 @@ export type OperationIdLiteral =
   | "freemalaysiatoday-news"
   | "freemalaysiatoday-sections"
   | "fresha-landing-venues"
+  | "fresha-search-count"
   | "fresha-search-venues"
   | "fresha-taxonomy"
   | "fresha-venue"
+  | "fresha-venue-reviews"
   | "ft-article"
   | "ft-author"
   | "ft-categories"
@@ -164005,6 +174400,22 @@ export type OperationIdLiteral =
   | "gq-headlines"
   | "gq-news"
   | "gq-sections"
+  | "grabfood-category"
+  | "grabfood-chain"
+  | "grabfood-collections"
+  | "grabfood-country"
+  | "grabfood-cuisines"
+  | "grabfood-merchant"
+  | "grabfood-search"
+  | "grabmart-categories"
+  | "grabmart-category"
+  | "grabmart-cities"
+  | "grabmart-home"
+  | "grabmart-locales"
+  | "grabmart-merchant"
+  | "grabmart-products"
+  | "grabmart-shop"
+  | "grabmart-shops"
   | "grailed-categories"
   | "grailed-collection"
   | "grailed-collections"
@@ -164086,7 +174497,27 @@ export type OperationIdLiteral =
   | "healthgrades-top-searches"
   | "hearthstone-card"
   | "hearthstone-cards"
+  | "hearthstone-deck"
   | "hearthstone-filters"
+  | "hearthstone-leaderboards"
+  | "hearthstone-news"
+  | "hemmings-auction"
+  | "hemmings-partner-auctions"
+  | "hemmings-sold-auctions"
+  | "hemmings-catalog"
+  | "hemmings-dealers"
+  | "hemmings-dealers-by-location"
+  | "hemmings-dealer-showroom"
+  | "hemmings-filters"
+  | "hemmings-listing"
+  | "hemmings-search"
+  | "hemmings-sold-classifieds"
+  | "hemmings-metros"
+  | "hemmings-parts-filters"
+  | "hemmings-part"
+  | "hemmings-parts"
+  | "hemmings-price-guide"
+  | "hemmings-price-guide-selectors"
   | "hermes-categories"
   | "hermes-category"
   | "hermes-product"
@@ -164110,6 +174541,8 @@ export type OperationIdLiteral =
   | "hltv-events"
   | "hltv-match"
   | "hltv-matches"
+  | "hltv-news"
+  | "hltv-news-article"
   | "hltv-player"
   | "hltv-rankings"
   | "hltv-results"
@@ -164257,6 +174690,7 @@ export type OperationIdLiteral =
   | "iol-headlines"
   | "iol-news"
   | "iol-sections"
+  | "ipinfo-lookup"
   | "irishindependent-article"
   | "irishindependent-author"
   | "irishindependent-headlines"
@@ -164269,7 +174703,10 @@ export type OperationIdLiteral =
   | "irishtimes-sections"
   | "itchio-browse"
   | "itchio-browse-options"
+  | "itchio-bundle"
   | "itchio-catalog"
+  | "itchio-creator"
+  | "itchio-devlogs"
   | "itchio-top-rated"
   | "itchio-jams-browse"
   | "itchio-jam-calendar"
@@ -164280,6 +174717,11 @@ export type OperationIdLiteral =
   | "itchio-jams-results-options"
   | "itchio-jams-submission"
   | "itchio-project"
+  | "itchio-project-data"
+  | "itchio-project-devlog"
+  | "itchio-sale"
+  | "itchio-sales"
+  | "itchio-search"
   | "itchio-tags"
   | "japantimes-article"
   | "japantimes-author"
@@ -164486,13 +174928,33 @@ export type OperationIdLiteral =
   | "leboncoin-listing"
   | "leboncoin-search"
   | "letterboxd-film"
+  | "letterboxd-film-members"
   | "letterboxd-film-rating-histogram"
   | "letterboxd-film-reviews"
   | "letterboxd-film-similar"
   | "letterboxd-member"
+  | "letterboxd-member-film-activity"
+  | "letterboxd-options"
   | "letterboxd-person"
   | "letterboxd-popular"
   | "letterboxd-search"
+  | "levelsfyi-cities"
+  | "levelsfyi-communities"
+  | "levelsfyi-community-feed"
+  | "levelsfyi-community-thread"
+  | "levelsfyi-companies-by-level"
+  | "levelsfyi-company"
+  | "levelsfyi-company-default-country"
+  | "levelsfyi-company-search"
+  | "levelsfyi-currencies"
+  | "levelsfyi-focus-tags"
+  | "levelsfyi-histogram"
+  | "levelsfyi-job-families"
+  | "levelsfyi-job-titles"
+  | "levelsfyi-locations"
+  | "levelsfyi-salaries"
+  | "levelsfyi-sitemap"
+  | "levelsfyi-top-companies"
   | "lichess-cloud-eval"
   | "lichess-enums"
   | "lichess-puzzle"
@@ -164512,13 +174974,20 @@ export type OperationIdLiteral =
   | "limitless-decks"
   | "limitless-filters"
   | "limitless-games"
+  | "limitless-onepiece-card"
+  | "limitless-onepiece-cards"
+  | "limitless-online-metagame"
+  | "limitless-online-metagame-filters"
   | "limitless-online-pairings"
   | "limitless-online-standings"
   | "limitless-online-tournament"
   | "limitless-online-tournaments"
   | "limitless-player"
   | "limitless-players"
+  | "limitless-pocket-card"
+  | "limitless-pocket-cards"
   | "limitless-tournament"
+  | "limitless-tournament-statistics"
   | "limitless-tournaments"
   | "limitless-tournaments-japan"
   | "limitless-tournaments-upcoming"
@@ -164531,6 +175000,7 @@ export type OperationIdLiteral =
   | "liquipedia-backlinks"
   | "liquipedia-categories"
   | "liquipedia-category-members"
+  | "liquipedia-embeddedin"
   | "liquipedia-enums"
   | "liquipedia-links"
   | "liquipedia-page"
@@ -164539,6 +175009,7 @@ export type OperationIdLiteral =
   | "liquipedia-search"
   | "liquipedia-tags"
   | "liquipedia-wikis"
+  | "liquipedia-wikitext"
   | "livemint-article"
   | "livemint-author"
   | "livemint-headlines"
@@ -164593,10 +175064,12 @@ export type OperationIdLiteral =
   | "luma-categories"
   | "luma-category"
   | "luma-category-events"
+  | "luma-discover"
   | "luma-event"
   | "luma-place"
   | "luma-place-calendars"
   | "luma-place-events"
+  | "luma-places"
   | "macrumors-article"
   | "macrumors-author"
   | "macrumors-headlines"
@@ -164866,11 +175339,16 @@ export type OperationIdLiteral =
   | "motogp-entry-grid-options"
   | "motogp-event-files"
   | "motogp-events"
+  | "motogp-riders"
+  | "motogp-rider"
+  | "motogp-rider-statistics"
+  | "motogp-rider-stats"
   | "motogp-seasons"
   | "motogp-sessions"
   | "motogp-standings"
   | "motogp-standings-files"
   | "motogp-starting-grid"
+  | "motogp-teams"
   | "motogp-world-standings"
   | "mtggoldfish-archetype"
   | "mtggoldfish-autocomplete"
@@ -164889,9 +175367,21 @@ export type OperationIdLiteral =
   | "mtggoldfish-tournament"
   | "mtggoldfish-tournaments"
   | "nascar-live-feed"
+  | "nascar-live-points"
+  | "nascar-lap-averages"
+  | "nascar-lap-notes"
+  | "nascar-lap-times"
+  | "nascar-race-live-feed"
+  | "nascar-loop-data"
+  | "nascar-pit-stops"
   | "nascar-races"
   | "nascar-season-races"
+  | "nascar-schedule"
   | "nascar-series"
+  | "nascar-driver-standings"
+  | "nascar-manufacturer-standings"
+  | "nascar-owner-standings"
+  | "nascar-tracks"
   | "nascar-race-weekend"
   | "nationafrica-article"
   | "nationafrica-author"
@@ -165049,11 +175539,31 @@ export type OperationIdLiteral =
   | "nfhs-sports"
   | "nfhs-states"
   | "nfhs-suggest"
+  | "nhl-countries"
+  | "nhl-draft-picks"
+  | "nhl-draft-rankings"
+  | "nhl-edge-goalie"
+  | "nhl-edge-skater"
+  | "nhl-edge-team"
   | "nhl-gamecenter-boxscore"
+  | "nhl-gamecenter-landing"
   | "nhl-gamecenter-play-by-play"
+  | "nhl-gamecenter-right-rail"
+  | "nhl-gamecenter-shifts"
+  | "nhl-leaders-goalies"
+  | "nhl-leaders-skaters"
+  | "nhl-player"
+  | "nhl-player-game-log"
+  | "nhl-playoff-bracket"
+  | "nhl-roster"
+  | "nhl-roster-seasons"
   | "nhl-schedule"
+  | "nhl-scores"
   | "nhl-seasons"
   | "nhl-standings"
+  | "nhl-stats"
+  | "nhl-stats-config"
+  | "nhl-teams"
   | "nike-categories"
   | "nike-product"
   | "nike-product-availability"
@@ -165336,8 +175846,15 @@ export type OperationIdLiteral =
   | "pgatour-cup-options"
   | "pgatour-leaderboard"
   | "pgatour-players"
+  | "pgatour-player"
+  | "pgatour-player-career"
+  | "pgatour-player-results"
+  | "pgatour-player-stats"
   | "pgatour-schedule"
   | "pgatour-schedule-seasons"
+  | "pgatour-scorecard"
+  | "pgatour-scorecard-stats"
+  | "pgatour-shot-details"
   | "pgatour-stats"
   | "pgatour-stat-detail"
   | "pgatour-stat-options"
@@ -165368,6 +175885,12 @@ export type OperationIdLiteral =
   | "physorg-headlines"
   | "physorg-news"
   | "physorg-sections"
+  | "pinedrama-browse"
+  | "pinedrama-drama"
+  | "pinedrama-filters"
+  | "pinedrama-home"
+  | "pinedrama-recent"
+  | "pinedrama-scenes"
   | "ping"
   | "pinterest-board"
   | "pinterest-categories"
@@ -165613,6 +176136,17 @@ export type OperationIdLiteral =
   | "rappler-headlines"
   | "rappler-news"
   | "rappler-sections"
+  | "ratemyprofessors-professor-courses"
+  | "ratemyprofessors-professor-profile"
+  | "ratemyprofessors-professor-ratings"
+  | "ratemyprofessors-related-professors"
+  | "ratemyprofessors-professor-search"
+  | "ratemyprofessors-professor-department-filters"
+  | "ratemyprofessors-rating-tags"
+  | "ratemyprofessors-school-departments"
+  | "ratemyprofessors-school-profile"
+  | "ratemyprofessors-school-ratings"
+  | "ratemyprofessors-school-search"
   | "rawstory-article"
   | "rawstory-author"
   | "rawstory-headlines"
@@ -165837,6 +176371,28 @@ export type OperationIdLiteral =
   | "screenrant-headlines"
   | "screenrant-news"
   | "screenrant-sections"
+  | "scryfall-bulk-index"
+  | "scryfall-bulk"
+  | "scryfall-autocomplete"
+  | "scryfall-collection"
+  | "scryfall-card"
+  | "scryfall-manifest"
+  | "scryfall-named"
+  | "scryfall-random"
+  | "scryfall-rulings"
+  | "scryfall-search"
+  | "scryfall-advanced-filters"
+  | "scryfall-catalog"
+  | "scryfall-filters"
+  | "scryfall-migrations"
+  | "scryfall-migration"
+  | "scryfall-sets"
+  | "scryfall-set"
+  | "scryfall-symbology"
+  | "scryfall-parse-mana"
+  | "scryfall-tagger-filters"
+  | "scryfall-printing-tag"
+  | "scryfall-tags"
   | "seatgeek-categories"
   | "seatgeek-cities"
   | "seatgeek-event"
@@ -165872,6 +176428,15 @@ export type OperationIdLiteral =
   | "sephora-search"
   | "sephora-stores"
   | "sephora-suggest"
+  | "serebii-abilitydex-ability"
+  | "serebii-abilitydex-ability-list"
+  | "serebii-attackdex-move"
+  | "serebii-attackdex-move-list"
+  | "serebii-itemdex-item"
+  | "serebii-itemdex-item-list"
+  | "serebii-news"
+  | "serebii-pokedex-pokemon"
+  | "serebii-pokedex-pokemon-list"
   | "serebii-pokemongo-event-detail-community-day"
   | "serebii-pokemongo-eggs"
   | "serebii-pokemongo-event-categories"
@@ -165883,12 +176448,17 @@ export type OperationIdLiteral =
   | "serebii-pokemongo-event-detail-incense-day"
   | "serebii-pokemongo-event-detail-research-day"
   | "serebii-pokemongo-event-detail-max-battle-day"
+  | "serebii-pokemongo-pokemon"
+  | "serebii-pokemongo-pokemon-list"
   | "serebii-pokemongo-raid-bosses"
   | "serebii-pokemongo-event-detail-raid-day"
   | "serebii-pokemongo-event-detail-real-life"
   | "serebii-pokemongo-spotlight-hours"
+  | "serebii-pokemongo-team-go-rocket"
   | "serebii-pokemongo-event-detail-ticket"
   | "serebii-pokemongo-unown-events"
+  | "serebii-scarletviolet-tera-raid-events"
+  | "serebii-serial-codes"
   | "sevennewsau-article"
   | "sevennewsau-author"
   | "sevennewsau-headlines"
@@ -165981,15 +176551,35 @@ export type OperationIdLiteral =
   | "skynews-sections"
   | "skynews-video"
   | "skynews-videos"
+  | "skyscanner-carhire-airport-deals"
+  | "skyscanner-carhire-autosuggest"
+  | "skyscanner-carhire-city-deals"
   | "skyscanner-currencies"
+  | "skyscanner-drops"
+  | "skyscanner-flight-board"
   | "skyscanner-flights-explore"
   | "skyscanner-flights-options"
   | "skyscanner-flights-price-calendar"
   | "skyscanner-flights-price-calendar-months"
   | "skyscanner-flights-search"
+  | "skyscanner-flight-status"
+  | "skyscanner-home-feed"
+  | "skyscanner-hotels-autosuggest"
+  | "skyscanner-hotels-detail"
+  | "skyscanner-hotels-options"
+  | "skyscanner-hotels-price-insights"
+  | "skyscanner-hotels-prices"
+  | "skyscanner-hotels-reviews"
+  | "skyscanner-hotels-search"
   | "skyscanner-locales"
   | "skyscanner-markets"
+  | "skyscanner-place-entities"
   | "skyscanner-places-autosuggest"
+  | "skyscanner-savings-generator-destinations"
+  | "skyscanner-savings-generator-insights"
+  | "skyscanner-savings-generator-months"
+  | "skyscanner-savings-generator-origins"
+  | "skyscanner-savings-generator-settings"
   | "skysports-article"
   | "skysports-author"
   | "skysports-headlines"
@@ -166144,6 +176734,28 @@ export type OperationIdLiteral =
   | "sofascore-trending-players"
   | "sofascore-venue"
   | "sofascore-venue-events"
+  | "songkick-artist-calendar"
+  | "songkick-artist-gigography"
+  | "songkick-leaderboard"
+  | "songkick-artist-media"
+  | "songkick-artist"
+  | "songkick-similar-concerts"
+  | "songkick-event"
+  | "songkick-festivals"
+  | "songkick-festival"
+  | "songkick-filters"
+  | "songkick-genre-guide"
+  | "songkick-livestreams"
+  | "songkick-media"
+  | "songkick-metros"
+  | "songkick-metro-calendar"
+  | "songkick-search"
+  | "songkick-sitemap"
+  | "songkick-sitemap-file"
+  | "songkick-suggestions"
+  | "songkick-venue-calendar"
+  | "songkick-venue-gigography"
+  | "songkick-venue"
   | "sonic-availability"
   | "sonic-categories"
   | "sonic-deals"
@@ -166179,6 +176791,7 @@ export type OperationIdLiteral =
   | "speedrun-categories"
   | "speedrun-levels"
   | "speedrun-records"
+  | "speedrun-game-summary"
   | "speedrun-variables"
   | "speedrun-game-leaderboard"
   | "speedrun-level-leaderboard"
@@ -166190,6 +176803,9 @@ export type OperationIdLiteral =
   | "speedrun-runs"
   | "speedrun-runs-options"
   | "speedrun-run"
+  | "speedrun-series"
+  | "speedrun-series-detail"
+  | "speedrun-series-games"
   | "sportingnews-article"
   | "sportingnews-author"
   | "sportingnews-headlines"
@@ -166249,7 +176865,25 @@ export type OperationIdLiteral =
   | "sportskeeda-wiki-options"
   | "sportskeeda-wiki-pages"
   | "sportskeeda-wiki-summary"
+  | "spothero-airport-search"
+  | "spothero-airports"
+  | "spothero-airport"
+  | "spothero-cities"
+  | "spothero-city"
+  | "spothero-city-destination"
+  | "spothero-destination-categories"
+  | "spothero-destinations"
+  | "spothero-destination"
+  | "spothero-destination-rates"
+  | "spothero-events"
+  | "spothero-events-nearby"
+  | "spothero-events-search"
+  | "spothero-event"
+  | "spothero-facility"
+  | "spothero-facility-monthly"
+  | "spothero-facility-transient"
   | "spothero-monthly-search"
+  | "spothero-search-params"
   | "spothero-transient-search"
   | "spotify-podcasts-categories"
   | "spotify-podcasts-charts"
@@ -166590,7 +177224,6 @@ export type OperationIdLiteral =
   | "tiktok-video-comments"
   | "tiktok-creative-center-filters"
   | "tiktok-creative-center-hashtags"
-  | "tiktok-creative-center-top-content"
   | "tiktok-creative-center-videos"
   | "tiktok-explore"
   | "tiktok-challenge"
@@ -166927,8 +177560,15 @@ export type OperationIdLiteral =
   | "web-scrape"
   | "web-search"
   | "web-techstack"
+  | "webtoon-canvas"
+  | "webtoon-comment-replies"
+  | "webtoon-comments"
+  | "webtoon-creator"
+  | "webtoon-episode-likes"
+  | "webtoon-episodes-feed"
   | "webtoon-genre"
   | "webtoon-genres"
+  | "webtoon-locales"
   | "webtoon-originals"
   | "webtoon-rankings"
   | "webtoon-search"
@@ -166976,18 +177616,32 @@ export type OperationIdLiteral =
   | "wolt-search-filters"
   | "wsj-article"
   | "wsj-author"
+  | "wta-coaches"
+  | "wta-coach"
   | "wta-countries"
   | "wta-match-states"
+  | "wta-player-search"
+  | "wta-player"
+  | "wta-player-detailed"
+  | "wta-player-head-to-head"
+  | "wta-player-matches"
+  | "wta-player-performance"
+  | "wta-player-ranking-history"
+  | "wta-player-records"
+  | "wta-player-tournament-groups"
+  | "wta-player-year"
   | "wta-rankings"
   | "wta-season-stats-options"
   | "wta-season-stats"
   | "wta-tournament-seasons"
   | "wta-tournaments"
+  | "wta-tournament-winners"
   | "wta-tournament"
   | "wta-tournament-draws"
   | "wta-tournament-matches"
   | "wta-tournament-order-of-play"
   | "wta-tournament-players"
+  | "wta-tournament-standings"
   | "x-post"
   | "x-post-detail"
   | "x-profile"
@@ -167277,6 +177931,11 @@ export declare const OperationIds: Readonly<{
   AliExpressAliexpressSearchFilters: "aliexpress-search-filters";
   AliExpressAliexpressSuggest: "aliexpress-suggest";
   AliExpressAliexpressTrendingSearches: "aliexpress-trending-searches";
+  AllRecipesAllrecipesCategories: "allrecipes-categories";
+  AllRecipesAllrecipesCuisines: "allrecipes-cuisines";
+  AllRecipesAllrecipesRecipe: "allrecipes-recipe";
+  AllRecipesAllrecipesSearch: "allrecipes-search";
+  AllRecipesAllrecipesTaxonomy: "allrecipes-taxonomy";
   AllbirdsCollectionProducts: "allbirds-collection-products";
   AllbirdsCollections: "allbirds-collections";
   AllbirdsPage: "allbirds-page";
@@ -167425,11 +178084,13 @@ export declare const OperationIds: Readonly<{
   AudibleSearch: "audible-search";
   AudibleSeries: "audible-series";
   AutoScout24Autoscout24Dealer: "autoscout24-dealer";
+  AutoScout24Autoscout24Facets: "autoscout24-facets";
   AutoScout24Autoscout24Filters: "autoscout24-filters";
   AutoScout24Autoscout24Listing: "autoscout24-listing";
   AutoScout24Autoscout24Makes: "autoscout24-makes";
   AutoScout24Autoscout24Models: "autoscout24-models";
   AutoScout24Autoscout24Search: "autoscout24-search";
+  AutoScout24Autoscout24Similar: "autoscout24-similar";
   AutoScout24Autoscout24Suggest: "autoscout24-suggest";
   AutotraderDealer: "autotrader-dealer";
   AutotraderSearch: "autotrader-search";
@@ -167519,6 +178180,8 @@ export declare const OperationIds: Readonly<{
   BillingMePeriods: "billing-me-periods";
   BillingMePortal: "billing-me-portal";
   BillingMeRejections: "billing-me-rejections";
+  BillingMeSpendControls: "billing-me-spend-controls";
+  BillingMeSpendControlsUpdate: "billing-me-spend-controls-update";
   BillingMeSubscriptionChange: "billing-me-subscription-change";
   BillingMeSubscriptionChangeCancel: "billing-me-subscription-change-cancel";
   BillingMeSubscriptionPreview: "billing-me-subscription-preview";
@@ -167610,6 +178273,8 @@ export declare const OperationIds: Readonly<{
   BookingReviews: "booking-reviews";
   BookingSearch: "booking-search";
   BooksyBusiness: "booksy-business";
+  BooksyBusinessReviewPhotos: "booksy-business-review-photos";
+  BooksyBusinessReviews: "booksy-business-reviews";
   BooksyBusinesses: "booksy-businesses";
   BooksyCategories: "booksy-categories";
   BooksyTreatmentHints: "booksy-treatment-hints";
@@ -167898,6 +178563,33 @@ export declare const OperationIds: Readonly<{
   CourtListenerCourtlistenerCourts: "courtlistener-courts";
   CourtListenerCourtlistenerPeople: "courtlistener-people";
   CourtListenerCourtlistenerSearch: "courtlistener-search";
+  CourtyardActivity: "courtyard-activity";
+  CourtyardAsset: "courtyard-asset";
+  CourtyardAssetEstimate: "courtyard-asset-estimate";
+  CourtyardAssetTransactions: "courtyard-asset-transactions";
+  CourtyardCollectionAttributes: "courtyard-collection-attributes";
+  CourtyardEvent: "courtyard-event";
+  CourtyardEvents: "courtyard-events";
+  CourtyardLeaderboard: "courtyard-leaderboard";
+  CourtyardMarket: "courtyard-market";
+  CourtyardMarketFacetValues: "courtyard-market-facet-values";
+  CourtyardMarketSearch: "courtyard-market-search";
+  CourtyardOwnership: "courtyard-ownership";
+  CourtyardPack: "courtyard-pack";
+  CourtyardPackCatalog: "courtyard-pack-catalog";
+  CourtyardPackPulls: "courtyard-pack-pulls";
+  CourtyardPackStock: "courtyard-pack-stock";
+  CourtyardPacks: "courtyard-packs";
+  CourtyardPriceCard: "courtyard-price-card";
+  CourtyardPriceCategories: "courtyard-price-categories";
+  CourtyardPriceCategory: "courtyard-price-category";
+  CourtyardPriceGuide: "courtyard-price-guide";
+  CourtyardPriceSearch: "courtyard-price-search";
+  CourtyardPriceSet: "courtyard-price-set";
+  CourtyardPriceSets: "courtyard-price-sets";
+  CourtyardRecentPulls: "courtyard-recent-pulls";
+  CourtyardRecentlyListed: "courtyard-recently-listed";
+  CourtyardTransaction: "courtyard-transaction";
   CraigslistAreas: "craigslist-areas";
   CraigslistCategories: "craigslist-categories";
   CraigslistCategoryCounts: "craigslist-category-counts";
@@ -167971,6 +178663,36 @@ export declare const OperationIds: Readonly<{
   CricinfoVenue: "cricinfo-venue";
   CricinfoVenueMatches: "cricinfo-venue-matches";
   CricinfoVideos: "cricinfo-videos";
+  CrunchyrollBrowse: "crunchyroll-browse";
+  CrunchyrollBrowseIndex: "crunchyroll-browse-index";
+  CrunchyrollCategories: "crunchyroll-categories";
+  CrunchyrollCollection: "crunchyroll-collection";
+  CrunchyrollEpisode: "crunchyroll-episode";
+  CrunchyrollEpisodes: "crunchyroll-episodes";
+  CrunchyrollHomeFeed: "crunchyroll-home-feed";
+  CrunchyrollLanguages: "crunchyroll-languages";
+  CrunchyrollMusicArtistConcerts: "crunchyroll-music-artist-concerts";
+  CrunchyrollMusicArtistVideos: "crunchyroll-music-artist-videos";
+  CrunchyrollMusicArtists: "crunchyroll-music-artists";
+  CrunchyrollMusicConcerts: "crunchyroll-music-concerts";
+  CrunchyrollMusicFeatured: "crunchyroll-music-featured";
+  CrunchyrollMusicFeed: "crunchyroll-music-feed";
+  CrunchyrollMusicVideos: "crunchyroll-music-videos";
+  CrunchyrollNews: "crunchyroll-news";
+  CrunchyrollObjects: "crunchyroll-objects";
+  CrunchyrollPreviousEpisode: "crunchyroll-previous-episode";
+  CrunchyrollRating: "crunchyroll-rating";
+  CrunchyrollReleaseCalendar: "crunchyroll-release-calendar";
+  CrunchyrollSearch: "crunchyroll-search";
+  CrunchyrollSeasonalTags: "crunchyroll-seasonal-tags";
+  CrunchyrollSeasons: "crunchyroll-seasons";
+  CrunchyrollSeries: "crunchyroll-series";
+  CrunchyrollSeriesMapping: "crunchyroll-series-mapping";
+  CrunchyrollSimilar: "crunchyroll-similar";
+  CrunchyrollSitemapUrls: "crunchyroll-sitemap-urls";
+  CrunchyrollSitemaps: "crunchyroll-sitemaps";
+  CrunchyrollSubCategories: "crunchyroll-sub-categories";
+  CrunchyrollUpNext: "crunchyroll-up-next";
   CtvNewsCtvnewsArticle: "ctvnews-article";
   CtvNewsCtvnewsAuthor: "ctvnews-author";
   CtvNewsCtvnewsHeadlines: "ctvnews-headlines";
@@ -168226,6 +178948,11 @@ export declare const OperationIds: Readonly<{
   DiscogsMaster: "discogs-master";
   DiscogsRelease: "discogs-release";
   DiscogsSearch: "discogs-search";
+  DiscordApp: "discord-app";
+  DiscordAppCategories: "discord-app-categories";
+  DiscordAppRpc: "discord-app-rpc";
+  DiscordAppSimilar: "discord-app-similar";
+  DiscordApps: "discord-apps";
   DiscordInvite: "discord-invite";
   DiscordServer: "discord-server";
   DiscordServers: "discord-servers";
@@ -168410,6 +179137,7 @@ export declare const OperationIds: Readonly<{
   FDroidFdroidAntiFeatures: "fdroid-anti-features";
   FDroidFdroidApp: "fdroid-app";
   FDroidFdroidApps: "fdroid-apps";
+  FDroidFdroidBuildStatus: "fdroid-build-status";
   FDroidFdroidCategories: "fdroid-categories";
   FDroidFdroidLicenses: "fdroid-licenses";
   FDroidFdroidSearch: "fdroid-search";
@@ -168585,6 +179313,8 @@ export declare const OperationIds: Readonly<{
   FeverFeed: "fever-feed";
   FeverFilters: "fever-filters";
   FeverPlan: "fever-plan";
+  FeverPlanPlaces: "fever-plan-places";
+  FeverPlanSimilar: "fever-plan-similar";
   FeverPlans: "fever-plans";
   FeverTopCities: "fever-top-cities";
   FirstDibsCategories: "firstdibs-categories";
@@ -168721,7 +179451,10 @@ export declare const OperationIds: Readonly<{
   Formula1TeamStandings: "formula1-team-standings";
   FortniteEcosystemMetric: "fortnite-ecosystem-metric";
   FortniteEcosystemMetrics: "fortnite-ecosystem-metrics";
+  FortniteEmergencyNotices: "fortnite-emergency-notices";
   FortniteEnums: "fortnite-enums";
+  FortniteGameContent: "fortnite-game-content";
+  FortniteGameContentKeys: "fortnite-game-content-keys";
   FortniteGenreRankings: "fortnite-genre-rankings";
   FortniteGenres: "fortnite-genres";
   FortniteIsland: "fortnite-island";
@@ -168729,6 +179462,10 @@ export declare const OperationIds: Readonly<{
   FortniteIslandMetrics: "fortnite-island-metrics";
   FortniteIslandRankings: "fortnite-island-rankings";
   FortniteIslands: "fortnite-islands";
+  FortniteNews: "fortnite-news";
+  FortnitePlaylistInfo: "fortnite-playlist-info";
+  FortniteShopSections: "fortnite-shop-sections";
+  FortniteTournamentInfo: "fortnite-tournament-info";
   FortuneArticle: "fortune-article";
   FortuneAuthor: "fortune-author";
   FortuneCompanies: "fortune-companies";
@@ -168792,9 +179529,11 @@ export declare const OperationIds: Readonly<{
   FreeMalaysiaTodayFreemalaysiatodayNews: "freemalaysiatoday-news";
   FreeMalaysiaTodayFreemalaysiatodaySections: "freemalaysiatoday-sections";
   FreshaLandingVenues: "fresha-landing-venues";
+  FreshaSearchCount: "fresha-search-count";
   FreshaSearchVenues: "fresha-search-venues";
   FreshaTaxonomy: "fresha-taxonomy";
   FreshaVenue: "fresha-venue";
+  FreshaVenueReviews: "fresha-venue-reviews";
   FtArticle: "ft-article";
   FtAuthor: "ft-author";
   FtCategories: "ft-categories";
@@ -169080,6 +179819,22 @@ export declare const OperationIds: Readonly<{
   GqHeadlines: "gq-headlines";
   GqNews: "gq-news";
   GqSections: "gq-sections";
+  GrabFoodGrabfoodCategory: "grabfood-category";
+  GrabFoodGrabfoodChain: "grabfood-chain";
+  GrabFoodGrabfoodCollections: "grabfood-collections";
+  GrabFoodGrabfoodCountry: "grabfood-country";
+  GrabFoodGrabfoodCuisines: "grabfood-cuisines";
+  GrabFoodGrabfoodMerchant: "grabfood-merchant";
+  GrabFoodGrabfoodSearch: "grabfood-search";
+  GrabMartGrabmartCategories: "grabmart-categories";
+  GrabMartGrabmartCategory: "grabmart-category";
+  GrabMartGrabmartCities: "grabmart-cities";
+  GrabMartGrabmartHome: "grabmart-home";
+  GrabMartGrabmartLocales: "grabmart-locales";
+  GrabMartGrabmartMerchant: "grabmart-merchant";
+  GrabMartGrabmartProducts: "grabmart-products";
+  GrabMartGrabmartShop: "grabmart-shop";
+  GrabMartGrabmartShops: "grabmart-shops";
   GrailedCategories: "grailed-categories";
   GrailedCollection: "grailed-collection";
   GrailedCollections: "grailed-collections";
@@ -169168,7 +179923,27 @@ export declare const OperationIds: Readonly<{
   HealthgradesTopSearches: "healthgrades-top-searches";
   HearthstoneCard: "hearthstone-card";
   HearthstoneCards: "hearthstone-cards";
+  HearthstoneDeck: "hearthstone-deck";
   HearthstoneFilters: "hearthstone-filters";
+  HearthstoneLeaderboards: "hearthstone-leaderboards";
+  HearthstoneNews: "hearthstone-news";
+  HemmingsAuction: "hemmings-auction";
+  HemmingsCatalog: "hemmings-catalog";
+  HemmingsDealerShowroom: "hemmings-dealer-showroom";
+  HemmingsDealers: "hemmings-dealers";
+  HemmingsDealersByLocation: "hemmings-dealers-by-location";
+  HemmingsFilters: "hemmings-filters";
+  HemmingsListing: "hemmings-listing";
+  HemmingsMetros: "hemmings-metros";
+  HemmingsPart: "hemmings-part";
+  HemmingsPartnerAuctions: "hemmings-partner-auctions";
+  HemmingsParts: "hemmings-parts";
+  HemmingsPartsFilters: "hemmings-parts-filters";
+  HemmingsPriceGuide: "hemmings-price-guide";
+  HemmingsPriceGuideSelectors: "hemmings-price-guide-selectors";
+  HemmingsSearch: "hemmings-search";
+  HemmingsSoldAuctions: "hemmings-sold-auctions";
+  HemmingsSoldClassifieds: "hemmings-sold-classifieds";
   HermesCategories: "hermes-categories";
   HermesCategory: "hermes-category";
   HermesProduct: "hermes-product";
@@ -169187,6 +179962,8 @@ export declare const OperationIds: Readonly<{
   HltvEvents: "hltv-events";
   HltvMatch: "hltv-match";
   HltvMatches: "hltv-matches";
+  HltvNews: "hltv-news";
+  HltvNewsArticle: "hltv-news-article";
   HltvPlayer: "hltv-player";
   HltvRankings: "hltv-rankings";
   HltvResults: "hltv-results";
@@ -169317,6 +180094,7 @@ export declare const OperationIds: Readonly<{
   IolHeadlines: "iol-headlines";
   IolNews: "iol-news";
   IolSections: "iol-sections";
+  IpIntelligenceIpinfoLookup: "ipinfo-lookup";
   IrishIndependentIrishindependentArticle: "irishindependent-article";
   IrishIndependentIrishindependentAuthor: "irishindependent-author";
   IrishIndependentIrishindependentHeadlines: "irishindependent-headlines";
@@ -169329,7 +180107,10 @@ export declare const OperationIds: Readonly<{
   IrishTimesIrishtimesSections: "irishtimes-sections";
   ItchIoItchioBrowse: "itchio-browse";
   ItchIoItchioBrowseOptions: "itchio-browse-options";
+  ItchIoItchioBundle: "itchio-bundle";
   ItchIoItchioCatalog: "itchio-catalog";
+  ItchIoItchioCreator: "itchio-creator";
+  ItchIoItchioDevlogs: "itchio-devlogs";
   ItchIoItchioJamCalendar: "itchio-jam-calendar";
   ItchIoItchioJamsBrowse: "itchio-jams-browse";
   ItchIoItchioJamsEntries: "itchio-jams-entries";
@@ -169339,6 +180120,11 @@ export declare const OperationIds: Readonly<{
   ItchIoItchioJamsResultsOptions: "itchio-jams-results-options";
   ItchIoItchioJamsSubmission: "itchio-jams-submission";
   ItchIoItchioProject: "itchio-project";
+  ItchIoItchioProjectData: "itchio-project-data";
+  ItchIoItchioProjectDevlog: "itchio-project-devlog";
+  ItchIoItchioSale: "itchio-sale";
+  ItchIoItchioSales: "itchio-sales";
+  ItchIoItchioSearch: "itchio-search";
   ItchIoItchioTags: "itchio-tags";
   ItchIoItchioTopRated: "itchio-top-rated";
   JCrewJcrewCategories: "jcrew-categories";
@@ -169537,13 +180323,33 @@ export declare const OperationIds: Readonly<{
   LeboncoinListing: "leboncoin-listing";
   LeboncoinSearch: "leboncoin-search";
   LetterboxdFilm: "letterboxd-film";
+  LetterboxdFilmMembers: "letterboxd-film-members";
   LetterboxdFilmRatingHistogram: "letterboxd-film-rating-histogram";
   LetterboxdFilmReviews: "letterboxd-film-reviews";
   LetterboxdFilmSimilar: "letterboxd-film-similar";
   LetterboxdMember: "letterboxd-member";
+  LetterboxdMemberFilmActivity: "letterboxd-member-film-activity";
+  LetterboxdOptions: "letterboxd-options";
   LetterboxdPerson: "letterboxd-person";
   LetterboxdPopular: "letterboxd-popular";
   LetterboxdSearch: "letterboxd-search";
+  LevelsFyiLevelsfyiCities: "levelsfyi-cities";
+  LevelsFyiLevelsfyiCommunities: "levelsfyi-communities";
+  LevelsFyiLevelsfyiCommunityFeed: "levelsfyi-community-feed";
+  LevelsFyiLevelsfyiCommunityThread: "levelsfyi-community-thread";
+  LevelsFyiLevelsfyiCompaniesByLevel: "levelsfyi-companies-by-level";
+  LevelsFyiLevelsfyiCompany: "levelsfyi-company";
+  LevelsFyiLevelsfyiCompanyDefaultCountry: "levelsfyi-company-default-country";
+  LevelsFyiLevelsfyiCompanySearch: "levelsfyi-company-search";
+  LevelsFyiLevelsfyiCurrencies: "levelsfyi-currencies";
+  LevelsFyiLevelsfyiFocusTags: "levelsfyi-focus-tags";
+  LevelsFyiLevelsfyiHistogram: "levelsfyi-histogram";
+  LevelsFyiLevelsfyiJobFamilies: "levelsfyi-job-families";
+  LevelsFyiLevelsfyiJobTitles: "levelsfyi-job-titles";
+  LevelsFyiLevelsfyiLocations: "levelsfyi-locations";
+  LevelsFyiLevelsfyiSalaries: "levelsfyi-salaries";
+  LevelsFyiLevelsfyiSitemap: "levelsfyi-sitemap";
+  LevelsFyiLevelsfyiTopCompanies: "levelsfyi-top-companies";
   LichessCloudEval: "lichess-cloud-eval";
   LichessEnums: "lichess-enums";
   LichessPuzzle: "lichess-puzzle";
@@ -169563,13 +180369,20 @@ export declare const OperationIds: Readonly<{
   LimitlessTcgLimitlessDecks: "limitless-decks";
   LimitlessTcgLimitlessFilters: "limitless-filters";
   LimitlessTcgLimitlessGames: "limitless-games";
+  LimitlessTcgLimitlessOnepieceCard: "limitless-onepiece-card";
+  LimitlessTcgLimitlessOnepieceCards: "limitless-onepiece-cards";
+  LimitlessTcgLimitlessOnlineMetagame: "limitless-online-metagame";
+  LimitlessTcgLimitlessOnlineMetagameFilters: "limitless-online-metagame-filters";
   LimitlessTcgLimitlessOnlinePairings: "limitless-online-pairings";
   LimitlessTcgLimitlessOnlineStandings: "limitless-online-standings";
   LimitlessTcgLimitlessOnlineTournament: "limitless-online-tournament";
   LimitlessTcgLimitlessOnlineTournaments: "limitless-online-tournaments";
   LimitlessTcgLimitlessPlayer: "limitless-player";
   LimitlessTcgLimitlessPlayers: "limitless-players";
+  LimitlessTcgLimitlessPocketCard: "limitless-pocket-card";
+  LimitlessTcgLimitlessPocketCards: "limitless-pocket-cards";
   LimitlessTcgLimitlessTournament: "limitless-tournament";
+  LimitlessTcgLimitlessTournamentStatistics: "limitless-tournament-statistics";
   LimitlessTcgLimitlessTournaments: "limitless-tournaments";
   LimitlessTcgLimitlessTournamentsJapan: "limitless-tournaments-japan";
   LimitlessTcgLimitlessTournamentsUpcoming: "limitless-tournaments-upcoming";
@@ -169582,6 +180395,7 @@ export declare const OperationIds: Readonly<{
   LiquipediaBacklinks: "liquipedia-backlinks";
   LiquipediaCategories: "liquipedia-categories";
   LiquipediaCategoryMembers: "liquipedia-category-members";
+  LiquipediaEmbeddedin: "liquipedia-embeddedin";
   LiquipediaEnums: "liquipedia-enums";
   LiquipediaLinks: "liquipedia-links";
   LiquipediaPage: "liquipedia-page";
@@ -169590,6 +180404,7 @@ export declare const OperationIds: Readonly<{
   LiquipediaSearch: "liquipedia-search";
   LiquipediaTags: "liquipedia-tags";
   LiquipediaWikis: "liquipedia-wikis";
+  LiquipediaWikitext: "liquipedia-wikitext";
   LiveScienceLivescienceArticle: "livescience-article";
   LiveScienceLivescienceAuthor: "livescience-author";
   LiveScienceLivescienceHeadlines: "livescience-headlines";
@@ -169643,10 +180458,12 @@ export declare const OperationIds: Readonly<{
   LumaCategories: "luma-categories";
   LumaCategory: "luma-category";
   LumaCategoryEvents: "luma-category-events";
+  LumaDiscover: "luma-discover";
   LumaEvent: "luma-event";
   LumaPlace: "luma-place";
   LumaPlaceCalendars: "luma-place-calendars";
   LumaPlaceEvents: "luma-place-events";
+  LumaPlaces: "luma-places";
   MacRumorsMacrumorsArticle: "macrumors-article";
   MacRumorsMacrumorsAuthor: "macrumors-author";
   MacRumorsMacrumorsHeadlines: "macrumors-headlines";
@@ -169924,11 +180741,16 @@ export declare const OperationIds: Readonly<{
   MotoGpMotogpEvents: "motogp-events";
   MotoGpMotogpLatestSession: "motogp-latest-session";
   MotoGpMotogpNextLiveSession: "motogp-next-live-session";
+  MotoGpMotogpRider: "motogp-rider";
+  MotoGpMotogpRiderStatistics: "motogp-rider-statistics";
+  MotoGpMotogpRiderStats: "motogp-rider-stats";
+  MotoGpMotogpRiders: "motogp-riders";
   MotoGpMotogpSeasons: "motogp-seasons";
   MotoGpMotogpSessions: "motogp-sessions";
   MotoGpMotogpStandings: "motogp-standings";
   MotoGpMotogpStandingsFiles: "motogp-standings-files";
   MotoGpMotogpStartingGrid: "motogp-starting-grid";
+  MotoGpMotogpTeams: "motogp-teams";
   MotoGpMotogpWorldStandings: "motogp-world-standings";
   MtggoldfishArchetype: "mtggoldfish-archetype";
   MtggoldfishAutocomplete: "mtggoldfish-autocomplete";
@@ -169946,11 +180768,23 @@ export declare const OperationIds: Readonly<{
   MtggoldfishStaples: "mtggoldfish-staples";
   MtggoldfishTournament: "mtggoldfish-tournament";
   MtggoldfishTournaments: "mtggoldfish-tournaments";
+  NascarDriverStandings: "nascar-driver-standings";
+  NascarLapAverages: "nascar-lap-averages";
+  NascarLapNotes: "nascar-lap-notes";
+  NascarLapTimes: "nascar-lap-times";
   NascarLiveFeed: "nascar-live-feed";
+  NascarLivePoints: "nascar-live-points";
+  NascarLoopData: "nascar-loop-data";
+  NascarManufacturerStandings: "nascar-manufacturer-standings";
+  NascarOwnerStandings: "nascar-owner-standings";
+  NascarPitStops: "nascar-pit-stops";
+  NascarRaceLiveFeed: "nascar-race-live-feed";
   NascarRaceWeekend: "nascar-race-weekend";
   NascarRaces: "nascar-races";
+  NascarSchedule: "nascar-schedule";
   NascarSeasonRaces: "nascar-season-races";
   NascarSeries: "nascar-series";
+  NascarTracks: "nascar-tracks";
   NationAfricaNationafricaArticle: "nationafrica-article";
   NationAfricaNationafricaAuthor: "nationafrica-author";
   NationAfricaNationafricaHeadlines: "nationafrica-headlines";
@@ -170117,11 +180951,31 @@ export declare const OperationIds: Readonly<{
   NfhsSports: "nfhs-sports";
   NfhsStates: "nfhs-states";
   NfhsSuggest: "nfhs-suggest";
+  NhlCountries: "nhl-countries";
+  NhlDraftPicks: "nhl-draft-picks";
+  NhlDraftRankings: "nhl-draft-rankings";
+  NhlEdgeGoalie: "nhl-edge-goalie";
+  NhlEdgeSkater: "nhl-edge-skater";
+  NhlEdgeTeam: "nhl-edge-team";
   NhlGamecenterBoxscore: "nhl-gamecenter-boxscore";
+  NhlGamecenterLanding: "nhl-gamecenter-landing";
   NhlGamecenterPlayByPlay: "nhl-gamecenter-play-by-play";
+  NhlGamecenterRightRail: "nhl-gamecenter-right-rail";
+  NhlGamecenterShifts: "nhl-gamecenter-shifts";
+  NhlLeadersGoalies: "nhl-leaders-goalies";
+  NhlLeadersSkaters: "nhl-leaders-skaters";
+  NhlPlayer: "nhl-player";
+  NhlPlayerGameLog: "nhl-player-game-log";
+  NhlPlayoffBracket: "nhl-playoff-bracket";
+  NhlRoster: "nhl-roster";
+  NhlRosterSeasons: "nhl-roster-seasons";
   NhlSchedule: "nhl-schedule";
+  NhlScores: "nhl-scores";
   NhlSeasons: "nhl-seasons";
   NhlStandings: "nhl-standings";
+  NhlStats: "nhl-stats";
+  NhlStatsConfig: "nhl-stats-config";
+  NhlTeams: "nhl-teams";
   NikeCategories: "nike-categories";
   NikeProduct: "nike-product";
   NikeProductAvailability: "nike-product-availability";
@@ -170383,9 +181237,16 @@ export declare const OperationIds: Readonly<{
   PgaTourPgatourCupStandings: "pgatour-cup-standings";
   PgaTourPgatourCups: "pgatour-cups";
   PgaTourPgatourLeaderboard: "pgatour-leaderboard";
+  PgaTourPgatourPlayer: "pgatour-player";
+  PgaTourPgatourPlayerCareer: "pgatour-player-career";
+  PgaTourPgatourPlayerResults: "pgatour-player-results";
+  PgaTourPgatourPlayerStats: "pgatour-player-stats";
   PgaTourPgatourPlayers: "pgatour-players";
   PgaTourPgatourSchedule: "pgatour-schedule";
   PgaTourPgatourScheduleSeasons: "pgatour-schedule-seasons";
+  PgaTourPgatourScorecard: "pgatour-scorecard";
+  PgaTourPgatourScorecardStats: "pgatour-scorecard-stats";
+  PgaTourPgatourShotDetails: "pgatour-shot-details";
   PgaTourPgatourStatDetail: "pgatour-stat-detail";
   PgaTourPgatourStatOptions: "pgatour-stat-options";
   PgaTourPgatourStats: "pgatour-stats";
@@ -170421,6 +181282,12 @@ export declare const OperationIds: Readonly<{
   PhysOrgPhysorgHeadlines: "physorg-headlines";
   PhysOrgPhysorgNews: "physorg-news";
   PhysOrgPhysorgSections: "physorg-sections";
+  PineDramaPinedramaBrowse: "pinedrama-browse";
+  PineDramaPinedramaDrama: "pinedrama-drama";
+  PineDramaPinedramaFilters: "pinedrama-filters";
+  PineDramaPinedramaHome: "pinedrama-home";
+  PineDramaPinedramaRecent: "pinedrama-recent";
+  PineDramaPinedramaScenes: "pinedrama-scenes";
   PinterestBoard: "pinterest-board";
   PinterestCategories: "pinterest-categories";
   PinterestIdea: "pinterest-idea";
@@ -170447,6 +181314,7 @@ export declare const OperationIds: Readonly<{
   Platform7BrewNearby: "7brew-nearby";
   Platform7BrewOptions: "7brew-options";
   Platform7BrewStore: "7brew-store";
+  Platform7BrewStoreReviews: "7brew-store-reviews";
   PlayStationPlaystationBrowse: "playstation-browse";
   PlayStationPlaystationCategory: "playstation-category";
   PlayStationPlaystationConcept: "playstation-concept";
@@ -170672,6 +181540,17 @@ export declare const OperationIds: Readonly<{
   RapplerHeadlines: "rappler-headlines";
   RapplerNews: "rappler-news";
   RapplerSections: "rappler-sections";
+  RateMyProfessorsRatemyprofessorsProfessorCourses: "ratemyprofessors-professor-courses";
+  RateMyProfessorsRatemyprofessorsProfessorDepartmentFilters: "ratemyprofessors-professor-department-filters";
+  RateMyProfessorsRatemyprofessorsProfessorProfile: "ratemyprofessors-professor-profile";
+  RateMyProfessorsRatemyprofessorsProfessorRatings: "ratemyprofessors-professor-ratings";
+  RateMyProfessorsRatemyprofessorsProfessorSearch: "ratemyprofessors-professor-search";
+  RateMyProfessorsRatemyprofessorsRatingTags: "ratemyprofessors-rating-tags";
+  RateMyProfessorsRatemyprofessorsRelatedProfessors: "ratemyprofessors-related-professors";
+  RateMyProfessorsRatemyprofessorsSchoolDepartments: "ratemyprofessors-school-departments";
+  RateMyProfessorsRatemyprofessorsSchoolProfile: "ratemyprofessors-school-profile";
+  RateMyProfessorsRatemyprofessorsSchoolRatings: "ratemyprofessors-school-ratings";
+  RateMyProfessorsRatemyprofessorsSchoolSearch: "ratemyprofessors-school-search";
   RawStoryRawstoryArticle: "rawstory-article";
   RawStoryRawstoryAuthor: "rawstory-author";
   RawStoryRawstoryHeadlines: "rawstory-headlines";
@@ -170904,6 +181783,28 @@ export declare const OperationIds: Readonly<{
   ScreenRantScreenrantHeadlines: "screenrant-headlines";
   ScreenRantScreenrantNews: "screenrant-news";
   ScreenRantScreenrantSections: "screenrant-sections";
+  ScryfallAdvancedFilters: "scryfall-advanced-filters";
+  ScryfallAutocomplete: "scryfall-autocomplete";
+  ScryfallBulk: "scryfall-bulk";
+  ScryfallBulkIndex: "scryfall-bulk-index";
+  ScryfallCard: "scryfall-card";
+  ScryfallCatalog: "scryfall-catalog";
+  ScryfallCollection: "scryfall-collection";
+  ScryfallFilters: "scryfall-filters";
+  ScryfallManifest: "scryfall-manifest";
+  ScryfallMigration: "scryfall-migration";
+  ScryfallMigrations: "scryfall-migrations";
+  ScryfallNamed: "scryfall-named";
+  ScryfallParseMana: "scryfall-parse-mana";
+  ScryfallPrintingTag: "scryfall-printing-tag";
+  ScryfallRandom: "scryfall-random";
+  ScryfallRulings: "scryfall-rulings";
+  ScryfallSearch: "scryfall-search";
+  ScryfallSet: "scryfall-set";
+  ScryfallSets: "scryfall-sets";
+  ScryfallSymbology: "scryfall-symbology";
+  ScryfallTaggerFilters: "scryfall-tagger-filters";
+  ScryfallTags: "scryfall-tags";
   SeatGeekSeatgeekCategories: "seatgeek-categories";
   SeatGeekSeatgeekCities: "seatgeek-cities";
   SeatGeekSeatgeekEvent: "seatgeek-event";
@@ -170939,6 +181840,15 @@ export declare const OperationIds: Readonly<{
   SephoraSearch: "sephora-search";
   SephoraStores: "sephora-stores";
   SephoraSuggest: "sephora-suggest";
+  SerebiiAbilitydexAbility: "serebii-abilitydex-ability";
+  SerebiiAbilitydexAbilityList: "serebii-abilitydex-ability-list";
+  SerebiiAttackdexMove: "serebii-attackdex-move";
+  SerebiiAttackdexMoveList: "serebii-attackdex-move-list";
+  SerebiiItemdexItem: "serebii-itemdex-item";
+  SerebiiItemdexItemList: "serebii-itemdex-item-list";
+  SerebiiNews: "serebii-news";
+  SerebiiPokedexPokemon: "serebii-pokedex-pokemon";
+  SerebiiPokedexPokemonList: "serebii-pokedex-pokemon-list";
   SerebiiPokemongoEggs: "serebii-pokemongo-eggs";
   SerebiiPokemongoEventCategories: "serebii-pokemongo-event-categories";
   SerebiiPokemongoEventDetailCommunityDay: "serebii-pokemongo-event-detail-community-day";
@@ -170953,9 +181863,14 @@ export declare const OperationIds: Readonly<{
   SerebiiPokemongoEventOnlyMoves: "serebii-pokemongo-event-only-moves";
   SerebiiPokemongoEventOnlyResearch: "serebii-pokemongo-event-only-research";
   SerebiiPokemongoEvents: "serebii-pokemongo-events";
+  SerebiiPokemongoPokemon: "serebii-pokemongo-pokemon";
+  SerebiiPokemongoPokemonList: "serebii-pokemongo-pokemon-list";
   SerebiiPokemongoRaidBosses: "serebii-pokemongo-raid-bosses";
   SerebiiPokemongoSpotlightHours: "serebii-pokemongo-spotlight-hours";
+  SerebiiPokemongoTeamGoRocket: "serebii-pokemongo-team-go-rocket";
   SerebiiPokemongoUnownEvents: "serebii-pokemongo-unown-events";
+  SerebiiScarletvioletTeraRaidEvents: "serebii-scarletviolet-tera-raid-events";
+  SerebiiSerialCodes: "serebii-serial-codes";
   SevenNewsAustraliaArticle: "sevennewsau-article";
   SevenNewsAustraliaAuthor: "sevennewsau-author";
   SevenNewsAustraliaHeadlines: "sevennewsau-headlines";
@@ -171066,15 +181981,35 @@ export declare const OperationIds: Readonly<{
   SkySportsSkysportsHeadlines: "skysports-headlines";
   SkySportsSkysportsNews: "skysports-news";
   SkySportsSkysportsSections: "skysports-sections";
+  SkyscannerCarhireAirportDeals: "skyscanner-carhire-airport-deals";
+  SkyscannerCarhireAutosuggest: "skyscanner-carhire-autosuggest";
+  SkyscannerCarhireCityDeals: "skyscanner-carhire-city-deals";
   SkyscannerCurrencies: "skyscanner-currencies";
+  SkyscannerDrops: "skyscanner-drops";
+  SkyscannerFlightBoard: "skyscanner-flight-board";
+  SkyscannerFlightStatus: "skyscanner-flight-status";
   SkyscannerFlightsExplore: "skyscanner-flights-explore";
   SkyscannerFlightsOptions: "skyscanner-flights-options";
   SkyscannerFlightsPriceCalendar: "skyscanner-flights-price-calendar";
   SkyscannerFlightsPriceCalendarMonths: "skyscanner-flights-price-calendar-months";
   SkyscannerFlightsSearch: "skyscanner-flights-search";
+  SkyscannerHomeFeed: "skyscanner-home-feed";
+  SkyscannerHotelsAutosuggest: "skyscanner-hotels-autosuggest";
+  SkyscannerHotelsDetail: "skyscanner-hotels-detail";
+  SkyscannerHotelsOptions: "skyscanner-hotels-options";
+  SkyscannerHotelsPriceInsights: "skyscanner-hotels-price-insights";
+  SkyscannerHotelsPrices: "skyscanner-hotels-prices";
+  SkyscannerHotelsReviews: "skyscanner-hotels-reviews";
+  SkyscannerHotelsSearch: "skyscanner-hotels-search";
   SkyscannerLocales: "skyscanner-locales";
   SkyscannerMarkets: "skyscanner-markets";
+  SkyscannerPlaceEntities: "skyscanner-place-entities";
   SkyscannerPlacesAutosuggest: "skyscanner-places-autosuggest";
+  SkyscannerSavingsGeneratorDestinations: "skyscanner-savings-generator-destinations";
+  SkyscannerSavingsGeneratorInsights: "skyscanner-savings-generator-insights";
+  SkyscannerSavingsGeneratorMonths: "skyscanner-savings-generator-months";
+  SkyscannerSavingsGeneratorOrigins: "skyscanner-savings-generator-origins";
+  SkyscannerSavingsGeneratorSettings: "skyscanner-savings-generator-settings";
   SlateArticle: "slate-article";
   SlateCategories: "slate-categories";
   SlateHeadlines: "slate-headlines";
@@ -171214,6 +182149,28 @@ export declare const OperationIds: Readonly<{
   SofaScoreSofascoreTrendingPlayers: "sofascore-trending-players";
   SofaScoreSofascoreVenue: "sofascore-venue";
   SofaScoreSofascoreVenueEvents: "sofascore-venue-events";
+  SongkickArtist: "songkick-artist";
+  SongkickArtistCalendar: "songkick-artist-calendar";
+  SongkickArtistGigography: "songkick-artist-gigography";
+  SongkickArtistMedia: "songkick-artist-media";
+  SongkickEvent: "songkick-event";
+  SongkickFestival: "songkick-festival";
+  SongkickFestivals: "songkick-festivals";
+  SongkickFilters: "songkick-filters";
+  SongkickGenreGuide: "songkick-genre-guide";
+  SongkickLeaderboard: "songkick-leaderboard";
+  SongkickLivestreams: "songkick-livestreams";
+  SongkickMedia: "songkick-media";
+  SongkickMetroCalendar: "songkick-metro-calendar";
+  SongkickMetros: "songkick-metros";
+  SongkickSearch: "songkick-search";
+  SongkickSimilarConcerts: "songkick-similar-concerts";
+  SongkickSitemap: "songkick-sitemap";
+  SongkickSitemapFile: "songkick-sitemap-file";
+  SongkickSuggestions: "songkick-suggestions";
+  SongkickVenue: "songkick-venue";
+  SongkickVenueCalendar: "songkick-venue-calendar";
+  SongkickVenueGigography: "songkick-venue-gigography";
   SonicAvailability: "sonic-availability";
   SonicCategories: "sonic-categories";
   SonicDeals: "sonic-deals";
@@ -171247,6 +182204,7 @@ export declare const OperationIds: Readonly<{
   SpeedrunComSpeedrunCategoryVariables: "speedrun-category-variables";
   SpeedrunComSpeedrunGameDetail: "speedrun-game-detail";
   SpeedrunComSpeedrunGameLeaderboard: "speedrun-game-leaderboard";
+  SpeedrunComSpeedrunGameSummary: "speedrun-game-summary";
   SpeedrunComSpeedrunGames: "speedrun-games";
   SpeedrunComSpeedrunLevelCategories: "speedrun-level-categories";
   SpeedrunComSpeedrunLevelDetail: "speedrun-level-detail";
@@ -171259,6 +182217,9 @@ export declare const OperationIds: Readonly<{
   SpeedrunComSpeedrunRun: "speedrun-run";
   SpeedrunComSpeedrunRuns: "speedrun-runs";
   SpeedrunComSpeedrunRunsOptions: "speedrun-runs-options";
+  SpeedrunComSpeedrunSeries: "speedrun-series";
+  SpeedrunComSpeedrunSeriesDetail: "speedrun-series-detail";
+  SpeedrunComSpeedrunSeriesGames: "speedrun-series-games";
   SpeedrunComSpeedrunVariables: "speedrun-variables";
   SportingNewsSportingnewsArticle: "sportingnews-article";
   SportingNewsSportingnewsAuthor: "sportingnews-author";
@@ -171319,7 +182280,25 @@ export declare const OperationIds: Readonly<{
   SportskeedaWikiOptions: "sportskeeda-wiki-options";
   SportskeedaWikiPages: "sportskeeda-wiki-pages";
   SportskeedaWikiSummary: "sportskeeda-wiki-summary";
+  SpotHeroSpotheroAirport: "spothero-airport";
+  SpotHeroSpotheroAirportSearch: "spothero-airport-search";
+  SpotHeroSpotheroAirports: "spothero-airports";
+  SpotHeroSpotheroCities: "spothero-cities";
+  SpotHeroSpotheroCity: "spothero-city";
+  SpotHeroSpotheroCityDestination: "spothero-city-destination";
+  SpotHeroSpotheroDestination: "spothero-destination";
+  SpotHeroSpotheroDestinationCategories: "spothero-destination-categories";
+  SpotHeroSpotheroDestinationRates: "spothero-destination-rates";
+  SpotHeroSpotheroDestinations: "spothero-destinations";
+  SpotHeroSpotheroEvent: "spothero-event";
+  SpotHeroSpotheroEvents: "spothero-events";
+  SpotHeroSpotheroEventsNearby: "spothero-events-nearby";
+  SpotHeroSpotheroEventsSearch: "spothero-events-search";
+  SpotHeroSpotheroFacility: "spothero-facility";
+  SpotHeroSpotheroFacilityMonthly: "spothero-facility-monthly";
+  SpotHeroSpotheroFacilityTransient: "spothero-facility-transient";
   SpotHeroSpotheroMonthlySearch: "spothero-monthly-search";
+  SpotHeroSpotheroSearchParams: "spothero-search-params";
   SpotHeroSpotheroTransientSearch: "spothero-transient-search";
   SpotifyAlbum: "spotify-album";
   SpotifyAlbumTracks: "spotify-album-tracks";
@@ -171705,7 +182684,6 @@ export declare const OperationIds: Readonly<{
   TiktokChallengeList: "tiktok-challenge-list";
   TiktokCreativeCenterFilters: "tiktok-creative-center-filters";
   TiktokCreativeCenterHashtags: "tiktok-creative-center-hashtags";
-  TiktokCreativeCenterTopContent: "tiktok-creative-center-top-content";
   TiktokCreativeCenterVideos: "tiktok-creative-center-videos";
   TiktokExplore: "tiktok-explore";
   TiktokMobileAnchorList: "tiktok-mobile-anchor-list";
@@ -172037,8 +183015,15 @@ export declare const OperationIds: Readonly<{
   WebExtract: "extract";
   WebScrape: "web-scrape";
   WebTechstack: "web-techstack";
+  WebtoonCanvas: "webtoon-canvas";
+  WebtoonCommentReplies: "webtoon-comment-replies";
+  WebtoonComments: "webtoon-comments";
+  WebtoonCreator: "webtoon-creator";
+  WebtoonEpisodeLikes: "webtoon-episode-likes";
+  WebtoonEpisodesFeed: "webtoon-episodes-feed";
   WebtoonGenre: "webtoon-genre";
   WebtoonGenres: "webtoon-genres";
+  WebtoonLocales: "webtoon-locales";
   WebtoonOriginals: "webtoon-originals";
   WebtoonRankings: "webtoon-rankings";
   WebtoonSearch: "webtoon-search";
@@ -172084,8 +183069,20 @@ export declare const OperationIds: Readonly<{
   WoltRestaurantMenuSearch: "wolt-restaurant-menu-search";
   WoltSearch: "wolt-search";
   WoltSearchFilters: "wolt-search-filters";
+  WtaCoach: "wta-coach";
+  WtaCoaches: "wta-coaches";
   WtaCountries: "wta-countries";
   WtaMatchStates: "wta-match-states";
+  WtaPlayer: "wta-player";
+  WtaPlayerDetailed: "wta-player-detailed";
+  WtaPlayerHeadToHead: "wta-player-head-to-head";
+  WtaPlayerMatches: "wta-player-matches";
+  WtaPlayerPerformance: "wta-player-performance";
+  WtaPlayerRankingHistory: "wta-player-ranking-history";
+  WtaPlayerRecords: "wta-player-records";
+  WtaPlayerSearch: "wta-player-search";
+  WtaPlayerTournamentGroups: "wta-player-tournament-groups";
+  WtaPlayerYear: "wta-player-year";
   WtaRankings: "wta-rankings";
   WtaSeasonStats: "wta-season-stats";
   WtaSeasonStatsOptions: "wta-season-stats-options";
@@ -172095,6 +183092,8 @@ export declare const OperationIds: Readonly<{
   WtaTournamentOrderOfPlay: "wta-tournament-order-of-play";
   WtaTournamentPlayers: "wta-tournament-players";
   WtaTournamentSeasons: "wta-tournament-seasons";
+  WtaTournamentStandings: "wta-tournament-standings";
+  WtaTournamentWinners: "wta-tournament-winners";
   WtaTournaments: "wta-tournaments";
   XPost: "x-post";
   XPostDetail: "x-post-detail";

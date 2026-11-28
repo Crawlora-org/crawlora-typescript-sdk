@@ -197,6 +197,30 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "7brew-store-reviews": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "7brew-store-reviews",
+    "method": "GET",
+    "path": "/7brew/store-reviews",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "7now-catalog": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -2814,6 +2838,122 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "allrecipes-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "allrecipes-categories",
+    "method": "GET",
+    "path": "/allrecipes/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "allrecipes-cuisines": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "allrecipes-cuisines",
+    "method": "GET",
+    "path": "/allrecipes/cuisines",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "allrecipes-recipe": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "allrecipes-recipe",
+    "method": "GET",
+    "path": "/allrecipes/recipe",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "allrecipes-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "allrecipes-search",
+    "method": "GET",
+    "path": "/allrecipes/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "allrecipes-taxonomy": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "allrecipes-taxonomy",
+    "method": "GET",
+    "path": "/allrecipes/taxonomy",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "required": true,
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -8317,7 +8457,16 @@ export const operations = {
           "nl",
           "lu",
           "be-fr",
-          "be-nl"
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
         ],
         "in": "query",
         "name": "site",
@@ -8337,6 +8486,122 @@ export const operations = {
         "in": "query",
         "name": "page",
         "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "autoscout24-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "autoscout24-facets",
+    "method": "GET",
+    "path": "/autoscout24/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "com",
+          "de",
+          "at",
+          "it",
+          "fr",
+          "es",
+          "nl",
+          "lu",
+          "be-fr",
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
+        ],
+        "in": "query",
+        "name": "site",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "car",
+          "motorbike",
+          "caravan",
+          "transporter",
+          "trailer"
+        ],
+        "in": "query",
+        "name": "vehicle_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "make",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "model",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "I",
+          "L",
+          "NL"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "price_from",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "price_to",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "year_from",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "fuel",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "body",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "offer",
+        "type": "string"
       }
     ],
     "security": [
@@ -8367,10 +8632,31 @@ export const operations = {
           "nl",
           "lu",
           "be-fr",
-          "be-nl"
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
         ],
         "in": "query",
         "name": "site",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "car",
+          "motorbike",
+          "caravan",
+          "transporter",
+          "trailer"
+        ],
+        "in": "query",
+        "name": "vehicle_type",
         "type": "string"
       }
     ],
@@ -8402,7 +8688,16 @@ export const operations = {
           "nl",
           "lu",
           "be-fr",
-          "be-nl"
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
         ],
         "in": "query",
         "name": "site",
@@ -8447,10 +8742,31 @@ export const operations = {
           "nl",
           "lu",
           "be-fr",
-          "be-nl"
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
         ],
         "in": "query",
         "name": "site",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "car",
+          "motorbike",
+          "caravan",
+          "transporter",
+          "trailer"
+        ],
+        "in": "query",
+        "name": "vehicle_type",
         "type": "string"
       }
     ],
@@ -8482,10 +8798,31 @@ export const operations = {
           "nl",
           "lu",
           "be-fr",
-          "be-nl"
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
         ],
         "in": "query",
         "name": "site",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "car",
+          "motorbike",
+          "caravan",
+          "transporter",
+          "trailer"
+        ],
+        "in": "query",
+        "name": "vehicle_type",
         "type": "string"
       },
       {
@@ -8524,10 +8861,31 @@ export const operations = {
           "nl",
           "lu",
           "be-fr",
-          "be-nl"
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
         ],
         "in": "query",
         "name": "site",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "car",
+          "motorbike",
+          "caravan",
+          "transporter",
+          "trailer"
+        ],
+        "in": "query",
+        "name": "vehicle_type",
         "type": "string"
       },
       {
@@ -8686,7 +9044,8 @@ export const operations = {
           "H",
           "L",
           "M",
-          "O"
+          "O",
+          "T"
         ],
         "in": "query",
         "name": "fuel",
@@ -8725,17 +9084,6 @@ export const operations = {
         "type": "string"
       },
       {
-        "enum": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "12",
-          "13"
-        ],
         "in": "query",
         "name": "body",
         "type": "string"
@@ -9005,6 +9353,56 @@ export const operations = {
         "type": "boolean"
       },
       {
+        "in": "query",
+        "name": "beds_from",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "beds_to",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "beds",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "axles",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "gross_weight_from",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "gross_weight_to",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "wheelbase_from",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "wheelbase_to",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "length_from",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "length_to",
+        "type": "integer"
+      },
+      {
         "enum": [
           "standard",
           "price",
@@ -9040,6 +9438,65 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "autoscout24-similar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "autoscout24-similar",
+    "method": "GET",
+    "path": "/autoscout24/similar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "com",
+          "de",
+          "at",
+          "it",
+          "fr",
+          "es",
+          "nl",
+          "lu",
+          "be-fr",
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
+        ],
+        "in": "query",
+        "name": "site",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "autoscout24-suggest": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -9064,7 +9521,16 @@ export const operations = {
           "nl",
           "lu",
           "be-fr",
-          "be-nl"
+          "be-nl",
+          "pl",
+          "hu",
+          "bg",
+          "ro",
+          "cz",
+          "hr",
+          "se",
+          "tr",
+          "ua"
         ],
         "in": "query",
         "name": "site",
@@ -11873,6 +12339,42 @@ export const operations = {
     "id": "billing-me-rejections",
     "method": "GET",
     "path": "/billing/me/rejections",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "billing-me-spend-controls": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "billing-me-spend-controls",
+    "method": "GET",
+    "path": "/billing/me/spend-controls",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "billing-me-spend-controls-update": {
+    "bodyParam": "request",
+    "bodyRequired": true,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "billing-me-spend-controls-update",
+    "method": "PUT",
+    "path": "/billing/me/spend-controls",
     "pathParams": [],
     "produces": [
       "application/json"
@@ -15551,6 +16053,151 @@ export const operations = {
         ],
         "in": "query",
         "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "booksy-business-review-photos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "booksy-business-review-photos",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/booksy/business-review-photos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "ar",
+          "au",
+          "br",
+          "ca",
+          "cl",
+          "co",
+          "de",
+          "es",
+          "fr",
+          "gb",
+          "ie",
+          "it",
+          "mx",
+          "nl",
+          "pl",
+          "pt",
+          "us",
+          "za"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "booksy-business-reviews": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "booksy-business-reviews",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/booksy/business-reviews",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "ar",
+          "au",
+          "br",
+          "ca",
+          "cl",
+          "co",
+          "de",
+          "es",
+          "fr",
+          "gb",
+          "ie",
+          "it",
+          "mx",
+          "nl",
+          "pl",
+          "pt",
+          "us",
+          "za"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "newest",
+          "oldest",
+          "highest_rated",
+          "lowest_rated"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rating",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "staffer_ids",
         "type": "string"
       }
     ],
@@ -27506,6 +28153,810 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "courtyard-activity": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-activity",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/courtyard/marketplace/activity",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "sale",
+          "mint",
+          "transfer"
+        ],
+        "in": "query",
+        "name": "tx_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "user",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "exclude_user",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-asset": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-asset",
+    "method": "GET",
+    "path": "/courtyard/asset",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "proof_of_integrity",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "product",
+          "native"
+        ],
+        "in": "query",
+        "name": "view",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-asset-estimate": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-asset-estimate",
+    "method": "GET",
+    "path": "/courtyard/asset/estimate",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "proof_of_integrity",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-asset-transactions": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-asset-transactions",
+    "method": "GET",
+    "path": "/courtyard/asset/transactions",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "proof_of_integrity",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-collection-attributes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-collection-attributes",
+    "method": "GET",
+    "path": "/courtyard/collections/attributes",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "collection",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-event": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-event",
+    "method": "GET",
+    "path": "/courtyard/events/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-events": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-events",
+    "method": "GET",
+    "path": "/courtyard/events",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-leaderboard": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-leaderboard",
+    "method": "GET",
+    "path": "/courtyard/leaderboard",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "month",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-market": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-market",
+    "method": "GET",
+    "path": "/courtyard/marketplace",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-market-facet-values": {
+    "bodyParam": "body",
+    "bodyRequired": true,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "courtyard-market-facet-values",
+    "method": "POST",
+    "path": "/courtyard/marketplace/facet-values",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-market-search": {
+    "bodyParam": "body",
+    "bodyRequired": true,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "courtyard-market-search",
+    "method": "POST",
+    "path": "/courtyard/marketplace/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-ownership": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-ownership",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/courtyard/assets/ownership",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "owner",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "internal",
+          "external",
+          "both"
+        ],
+        "in": "query",
+        "name": "wallet_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-pack": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-pack",
+    "method": "GET",
+    "path": "/courtyard/packs/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "product",
+          "native"
+        ],
+        "in": "query",
+        "name": "view",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-pack-catalog": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-pack-catalog",
+    "method": "GET",
+    "path": "/courtyard/packs/catalog",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "pulls24h"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "card"
+        ],
+        "in": "query",
+        "name": "view",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-pack-pulls": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-pack-pulls",
+    "method": "GET",
+    "path": "/courtyard/packs/pulls",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-pack-stock": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-pack-stock",
+    "method": "GET",
+    "path": "/courtyard/packs/stock",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-packs": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-packs",
+    "method": "GET",
+    "path": "/courtyard/packs",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-price-card": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-price-card",
+    "method": "GET",
+    "path": "/courtyard/prices/card",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "card",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grade",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-price-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-price-categories",
+    "method": "GET",
+    "path": "/courtyard/prices/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-price-category": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-price-category",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/courtyard/prices/category",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grader",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "price_desc",
+          "price_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-price-guide": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-price-guide",
+    "method": "GET",
+    "path": "/courtyard/prices",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-price-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-price-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/courtyard/prices/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "refine",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grader",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "sales_desc",
+          "price_desc",
+          "price_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-price-set": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-price-set",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/courtyard/prices/set",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grader",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "value",
+          "traded"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-price-sets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-price-sets",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/courtyard/prices/sets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-recent-pulls": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-recent-pulls",
+    "method": "GET",
+    "path": "/courtyard/pulls/recent",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "lqip"
+        ],
+        "in": "query",
+        "name": "image_metadata",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "vending_machine_ids",
+        "type": "array"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-recently-listed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-recently-listed",
+    "method": "GET",
+    "path": "/courtyard/marketplace/recently-listed",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "courtyard-transaction": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-transaction",
+    "method": "GET",
+    "path": "/courtyard/marketplace/transactions/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "tx_hash",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "craigslist-areas": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -29924,6 +31375,1748 @@ export const operations = {
         "in": "query",
         "name": "limit",
         "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-browse": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-browse",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/crunchyroll/browse",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "popularity",
+          "newly_added",
+          "alphabetical"
+        ],
+        "in": "query",
+        "name": "sort_by",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "series",
+          "movie_listing",
+          "episode"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "categories",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "seasonal_tag",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "is_subbed",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "is_dubbed",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filtered_audio_locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filtered_text_locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "n",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-browse-index": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-browse-index",
+    "method": "GET",
+    "path": "/crunchyroll/browse-index",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "series",
+          "movie_listing",
+          "episode"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "categories",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "is_subbed",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "is_dubbed",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-categories",
+    "method": "GET",
+    "path": "/crunchyroll/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-collection": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-collection",
+    "method": "GET",
+    "path": "/crunchyroll/collection",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "collection_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-episode": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-episode",
+    "method": "GET",
+    "path": "/crunchyroll/episode",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-episodes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-episodes",
+    "method": "GET",
+    "path": "/crunchyroll/episodes",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "season_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filtered_audio_locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filtered_text_locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-home-feed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-home-feed",
+    "method": "GET",
+    "path": "/crunchyroll/home-feed",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-languages": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-languages",
+    "method": "GET",
+    "path": "/crunchyroll/languages",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-music-artist-concerts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-music-artist-concerts",
+    "method": "GET",
+    "path": "/crunchyroll/music/artist-concerts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-music-artist-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-music-artist-videos",
+    "method": "GET",
+    "path": "/crunchyroll/music/artist-videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-music-artists": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-music-artists",
+    "method": "GET",
+    "path": "/crunchyroll/music/artists",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ids",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-music-concerts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-music-concerts",
+    "method": "GET",
+    "path": "/crunchyroll/music/concerts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ids",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-music-featured": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-music-featured",
+    "method": "GET",
+    "path": "/crunchyroll/music/featured",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "series_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-music-feed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-music-feed",
+    "method": "GET",
+    "path": "/crunchyroll/music/feed",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-music-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-music-videos",
+    "method": "GET",
+    "path": "/crunchyroll/music/videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ids",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-news": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-news",
+    "method": "GET",
+    "path": "/crunchyroll/news",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "top_n",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "latest_n",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-objects": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-objects",
+    "method": "GET",
+    "path": "/crunchyroll/objects",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ids",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "preferred_audio_language",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-previous-episode": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-previous-episode",
+    "method": "GET",
+    "path": "/crunchyroll/previous-episode",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "preferred_audio_language",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-rating": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-rating",
+    "method": "GET",
+    "path": "/crunchyroll/rating",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "series",
+          "movie_listing",
+          "episode"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-release-calendar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-release-calendar",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/crunchyroll/release-calendar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "from_date",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "to_date",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "newly_added",
+          "popularity",
+          "alphabetical"
+        ],
+        "in": "query",
+        "name": "sort_by",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filtered_audio_locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/crunchyroll/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "n",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "preferred_audio_language",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-seasonal-tags": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-seasonal-tags",
+    "method": "GET",
+    "path": "/crunchyroll/seasonal-tags",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-seasons": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-seasons",
+    "method": "GET",
+    "path": "/crunchyroll/seasons",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "series_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "force_locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-series": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-series",
+    "method": "GET",
+    "path": "/crunchyroll/series",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-series-mapping": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-series-mapping",
+    "method": "GET",
+    "path": "/crunchyroll/series-mapping",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "series_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-similar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-similar",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/crunchyroll/similar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "n",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-sitemap-urls": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-sitemap-urls",
+    "method": "GET",
+    "path": "/crunchyroll/sitemap-urls",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-sitemaps": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-sitemaps",
+    "method": "GET",
+    "path": "/crunchyroll/sitemaps",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-sub-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-sub-categories",
+    "method": "GET",
+    "path": "/crunchyroll/sub-categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchyroll-up-next": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "crunchyroll-up-next",
+    "method": "GET",
+    "path": "/crunchyroll/up-next",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "preferred_audio_language",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "id-ID",
+          "de-DE",
+          "es-419",
+          "es-ES",
+          "fr-FR",
+          "it-IT",
+          "ko-KR",
+          "pl-PL",
+          "pt-BR",
+          "pt-PT",
+          "ru-RU",
+          "ar-SA",
+          "hi-IN",
+          "th-TH",
+          "zh-TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
       }
     ],
     "security": [
@@ -45764,6 +48957,256 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "discord-app": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "discord-app",
+    "method": "GET",
+    "path": "/discord/app",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "app_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "with_localizations",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "discord-app-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "discord-app-categories",
+    "method": "GET",
+    "path": "/discord/app-categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "id",
+          "da",
+          "de",
+          "en-GB",
+          "en-US",
+          "es-ES",
+          "es-419",
+          "fr",
+          "hr",
+          "it",
+          "lt",
+          "hu",
+          "nl",
+          "no",
+          "pl",
+          "pt-BR",
+          "ro",
+          "fi",
+          "sv-SE",
+          "vi",
+          "tr",
+          "cs",
+          "el",
+          "bg",
+          "ru",
+          "uk",
+          "hi",
+          "th",
+          "zh-CN",
+          "ja",
+          "zh-TW",
+          "ko"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "discord-app-rpc": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "discord-app-rpc",
+    "method": "GET",
+    "path": "/discord/app-rpc",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "app_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "discord-app-similar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "discord-app-similar",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/discord/app-similar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "app_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "id",
+          "da",
+          "de",
+          "en-GB",
+          "en-US",
+          "es-ES",
+          "es-419",
+          "fr",
+          "hr",
+          "it",
+          "lt",
+          "hu",
+          "nl",
+          "no",
+          "pl",
+          "pt-BR",
+          "ro",
+          "fi",
+          "sv-SE",
+          "vi",
+          "tr",
+          "cs",
+          "el",
+          "bg",
+          "ru",
+          "uk",
+          "hi",
+          "th",
+          "zh-CN",
+          "ja",
+          "zh-TW",
+          "ko"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "discord-apps": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "discord-apps",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/discord/apps",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "in": "query",
+        "name": "category_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_user_install_command_count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "exclude_apps_with_custom_install_url",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "exclude_non_embedded_apps",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "exclude_embedded_apps_without_primary_entry_point_app_command",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "discord-invite": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -58736,6 +62179,15 @@ export const operations = {
         "in": "query",
         "name": "lang",
         "type": "string"
+      },
+      {
+        "enum": [
+          "main",
+          "archive"
+        ],
+        "in": "query",
+        "name": "repo",
+        "type": "string"
       }
     ],
     "security": [
@@ -58764,6 +62216,15 @@ export const operations = {
       {
         "in": "query",
         "name": "lang",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "main",
+          "archive"
+        ],
+        "in": "query",
+        "name": "repo",
         "type": "string"
       }
     ],
@@ -58875,6 +62336,52 @@ export const operations = {
         "in": "query",
         "name": "lang",
         "type": "string"
+      },
+      {
+        "enum": [
+          "main",
+          "archive"
+        ],
+        "in": "query",
+        "name": "repo",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fdroid-build-status": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "fdroid-build-status",
+    "method": "GET",
+    "path": "/fdroid/build-status",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "build",
+          "running",
+          "update",
+          "deploy",
+          "publish",
+          "gpgsign",
+          "signindex"
+        ],
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "package",
+        "type": "string"
       }
     ],
     "security": [
@@ -58898,6 +62405,15 @@ export const operations = {
         "in": "query",
         "name": "lang",
         "type": "string"
+      },
+      {
+        "enum": [
+          "main",
+          "archive"
+        ],
+        "in": "query",
+        "name": "repo",
+        "type": "string"
       }
     ],
     "security": [
@@ -58916,7 +62432,17 @@ export const operations = {
     "produces": [
       "application/json"
     ],
-    "queryParams": [],
+    "queryParams": [
+      {
+        "enum": [
+          "main",
+          "archive"
+        ],
+        "in": "query",
+        "name": "repo",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -59070,6 +62596,64 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "fever-plan-places": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fever-plan-places",
+    "method": "GET",
+    "path": "/fever/plan-places",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "plan_id",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fever-plan-similar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fever-plan-similar",
+    "method": "GET",
+    "path": "/fever/plan-similar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "plan_id",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "city_code",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "fever-plans": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -59150,6 +62734,26 @@ export const operations = {
         "in": "query",
         "name": "sort_type",
         "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "ne_lat",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "ne_lng",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "sw_lat",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "sw_lng",
+        "type": "number"
       }
     ],
     "security": [
@@ -64224,6 +67828,51 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "fortnite-emergency-notices": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-emergency-notices",
+    "method": "GET",
+    "path": "/fortnite/emergency-notices",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "fortnite-enums": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -64239,6 +67888,102 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-game-content": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-game-content",
+    "method": "GET",
+    "path": "/fortnite/game-content",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "key",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-game-content-keys": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-game-content-keys",
+    "method": "GET",
+    "path": "/fortnite/game-content-keys",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -64524,6 +68269,198 @@ export const operations = {
         "in": "query",
         "name": "size",
         "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-news": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-news",
+    "method": "GET",
+    "path": "/fortnite/news",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "battleroyalenewsv2",
+          "battleroyalenews",
+          "creativenewsv2",
+          "creativenews",
+          "savetheworldnews"
+        ],
+        "in": "query",
+        "name": "section",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-playlist-info": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-playlist-info",
+    "method": "GET",
+    "path": "/fortnite/playlist-info",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-shop-sections": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-shop-sections",
+    "method": "GET",
+    "path": "/fortnite/shop-sections",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fortnite-tournament-info": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fortnite-tournament-info",
+    "method": "GET",
+    "path": "/fortnite/tournament-info",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "de",
+          "es",
+          "es-419",
+          "fr",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "pl",
+          "pt-BR",
+          "ru",
+          "th",
+          "tr",
+          "vi",
+          "zh-CN",
+          "zh-Hant"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
       }
     ],
     "security": [
@@ -66617,6 +70554,116 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "fresha-search-count": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fresha-search-count",
+    "method": "GET",
+    "path": "/fresha/search-count",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "distance_max_km",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "service_gender",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "awards",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "treatment_category_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "treatment_tag_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "treatment_type_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "verified_only",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "has_deals",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "has_group_appointments",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "availability_date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "availability_start_time_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "availability_start_time_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "availability_time_zone",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "fresha-search-venues": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -66663,20 +70710,21 @@ export const operations = {
         "type": "number"
       },
       {
-        "enum": [
-          "EVERYONE",
-          "MALE",
-          "FEMALE"
-        ],
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "distance_max_km",
+        "type": "number"
+      },
+      {
         "in": "query",
         "name": "service_gender",
         "type": "string"
       },
       {
-        "enum": [
-          "BEST_IN_CLASS",
-          "HIGHLY_RECOMMENDED"
-        ],
         "in": "query",
         "name": "awards",
         "type": "string"
@@ -66694,6 +70742,41 @@ export const operations = {
       {
         "in": "query",
         "name": "treatment_type_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "verified_only",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "has_deals",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "has_group_appointments",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "availability_date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "availability_start_time_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "availability_start_time_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "availability_time_zone",
         "type": "string"
       },
       {
@@ -66769,6 +70852,82 @@ export const operations = {
         "in": "query",
         "name": "slug",
         "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fresha-venue-reviews": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fresha-venue-reviews",
+    "method": "GET",
+    "path": "/fresha/venue-reviews",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "RELEVANCE",
+          "LATEST",
+          "BEST",
+          "WORST"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "ratings",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "WITH_REPLY",
+          "WITHOUT_REPLY"
+        ],
+        "in": "query",
+        "name": "reply",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "service_ids",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "employee_ids",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "search",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "first",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "after",
         "type": "string"
       }
     ],
@@ -78259,6 +82418,636 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "grabfood-category": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabfood-category",
+    "method": "GET",
+    "path": "/grabfood/category",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category_shortcut_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "country_code",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabfood-chain": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabfood-chain",
+    "method": "GET",
+    "path": "/grabfood/chain",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "chain_key",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabfood-collections": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabfood-collections",
+    "method": "GET",
+    "path": "/grabfood/collections",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "latitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "country_code",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabfood-country": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabfood-country",
+    "method": "GET",
+    "path": "/grabfood/country",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabfood-cuisines": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabfood-cuisines",
+    "method": "GET",
+    "path": "/grabfood/cuisines",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "latitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "country_code",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabfood-merchant": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabfood-merchant",
+    "method": "GET",
+    "path": "/grabfood/merchant",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "merchant_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabfood-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabfood-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/grabfood/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "keyword",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "country_code",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-categories",
+    "method": "GET",
+    "path": "/grabmart/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lang",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-category": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-category",
+    "method": "GET",
+    "path": "/grabmart/category",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lang",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "required": true,
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-cities": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-cities",
+    "method": "GET",
+    "path": "/grabmart/cities",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-home": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-home",
+    "method": "GET",
+    "path": "/grabmart/home",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lang",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-locales": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-locales",
+    "method": "GET",
+    "path": "/grabmart/locales",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-merchant": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-merchant",
+    "method": "GET",
+    "path": "/grabmart/merchant",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lang",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "merchant_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-products": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-products",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/grabmart/products",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "shard",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-shop": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-shop",
+    "method": "GET",
+    "path": "/grabmart/shop",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lang",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "grabmart-shops": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "grabmart-shops",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/grabmart/shops",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "grailed-categories": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -81230,6 +86019,23 @@ export const operations = {
         "type": "integer"
       },
       {
+        "enum": [
+          "de_DE",
+          "en_GB",
+          "en_US",
+          "es_ES",
+          "es_MX",
+          "fr_FR",
+          "it_IT",
+          "ja_JP",
+          "ko_KR",
+          "pl_PL",
+          "pt_BR",
+          "ru_RU",
+          "th_TH",
+          "zh_TW",
+          "zh_CN"
+        ],
         "in": "query",
         "name": "locale",
         "type": "string"
@@ -81431,6 +86237,77 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "hearthstone-deck": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "hearthstone-deck",
+    "method": "GET",
+    "path": "/hearthstone/deck",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "code",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "csv",
+        "in": "query",
+        "name": "ids",
+        "type": "array"
+      },
+      {
+        "enum": [
+          "wild",
+          "standard"
+        ],
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "hero",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sideboardCards",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "de_DE",
+          "en_GB",
+          "en_US",
+          "es_ES",
+          "es_MX",
+          "fr_FR",
+          "it_IT",
+          "ja_JP",
+          "ko_KR",
+          "pl_PL",
+          "pt_BR",
+          "ru_RU",
+          "th_TH",
+          "zh_TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "hearthstone-filters": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -81441,6 +86318,879 @@ export const operations = {
     "id": "hearthstone-filters",
     "method": "GET",
     "path": "/hearthstone/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hearthstone-leaderboards": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "hearthstone-leaderboards",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hearthstone/leaderboards",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "US",
+          "EU",
+          "AP"
+        ],
+        "in": "query",
+        "name": "region",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "standard",
+          "wild",
+          "classic",
+          "twist",
+          "arena",
+          "battlegrounds",
+          "battlegroundsduo",
+          "mercenaries",
+          "undergroundarena"
+        ],
+        "in": "query",
+        "name": "leaderboardId",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "seasonId",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "de_DE",
+          "en_GB",
+          "en_US",
+          "es_ES",
+          "es_MX",
+          "fr_FR",
+          "it_IT",
+          "ja_JP",
+          "ko_KR",
+          "pl_PL",
+          "pt_BR",
+          "ru_RU",
+          "th_TH",
+          "zh_TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hearthstone-news": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "hearthstone-news",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hearthstone/news",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "pageSize",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "all",
+          "patchnotes",
+          "featured",
+          "esports"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "de_DE",
+          "en_GB",
+          "en_US",
+          "es_ES",
+          "es_MX",
+          "fr_FR",
+          "it_IT",
+          "ja_JP",
+          "ko_KR",
+          "pl_PL",
+          "pt_BR",
+          "ru_RU",
+          "th_TH",
+          "zh_TW"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-auction": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-auction",
+    "method": "GET",
+    "path": "/hemmings/auctions/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "auction",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "sold"
+        ],
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-catalog": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-catalog",
+    "method": "GET",
+    "path": "/hemmings/catalog",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "model",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-dealer-showroom": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-dealer-showroom",
+    "method": "GET",
+    "path": "/hemmings/dealers/showroom",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-dealers": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-dealers",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hemmings/dealers",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "title__asc",
+          "title__desc",
+          "inventory_count__desc",
+          "inventory_count__asc"
+        ],
+        "in": "query",
+        "name": "order_by",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-dealers-by-location": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-dealers-by-location",
+    "method": "GET",
+    "path": "/hemmings/dealers/by-location",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "location",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-filters",
+    "method": "GET",
+    "path": "/hemmings/listings/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "metro",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "browse_category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "dealer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "model",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-listing": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-listing",
+    "method": "GET",
+    "path": "/hemmings/listings/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "listing",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-metros": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-metros",
+    "method": "GET",
+    "path": "/hemmings/metros",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-part": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-part",
+    "method": "GET",
+    "path": "/hemmings/parts/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-partner-auctions": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-partner-auctions",
+    "method": "GET",
+    "path": "/hemmings/auctions/partners",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-parts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-parts",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hemmings/parts/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sub_category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "model",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "listing_seller_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "dealer",
+          "private_seller"
+        ],
+        "in": "query",
+        "name": "seller_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "New",
+          "New Old Stock",
+          "Refurbished",
+          "Used"
+        ],
+        "in": "query",
+        "name": "condition",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "is_buynow",
+        "type": "boolean"
+      },
+      {
+        "enum": [
+          "recommended",
+          "date_new_to_old",
+          "date_old_to_new",
+          "price_low_to_high",
+          "price_high_to_low",
+          "price_shipping_low_to_high",
+          "price_shipping_high_to_low"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-parts-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-parts-filters",
+    "method": "GET",
+    "path": "/hemmings/parts/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sub_category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "model",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "listing_seller_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "dealer",
+          "private_seller"
+        ],
+        "in": "query",
+        "name": "seller_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "New",
+          "New Old Stock",
+          "Refurbished",
+          "Used"
+        ],
+        "in": "query",
+        "name": "condition",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "is_buynow",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-price-guide": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-price-guide",
+    "method": "GET",
+    "path": "/hemmings/price-guide",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "model",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-price-guide-selectors": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-price-guide-selectors",
+    "method": "GET",
+    "path": "/hemmings/price-guide/selectors",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hemmings/listings/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "metro",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "browse_category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "dealer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "auction_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "model",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "integer"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "exotics",
+          "classics",
+          "muscle-cars",
+          "trucks-suv",
+          "motorcycles",
+          "performance-cars",
+          "restomods-customs"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "auto",
+          "manual"
+        ],
+        "in": "query",
+        "name": "transmission_type",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "private_seller",
+          "dealer"
+        ],
+        "in": "query",
+        "name": "seller_type",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "excellent",
+          "fair",
+          "good",
+          "mint",
+          "project"
+        ],
+        "in": "query",
+        "name": "condition",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "auction",
+          "hemmings_auctions_only",
+          "hemmings_auctions_no_reserve",
+          "hemmings_auctions_reserve_met",
+          "classified",
+          "make_offer"
+        ],
+        "in": "query",
+        "name": "listing_type",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "available",
+          "sold"
+        ],
+        "in": "query",
+        "name": "listing_status",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "country",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "zip",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "10",
+          "50",
+          "100",
+          "250",
+          "500",
+          "1500"
+        ],
+        "in": "query",
+        "name": "distance",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "images_only",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "prices_only",
+        "type": "boolean"
+      },
+      {
+        "enum": [
+          "recommended",
+          "most_popular",
+          "newest",
+          "oldest",
+          "price_asc",
+          "price_desc",
+          "year_asc",
+          "year_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "30",
+          "60",
+          "90"
+        ],
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-sold-auctions": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-sold-auctions",
+    "method": "GET",
+    "path": "/hemmings/auctions/sold",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-sold-classifieds": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-sold-classifieds",
+    "method": "GET",
+    "path": "/hemmings/listings/sold",
     "pathParams": [],
     "produces": [
       "application/json"
@@ -82523,6 +88273,52 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hltv-news": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hltv-news",
+    "method": "GET",
+    "path": "/hltv/news",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hltv-news-article": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hltv-news-article",
+    "method": "GET",
+    "path": "/hltv/news-article",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "slug",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -87220,6 +93016,32 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "ipinfo-lookup": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ipinfo-lookup",
+    "method": "GET",
+    "path": "/ipinfo/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ip",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "irishindependent-article": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -87634,6 +93456,30 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "itchio-bundle": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "itchio-bundle",
+    "method": "GET",
+    "path": "/itchio/bundle",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "itchio-catalog": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -87649,6 +93495,92 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "itchio-creator": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "itchio-creator",
+    "method": "GET",
+    "path": "/itchio/creator",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "itchio-devlogs": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "itchio-devlogs",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/itchio/devlogs",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "new-and-popular",
+          "most-recent",
+          "most-popular"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "games",
+          "game-assets",
+          "physical-games",
+          "tools",
+          "comics",
+          "books"
+        ],
+        "in": "query",
+        "name": "project_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "major-update",
+          "postmortems",
+          "game-design",
+          "tech-discussion",
+          "tutorials",
+          "post_type-announcement",
+          "culture",
+          "marketing"
+        ],
+        "in": "query",
+        "name": "post_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -87865,6 +93797,164 @@ export const operations = {
         "in": "query",
         "name": "url",
         "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "itchio-project-data": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "itchio-project-data",
+    "method": "GET",
+    "path": "/itchio/project/data",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "itchio-project-devlog": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "itchio-project-devlog",
+    "method": "GET",
+    "path": "/itchio/project/devlog",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "itchio-sale": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "itchio-sale",
+    "method": "GET",
+    "path": "/itchio/sale",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "itchio-sales": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "itchio-sales",
+    "method": "GET",
+    "path": "/itchio/sales",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "sales",
+          "bundles",
+          "co-op"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "all",
+          "with-goal"
+        ],
+        "in": "query",
+        "name": "goal",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "itchio-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "itchio-search",
+    "method": "GET",
+    "path": "/itchio/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "projects",
+          "jams"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "facets",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "before",
+          "during_submit",
+          "during_voting",
+          "finished"
+        ],
+        "in": "query",
+        "name": "jam_state",
         "type": "string"
       }
     ],
@@ -95241,6 +101331,60 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "letterboxd-film-members": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "letterboxd-film-members",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/letterboxd/film/{slug}/members",
+    "pathParams": [
+      "slug"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "members",
+          "fans",
+          "likes"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "date",
+          "date-earliest",
+          "name",
+          "popular"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rating",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "letterboxd-film-rating-histogram": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -95271,6 +101415,7 @@ export const operations = {
     "formParams": [],
     "id": "letterboxd-film-reviews",
     "method": "GET",
+    "paginatable": true,
     "path": "/letterboxd/film/{slug}/reviews",
     "pathParams": [
       "slug"
@@ -95282,6 +101427,28 @@ export const operations = {
       {
         "in": "query",
         "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "activity",
+          "added",
+          "added-earliest",
+          "entry-rating",
+          "entry-rating-lowest"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rating",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
         "type": "integer"
       }
     ],
@@ -95329,6 +101496,45 @@ export const operations = {
     "pathParams": [
       "username"
     ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "letterboxd-member-film-activity": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "letterboxd-member-film-activity",
+    "method": "GET",
+    "path": "/letterboxd/member/{username}/film/{slug}/activity",
+    "pathParams": [
+      "username",
+      "slug"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "letterboxd-options": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "letterboxd-options",
+    "method": "GET",
+    "path": "/letterboxd/options",
+    "pathParams": [],
     "produces": [
       "application/json"
     ],
@@ -95451,6 +101657,433 @@ export const operations = {
       {
         "in": "query",
         "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-cities": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-cities",
+    "method": "GET",
+    "path": "/levelsfyi/cities",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-communities": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-communities",
+    "method": "GET",
+    "path": "/levelsfyi/communities",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-community-feed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-community-feed",
+    "method": "GET",
+    "path": "/levelsfyi/community-feed",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "trending",
+          "new"
+        ],
+        "in": "query",
+        "name": "type",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "community_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "search",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-community-thread": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-community-thread",
+    "method": "GET",
+    "path": "/levelsfyi/community-thread",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-companies-by-level": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-companies-by-level",
+    "method": "GET",
+    "path": "/levelsfyi/companies-by-level",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "job_family_slug",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-company": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-company",
+    "method": "GET",
+    "path": "/levelsfyi/company",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-company-default-country": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-company-default-country",
+    "method": "GET",
+    "path": "/levelsfyi/company-default-country",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-company-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-company-search",
+    "method": "GET",
+    "path": "/levelsfyi/company-search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-currencies": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-currencies",
+    "method": "GET",
+    "path": "/levelsfyi/currencies",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-focus-tags": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-focus-tags",
+    "method": "GET",
+    "path": "/levelsfyi/focus-tags",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-histogram": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-histogram",
+    "method": "GET",
+    "path": "/levelsfyi/histogram",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "job_family_slug",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "location_slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-job-families": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-job-families",
+    "method": "GET",
+    "path": "/levelsfyi/job-families",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-job-titles": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-job-titles",
+    "method": "GET",
+    "path": "/levelsfyi/job-titles",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-locations": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-locations",
+    "method": "GET",
+    "path": "/levelsfyi/locations",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slugs",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-salaries": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-salaries",
+    "method": "GET",
+    "path": "/levelsfyi/salaries",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "job_family_slug",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country_ids",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "company_slug",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "focus_tag_slug",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-sitemap": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-sitemap",
+    "method": "GET",
+    "path": "/levelsfyi/sitemap",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-top-companies": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-top-companies",
+    "method": "GET",
+    "path": "/levelsfyi/top-companies",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "job_family_slug",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country_id",
+        "required": true,
         "type": "integer"
       }
     ],
@@ -96261,6 +102894,204 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "limitless-onepiece-card": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-onepiece-card",
+    "method": "GET",
+    "path": "/limitless/onepiece/card",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "variant",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "en",
+          "jp"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "limitless-onepiece-cards": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-onepiece-cards",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/limitless/onepiece/cards",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "jp",
+          "all"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "prints",
+          "cards",
+          "text"
+        ],
+        "in": "query",
+        "name": "unique",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "set",
+          "id",
+          "name",
+          "category",
+          "color",
+          "cost",
+          "power",
+          "rarity",
+          "usd",
+          "eur"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "25",
+          "50",
+          "100"
+        ],
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "limitless-online-metagame": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-online-metagame",
+    "method": "GET",
+    "path": "/limitless/online/metagame",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "PTCG",
+          "OP",
+          "DCG",
+          "POCKET"
+        ],
+        "in": "query",
+        "name": "game",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rotation",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "combine",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "limitless-online-metagame-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-online-metagame-filters",
+    "method": "GET",
+    "path": "/limitless/online/metagame/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "PTCG",
+          "OP",
+          "DCG",
+          "POCKET"
+        ],
+        "in": "query",
+        "name": "game",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "limitless-online-pairings": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -96598,6 +103429,97 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "limitless-pocket-card": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-pocket-card",
+    "method": "GET",
+    "path": "/limitless/pocket/card",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "set",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "number",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "limitless-pocket-cards": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-pocket-cards",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/limitless/pocket/cards",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "prints",
+          "cards"
+        ],
+        "in": "query",
+        "name": "unique",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "set",
+          "name",
+          "type",
+          "rarity",
+          "pokedex"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "25",
+          "50",
+          "100"
+        ],
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "limitless-tournament": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -96624,6 +103546,40 @@ export const operations = {
         ],
         "in": "query",
         "name": "source",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "masters",
+          "seniors",
+          "juniors"
+        ],
+        "in": "query",
+        "name": "division",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "limitless-tournament-statistics": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-tournament-statistics",
+    "method": "GET",
+    "path": "/limitless/tournament/statistics",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
         "type": "string"
       },
       {
@@ -96771,6 +103727,11 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [
+      {
+        "in": "query",
+        "name": "time",
+        "type": "string"
+      },
       {
         "collectionFormat": "csv",
         "enum": [
@@ -97382,6 +104343,82 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "liquipedia-embeddedin": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "liquipedia-embeddedin",
+    "method": "GET",
+    "path": "/liquipedia/embeddedin",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "wiki",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "eititle",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "eipageid",
+        "type": "integer"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "einamespace",
+        "type": "array"
+      },
+      {
+        "enum": [
+          "ascending",
+          "descending"
+        ],
+        "in": "query",
+        "name": "eidir",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "all",
+          "nonredirects",
+          "redirects"
+        ],
+        "in": "query",
+        "name": "eifilterredir",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "eilimit",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "eicontinue",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "continue",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "liquipedia-enums": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -97667,14 +104704,19 @@ export const operations = {
       {
         "collectionFormat": "csv",
         "enum": [
+          "comment",
           "flags",
           "ids",
+          "loginfo",
+          "parsedcomment",
           "redirect",
           "sha1",
           "sizes",
           "tags",
           "timestamp",
-          "title"
+          "title",
+          "user",
+          "userid"
         ],
         "in": "query",
         "name": "rcprop",
@@ -97973,6 +105015,149 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "liquipedia-wikitext": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "liquipedia-wikitext",
+    "method": "GET",
+    "path": "/liquipedia/wikitext",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "wiki",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "titles",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "pageids",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "revids",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "comment",
+          "content",
+          "contentmodel",
+          "flagged",
+          "flags",
+          "ids",
+          "parsedcomment",
+          "parsetree",
+          "roles",
+          "sha1",
+          "size",
+          "slotsha1",
+          "slotsize",
+          "tags",
+          "timestamp",
+          "user",
+          "userid"
+        ],
+        "in": "query",
+        "name": "rvprop",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "rvsection",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rvlimit",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rvstartid",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "rvendid",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "rvstart",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rvend",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "newer",
+          "older"
+        ],
+        "in": "query",
+        "name": "rvdir",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rvuser",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rvexcludeuser",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rvtag",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rvcontinue",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "continue",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "redirects",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "infobox",
+        "type": "boolean"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -99880,6 +107065,36 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "luma-discover": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "luma-discover",
+    "method": "GET",
+    "path": "/luma/discover",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "latitude",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "required": true,
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "luma-event": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -99985,6 +107200,34 @@ export const operations = {
         "in": "query",
         "name": "pagination_cursor",
         "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "luma-places": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "luma-places",
+    "method": "GET",
+    "path": "/luma/places",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "latitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "type": "number"
       }
     ],
     "security": [
@@ -116061,6 +123304,86 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "motogp-rider": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "motogp-rider",
+    "method": "GET",
+    "path": "/motogp/riders/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "motogp-rider-statistics": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "motogp-rider-statistics",
+    "method": "GET",
+    "path": "/motogp/riders/{id}/statistics",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "motogp-rider-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "motogp-rider-stats",
+    "method": "GET",
+    "path": "/motogp/riders/{id}/stats",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "motogp-riders": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "motogp-riders",
+    "method": "GET",
+    "path": "/motogp/riders",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category_uuid",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "motogp-seasons": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -116200,6 +123523,36 @@ export const operations = {
       {
         "in": "query",
         "name": "category_name",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "motogp-teams": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "motogp-teams",
+    "method": "GET",
+    "path": "/motogp/teams",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "season_year",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "category_uuid",
         "required": true,
         "type": "string"
       }
@@ -116897,6 +124250,94 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "nascar-driver-standings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-driver-standings",
+    "method": "GET",
+    "path": "/nascar/standings/drivers/{series}",
+    "pathParams": [
+      "series"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-lap-averages": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-lap-averages",
+    "method": "GET",
+    "path": "/nascar/race/{season}/{series}/{race}/lap-averages",
+    "pathParams": [
+      "season",
+      "series",
+      "race"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-lap-notes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-lap-notes",
+    "method": "GET",
+    "path": "/nascar/race/{season}/{series}/{race}/lap-notes",
+    "pathParams": [
+      "season",
+      "series",
+      "race"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-lap-times": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-lap-times",
+    "method": "GET",
+    "path": "/nascar/race/{season}/{series}/{race}/lap-times",
+    "pathParams": [
+      "season",
+      "series",
+      "race"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "driver_id",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "nascar-live-feed": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -116906,6 +124347,126 @@ export const operations = {
     "method": "GET",
     "path": "/nascar/live-feed",
     "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-live-points": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-live-points",
+    "method": "GET",
+    "path": "/nascar/live-points",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-loop-data": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-loop-data",
+    "method": "GET",
+    "path": "/nascar/race/{season}/{series}/{race}/loop-data",
+    "pathParams": [
+      "season",
+      "series",
+      "race"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-manufacturer-standings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-manufacturer-standings",
+    "method": "GET",
+    "path": "/nascar/standings/manufacturers/{season}/{series}",
+    "pathParams": [
+      "season",
+      "series"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-owner-standings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-owner-standings",
+    "method": "GET",
+    "path": "/nascar/standings/owners/{season}/{series}",
+    "pathParams": [
+      "season",
+      "series"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-pit-stops": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-pit-stops",
+    "method": "GET",
+    "path": "/nascar/race/{season}/{series}/{race}/pit-stops",
+    "pathParams": [
+      "season",
+      "series",
+      "race"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-race-live-feed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-race-live-feed",
+    "method": "GET",
+    "path": "/nascar/race/{season}/{series}/{race}/live-feed",
+    "pathParams": [
+      "season",
+      "series",
+      "race"
+    ],
     "produces": [
       "application/json"
     ],
@@ -116952,6 +124513,26 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "nascar-schedule": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-schedule",
+    "method": "GET",
+    "path": "/nascar/schedule/{season}/{series}",
+    "pathParams": [
+      "season",
+      "series"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "nascar-season-races": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -116990,6 +124571,23 @@ export const operations = {
         "type": "integer"
       }
     ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-tracks": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-tracks",
+    "method": "GET",
+    "path": "/nascar/tracks",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
     "security": [
       "ApiKeyAuth"
     ]
@@ -123282,6 +130880,211 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "nhl-countries": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-countries",
+    "method": "GET",
+    "path": "/nhl/countries",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-draft-picks": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-draft-picks",
+    "method": "GET",
+    "path": "/nhl/draft/picks",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "year",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "round",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-draft-rankings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-draft-rankings",
+    "method": "GET",
+    "path": "/nhl/draft/rankings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "year",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-edge-goalie": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-edge-goalie",
+    "method": "GET",
+    "path": "/nhl/edge/goalie",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "player_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-edge-skater": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-edge-skater",
+    "method": "GET",
+    "path": "/nhl/edge/skater",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "player_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-edge-team": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-edge-team",
+    "method": "GET",
+    "path": "/nhl/edge/team",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "team_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "nhl-gamecenter-boxscore": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -123292,6 +131095,32 @@ export const operations = {
     "id": "nhl-gamecenter-boxscore",
     "method": "GET",
     "path": "/nhl/gamecenter/boxscore",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "game_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-gamecenter-landing": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-gamecenter-landing",
+    "method": "GET",
+    "path": "/nhl/gamecenter/landing",
     "pathParams": [],
     "produces": [
       "application/json"
@@ -123334,6 +131163,314 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "nhl-gamecenter-right-rail": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-gamecenter-right-rail",
+    "method": "GET",
+    "path": "/nhl/gamecenter/right-rail",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "game_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-gamecenter-shifts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-gamecenter-shifts",
+    "method": "GET",
+    "path": "/nhl/gamecenter/shifts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "game_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-leaders-goalies": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-leaders-goalies",
+    "method": "GET",
+    "path": "/nhl/leaders/goalies",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "goalsAgainstAverage",
+          "savePctg",
+          "shutouts",
+          "wins"
+        ],
+        "in": "query",
+        "name": "categories",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-leaders-skaters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-leaders-skaters",
+    "method": "GET",
+    "path": "/nhl/leaders/skaters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "assists",
+          "faceoffLeaders",
+          "goals",
+          "goalsPp",
+          "goalsSh",
+          "penaltyMins",
+          "plusMinus",
+          "points",
+          "toi"
+        ],
+        "in": "query",
+        "name": "categories",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-player": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-player",
+    "method": "GET",
+    "path": "/nhl/player",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "player_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-player-game-log": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-player-game-log",
+    "method": "GET",
+    "path": "/nhl/player/game-log",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "player_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-playoff-bracket": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-playoff-bracket",
+    "method": "GET",
+    "path": "/nhl/playoff-bracket",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "year",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-roster": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-roster",
+    "method": "GET",
+    "path": "/nhl/roster",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "team",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-roster-seasons": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-roster-seasons",
+    "method": "GET",
+    "path": "/nhl/roster/seasons",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "team",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "nhl-schedule": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -123344,6 +131481,31 @@ export const operations = {
     "id": "nhl-schedule",
     "method": "GET",
     "path": "/nhl/schedule",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "date",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-scores": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-scores",
+    "method": "GET",
+    "path": "/nhl/scores",
     "pathParams": [],
     "produces": [
       "application/json"
@@ -123399,6 +131561,226 @@ export const operations = {
         "type": "string"
       }
     ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "nhl-stats",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/nhl/stats",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "skater",
+          "goalie",
+          "team"
+        ],
+        "in": "query",
+        "name": "entity",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "report",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "season",
+          "game"
+        ],
+        "in": "query",
+        "name": "report_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "aggregate",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "season_from",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "C",
+          "L",
+          "R",
+          "D",
+          "F"
+        ],
+        "in": "query",
+        "name": "position",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "nationality",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "L",
+          "R"
+        ],
+        "in": "query",
+        "name": "shoots_catches",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "franchise_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "player_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "rookie",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "active",
+        "type": "boolean"
+      },
+      {
+        "enum": [
+          "H",
+          "R"
+        ],
+        "in": "query",
+        "name": "home_road",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "opponent_franchise_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "W",
+          "L",
+          "O"
+        ],
+        "in": "query",
+        "name": "decision",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "filter",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "sort",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-stats-config": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-stats-config",
+    "method": "GET",
+    "path": "/nhl/stats/config",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-teams": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-teams",
+    "method": "GET",
+    "path": "/nhl/teams",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
     "security": [
       "ApiKeyAuth"
     ]
@@ -133366,6 +141748,126 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "pgatour-player": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-player",
+    "method": "GET",
+    "path": "/pgatour/players/{player_id}",
+    "pathParams": [
+      "player_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-player-career": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-player-career",
+    "method": "GET",
+    "path": "/pgatour/players/{player_id}/career",
+    "pathParams": [
+      "player_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-player-results": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-player-results",
+    "method": "GET",
+    "path": "/pgatour/players/{player_id}/results",
+    "pathParams": [
+      "player_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "season",
+          "tournament",
+          "course",
+          "majors",
+          "career"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tour",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tournament_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "course_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-player-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-player-stats",
+    "method": "GET",
+    "path": "/pgatour/players/{player_id}/stats",
+    "pathParams": [
+      "player_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "tour",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "pgatour-players": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -133452,6 +141954,102 @@ export const operations = {
         "in": "query",
         "name": "tour",
         "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-scorecard": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-scorecard",
+    "method": "GET",
+    "path": "/pgatour/scorecard",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "tournament_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "player_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-scorecard-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-scorecard-stats",
+    "method": "GET",
+    "path": "/pgatour/scorecard-stats",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "tournament_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "player_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-shot-details": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-shot-details",
+    "method": "GET",
+    "path": "/pgatour/shot-details",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "tournament_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "player_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "round",
+        "required": true,
+        "type": "integer"
       }
     ],
     "security": [
@@ -134277,6 +142875,185 @@ export const operations = {
     "id": "physorg-sections",
     "method": "GET",
     "path": "/physorg/sections",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pinedrama-browse": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "pinedrama-browse",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/pinedrama/browse",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pinedrama-drama": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "pinedrama-drama",
+    "method": "GET",
+    "path": "/pinedrama/drama",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "collection_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pinedrama-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "pinedrama-filters",
+    "method": "GET",
+    "path": "/pinedrama/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pinedrama-home": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "pinedrama-home",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/pinedrama/home",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "1",
+          "5"
+        ],
+        "in": "query",
+        "name": "scene",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pinedrama-recent": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "pinedrama-recent",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/pinedrama/recent",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "7",
+          "30"
+        ],
+        "in": "query",
+        "name": "days",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pinedrama-scenes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "pinedrama-scenes",
+    "method": "GET",
+    "path": "/pinedrama/scenes",
     "pathParams": [],
     "produces": [
       "application/json"
@@ -142810,6 +151587,355 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "ratemyprofessors-professor-courses": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-professor-courses",
+    "method": "GET",
+    "path": "/ratemyprofessors/professors/courses",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "professor_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-professor-department-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-professor-department-filters",
+    "method": "GET",
+    "path": "/ratemyprofessors/professors/search/departments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-professor-profile": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-professor-profile",
+    "method": "GET",
+    "path": "/ratemyprofessors/professors/profile",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "professor_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-professor-ratings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-professor-ratings",
+    "method": "GET",
+    "path": "/ratemyprofessors/professors/ratings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "professor_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "first",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "course",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-professor-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-professor-search",
+    "method": "GET",
+    "path": "/ratemyprofessors/professors/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "school_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "department_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "fallback",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "first",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "before",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-rating-tags": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-rating-tags",
+    "method": "GET",
+    "path": "/ratemyprofessors/rating-tags",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-related-professors": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-related-professors",
+    "method": "GET",
+    "path": "/ratemyprofessors/professors/related",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "professor_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "first",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "before",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-school-departments": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-school-departments",
+    "method": "GET",
+    "path": "/ratemyprofessors/schools/departments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "school_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-school-profile": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-school-profile",
+    "method": "GET",
+    "path": "/ratemyprofessors/schools/profile",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "school_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-school-ratings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-school-ratings",
+    "method": "GET",
+    "path": "/ratemyprofessors/schools/ratings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "school_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "first",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ratemyprofessors-school-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "ratemyprofessors-school-search",
+    "method": "GET",
+    "path": "/ratemyprofessors/schools/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "first",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "before",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "rawstory-article": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -150756,6 +159882,966 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "scryfall-advanced-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-advanced-filters",
+    "method": "GET",
+    "path": "/scryfall/cards/search/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-autocomplete": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-autocomplete",
+    "method": "GET",
+    "path": "/scryfall/cards/autocomplete",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "include_extras",
+        "type": "boolean"
+      },
+      {
+        "enum": [
+          "json"
+        ],
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-bulk": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-bulk",
+    "method": "GET",
+    "path": "/scryfall/bulk-data/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "oracle_cards",
+          "unique_artwork",
+          "default_cards",
+          "all_cards",
+          "rulings",
+          "art_tags",
+          "oracle_tags"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "json",
+          "file"
+        ],
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-bulk-index": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-bulk-index",
+    "method": "GET",
+    "path": "/scryfall/bulk-data",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-card": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-card",
+    "method": "GET",
+    "path": "/scryfall/cards/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "id",
+          "collector",
+          "multiverse",
+          "mtgo",
+          "arena",
+          "tcgplayer",
+          "cardmarket"
+        ],
+        "in": "query",
+        "name": "kind",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "collector_number",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "es",
+          "fr",
+          "de",
+          "it",
+          "pt",
+          "ja",
+          "ko",
+          "ru",
+          "zhs",
+          "zht",
+          "he",
+          "la",
+          "grc",
+          "ar",
+          "sa",
+          "ph",
+          "qya",
+          "dw",
+          "tlh"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "json",
+          "text",
+          "image"
+        ],
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "back"
+        ],
+        "in": "query",
+        "name": "face",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "png",
+          "small",
+          "normal",
+          "large",
+          "border_crop",
+          "art_crop",
+          "thumb",
+          "grid",
+          "display",
+          "crop",
+          "art"
+        ],
+        "in": "query",
+        "name": "version",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-catalog": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-catalog",
+    "method": "GET",
+    "path": "/scryfall/catalog",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "card-names",
+          "artist-names",
+          "word-bank",
+          "supertypes",
+          "card-types",
+          "artifact-types",
+          "battle-types",
+          "creature-types",
+          "enchantment-types",
+          "land-types",
+          "planeswalker-types",
+          "spell-types",
+          "powers",
+          "toughnesses",
+          "loyalties",
+          "keyword-abilities",
+          "keyword-actions",
+          "ability-words",
+          "flavor-words",
+          "watermarks"
+        ],
+        "in": "query",
+        "name": "name",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-collection": {
+    "bodyParam": "request",
+    "bodyRequired": true,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "scryfall-collection",
+    "method": "POST",
+    "path": "/scryfall/cards/collection",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-filters",
+    "method": "GET",
+    "path": "/scryfall/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-manifest": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-manifest",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/scryfall/cards/manifest",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "es",
+          "fr",
+          "de",
+          "it",
+          "pt",
+          "ja",
+          "ko",
+          "ru",
+          "zhs",
+          "zht",
+          "he",
+          "la",
+          "grc",
+          "ar",
+          "sa",
+          "ph",
+          "qya",
+          "dw",
+          "tlh"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "released",
+          "imageupdated"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-migration": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-migration",
+    "method": "GET",
+    "path": "/scryfall/migrations/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-migrations": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-migrations",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/scryfall/migrations",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-named": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-named",
+    "method": "GET",
+    "path": "/scryfall/cards/named",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "exact",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "fuzzy",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "json",
+          "text",
+          "image"
+        ],
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "back"
+        ],
+        "in": "query",
+        "name": "face",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "png",
+          "small",
+          "normal",
+          "large",
+          "border_crop",
+          "art_crop",
+          "thumb",
+          "grid",
+          "display",
+          "crop",
+          "art"
+        ],
+        "in": "query",
+        "name": "version",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-parse-mana": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-parse-mana",
+    "method": "GET",
+    "path": "/scryfall/symbology/parse-mana",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "cost",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-printing-tag": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-printing-tag",
+    "method": "GET",
+    "path": "/scryfall/tagger/printing/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-random": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-random",
+    "method": "GET",
+    "path": "/scryfall/cards/random",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "json",
+          "text",
+          "image"
+        ],
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "back"
+        ],
+        "in": "query",
+        "name": "face",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "png",
+          "small",
+          "normal",
+          "large",
+          "border_crop",
+          "art_crop",
+          "thumb",
+          "grid",
+          "display",
+          "crop",
+          "art"
+        ],
+        "in": "query",
+        "name": "version",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-rulings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-rulings",
+    "method": "GET",
+    "path": "/scryfall/cards/rulings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "id",
+          "collector",
+          "multiverse",
+          "mtgo",
+          "arena"
+        ],
+        "in": "query",
+        "name": "kind",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "collector_number",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/scryfall/cards/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "cards",
+          "art",
+          "prints"
+        ],
+        "in": "query",
+        "name": "unique",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "name",
+          "set",
+          "released",
+          "rarity",
+          "color",
+          "usd",
+          "tix",
+          "eur",
+          "cmc",
+          "power",
+          "toughness",
+          "edhrec",
+          "penny",
+          "artist",
+          "review"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "auto",
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "dir",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "include_extras",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "include_multilingual",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "include_variations",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "json",
+          "csv"
+        ],
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-set": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-set",
+    "method": "GET",
+    "path": "/scryfall/sets/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "code",
+          "id",
+          "tcgplayer"
+        ],
+        "in": "query",
+        "name": "kind",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-sets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-sets",
+    "method": "GET",
+    "path": "/scryfall/sets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-symbology": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-symbology",
+    "method": "GET",
+    "path": "/scryfall/symbology",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "pretty",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-tagger-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-tagger-filters",
+    "method": "GET",
+    "path": "/scryfall/tagger/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "scryfall-tags": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "scryfall-tags",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/scryfall/tags",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "art_tags",
+          "oracle_tags"
+        ],
+        "in": "query",
+        "name": "type",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "slug",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "alias",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "seatgeek-categories": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -152127,6 +162213,272 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "serebii-abilitydex-ability": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-abilitydex-ability",
+    "method": "GET",
+    "path": "/serebii/abilitydex/ability",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ability",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-abilitydex-ability-list": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-abilitydex-ability-list",
+    "method": "GET",
+    "path": "/serebii/abilitydex/ability-list",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-attackdex-move": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-attackdex-move",
+    "method": "GET",
+    "path": "/serebii/attackdex/move",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "rby",
+          "gs",
+          "rs",
+          "dp",
+          "bw",
+          "xy",
+          "sm",
+          "swsh",
+          "sv",
+          "champions"
+        ],
+        "in": "query",
+        "name": "edition",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "move",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-attackdex-move-list": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-attackdex-move-list",
+    "method": "GET",
+    "path": "/serebii/attackdex/move-list",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "rby",
+          "gs",
+          "rs",
+          "dp",
+          "bw",
+          "xy",
+          "sm",
+          "swsh",
+          "sv",
+          "champions"
+        ],
+        "in": "query",
+        "name": "edition",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-itemdex-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-itemdex-item",
+    "method": "GET",
+    "path": "/serebii/itemdex/item",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "item",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-itemdex-item-list": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-itemdex-item-list",
+    "method": "GET",
+    "path": "/serebii/itemdex/item-list",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-news": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-news",
+    "method": "GET",
+    "path": "/serebii/news",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "month",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-pokedex-pokemon": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-pokedex-pokemon",
+    "method": "GET",
+    "path": "/serebii/pokedex/pokemon",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "rby",
+          "gs",
+          "rs",
+          "dp",
+          "bw",
+          "xy",
+          "sm",
+          "swsh",
+          "sv",
+          "champions"
+        ],
+        "in": "query",
+        "name": "edition",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pokemon",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-pokedex-pokemon-list": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-pokedex-pokemon-list",
+    "method": "GET",
+    "path": "/serebii/pokedex/pokemon-list",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "rby",
+          "gs",
+          "rs",
+          "dp",
+          "bw",
+          "xy",
+          "sm",
+          "swsh",
+          "sv",
+          "champions"
+        ],
+        "in": "query",
+        "name": "edition",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "serebii-pokemongo-eggs": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -152401,6 +162753,47 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "serebii-pokemongo-pokemon": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-pokemongo-pokemon",
+    "method": "GET",
+    "path": "/serebii/pokemongo/pokemon",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "number",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-pokemongo-pokemon-list": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-pokemongo-pokemon-list",
+    "method": "GET",
+    "path": "/serebii/pokemongo/pokemon-list",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "serebii-pokemongo-raid-bosses": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -152435,6 +162828,23 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "serebii-pokemongo-team-go-rocket": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-pokemongo-team-go-rocket",
+    "method": "GET",
+    "path": "/serebii/pokemongo/team-go-rocket",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "serebii-pokemongo-unown-events": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -152448,6 +162858,60 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-scarletviolet-tera-raid-events": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-scarletviolet-tera-raid-events",
+    "method": "GET",
+    "path": "/serebii/scarletviolet/tera-raid-events",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "serebii-serial-codes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "serebii-serial-codes",
+    "method": "GET",
+    "path": "/serebii/serial-codes",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "scarletviolet",
+          "legendsz-a",
+          "pokemonchampions",
+          "pokemonpokopia",
+          "swordshield",
+          "brilliantdiamondshiningpearl",
+          "legendsarceus",
+          "letsgopikachueevee",
+          "ultrasunultramoon",
+          "sunmoon",
+          "xy"
+        ],
+        "in": "query",
+        "name": "game",
+        "required": true,
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -155528,6 +165992,99 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "skyscanner-carhire-airport-deals": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-carhire-airport-deals",
+    "method": "GET",
+    "path": "/skyscanner/carhire/airport-deals",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "airport_code",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-carhire-autosuggest": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-carhire-autosuggest",
+    "method": "GET",
+    "path": "/skyscanner/carhire/autosuggest",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-carhire-city-deals": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-carhire-city-deals",
+    "method": "GET",
+    "path": "/skyscanner/carhire/city-deals",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "entity_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "slug",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "skyscanner-currencies": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -155541,6 +166098,138 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-drops": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-drops",
+    "method": "GET",
+    "path": "/skyscanner/drops",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "origin",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "in": "query",
+        "name": "adults",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "children_ages",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-flight-board": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-flight-board",
+    "method": "GET",
+    "path": "/skyscanner/flights/board",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "airport",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "arrivals",
+          "departures"
+        ],
+        "in": "query",
+        "name": "direction",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "include_flight_tracker_urls",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-flight-status": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-flight-status",
+    "method": "GET",
+    "path": "/skyscanner/flights/status",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "flight_number",
+        "required": true,
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -155931,6 +166620,613 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "skyscanner-home-feed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-home-feed",
+    "method": "GET",
+    "path": "/skyscanner/home-feed",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last_origin",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last_destination",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "personalised",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "sponsored_preview_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-hotels-autosuggest": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-hotels-autosuggest",
+    "method": "GET",
+    "path": "/skyscanner/hotels/autosuggest",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-hotels-detail": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-hotels-detail",
+    "method": "GET",
+    "path": "/skyscanner/hotels/detail",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "hotel_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-hotels-options": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-hotels-options",
+    "method": "GET",
+    "path": "/skyscanner/hotels/options",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-hotels-price-insights": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-hotels-price-insights",
+    "method": "GET",
+    "path": "/skyscanner/hotels/price-insights",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "entity_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "City",
+          "District",
+          "Airport",
+          "Hotel"
+        ],
+        "in": "query",
+        "name": "entity_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "checkin",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "checkout",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "baseline_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-hotels-prices": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-hotels-prices",
+    "method": "GET",
+    "path": "/skyscanner/hotels/prices",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "hotel_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "entity_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "checkin",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "checkout",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "adults",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "rooms",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "child_ages",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "per_night",
+          "total"
+        ],
+        "in": "query",
+        "name": "price_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "providers",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "room_types",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "bed_types",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "meal_plans",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "free_cancellation",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "family_friendly",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "price_min",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "price_max",
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-hotels-reviews": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-hotels-reviews",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/skyscanner/hotels/reviews",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "hotel_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "recommended",
+          "rating_desc",
+          "rating_asc",
+          "most_recent"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "rating_excellent",
+          "rating_good",
+          "rating_average",
+          "rating_below_average"
+        ],
+        "in": "query",
+        "name": "rating",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "family",
+          "couple",
+          "business",
+          "solo",
+          "group",
+          "other"
+        ],
+        "in": "query",
+        "name": "guest_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "source",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tag",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-hotels-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-hotels-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/skyscanner/hotels/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "entity_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "checkin",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "checkout",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "adults",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "rooms",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "child_ages",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "market",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "best",
+          "price_asc",
+          "price_desc",
+          "distance",
+          "guest_rating",
+          "stars_desc",
+          "stars_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "per_night",
+          "total"
+        ],
+        "in": "query",
+        "name": "price_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "stars",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "3",
+          "3.5",
+          "4",
+          "4.5",
+          "5"
+        ],
+        "in": "query",
+        "name": "guest_rating",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "price_min",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "price_max",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "free_cancellation",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "breakfast_included",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "accommodation_types",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "amenities",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "meal_plans",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "guest_types",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "room_types",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "chains",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "districts",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "partners",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "labels",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "discounts_only",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "skyscanner-locales": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -155961,6 +167257,35 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [
+      {
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-place-entities": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-place-entities",
+    "method": "GET",
+    "path": "/skyscanner/place-entities",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "entity_ids",
+        "required": true,
+        "type": "string"
+      },
       {
         "in": "query",
         "name": "locale",
@@ -156011,6 +167336,250 @@ export const operations = {
         "type": "string"
       }
     ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-savings-generator-destinations": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-savings-generator-destinations",
+    "method": "GET",
+    "path": "/skyscanner/savings-generator/destinations",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "origin",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "in": "query",
+        "name": "month",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "fr-FR",
+          "nl-NL",
+          "de-DE",
+          "es-ES",
+          "it-IT",
+          "ar-AE",
+          "en-GB",
+          "en-CA",
+          "en-AU",
+          "ko-KR",
+          "en-SG",
+          "en-IN"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-savings-generator-insights": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-savings-generator-insights",
+    "method": "GET",
+    "path": "/skyscanner/savings-generator/insights",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "origin",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "destination",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "in": "query",
+        "name": "month",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en-US",
+          "fr-FR",
+          "nl-NL",
+          "de-DE",
+          "es-ES",
+          "it-IT",
+          "ar-AE",
+          "en-GB",
+          "en-CA",
+          "en-AU",
+          "ko-KR",
+          "en-SG",
+          "en-IN"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "GBP",
+          "USD",
+          "EUR",
+          "SAR",
+          "CAD",
+          "AED",
+          "KRW",
+          "SGD",
+          "INR",
+          "AUD"
+        ],
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-savings-generator-months": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-savings-generator-months",
+    "method": "GET",
+    "path": "/skyscanner/savings-generator/months",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en-US",
+          "fr-FR",
+          "nl-NL",
+          "de-DE",
+          "es-ES",
+          "it-IT",
+          "ar-AE",
+          "en-GB",
+          "en-CA",
+          "en-AU",
+          "ko-KR",
+          "en-SG",
+          "en-IN"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-savings-generator-origins": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-savings-generator-origins",
+    "method": "GET",
+    "path": "/skyscanner/savings-generator/origins",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en-US",
+          "fr-FR",
+          "nl-NL",
+          "de-DE",
+          "es-ES",
+          "it-IT",
+          "ar-AE",
+          "en-GB",
+          "en-CA",
+          "en-AU",
+          "ko-KR",
+          "en-SG",
+          "en-IN"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "skyscanner-savings-generator-settings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "skyscanner-savings-generator-settings",
+    "method": "GET",
+    "path": "/skyscanner/savings-generator/settings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
     "security": [
       "ApiKeyAuth"
     ]
@@ -161378,6 +172947,656 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "songkick-artist": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-artist",
+    "method": "GET",
+    "path": "/songkick/artists/profile",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "artist",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-artist-calendar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-artist-calendar",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/songkick/artists/calendar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "artist",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-artist-gigography": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-artist-gigography",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/songkick/artists/gigography",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "artist",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-artist-media": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-artist-media",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/songkick/artists/media",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "artist",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "photo",
+          "video"
+        ],
+        "in": "query",
+        "name": "kind",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-event": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-event",
+    "method": "GET",
+    "path": "/songkick/events/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "concert",
+          "festival",
+          "livestream"
+        ],
+        "in": "query",
+        "name": "kind",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "event",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "festival",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-festival": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-festival",
+    "method": "GET",
+    "path": "/songkick/festivals/series",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "festival",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-festivals": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-festivals",
+    "method": "GET",
+    "path": "/songkick/festivals",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-filters",
+    "method": "GET",
+    "path": "/songkick/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-genre-guide": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-genre-guide",
+    "method": "GET",
+    "path": "/songkick/genres/guide",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "rock",
+          "hip-hop",
+          "pop",
+          "metal",
+          "electronic",
+          "country",
+          "comedy"
+        ],
+        "in": "query",
+        "name": "genre",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-leaderboard": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-leaderboard",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/songkick/artists/leaderboard",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "trending_artists",
+          "popular_artists"
+        ],
+        "in": "query",
+        "name": "board",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-livestreams": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-livestreams",
+    "method": "GET",
+    "path": "/songkick/livestreams",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-media": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-media",
+    "method": "GET",
+    "path": "/songkick/media/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "photo",
+          "video"
+        ],
+        "in": "query",
+        "name": "kind",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-metro-calendar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-metro-calendar",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/songkick/metros/calendar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "metro",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "rock",
+          "comedy",
+          "pop",
+          "hip-hop",
+          "r-and-b",
+          "indie-alternative",
+          "electronic",
+          "country",
+          "classical",
+          "metal",
+          "latin",
+          "folk",
+          "jazz",
+          "funk-soul",
+          "reggae"
+        ],
+        "in": "query",
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "period",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "max_date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-metros": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-metros",
+    "method": "GET",
+    "path": "/songkick/metros",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/songkick/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "events",
+          "past_events",
+          "artists",
+          "venues",
+          "cities"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-similar-concerts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-similar-concerts",
+    "method": "GET",
+    "path": "/songkick/concerts/similar-to",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "artist",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-sitemap": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-sitemap",
+    "method": "GET",
+    "path": "/songkick/sitemaps",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-sitemap-file": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-sitemap-file",
+    "method": "GET",
+    "path": "/songkick/sitemaps/file",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "path",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-suggestions": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-suggestions",
+    "method": "GET",
+    "path": "/songkick/suggestions",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-venue": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-venue",
+    "method": "GET",
+    "path": "/songkick/venues/profile",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "venue",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-venue-calendar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-venue-calendar",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/songkick/venues/calendar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "venue",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "songkick-venue-gigography": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "songkick-venue-gigography",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/songkick/venues/gigography",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "venue",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "sonic-availability": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -162520,6 +174739,25 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "speedrun-game-summary": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "speedrun-game-summary",
+    "method": "GET",
+    "path": "/speedrun/games/{id}/summary",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "speedrun-games": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -163192,6 +175430,215 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "speedrun-series": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "speedrun-series",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/speedrun/series",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "abbreviation",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "name.int",
+          "name.jap",
+          "abbreviation",
+          "created"
+        ],
+        "in": "query",
+        "name": "orderby",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "direction",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "max",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "speedrun-series-detail": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "speedrun-series-detail",
+    "method": "GET",
+    "path": "/speedrun/series/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "speedrun-series-games": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "speedrun-series-games",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/speedrun/series/{id}/games",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "abbreviation",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "released",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "platform",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "region",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "gametype",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "engine",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "developer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "publisher",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "name.int",
+          "name.jap",
+          "abbreviation",
+          "released",
+          "created",
+          "similarity"
+        ],
+        "in": "query",
+        "name": "orderby",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "direction",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "_bulk",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "romhack",
+        "type": "boolean"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "categories",
+          "levels",
+          "variables",
+          "platforms",
+          "regions",
+          "gametypes",
+          "genres",
+          "engines",
+          "developers",
+          "publishers"
+        ],
+        "in": "query",
+        "name": "embed",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "max",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -165425,6 +177872,553 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "spothero-airport": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-airport",
+    "method": "GET",
+    "path": "/spothero/airports/{iata}",
+    "pathParams": [
+      "iata"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-airport-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-airport-search",
+    "method": "GET",
+    "path": "/spothero/airport-search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "iata",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "starts",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "ends",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "oversize",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-airports": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-airports",
+    "method": "GET",
+    "path": "/spothero/airports",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-cities": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-cities",
+    "method": "GET",
+    "path": "/spothero/cities",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "lat",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lon",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-city": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-city",
+    "method": "GET",
+    "path": "/spothero/cities/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-city-destination": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-city-destination",
+    "method": "GET",
+    "path": "/spothero/city-destination",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "city",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "slug",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-destination": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-destination",
+    "method": "GET",
+    "path": "/spothero/destinations/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-destination-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-destination-categories",
+    "method": "GET",
+    "path": "/spothero/destination-categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-destination-rates": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-destination-rates",
+    "method": "GET",
+    "path": "/spothero/destinations/{id}/rates",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-destinations": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-destinations",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/spothero/destinations",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "city_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "47",
+          "48",
+          "49",
+          "82",
+          "83",
+          "84",
+          "117",
+          "150",
+          "neighborhood",
+          "theaters-and-venues",
+          "landmark",
+          "airport",
+          "hotel",
+          "restaurant",
+          "points-of-interest",
+          "university-parking",
+          "stadium",
+          "festival",
+          "office-buildings",
+          "boroughs",
+          "businesses",
+          "fitness",
+          "condo-buildings",
+          "intersections",
+          "parking-spots",
+          "addresses",
+          "zip-codes",
+          "travel",
+          "cities",
+          "Cruise"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-event": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-event",
+    "method": "GET",
+    "path": "/spothero/events/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-events": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-events",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/spothero/events",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "destination_id",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "starts",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "ends",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-events-nearby": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-events-nearby",
+    "method": "GET",
+    "path": "/spothero/events/nearby",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "lat",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lon",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-events-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-events-search",
+    "method": "GET",
+    "path": "/spothero/events/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lat",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lon",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-facility": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-facility",
+    "method": "GET",
+    "path": "/spothero/facilities/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-facility-monthly": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-facility-monthly",
+    "method": "GET",
+    "path": "/spothero/facilities/{id}/monthly",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "starts",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-facility-transient": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-facility-transient",
+    "method": "GET",
+    "path": "/spothero/facilities/{id}/transient",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "starts",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "ends",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "oversize",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "spothero-monthly-search": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -165440,22 +178434,92 @@ export const operations = {
     "queryParams": [
       {
         "in": "query",
-        "name": "oversize",
+        "name": "lat",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lon",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "starts",
         "type": "string"
       },
       {
         "in": "query",
         "name": "page_size",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "oversize",
         "type": "string"
       },
       {
+        "in": "query",
+        "name": "max_distance_meters",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
         "in": "query",
         "name": "include_walking_distance",
         "type": "string"
       },
       {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "show_unavailable",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance"
+        ],
         "in": "query",
         "name": "sort_by",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-search-params": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-search-params",
+    "method": "GET",
+    "path": "/spothero/search-params",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
         "type": "string"
       },
       {
@@ -165470,17 +178534,17 @@ export const operations = {
       },
       {
         "in": "query",
+        "name": "monthly",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
         "name": "starts",
         "type": "string"
       },
       {
         "in": "query",
-        "name": "show_unavailable",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "max_distance_meters",
+        "name": "ends",
         "type": "string"
       }
     ],
@@ -165503,32 +178567,14 @@ export const operations = {
     "queryParams": [
       {
         "in": "query",
-        "name": "oversize",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "page_size",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "max_distance_meters",
-        "type": "string"
-      },
-      {
-        "in": "query",
         "name": "lat",
+        "required": true,
         "type": "string"
       },
       {
         "in": "query",
         "name": "lon",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "include_walking_distance",
+        "required": true,
         "type": "string"
       },
       {
@@ -165539,6 +178585,53 @@ export const operations = {
       {
         "in": "query",
         "name": "ends",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "oversize",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "max_distance_meters",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "include_walking_distance",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "show_unavailable",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "overflow_candidates",
         "type": "string"
       }
     ],
@@ -177814,31 +190907,6 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
-  "tiktok-creative-center-top-content": {
-    "bodyParam": null,
-    "bodyRequired": false,
-    "consumes": [
-      "application/json"
-    ],
-    "formParams": [],
-    "id": "tiktok-creative-center-top-content",
-    "method": "GET",
-    "path": "/tiktok/creative-center/top-content",
-    "pathParams": [],
-    "produces": [
-      "application/json"
-    ],
-    "queryParams": [
-      {
-        "in": "query",
-        "name": "include_comments",
-        "type": "boolean"
-      }
-    ],
-    "security": [
-      "ApiKeyAuth"
-    ]
-  },
   "tiktok-creative-center-videos": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -188569,6 +201637,300 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "webtoon-canvas": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "webtoon-canvas",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/webtoon/canvas",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "ALL",
+          "ACTION",
+          "ALL_AGES",
+          "ANIMALS",
+          "BL_GL",
+          "COMEDY",
+          "CRIME_MYSTERY",
+          "DRAMA",
+          "FANTASY",
+          "HEARTWARMING",
+          "HISTORICAL",
+          "HORROR",
+          "INSPIRATIONAL",
+          "POST_APOCALYPTIC",
+          "ROMANCE",
+          "ROMANTIC_FANTASY",
+          "SCHOOL",
+          "SF",
+          "SHORT_STORY",
+          "SLICE_OF_LIFE",
+          "SPORTS",
+          "SUPERNATURAL",
+          "SUPER_HERO",
+          "THRILLER",
+          "TIPTOON",
+          "ZOMBIES"
+        ],
+        "in": "query",
+        "name": "genre_tab",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "MANA",
+          "LIKEIT",
+          "UPDATE"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "en",
+          "zh-hant",
+          "th",
+          "id",
+          "es",
+          "fr",
+          "de"
+        ],
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "webtoon-comment-replies": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "webtoon-comment-replies",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/webtoon/comment-replies",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "comment_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "webtoon-comments": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "webtoon-comments",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/webtoon/comments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "title_no",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "episode_no",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "originals",
+          "canvas"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "newest",
+          "top"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "webtoon-creator": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "webtoon-creator",
+    "method": "GET",
+    "path": "/webtoon/creator",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "creator_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "zh-hant",
+          "th",
+          "id",
+          "es",
+          "fr",
+          "de"
+        ],
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "webtoon-episode-likes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "webtoon-episode-likes",
+    "method": "GET",
+    "path": "/webtoon/episode-likes",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "title_no",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "episodes",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "originals",
+          "canvas"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "webtoon-episodes-feed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "webtoon-episodes-feed",
+    "method": "GET",
+    "path": "/webtoon/episodes-feed",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "title_no",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "webtoon-genre": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -188585,25 +201947,6 @@ export const operations = {
     ],
     "queryParams": [
       {
-        "enum": [
-          "action",
-          "comedy",
-          "drama",
-          "fantasy",
-          "graphic_novel",
-          "heartwarming",
-          "historical",
-          "horror",
-          "mystery",
-          "romance",
-          "sf",
-          "slice_of_life",
-          "super_hero",
-          "sports",
-          "supernatural",
-          "thriller",
-          "tiptoon"
-        ],
         "in": "query",
         "name": "genre",
         "required": true,
@@ -188617,6 +201960,20 @@ export const operations = {
         ],
         "in": "query",
         "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "zh-hant",
+          "th",
+          "id",
+          "es",
+          "fr",
+          "de"
+        ],
+        "in": "query",
+        "name": "language",
         "type": "string"
       }
     ],
@@ -188634,6 +201991,40 @@ export const operations = {
     "id": "webtoon-genres",
     "method": "GET",
     "path": "/webtoon/genres",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "zh-hant",
+          "th",
+          "id",
+          "es",
+          "fr",
+          "de"
+        ],
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "webtoon-locales": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "webtoon-locales",
+    "method": "GET",
+    "path": "/webtoon/locales",
     "pathParams": [],
     "produces": [
       "application/json"
@@ -188683,6 +202074,20 @@ export const operations = {
         "in": "query",
         "name": "sort",
         "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "zh-hant",
+          "th",
+          "id",
+          "es",
+          "fr",
+          "de"
+        ],
+        "in": "query",
+        "name": "language",
+        "type": "string"
       }
     ],
     "security": [
@@ -188713,6 +202118,20 @@ export const operations = {
         ],
         "in": "query",
         "name": "tab",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "zh-hant",
+          "th",
+          "id",
+          "es",
+          "fr",
+          "de"
+        ],
+        "in": "query",
+        "name": "language",
         "type": "string"
       }
     ],
@@ -188756,6 +202175,20 @@ export const operations = {
         "in": "query",
         "name": "page",
         "type": "integer"
+      },
+      {
+        "enum": [
+          "en",
+          "zh-hant",
+          "th",
+          "id",
+          "es",
+          "fr",
+          "de"
+        ],
+        "in": "query",
+        "name": "language",
+        "type": "string"
       }
     ],
     "security": [
@@ -188788,6 +202221,15 @@ export const operations = {
         "in": "query",
         "name": "page",
         "type": "integer"
+      },
+      {
+        "enum": [
+          "originals",
+          "canvas"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
       }
     ],
     "security": [
@@ -190074,6 +203516,63 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "wta-coach": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-coach",
+    "method": "GET",
+    "path": "/wta/coaches/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-coaches": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-coaches",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/wta/coaches",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "wta-countries": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -190104,6 +203603,388 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player",
+    "method": "GET",
+    "path": "/wta/players/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-detailed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-detailed",
+    "method": "GET",
+    "path": "/wta/players/{id}/detailed",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-head-to-head": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-head-to-head",
+    "method": "GET",
+    "path": "/wta/players/{id}/head-to-head/{opponent_id}",
+    "pathParams": [
+      "id",
+      "opponent_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "hard",
+          "clay",
+          "grass",
+          "carpet"
+        ],
+        "in": "query",
+        "name": "surface",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "finals_only",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-matches": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-matches",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/wta/players/{id}/matches",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "S",
+          "D"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "tournament_group_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "hard",
+          "clay",
+          "grass",
+          "carpet"
+        ],
+        "in": "query",
+        "name": "surface",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "finals_only",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-performance": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-performance",
+    "method": "GET",
+    "path": "/wta/players/{id}/performance",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-ranking-history": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-ranking-history",
+    "method": "GET",
+    "path": "/wta/players/{id}/ranking-history",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "to",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "weekly",
+          "yearly",
+          "yearlyTopRank"
+        ],
+        "in": "query",
+        "name": "aggregation",
+        "type": "array"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-records": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-records",
+    "method": "GET",
+    "path": "/wta/players/{id}/records",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "S",
+          "D"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "hard",
+          "clay",
+          "grass",
+          "carpet"
+        ],
+        "in": "query",
+        "name": "surface",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Grand Slam",
+          "WTA 1000",
+          "WTA 500",
+          "WTA 250",
+          "WTA 125",
+          "Finals",
+          "Other"
+        ],
+        "in": "query",
+        "name": "level",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/wta/players/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "nationality",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-tournament-groups": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-tournament-groups",
+    "method": "GET",
+    "path": "/wta/players/{id}/tournament-groups",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-player-year": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-player-year",
+    "method": "GET",
+    "path": "/wta/players/{id}/year/{year}",
+    "pathParams": [
+      "id",
+      "year"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "hard",
+          "clay",
+          "grass"
+        ],
+        "in": "query",
+        "name": "surface",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "finals_only",
+        "type": "boolean"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -190355,6 +204236,51 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-tournament-standings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-tournament-standings",
+    "method": "GET",
+    "path": "/wta/tournaments/{group_id}/{year}/standings",
+    "pathParams": [
+      "group_id",
+      "year"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-tournament-winners": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-tournament-winners",
+    "method": "GET",
+    "path": "/wta/tournaments/{group_id}/winners",
+    "pathParams": [
+      "group_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -198325,7 +212251,8 @@ export const groups = {
     "menu": "7brew-menu",
     "nearby": "7brew-nearby",
     "options": "7brew-options",
-    "store": "7brew-store"
+    "store": "7brew-store",
+    "storeReviews": "7brew-store-reviews"
   },
   "abcNews": {
     "abcnewsArticle": "abcnews-article",
@@ -198405,6 +212332,13 @@ export const groups = {
     "aliexpressSearchFilters": "aliexpress-search-filters",
     "aliexpressSuggest": "aliexpress-suggest",
     "aliexpressTrendingSearches": "aliexpress-trending-searches"
+  },
+  "allRecipes": {
+    "allrecipesCategories": "allrecipes-categories",
+    "allrecipesCuisines": "allrecipes-cuisines",
+    "allrecipesRecipe": "allrecipes-recipe",
+    "allrecipesSearch": "allrecipes-search",
+    "allrecipesTaxonomy": "allrecipes-taxonomy"
   },
   "allbirds": {
     "collectionProducts": "allbirds-collection-products",
@@ -198591,11 +212525,13 @@ export const groups = {
   },
   "autoScout24": {
     "autoscout24Dealer": "autoscout24-dealer",
+    "autoscout24Facets": "autoscout24-facets",
     "autoscout24Filters": "autoscout24-filters",
     "autoscout24Listing": "autoscout24-listing",
     "autoscout24Makes": "autoscout24-makes",
     "autoscout24Models": "autoscout24-models",
     "autoscout24Search": "autoscout24-search",
+    "autoscout24Similar": "autoscout24-similar",
     "autoscout24Suggest": "autoscout24-suggest"
   },
   "autotrader": {
@@ -198713,6 +212649,8 @@ export const groups = {
     "mePeriods": "billing-me-periods",
     "mePortal": "billing-me-portal",
     "meRejections": "billing-me-rejections",
+    "meSpendControls": "billing-me-spend-controls",
+    "meSpendControlsUpdate": "billing-me-spend-controls-update",
     "meSubscriptionChange": "billing-me-subscription-change",
     "meSubscriptionChangeCancel": "billing-me-subscription-change-cancel",
     "meSubscriptionPreview": "billing-me-subscription-preview"
@@ -198824,6 +212762,8 @@ export const groups = {
   },
   "booksy": {
     "business": "booksy-business",
+    "businessReviewPhotos": "booksy-business-review-photos",
+    "businessReviews": "booksy-business-reviews",
     "businesses": "booksy-businesses",
     "categories": "booksy-categories",
     "treatmentHints": "booksy-treatment-hints"
@@ -199197,6 +213137,35 @@ export const groups = {
     "courtlistenerPeople": "courtlistener-people",
     "courtlistenerSearch": "courtlistener-search"
   },
+  "courtyard": {
+    "activity": "courtyard-activity",
+    "asset": "courtyard-asset",
+    "assetEstimate": "courtyard-asset-estimate",
+    "assetTransactions": "courtyard-asset-transactions",
+    "collectionAttributes": "courtyard-collection-attributes",
+    "event": "courtyard-event",
+    "events": "courtyard-events",
+    "leaderboard": "courtyard-leaderboard",
+    "market": "courtyard-market",
+    "marketFacetValues": "courtyard-market-facet-values",
+    "marketSearch": "courtyard-market-search",
+    "ownership": "courtyard-ownership",
+    "pack": "courtyard-pack",
+    "packCatalog": "courtyard-pack-catalog",
+    "packPulls": "courtyard-pack-pulls",
+    "packStock": "courtyard-pack-stock",
+    "packs": "courtyard-packs",
+    "priceCard": "courtyard-price-card",
+    "priceCategories": "courtyard-price-categories",
+    "priceCategory": "courtyard-price-category",
+    "priceGuide": "courtyard-price-guide",
+    "priceSearch": "courtyard-price-search",
+    "priceSet": "courtyard-price-set",
+    "priceSets": "courtyard-price-sets",
+    "recentPulls": "courtyard-recent-pulls",
+    "recentlyListed": "courtyard-recently-listed",
+    "transaction": "courtyard-transaction"
+  },
   "craigslist": {
     "areas": "craigslist-areas",
     "categories": "craigslist-categories",
@@ -199275,6 +213244,38 @@ export const groups = {
     "venue": "cricinfo-venue",
     "venueMatches": "cricinfo-venue-matches",
     "videos": "cricinfo-videos"
+  },
+  "crunchyroll": {
+    "browse": "crunchyroll-browse",
+    "browseIndex": "crunchyroll-browse-index",
+    "categories": "crunchyroll-categories",
+    "collection": "crunchyroll-collection",
+    "episode": "crunchyroll-episode",
+    "episodes": "crunchyroll-episodes",
+    "homeFeed": "crunchyroll-home-feed",
+    "languages": "crunchyroll-languages",
+    "musicArtistConcerts": "crunchyroll-music-artist-concerts",
+    "musicArtistVideos": "crunchyroll-music-artist-videos",
+    "musicArtists": "crunchyroll-music-artists",
+    "musicConcerts": "crunchyroll-music-concerts",
+    "musicFeatured": "crunchyroll-music-featured",
+    "musicFeed": "crunchyroll-music-feed",
+    "musicVideos": "crunchyroll-music-videos",
+    "news": "crunchyroll-news",
+    "objects": "crunchyroll-objects",
+    "previousEpisode": "crunchyroll-previous-episode",
+    "rating": "crunchyroll-rating",
+    "releaseCalendar": "crunchyroll-release-calendar",
+    "search": "crunchyroll-search",
+    "seasonalTags": "crunchyroll-seasonal-tags",
+    "seasons": "crunchyroll-seasons",
+    "series": "crunchyroll-series",
+    "seriesMapping": "crunchyroll-series-mapping",
+    "similar": "crunchyroll-similar",
+    "sitemapUrls": "crunchyroll-sitemap-urls",
+    "sitemaps": "crunchyroll-sitemaps",
+    "subCategories": "crunchyroll-sub-categories",
+    "upNext": "crunchyroll-up-next"
   },
   "ctvNews": {
     "ctvnewsArticle": "ctvnews-article",
@@ -199564,6 +213565,11 @@ export const groups = {
     "search": "discogs-search"
   },
   "discord": {
+    "app": "discord-app",
+    "appCategories": "discord-app-categories",
+    "appRpc": "discord-app-rpc",
+    "appSimilar": "discord-app-similar",
+    "apps": "discord-apps",
     "invite": "discord-invite",
     "server": "discord-server",
     "servers": "discord-servers"
@@ -199802,6 +213808,7 @@ export const groups = {
     "fdroidAntiFeatures": "fdroid-anti-features",
     "fdroidApp": "fdroid-app",
     "fdroidApps": "fdroid-apps",
+    "fdroidBuildStatus": "fdroid-build-status",
     "fdroidCategories": "fdroid-categories",
     "fdroidLicenses": "fdroid-licenses",
     "fdroidSearch": "fdroid-search"
@@ -199999,6 +214006,8 @@ export const groups = {
     "feed": "fever-feed",
     "filters": "fever-filters",
     "plan": "fever-plan",
+    "planPlaces": "fever-plan-places",
+    "planSimilar": "fever-plan-similar",
     "plans": "fever-plans",
     "topCities": "fever-top-cities"
   },
@@ -200157,14 +214166,21 @@ export const groups = {
   "fortnite": {
     "ecosystemMetric": "fortnite-ecosystem-metric",
     "ecosystemMetrics": "fortnite-ecosystem-metrics",
+    "emergencyNotices": "fortnite-emergency-notices",
     "enums": "fortnite-enums",
+    "gameContent": "fortnite-game-content",
+    "gameContentKeys": "fortnite-game-content-keys",
     "genreRankings": "fortnite-genre-rankings",
     "genres": "fortnite-genres",
     "island": "fortnite-island",
     "islandMetric": "fortnite-island-metric",
     "islandMetrics": "fortnite-island-metrics",
     "islandRankings": "fortnite-island-rankings",
-    "islands": "fortnite-islands"
+    "islands": "fortnite-islands",
+    "news": "fortnite-news",
+    "playlistInfo": "fortnite-playlist-info",
+    "shopSections": "fortnite-shop-sections",
+    "tournamentInfo": "fortnite-tournament-info"
   },
   "fortune": {
     "article": "fortune-article",
@@ -200242,9 +214258,11 @@ export const groups = {
   },
   "fresha": {
     "landingVenues": "fresha-landing-venues",
+    "searchCount": "fresha-search-count",
     "searchVenues": "fresha-search-venues",
     "taxonomy": "fresha-taxonomy",
-    "venue": "fresha-venue"
+    "venue": "fresha-venue",
+    "venueReviews": "fresha-venue-reviews"
   },
   "ft": {
     "article": "ft-article",
@@ -200583,6 +214601,26 @@ export const groups = {
     "news": "gq-news",
     "sections": "gq-sections"
   },
+  "grabFood": {
+    "grabfoodCategory": "grabfood-category",
+    "grabfoodChain": "grabfood-chain",
+    "grabfoodCollections": "grabfood-collections",
+    "grabfoodCountry": "grabfood-country",
+    "grabfoodCuisines": "grabfood-cuisines",
+    "grabfoodMerchant": "grabfood-merchant",
+    "grabfoodSearch": "grabfood-search"
+  },
+  "grabMart": {
+    "grabmartCategories": "grabmart-categories",
+    "grabmartCategory": "grabmart-category",
+    "grabmartCities": "grabmart-cities",
+    "grabmartHome": "grabmart-home",
+    "grabmartLocales": "grabmart-locales",
+    "grabmartMerchant": "grabmart-merchant",
+    "grabmartProducts": "grabmart-products",
+    "grabmartShop": "grabmart-shop",
+    "grabmartShops": "grabmart-shops"
+  },
   "grailed": {
     "categories": "grailed-categories",
     "collection": "grailed-collection",
@@ -200692,7 +214730,29 @@ export const groups = {
   "hearthstone": {
     "card": "hearthstone-card",
     "cards": "hearthstone-cards",
-    "filters": "hearthstone-filters"
+    "deck": "hearthstone-deck",
+    "filters": "hearthstone-filters",
+    "leaderboards": "hearthstone-leaderboards",
+    "news": "hearthstone-news"
+  },
+  "hemmings": {
+    "auction": "hemmings-auction",
+    "catalog": "hemmings-catalog",
+    "dealerShowroom": "hemmings-dealer-showroom",
+    "dealers": "hemmings-dealers",
+    "dealersByLocation": "hemmings-dealers-by-location",
+    "filters": "hemmings-filters",
+    "listing": "hemmings-listing",
+    "metros": "hemmings-metros",
+    "part": "hemmings-part",
+    "partnerAuctions": "hemmings-partner-auctions",
+    "parts": "hemmings-parts",
+    "partsFilters": "hemmings-parts-filters",
+    "priceGuide": "hemmings-price-guide",
+    "priceGuideSelectors": "hemmings-price-guide-selectors",
+    "search": "hemmings-search",
+    "soldAuctions": "hemmings-sold-auctions",
+    "soldClassifieds": "hemmings-sold-classifieds"
   },
   "hermes": {
     "categories": "hermes-categories",
@@ -200717,6 +214777,8 @@ export const groups = {
     "events": "hltv-events",
     "match": "hltv-match",
     "matches": "hltv-matches",
+    "news": "hltv-news",
+    "newsArticle": "hltv-news-article",
     "player": "hltv-player",
     "rankings": "hltv-rankings",
     "results": "hltv-results",
@@ -200888,6 +214950,9 @@ export const groups = {
     "news": "iol-news",
     "sections": "iol-sections"
   },
+  "ipIntelligence": {
+    "ipinfoLookup": "ipinfo-lookup"
+  },
   "irishIndependent": {
     "irishindependentArticle": "irishindependent-article",
     "irishindependentAuthor": "irishindependent-author",
@@ -200905,7 +214970,10 @@ export const groups = {
   "itchIo": {
     "itchioBrowse": "itchio-browse",
     "itchioBrowseOptions": "itchio-browse-options",
+    "itchioBundle": "itchio-bundle",
     "itchioCatalog": "itchio-catalog",
+    "itchioCreator": "itchio-creator",
+    "itchioDevlogs": "itchio-devlogs",
     "itchioJamCalendar": "itchio-jam-calendar",
     "itchioJamsBrowse": "itchio-jams-browse",
     "itchioJamsEntries": "itchio-jams-entries",
@@ -200915,6 +214983,11 @@ export const groups = {
     "itchioJamsResultsOptions": "itchio-jams-results-options",
     "itchioJamsSubmission": "itchio-jams-submission",
     "itchioProject": "itchio-project",
+    "itchioProjectData": "itchio-project-data",
+    "itchioProjectDevlog": "itchio-project-devlog",
+    "itchioSale": "itchio-sale",
+    "itchioSales": "itchio-sales",
+    "itchioSearch": "itchio-search",
     "itchioTags": "itchio-tags",
     "itchioTopRated": "itchio-top-rated"
   },
@@ -201153,13 +215226,35 @@ export const groups = {
   },
   "letterboxd": {
     "film": "letterboxd-film",
+    "filmMembers": "letterboxd-film-members",
     "filmRatingHistogram": "letterboxd-film-rating-histogram",
     "filmReviews": "letterboxd-film-reviews",
     "filmSimilar": "letterboxd-film-similar",
     "member": "letterboxd-member",
+    "memberFilmActivity": "letterboxd-member-film-activity",
+    "options": "letterboxd-options",
     "person": "letterboxd-person",
     "popular": "letterboxd-popular",
     "search": "letterboxd-search"
+  },
+  "levelsFyi": {
+    "levelsfyiCities": "levelsfyi-cities",
+    "levelsfyiCommunities": "levelsfyi-communities",
+    "levelsfyiCommunityFeed": "levelsfyi-community-feed",
+    "levelsfyiCommunityThread": "levelsfyi-community-thread",
+    "levelsfyiCompaniesByLevel": "levelsfyi-companies-by-level",
+    "levelsfyiCompany": "levelsfyi-company",
+    "levelsfyiCompanyDefaultCountry": "levelsfyi-company-default-country",
+    "levelsfyiCompanySearch": "levelsfyi-company-search",
+    "levelsfyiCurrencies": "levelsfyi-currencies",
+    "levelsfyiFocusTags": "levelsfyi-focus-tags",
+    "levelsfyiHistogram": "levelsfyi-histogram",
+    "levelsfyiJobFamilies": "levelsfyi-job-families",
+    "levelsfyiJobTitles": "levelsfyi-job-titles",
+    "levelsfyiLocations": "levelsfyi-locations",
+    "levelsfyiSalaries": "levelsfyi-salaries",
+    "levelsfyiSitemap": "levelsfyi-sitemap",
+    "levelsfyiTopCompanies": "levelsfyi-top-companies"
   },
   "lichess": {
     "cloudEval": "lichess-cloud-eval",
@@ -201183,13 +215278,20 @@ export const groups = {
     "limitlessDecks": "limitless-decks",
     "limitlessFilters": "limitless-filters",
     "limitlessGames": "limitless-games",
+    "limitlessOnepieceCard": "limitless-onepiece-card",
+    "limitlessOnepieceCards": "limitless-onepiece-cards",
+    "limitlessOnlineMetagame": "limitless-online-metagame",
+    "limitlessOnlineMetagameFilters": "limitless-online-metagame-filters",
     "limitlessOnlinePairings": "limitless-online-pairings",
     "limitlessOnlineStandings": "limitless-online-standings",
     "limitlessOnlineTournament": "limitless-online-tournament",
     "limitlessOnlineTournaments": "limitless-online-tournaments",
     "limitlessPlayer": "limitless-player",
     "limitlessPlayers": "limitless-players",
+    "limitlessPocketCard": "limitless-pocket-card",
+    "limitlessPocketCards": "limitless-pocket-cards",
     "limitlessTournament": "limitless-tournament",
+    "limitlessTournamentStatistics": "limitless-tournament-statistics",
     "limitlessTournaments": "limitless-tournaments",
     "limitlessTournamentsJapan": "limitless-tournaments-japan",
     "limitlessTournamentsUpcoming": "limitless-tournaments-upcoming"
@@ -201206,6 +215308,7 @@ export const groups = {
     "backlinks": "liquipedia-backlinks",
     "categories": "liquipedia-categories",
     "categoryMembers": "liquipedia-category-members",
+    "embeddedin": "liquipedia-embeddedin",
     "enums": "liquipedia-enums",
     "links": "liquipedia-links",
     "page": "liquipedia-page",
@@ -201213,7 +215316,8 @@ export const groups = {
     "recentChanges": "liquipedia-recent-changes",
     "search": "liquipedia-search",
     "tags": "liquipedia-tags",
-    "wikis": "liquipedia-wikis"
+    "wikis": "liquipedia-wikis",
+    "wikitext": "liquipedia-wikitext"
   },
   "liveScience": {
     "livescienceArticle": "livescience-article",
@@ -201281,10 +215385,12 @@ export const groups = {
     "categories": "luma-categories",
     "category": "luma-category",
     "categoryEvents": "luma-category-events",
+    "discover": "luma-discover",
     "event": "luma-event",
     "place": "luma-place",
     "placeCalendars": "luma-place-calendars",
-    "placeEvents": "luma-place-events"
+    "placeEvents": "luma-place-events",
+    "places": "luma-places"
   },
   "macRumors": {
     "macrumorsArticle": "macrumors-article",
@@ -201624,11 +215730,16 @@ export const groups = {
     "motogpEvents": "motogp-events",
     "motogpLatestSession": "motogp-latest-session",
     "motogpNextLiveSession": "motogp-next-live-session",
+    "motogpRider": "motogp-rider",
+    "motogpRiderStatistics": "motogp-rider-statistics",
+    "motogpRiderStats": "motogp-rider-stats",
+    "motogpRiders": "motogp-riders",
     "motogpSeasons": "motogp-seasons",
     "motogpSessions": "motogp-sessions",
     "motogpStandings": "motogp-standings",
     "motogpStandingsFiles": "motogp-standings-files",
     "motogpStartingGrid": "motogp-starting-grid",
+    "motogpTeams": "motogp-teams",
     "motogpWorldStandings": "motogp-world-standings"
   },
   "mtggoldfish": {
@@ -201650,11 +215761,23 @@ export const groups = {
     "tournaments": "mtggoldfish-tournaments"
   },
   "nascar": {
+    "driverStandings": "nascar-driver-standings",
+    "lapAverages": "nascar-lap-averages",
+    "lapNotes": "nascar-lap-notes",
+    "lapTimes": "nascar-lap-times",
     "liveFeed": "nascar-live-feed",
+    "livePoints": "nascar-live-points",
+    "loopData": "nascar-loop-data",
+    "manufacturerStandings": "nascar-manufacturer-standings",
+    "ownerStandings": "nascar-owner-standings",
+    "pitStops": "nascar-pit-stops",
+    "raceLiveFeed": "nascar-race-live-feed",
     "raceWeekend": "nascar-race-weekend",
     "races": "nascar-races",
+    "schedule": "nascar-schedule",
     "seasonRaces": "nascar-season-races",
-    "series": "nascar-series"
+    "series": "nascar-series",
+    "tracks": "nascar-tracks"
   },
   "nationAfrica": {
     "nationafricaArticle": "nationafrica-article",
@@ -201855,11 +215978,31 @@ export const groups = {
     "suggest": "nfhs-suggest"
   },
   "nhl": {
+    "countries": "nhl-countries",
+    "draftPicks": "nhl-draft-picks",
+    "draftRankings": "nhl-draft-rankings",
+    "edgeGoalie": "nhl-edge-goalie",
+    "edgeSkater": "nhl-edge-skater",
+    "edgeTeam": "nhl-edge-team",
     "gamecenterBoxscore": "nhl-gamecenter-boxscore",
+    "gamecenterLanding": "nhl-gamecenter-landing",
     "gamecenterPlayByPlay": "nhl-gamecenter-play-by-play",
+    "gamecenterRightRail": "nhl-gamecenter-right-rail",
+    "gamecenterShifts": "nhl-gamecenter-shifts",
+    "leadersGoalies": "nhl-leaders-goalies",
+    "leadersSkaters": "nhl-leaders-skaters",
+    "player": "nhl-player",
+    "playerGameLog": "nhl-player-game-log",
+    "playoffBracket": "nhl-playoff-bracket",
+    "roster": "nhl-roster",
+    "rosterSeasons": "nhl-roster-seasons",
     "schedule": "nhl-schedule",
+    "scores": "nhl-scores",
     "seasons": "nhl-seasons",
-    "standings": "nhl-standings"
+    "standings": "nhl-standings",
+    "stats": "nhl-stats",
+    "statsConfig": "nhl-stats-config",
+    "teams": "nhl-teams"
   },
   "nike": {
     "categories": "nike-categories",
@@ -202177,9 +216320,16 @@ export const groups = {
     "pgatourCupStandings": "pgatour-cup-standings",
     "pgatourCups": "pgatour-cups",
     "pgatourLeaderboard": "pgatour-leaderboard",
+    "pgatourPlayer": "pgatour-player",
+    "pgatourPlayerCareer": "pgatour-player-career",
+    "pgatourPlayerResults": "pgatour-player-results",
+    "pgatourPlayerStats": "pgatour-player-stats",
     "pgatourPlayers": "pgatour-players",
     "pgatourSchedule": "pgatour-schedule",
     "pgatourScheduleSeasons": "pgatour-schedule-seasons",
+    "pgatourScorecard": "pgatour-scorecard",
+    "pgatourScorecardStats": "pgatour-scorecard-stats",
+    "pgatourShotDetails": "pgatour-shot-details",
     "pgatourStatDetail": "pgatour-stat-detail",
     "pgatourStatOptions": "pgatour-stat-options",
     "pgatourStats": "pgatour-stats",
@@ -202225,6 +216375,14 @@ export const groups = {
     "physorgHeadlines": "physorg-headlines",
     "physorgNews": "physorg-news",
     "physorgSections": "physorg-sections"
+  },
+  "pineDrama": {
+    "pinedramaBrowse": "pinedrama-browse",
+    "pinedramaDrama": "pinedrama-drama",
+    "pinedramaFilters": "pinedrama-filters",
+    "pinedramaHome": "pinedrama-home",
+    "pinedramaRecent": "pinedrama-recent",
+    "pinedramaScenes": "pinedrama-scenes"
   },
   "pinterest": {
     "board": "pinterest-board",
@@ -202520,6 +216678,19 @@ export const groups = {
     "news": "rappler-news",
     "sections": "rappler-sections"
   },
+  "rateMyProfessors": {
+    "ratemyprofessorsProfessorCourses": "ratemyprofessors-professor-courses",
+    "ratemyprofessorsProfessorDepartmentFilters": "ratemyprofessors-professor-department-filters",
+    "ratemyprofessorsProfessorProfile": "ratemyprofessors-professor-profile",
+    "ratemyprofessorsProfessorRatings": "ratemyprofessors-professor-ratings",
+    "ratemyprofessorsProfessorSearch": "ratemyprofessors-professor-search",
+    "ratemyprofessorsRatingTags": "ratemyprofessors-rating-tags",
+    "ratemyprofessorsRelatedProfessors": "ratemyprofessors-related-professors",
+    "ratemyprofessorsSchoolDepartments": "ratemyprofessors-school-departments",
+    "ratemyprofessorsSchoolProfile": "ratemyprofessors-school-profile",
+    "ratemyprofessorsSchoolRatings": "ratemyprofessors-school-ratings",
+    "ratemyprofessorsSchoolSearch": "ratemyprofessors-school-search"
+  },
   "rawStory": {
     "rawstoryArticle": "rawstory-article",
     "rawstoryAuthor": "rawstory-author",
@@ -202808,6 +216979,30 @@ export const groups = {
     "screenrantNews": "screenrant-news",
     "screenrantSections": "screenrant-sections"
   },
+  "scryfall": {
+    "advancedFilters": "scryfall-advanced-filters",
+    "autocomplete": "scryfall-autocomplete",
+    "bulk": "scryfall-bulk",
+    "bulkIndex": "scryfall-bulk-index",
+    "card": "scryfall-card",
+    "catalog": "scryfall-catalog",
+    "collection": "scryfall-collection",
+    "filters": "scryfall-filters",
+    "manifest": "scryfall-manifest",
+    "migration": "scryfall-migration",
+    "migrations": "scryfall-migrations",
+    "named": "scryfall-named",
+    "parseMana": "scryfall-parse-mana",
+    "printingTag": "scryfall-printing-tag",
+    "random": "scryfall-random",
+    "rulings": "scryfall-rulings",
+    "search": "scryfall-search",
+    "set": "scryfall-set",
+    "sets": "scryfall-sets",
+    "symbology": "scryfall-symbology",
+    "taggerFilters": "scryfall-tagger-filters",
+    "tags": "scryfall-tags"
+  },
   "seatGeek": {
     "seatgeekCategories": "seatgeek-categories",
     "seatgeekCities": "seatgeek-cities",
@@ -202852,6 +217047,15 @@ export const groups = {
     "suggest": "sephora-suggest"
   },
   "serebii": {
+    "abilitydexAbility": "serebii-abilitydex-ability",
+    "abilitydexAbilityList": "serebii-abilitydex-ability-list",
+    "attackdexMove": "serebii-attackdex-move",
+    "attackdexMoveList": "serebii-attackdex-move-list",
+    "itemdexItem": "serebii-itemdex-item",
+    "itemdexItemList": "serebii-itemdex-item-list",
+    "news": "serebii-news",
+    "pokedexPokemon": "serebii-pokedex-pokemon",
+    "pokedexPokemonList": "serebii-pokedex-pokemon-list",
     "pokemongoEggs": "serebii-pokemongo-eggs",
     "pokemongoEventCategories": "serebii-pokemongo-event-categories",
     "pokemongoEventDetailCommunityDay": "serebii-pokemongo-event-detail-community-day",
@@ -202866,9 +217070,14 @@ export const groups = {
     "pokemongoEventOnlyMoves": "serebii-pokemongo-event-only-moves",
     "pokemongoEventOnlyResearch": "serebii-pokemongo-event-only-research",
     "pokemongoEvents": "serebii-pokemongo-events",
+    "pokemongoPokemon": "serebii-pokemongo-pokemon",
+    "pokemongoPokemonList": "serebii-pokemongo-pokemon-list",
     "pokemongoRaidBosses": "serebii-pokemongo-raid-bosses",
     "pokemongoSpotlightHours": "serebii-pokemongo-spotlight-hours",
-    "pokemongoUnownEvents": "serebii-pokemongo-unown-events"
+    "pokemongoTeamGoRocket": "serebii-pokemongo-team-go-rocket",
+    "pokemongoUnownEvents": "serebii-pokemongo-unown-events",
+    "scarletvioletTeraRaidEvents": "serebii-scarletviolet-tera-raid-events",
+    "serialCodes": "serebii-serial-codes"
   },
   "sevenNewsAustralia": {
     "article": "sevennewsau-article",
@@ -203005,15 +217214,35 @@ export const groups = {
     "skysportsSections": "skysports-sections"
   },
   "skyscanner": {
+    "carhireAirportDeals": "skyscanner-carhire-airport-deals",
+    "carhireAutosuggest": "skyscanner-carhire-autosuggest",
+    "carhireCityDeals": "skyscanner-carhire-city-deals",
     "currencies": "skyscanner-currencies",
+    "drops": "skyscanner-drops",
+    "flightBoard": "skyscanner-flight-board",
+    "flightStatus": "skyscanner-flight-status",
     "flightsExplore": "skyscanner-flights-explore",
     "flightsOptions": "skyscanner-flights-options",
     "flightsPriceCalendar": "skyscanner-flights-price-calendar",
     "flightsPriceCalendarMonths": "skyscanner-flights-price-calendar-months",
     "flightsSearch": "skyscanner-flights-search",
+    "homeFeed": "skyscanner-home-feed",
+    "hotelsAutosuggest": "skyscanner-hotels-autosuggest",
+    "hotelsDetail": "skyscanner-hotels-detail",
+    "hotelsOptions": "skyscanner-hotels-options",
+    "hotelsPriceInsights": "skyscanner-hotels-price-insights",
+    "hotelsPrices": "skyscanner-hotels-prices",
+    "hotelsReviews": "skyscanner-hotels-reviews",
+    "hotelsSearch": "skyscanner-hotels-search",
     "locales": "skyscanner-locales",
     "markets": "skyscanner-markets",
-    "placesAutosuggest": "skyscanner-places-autosuggest"
+    "placeEntities": "skyscanner-place-entities",
+    "placesAutosuggest": "skyscanner-places-autosuggest",
+    "savingsGeneratorDestinations": "skyscanner-savings-generator-destinations",
+    "savingsGeneratorInsights": "skyscanner-savings-generator-insights",
+    "savingsGeneratorMonths": "skyscanner-savings-generator-months",
+    "savingsGeneratorOrigins": "skyscanner-savings-generator-origins",
+    "savingsGeneratorSettings": "skyscanner-savings-generator-settings"
   },
   "slate": {
     "article": "slate-article",
@@ -203162,6 +217391,30 @@ export const groups = {
     "sofascoreVenue": "sofascore-venue",
     "sofascoreVenueEvents": "sofascore-venue-events"
   },
+  "songkick": {
+    "artist": "songkick-artist",
+    "artistCalendar": "songkick-artist-calendar",
+    "artistGigography": "songkick-artist-gigography",
+    "artistMedia": "songkick-artist-media",
+    "event": "songkick-event",
+    "festival": "songkick-festival",
+    "festivals": "songkick-festivals",
+    "filters": "songkick-filters",
+    "genreGuide": "songkick-genre-guide",
+    "leaderboard": "songkick-leaderboard",
+    "livestreams": "songkick-livestreams",
+    "media": "songkick-media",
+    "metroCalendar": "songkick-metro-calendar",
+    "metros": "songkick-metros",
+    "search": "songkick-search",
+    "similarConcerts": "songkick-similar-concerts",
+    "sitemap": "songkick-sitemap",
+    "sitemapFile": "songkick-sitemap-file",
+    "suggestions": "songkick-suggestions",
+    "venue": "songkick-venue",
+    "venueCalendar": "songkick-venue-calendar",
+    "venueGigography": "songkick-venue-gigography"
+  },
   "sonic": {
     "availability": "sonic-availability",
     "categories": "sonic-categories",
@@ -203204,6 +217457,7 @@ export const groups = {
     "speedrunCategoryVariables": "speedrun-category-variables",
     "speedrunGameDetail": "speedrun-game-detail",
     "speedrunGameLeaderboard": "speedrun-game-leaderboard",
+    "speedrunGameSummary": "speedrun-game-summary",
     "speedrunGames": "speedrun-games",
     "speedrunLevelCategories": "speedrun-level-categories",
     "speedrunLevelDetail": "speedrun-level-detail",
@@ -203216,6 +217470,9 @@ export const groups = {
     "speedrunRun": "speedrun-run",
     "speedrunRuns": "speedrun-runs",
     "speedrunRunsOptions": "speedrun-runs-options",
+    "speedrunSeries": "speedrun-series",
+    "speedrunSeriesDetail": "speedrun-series-detail",
+    "speedrunSeriesGames": "speedrun-series-games",
     "speedrunVariables": "speedrun-variables"
   },
   "sportingNews": {
@@ -203284,7 +217541,25 @@ export const groups = {
     "wikiSummary": "sportskeeda-wiki-summary"
   },
   "spotHero": {
+    "spotheroAirport": "spothero-airport",
+    "spotheroAirportSearch": "spothero-airport-search",
+    "spotheroAirports": "spothero-airports",
+    "spotheroCities": "spothero-cities",
+    "spotheroCity": "spothero-city",
+    "spotheroCityDestination": "spothero-city-destination",
+    "spotheroDestination": "spothero-destination",
+    "spotheroDestinationCategories": "spothero-destination-categories",
+    "spotheroDestinationRates": "spothero-destination-rates",
+    "spotheroDestinations": "spothero-destinations",
+    "spotheroEvent": "spothero-event",
+    "spotheroEvents": "spothero-events",
+    "spotheroEventsNearby": "spothero-events-nearby",
+    "spotheroEventsSearch": "spothero-events-search",
+    "spotheroFacility": "spothero-facility",
+    "spotheroFacilityMonthly": "spothero-facility-monthly",
+    "spotheroFacilityTransient": "spothero-facility-transient",
     "spotheroMonthlySearch": "spothero-monthly-search",
+    "spotheroSearchParams": "spothero-search-params",
     "spotheroTransientSearch": "spothero-transient-search"
   },
   "spotify": {
@@ -203780,7 +218055,6 @@ export const groups = {
     "challengeList": "tiktok-challenge-list",
     "creativeCenterFilters": "tiktok-creative-center-filters",
     "creativeCenterHashtags": "tiktok-creative-center-hashtags",
-    "creativeCenterTopContent": "tiktok-creative-center-top-content",
     "creativeCenterVideos": "tiktok-creative-center-videos",
     "explore": "tiktok-explore",
     "mobileAnchorList": "tiktok-mobile-anchor-list",
@@ -204202,8 +218476,15 @@ export const groups = {
     "techstack": "web-techstack"
   },
   "webtoon": {
+    "canvas": "webtoon-canvas",
+    "commentReplies": "webtoon-comment-replies",
+    "comments": "webtoon-comments",
+    "creator": "webtoon-creator",
+    "episodeLikes": "webtoon-episode-likes",
+    "episodesFeed": "webtoon-episodes-feed",
     "genre": "webtoon-genre",
     "genres": "webtoon-genres",
+    "locales": "webtoon-locales",
     "originals": "webtoon-originals",
     "rankings": "webtoon-rankings",
     "search": "webtoon-search",
@@ -204265,8 +218546,20 @@ export const groups = {
     "searchFilters": "wolt-search-filters"
   },
   "wta": {
+    "coach": "wta-coach",
+    "coaches": "wta-coaches",
     "countries": "wta-countries",
     "matchStates": "wta-match-states",
+    "player": "wta-player",
+    "playerDetailed": "wta-player-detailed",
+    "playerHeadToHead": "wta-player-head-to-head",
+    "playerMatches": "wta-player-matches",
+    "playerPerformance": "wta-player-performance",
+    "playerRankingHistory": "wta-player-ranking-history",
+    "playerRecords": "wta-player-records",
+    "playerSearch": "wta-player-search",
+    "playerTournamentGroups": "wta-player-tournament-groups",
+    "playerYear": "wta-player-year",
     "rankings": "wta-rankings",
     "seasonStats": "wta-season-stats",
     "seasonStatsOptions": "wta-season-stats-options",
@@ -204276,6 +218569,8 @@ export const groups = {
     "tournamentOrderOfPlay": "wta-tournament-order-of-play",
     "tournamentPlayers": "wta-tournament-players",
     "tournamentSeasons": "wta-tournament-seasons",
+    "tournamentStandings": "wta-tournament-standings",
+    "tournamentWinners": "wta-tournament-winners",
     "tournaments": "wta-tournaments"
   },
   "x": {
@@ -204562,7 +218857,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5106;
+export const operationCount = 5451;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -204626,6 +218921,11 @@ export const OperationIds = Object.freeze({
   "AliExpressAliexpressSearchFilters": "aliexpress-search-filters",
   "AliExpressAliexpressSuggest": "aliexpress-suggest",
   "AliExpressAliexpressTrendingSearches": "aliexpress-trending-searches",
+  "AllRecipesAllrecipesCategories": "allrecipes-categories",
+  "AllRecipesAllrecipesCuisines": "allrecipes-cuisines",
+  "AllRecipesAllrecipesRecipe": "allrecipes-recipe",
+  "AllRecipesAllrecipesSearch": "allrecipes-search",
+  "AllRecipesAllrecipesTaxonomy": "allrecipes-taxonomy",
   "AllbirdsCollectionProducts": "allbirds-collection-products",
   "AllbirdsCollections": "allbirds-collections",
   "AllbirdsPage": "allbirds-page",
@@ -204774,11 +219074,13 @@ export const OperationIds = Object.freeze({
   "AudibleSearch": "audible-search",
   "AudibleSeries": "audible-series",
   "AutoScout24Autoscout24Dealer": "autoscout24-dealer",
+  "AutoScout24Autoscout24Facets": "autoscout24-facets",
   "AutoScout24Autoscout24Filters": "autoscout24-filters",
   "AutoScout24Autoscout24Listing": "autoscout24-listing",
   "AutoScout24Autoscout24Makes": "autoscout24-makes",
   "AutoScout24Autoscout24Models": "autoscout24-models",
   "AutoScout24Autoscout24Search": "autoscout24-search",
+  "AutoScout24Autoscout24Similar": "autoscout24-similar",
   "AutoScout24Autoscout24Suggest": "autoscout24-suggest",
   "AutotraderDealer": "autotrader-dealer",
   "AutotraderSearch": "autotrader-search",
@@ -204868,6 +219170,8 @@ export const OperationIds = Object.freeze({
   "BillingMePeriods": "billing-me-periods",
   "BillingMePortal": "billing-me-portal",
   "BillingMeRejections": "billing-me-rejections",
+  "BillingMeSpendControls": "billing-me-spend-controls",
+  "BillingMeSpendControlsUpdate": "billing-me-spend-controls-update",
   "BillingMeSubscriptionChange": "billing-me-subscription-change",
   "BillingMeSubscriptionChangeCancel": "billing-me-subscription-change-cancel",
   "BillingMeSubscriptionPreview": "billing-me-subscription-preview",
@@ -204959,6 +219263,8 @@ export const OperationIds = Object.freeze({
   "BookingReviews": "booking-reviews",
   "BookingSearch": "booking-search",
   "BooksyBusiness": "booksy-business",
+  "BooksyBusinessReviewPhotos": "booksy-business-review-photos",
+  "BooksyBusinessReviews": "booksy-business-reviews",
   "BooksyBusinesses": "booksy-businesses",
   "BooksyCategories": "booksy-categories",
   "BooksyTreatmentHints": "booksy-treatment-hints",
@@ -205247,6 +219553,33 @@ export const OperationIds = Object.freeze({
   "CourtListenerCourtlistenerCourts": "courtlistener-courts",
   "CourtListenerCourtlistenerPeople": "courtlistener-people",
   "CourtListenerCourtlistenerSearch": "courtlistener-search",
+  "CourtyardActivity": "courtyard-activity",
+  "CourtyardAsset": "courtyard-asset",
+  "CourtyardAssetEstimate": "courtyard-asset-estimate",
+  "CourtyardAssetTransactions": "courtyard-asset-transactions",
+  "CourtyardCollectionAttributes": "courtyard-collection-attributes",
+  "CourtyardEvent": "courtyard-event",
+  "CourtyardEvents": "courtyard-events",
+  "CourtyardLeaderboard": "courtyard-leaderboard",
+  "CourtyardMarket": "courtyard-market",
+  "CourtyardMarketFacetValues": "courtyard-market-facet-values",
+  "CourtyardMarketSearch": "courtyard-market-search",
+  "CourtyardOwnership": "courtyard-ownership",
+  "CourtyardPack": "courtyard-pack",
+  "CourtyardPackCatalog": "courtyard-pack-catalog",
+  "CourtyardPackPulls": "courtyard-pack-pulls",
+  "CourtyardPackStock": "courtyard-pack-stock",
+  "CourtyardPacks": "courtyard-packs",
+  "CourtyardPriceCard": "courtyard-price-card",
+  "CourtyardPriceCategories": "courtyard-price-categories",
+  "CourtyardPriceCategory": "courtyard-price-category",
+  "CourtyardPriceGuide": "courtyard-price-guide",
+  "CourtyardPriceSearch": "courtyard-price-search",
+  "CourtyardPriceSet": "courtyard-price-set",
+  "CourtyardPriceSets": "courtyard-price-sets",
+  "CourtyardRecentPulls": "courtyard-recent-pulls",
+  "CourtyardRecentlyListed": "courtyard-recently-listed",
+  "CourtyardTransaction": "courtyard-transaction",
   "CraigslistAreas": "craigslist-areas",
   "CraigslistCategories": "craigslist-categories",
   "CraigslistCategoryCounts": "craigslist-category-counts",
@@ -205320,6 +219653,36 @@ export const OperationIds = Object.freeze({
   "CricinfoVenue": "cricinfo-venue",
   "CricinfoVenueMatches": "cricinfo-venue-matches",
   "CricinfoVideos": "cricinfo-videos",
+  "CrunchyrollBrowse": "crunchyroll-browse",
+  "CrunchyrollBrowseIndex": "crunchyroll-browse-index",
+  "CrunchyrollCategories": "crunchyroll-categories",
+  "CrunchyrollCollection": "crunchyroll-collection",
+  "CrunchyrollEpisode": "crunchyroll-episode",
+  "CrunchyrollEpisodes": "crunchyroll-episodes",
+  "CrunchyrollHomeFeed": "crunchyroll-home-feed",
+  "CrunchyrollLanguages": "crunchyroll-languages",
+  "CrunchyrollMusicArtistConcerts": "crunchyroll-music-artist-concerts",
+  "CrunchyrollMusicArtistVideos": "crunchyroll-music-artist-videos",
+  "CrunchyrollMusicArtists": "crunchyroll-music-artists",
+  "CrunchyrollMusicConcerts": "crunchyroll-music-concerts",
+  "CrunchyrollMusicFeatured": "crunchyroll-music-featured",
+  "CrunchyrollMusicFeed": "crunchyroll-music-feed",
+  "CrunchyrollMusicVideos": "crunchyroll-music-videos",
+  "CrunchyrollNews": "crunchyroll-news",
+  "CrunchyrollObjects": "crunchyroll-objects",
+  "CrunchyrollPreviousEpisode": "crunchyroll-previous-episode",
+  "CrunchyrollRating": "crunchyroll-rating",
+  "CrunchyrollReleaseCalendar": "crunchyroll-release-calendar",
+  "CrunchyrollSearch": "crunchyroll-search",
+  "CrunchyrollSeasonalTags": "crunchyroll-seasonal-tags",
+  "CrunchyrollSeasons": "crunchyroll-seasons",
+  "CrunchyrollSeries": "crunchyroll-series",
+  "CrunchyrollSeriesMapping": "crunchyroll-series-mapping",
+  "CrunchyrollSimilar": "crunchyroll-similar",
+  "CrunchyrollSitemapUrls": "crunchyroll-sitemap-urls",
+  "CrunchyrollSitemaps": "crunchyroll-sitemaps",
+  "CrunchyrollSubCategories": "crunchyroll-sub-categories",
+  "CrunchyrollUpNext": "crunchyroll-up-next",
   "CtvNewsCtvnewsArticle": "ctvnews-article",
   "CtvNewsCtvnewsAuthor": "ctvnews-author",
   "CtvNewsCtvnewsHeadlines": "ctvnews-headlines",
@@ -205575,6 +219938,11 @@ export const OperationIds = Object.freeze({
   "DiscogsMaster": "discogs-master",
   "DiscogsRelease": "discogs-release",
   "DiscogsSearch": "discogs-search",
+  "DiscordApp": "discord-app",
+  "DiscordAppCategories": "discord-app-categories",
+  "DiscordAppRpc": "discord-app-rpc",
+  "DiscordAppSimilar": "discord-app-similar",
+  "DiscordApps": "discord-apps",
   "DiscordInvite": "discord-invite",
   "DiscordServer": "discord-server",
   "DiscordServers": "discord-servers",
@@ -205759,6 +220127,7 @@ export const OperationIds = Object.freeze({
   "FDroidFdroidAntiFeatures": "fdroid-anti-features",
   "FDroidFdroidApp": "fdroid-app",
   "FDroidFdroidApps": "fdroid-apps",
+  "FDroidFdroidBuildStatus": "fdroid-build-status",
   "FDroidFdroidCategories": "fdroid-categories",
   "FDroidFdroidLicenses": "fdroid-licenses",
   "FDroidFdroidSearch": "fdroid-search",
@@ -205934,6 +220303,8 @@ export const OperationIds = Object.freeze({
   "FeverFeed": "fever-feed",
   "FeverFilters": "fever-filters",
   "FeverPlan": "fever-plan",
+  "FeverPlanPlaces": "fever-plan-places",
+  "FeverPlanSimilar": "fever-plan-similar",
   "FeverPlans": "fever-plans",
   "FeverTopCities": "fever-top-cities",
   "FirstDibsCategories": "firstdibs-categories",
@@ -206070,7 +220441,10 @@ export const OperationIds = Object.freeze({
   "Formula1TeamStandings": "formula1-team-standings",
   "FortniteEcosystemMetric": "fortnite-ecosystem-metric",
   "FortniteEcosystemMetrics": "fortnite-ecosystem-metrics",
+  "FortniteEmergencyNotices": "fortnite-emergency-notices",
   "FortniteEnums": "fortnite-enums",
+  "FortniteGameContent": "fortnite-game-content",
+  "FortniteGameContentKeys": "fortnite-game-content-keys",
   "FortniteGenreRankings": "fortnite-genre-rankings",
   "FortniteGenres": "fortnite-genres",
   "FortniteIsland": "fortnite-island",
@@ -206078,6 +220452,10 @@ export const OperationIds = Object.freeze({
   "FortniteIslandMetrics": "fortnite-island-metrics",
   "FortniteIslandRankings": "fortnite-island-rankings",
   "FortniteIslands": "fortnite-islands",
+  "FortniteNews": "fortnite-news",
+  "FortnitePlaylistInfo": "fortnite-playlist-info",
+  "FortniteShopSections": "fortnite-shop-sections",
+  "FortniteTournamentInfo": "fortnite-tournament-info",
   "FortuneArticle": "fortune-article",
   "FortuneAuthor": "fortune-author",
   "FortuneCompanies": "fortune-companies",
@@ -206141,9 +220519,11 @@ export const OperationIds = Object.freeze({
   "FreeMalaysiaTodayFreemalaysiatodayNews": "freemalaysiatoday-news",
   "FreeMalaysiaTodayFreemalaysiatodaySections": "freemalaysiatoday-sections",
   "FreshaLandingVenues": "fresha-landing-venues",
+  "FreshaSearchCount": "fresha-search-count",
   "FreshaSearchVenues": "fresha-search-venues",
   "FreshaTaxonomy": "fresha-taxonomy",
   "FreshaVenue": "fresha-venue",
+  "FreshaVenueReviews": "fresha-venue-reviews",
   "FtArticle": "ft-article",
   "FtAuthor": "ft-author",
   "FtCategories": "ft-categories",
@@ -206429,6 +220809,22 @@ export const OperationIds = Object.freeze({
   "GqHeadlines": "gq-headlines",
   "GqNews": "gq-news",
   "GqSections": "gq-sections",
+  "GrabFoodGrabfoodCategory": "grabfood-category",
+  "GrabFoodGrabfoodChain": "grabfood-chain",
+  "GrabFoodGrabfoodCollections": "grabfood-collections",
+  "GrabFoodGrabfoodCountry": "grabfood-country",
+  "GrabFoodGrabfoodCuisines": "grabfood-cuisines",
+  "GrabFoodGrabfoodMerchant": "grabfood-merchant",
+  "GrabFoodGrabfoodSearch": "grabfood-search",
+  "GrabMartGrabmartCategories": "grabmart-categories",
+  "GrabMartGrabmartCategory": "grabmart-category",
+  "GrabMartGrabmartCities": "grabmart-cities",
+  "GrabMartGrabmartHome": "grabmart-home",
+  "GrabMartGrabmartLocales": "grabmart-locales",
+  "GrabMartGrabmartMerchant": "grabmart-merchant",
+  "GrabMartGrabmartProducts": "grabmart-products",
+  "GrabMartGrabmartShop": "grabmart-shop",
+  "GrabMartGrabmartShops": "grabmart-shops",
   "GrailedCategories": "grailed-categories",
   "GrailedCollection": "grailed-collection",
   "GrailedCollections": "grailed-collections",
@@ -206517,7 +220913,27 @@ export const OperationIds = Object.freeze({
   "HealthgradesTopSearches": "healthgrades-top-searches",
   "HearthstoneCard": "hearthstone-card",
   "HearthstoneCards": "hearthstone-cards",
+  "HearthstoneDeck": "hearthstone-deck",
   "HearthstoneFilters": "hearthstone-filters",
+  "HearthstoneLeaderboards": "hearthstone-leaderboards",
+  "HearthstoneNews": "hearthstone-news",
+  "HemmingsAuction": "hemmings-auction",
+  "HemmingsCatalog": "hemmings-catalog",
+  "HemmingsDealerShowroom": "hemmings-dealer-showroom",
+  "HemmingsDealers": "hemmings-dealers",
+  "HemmingsDealersByLocation": "hemmings-dealers-by-location",
+  "HemmingsFilters": "hemmings-filters",
+  "HemmingsListing": "hemmings-listing",
+  "HemmingsMetros": "hemmings-metros",
+  "HemmingsPart": "hemmings-part",
+  "HemmingsPartnerAuctions": "hemmings-partner-auctions",
+  "HemmingsParts": "hemmings-parts",
+  "HemmingsPartsFilters": "hemmings-parts-filters",
+  "HemmingsPriceGuide": "hemmings-price-guide",
+  "HemmingsPriceGuideSelectors": "hemmings-price-guide-selectors",
+  "HemmingsSearch": "hemmings-search",
+  "HemmingsSoldAuctions": "hemmings-sold-auctions",
+  "HemmingsSoldClassifieds": "hemmings-sold-classifieds",
   "HermesCategories": "hermes-categories",
   "HermesCategory": "hermes-category",
   "HermesProduct": "hermes-product",
@@ -206536,6 +220952,8 @@ export const OperationIds = Object.freeze({
   "HltvEvents": "hltv-events",
   "HltvMatch": "hltv-match",
   "HltvMatches": "hltv-matches",
+  "HltvNews": "hltv-news",
+  "HltvNewsArticle": "hltv-news-article",
   "HltvPlayer": "hltv-player",
   "HltvRankings": "hltv-rankings",
   "HltvResults": "hltv-results",
@@ -206666,6 +221084,7 @@ export const OperationIds = Object.freeze({
   "IolHeadlines": "iol-headlines",
   "IolNews": "iol-news",
   "IolSections": "iol-sections",
+  "IpIntelligenceIpinfoLookup": "ipinfo-lookup",
   "IrishIndependentIrishindependentArticle": "irishindependent-article",
   "IrishIndependentIrishindependentAuthor": "irishindependent-author",
   "IrishIndependentIrishindependentHeadlines": "irishindependent-headlines",
@@ -206678,7 +221097,10 @@ export const OperationIds = Object.freeze({
   "IrishTimesIrishtimesSections": "irishtimes-sections",
   "ItchIoItchioBrowse": "itchio-browse",
   "ItchIoItchioBrowseOptions": "itchio-browse-options",
+  "ItchIoItchioBundle": "itchio-bundle",
   "ItchIoItchioCatalog": "itchio-catalog",
+  "ItchIoItchioCreator": "itchio-creator",
+  "ItchIoItchioDevlogs": "itchio-devlogs",
   "ItchIoItchioJamCalendar": "itchio-jam-calendar",
   "ItchIoItchioJamsBrowse": "itchio-jams-browse",
   "ItchIoItchioJamsEntries": "itchio-jams-entries",
@@ -206688,6 +221110,11 @@ export const OperationIds = Object.freeze({
   "ItchIoItchioJamsResultsOptions": "itchio-jams-results-options",
   "ItchIoItchioJamsSubmission": "itchio-jams-submission",
   "ItchIoItchioProject": "itchio-project",
+  "ItchIoItchioProjectData": "itchio-project-data",
+  "ItchIoItchioProjectDevlog": "itchio-project-devlog",
+  "ItchIoItchioSale": "itchio-sale",
+  "ItchIoItchioSales": "itchio-sales",
+  "ItchIoItchioSearch": "itchio-search",
   "ItchIoItchioTags": "itchio-tags",
   "ItchIoItchioTopRated": "itchio-top-rated",
   "JCrewJcrewCategories": "jcrew-categories",
@@ -206886,13 +221313,33 @@ export const OperationIds = Object.freeze({
   "LeboncoinListing": "leboncoin-listing",
   "LeboncoinSearch": "leboncoin-search",
   "LetterboxdFilm": "letterboxd-film",
+  "LetterboxdFilmMembers": "letterboxd-film-members",
   "LetterboxdFilmRatingHistogram": "letterboxd-film-rating-histogram",
   "LetterboxdFilmReviews": "letterboxd-film-reviews",
   "LetterboxdFilmSimilar": "letterboxd-film-similar",
   "LetterboxdMember": "letterboxd-member",
+  "LetterboxdMemberFilmActivity": "letterboxd-member-film-activity",
+  "LetterboxdOptions": "letterboxd-options",
   "LetterboxdPerson": "letterboxd-person",
   "LetterboxdPopular": "letterboxd-popular",
   "LetterboxdSearch": "letterboxd-search",
+  "LevelsFyiLevelsfyiCities": "levelsfyi-cities",
+  "LevelsFyiLevelsfyiCommunities": "levelsfyi-communities",
+  "LevelsFyiLevelsfyiCommunityFeed": "levelsfyi-community-feed",
+  "LevelsFyiLevelsfyiCommunityThread": "levelsfyi-community-thread",
+  "LevelsFyiLevelsfyiCompaniesByLevel": "levelsfyi-companies-by-level",
+  "LevelsFyiLevelsfyiCompany": "levelsfyi-company",
+  "LevelsFyiLevelsfyiCompanyDefaultCountry": "levelsfyi-company-default-country",
+  "LevelsFyiLevelsfyiCompanySearch": "levelsfyi-company-search",
+  "LevelsFyiLevelsfyiCurrencies": "levelsfyi-currencies",
+  "LevelsFyiLevelsfyiFocusTags": "levelsfyi-focus-tags",
+  "LevelsFyiLevelsfyiHistogram": "levelsfyi-histogram",
+  "LevelsFyiLevelsfyiJobFamilies": "levelsfyi-job-families",
+  "LevelsFyiLevelsfyiJobTitles": "levelsfyi-job-titles",
+  "LevelsFyiLevelsfyiLocations": "levelsfyi-locations",
+  "LevelsFyiLevelsfyiSalaries": "levelsfyi-salaries",
+  "LevelsFyiLevelsfyiSitemap": "levelsfyi-sitemap",
+  "LevelsFyiLevelsfyiTopCompanies": "levelsfyi-top-companies",
   "LichessCloudEval": "lichess-cloud-eval",
   "LichessEnums": "lichess-enums",
   "LichessPuzzle": "lichess-puzzle",
@@ -206912,13 +221359,20 @@ export const OperationIds = Object.freeze({
   "LimitlessTcgLimitlessDecks": "limitless-decks",
   "LimitlessTcgLimitlessFilters": "limitless-filters",
   "LimitlessTcgLimitlessGames": "limitless-games",
+  "LimitlessTcgLimitlessOnepieceCard": "limitless-onepiece-card",
+  "LimitlessTcgLimitlessOnepieceCards": "limitless-onepiece-cards",
+  "LimitlessTcgLimitlessOnlineMetagame": "limitless-online-metagame",
+  "LimitlessTcgLimitlessOnlineMetagameFilters": "limitless-online-metagame-filters",
   "LimitlessTcgLimitlessOnlinePairings": "limitless-online-pairings",
   "LimitlessTcgLimitlessOnlineStandings": "limitless-online-standings",
   "LimitlessTcgLimitlessOnlineTournament": "limitless-online-tournament",
   "LimitlessTcgLimitlessOnlineTournaments": "limitless-online-tournaments",
   "LimitlessTcgLimitlessPlayer": "limitless-player",
   "LimitlessTcgLimitlessPlayers": "limitless-players",
+  "LimitlessTcgLimitlessPocketCard": "limitless-pocket-card",
+  "LimitlessTcgLimitlessPocketCards": "limitless-pocket-cards",
   "LimitlessTcgLimitlessTournament": "limitless-tournament",
+  "LimitlessTcgLimitlessTournamentStatistics": "limitless-tournament-statistics",
   "LimitlessTcgLimitlessTournaments": "limitless-tournaments",
   "LimitlessTcgLimitlessTournamentsJapan": "limitless-tournaments-japan",
   "LimitlessTcgLimitlessTournamentsUpcoming": "limitless-tournaments-upcoming",
@@ -206931,6 +221385,7 @@ export const OperationIds = Object.freeze({
   "LiquipediaBacklinks": "liquipedia-backlinks",
   "LiquipediaCategories": "liquipedia-categories",
   "LiquipediaCategoryMembers": "liquipedia-category-members",
+  "LiquipediaEmbeddedin": "liquipedia-embeddedin",
   "LiquipediaEnums": "liquipedia-enums",
   "LiquipediaLinks": "liquipedia-links",
   "LiquipediaPage": "liquipedia-page",
@@ -206939,6 +221394,7 @@ export const OperationIds = Object.freeze({
   "LiquipediaSearch": "liquipedia-search",
   "LiquipediaTags": "liquipedia-tags",
   "LiquipediaWikis": "liquipedia-wikis",
+  "LiquipediaWikitext": "liquipedia-wikitext",
   "LiveScienceLivescienceArticle": "livescience-article",
   "LiveScienceLivescienceAuthor": "livescience-author",
   "LiveScienceLivescienceHeadlines": "livescience-headlines",
@@ -206992,10 +221448,12 @@ export const OperationIds = Object.freeze({
   "LumaCategories": "luma-categories",
   "LumaCategory": "luma-category",
   "LumaCategoryEvents": "luma-category-events",
+  "LumaDiscover": "luma-discover",
   "LumaEvent": "luma-event",
   "LumaPlace": "luma-place",
   "LumaPlaceCalendars": "luma-place-calendars",
   "LumaPlaceEvents": "luma-place-events",
+  "LumaPlaces": "luma-places",
   "MacRumorsMacrumorsArticle": "macrumors-article",
   "MacRumorsMacrumorsAuthor": "macrumors-author",
   "MacRumorsMacrumorsHeadlines": "macrumors-headlines",
@@ -207273,11 +221731,16 @@ export const OperationIds = Object.freeze({
   "MotoGpMotogpEvents": "motogp-events",
   "MotoGpMotogpLatestSession": "motogp-latest-session",
   "MotoGpMotogpNextLiveSession": "motogp-next-live-session",
+  "MotoGpMotogpRider": "motogp-rider",
+  "MotoGpMotogpRiderStatistics": "motogp-rider-statistics",
+  "MotoGpMotogpRiderStats": "motogp-rider-stats",
+  "MotoGpMotogpRiders": "motogp-riders",
   "MotoGpMotogpSeasons": "motogp-seasons",
   "MotoGpMotogpSessions": "motogp-sessions",
   "MotoGpMotogpStandings": "motogp-standings",
   "MotoGpMotogpStandingsFiles": "motogp-standings-files",
   "MotoGpMotogpStartingGrid": "motogp-starting-grid",
+  "MotoGpMotogpTeams": "motogp-teams",
   "MotoGpMotogpWorldStandings": "motogp-world-standings",
   "MtggoldfishArchetype": "mtggoldfish-archetype",
   "MtggoldfishAutocomplete": "mtggoldfish-autocomplete",
@@ -207295,11 +221758,23 @@ export const OperationIds = Object.freeze({
   "MtggoldfishStaples": "mtggoldfish-staples",
   "MtggoldfishTournament": "mtggoldfish-tournament",
   "MtggoldfishTournaments": "mtggoldfish-tournaments",
+  "NascarDriverStandings": "nascar-driver-standings",
+  "NascarLapAverages": "nascar-lap-averages",
+  "NascarLapNotes": "nascar-lap-notes",
+  "NascarLapTimes": "nascar-lap-times",
   "NascarLiveFeed": "nascar-live-feed",
+  "NascarLivePoints": "nascar-live-points",
+  "NascarLoopData": "nascar-loop-data",
+  "NascarManufacturerStandings": "nascar-manufacturer-standings",
+  "NascarOwnerStandings": "nascar-owner-standings",
+  "NascarPitStops": "nascar-pit-stops",
+  "NascarRaceLiveFeed": "nascar-race-live-feed",
   "NascarRaceWeekend": "nascar-race-weekend",
   "NascarRaces": "nascar-races",
+  "NascarSchedule": "nascar-schedule",
   "NascarSeasonRaces": "nascar-season-races",
   "NascarSeries": "nascar-series",
+  "NascarTracks": "nascar-tracks",
   "NationAfricaNationafricaArticle": "nationafrica-article",
   "NationAfricaNationafricaAuthor": "nationafrica-author",
   "NationAfricaNationafricaHeadlines": "nationafrica-headlines",
@@ -207466,11 +221941,31 @@ export const OperationIds = Object.freeze({
   "NfhsSports": "nfhs-sports",
   "NfhsStates": "nfhs-states",
   "NfhsSuggest": "nfhs-suggest",
+  "NhlCountries": "nhl-countries",
+  "NhlDraftPicks": "nhl-draft-picks",
+  "NhlDraftRankings": "nhl-draft-rankings",
+  "NhlEdgeGoalie": "nhl-edge-goalie",
+  "NhlEdgeSkater": "nhl-edge-skater",
+  "NhlEdgeTeam": "nhl-edge-team",
   "NhlGamecenterBoxscore": "nhl-gamecenter-boxscore",
+  "NhlGamecenterLanding": "nhl-gamecenter-landing",
   "NhlGamecenterPlayByPlay": "nhl-gamecenter-play-by-play",
+  "NhlGamecenterRightRail": "nhl-gamecenter-right-rail",
+  "NhlGamecenterShifts": "nhl-gamecenter-shifts",
+  "NhlLeadersGoalies": "nhl-leaders-goalies",
+  "NhlLeadersSkaters": "nhl-leaders-skaters",
+  "NhlPlayer": "nhl-player",
+  "NhlPlayerGameLog": "nhl-player-game-log",
+  "NhlPlayoffBracket": "nhl-playoff-bracket",
+  "NhlRoster": "nhl-roster",
+  "NhlRosterSeasons": "nhl-roster-seasons",
   "NhlSchedule": "nhl-schedule",
+  "NhlScores": "nhl-scores",
   "NhlSeasons": "nhl-seasons",
   "NhlStandings": "nhl-standings",
+  "NhlStats": "nhl-stats",
+  "NhlStatsConfig": "nhl-stats-config",
+  "NhlTeams": "nhl-teams",
   "NikeCategories": "nike-categories",
   "NikeProduct": "nike-product",
   "NikeProductAvailability": "nike-product-availability",
@@ -207732,9 +222227,16 @@ export const OperationIds = Object.freeze({
   "PgaTourPgatourCupStandings": "pgatour-cup-standings",
   "PgaTourPgatourCups": "pgatour-cups",
   "PgaTourPgatourLeaderboard": "pgatour-leaderboard",
+  "PgaTourPgatourPlayer": "pgatour-player",
+  "PgaTourPgatourPlayerCareer": "pgatour-player-career",
+  "PgaTourPgatourPlayerResults": "pgatour-player-results",
+  "PgaTourPgatourPlayerStats": "pgatour-player-stats",
   "PgaTourPgatourPlayers": "pgatour-players",
   "PgaTourPgatourSchedule": "pgatour-schedule",
   "PgaTourPgatourScheduleSeasons": "pgatour-schedule-seasons",
+  "PgaTourPgatourScorecard": "pgatour-scorecard",
+  "PgaTourPgatourScorecardStats": "pgatour-scorecard-stats",
+  "PgaTourPgatourShotDetails": "pgatour-shot-details",
   "PgaTourPgatourStatDetail": "pgatour-stat-detail",
   "PgaTourPgatourStatOptions": "pgatour-stat-options",
   "PgaTourPgatourStats": "pgatour-stats",
@@ -207770,6 +222272,12 @@ export const OperationIds = Object.freeze({
   "PhysOrgPhysorgHeadlines": "physorg-headlines",
   "PhysOrgPhysorgNews": "physorg-news",
   "PhysOrgPhysorgSections": "physorg-sections",
+  "PineDramaPinedramaBrowse": "pinedrama-browse",
+  "PineDramaPinedramaDrama": "pinedrama-drama",
+  "PineDramaPinedramaFilters": "pinedrama-filters",
+  "PineDramaPinedramaHome": "pinedrama-home",
+  "PineDramaPinedramaRecent": "pinedrama-recent",
+  "PineDramaPinedramaScenes": "pinedrama-scenes",
   "PinterestBoard": "pinterest-board",
   "PinterestCategories": "pinterest-categories",
   "PinterestIdea": "pinterest-idea",
@@ -207796,6 +222304,7 @@ export const OperationIds = Object.freeze({
   "Platform7BrewNearby": "7brew-nearby",
   "Platform7BrewOptions": "7brew-options",
   "Platform7BrewStore": "7brew-store",
+  "Platform7BrewStoreReviews": "7brew-store-reviews",
   "PlayStationPlaystationBrowse": "playstation-browse",
   "PlayStationPlaystationCategory": "playstation-category",
   "PlayStationPlaystationConcept": "playstation-concept",
@@ -208021,6 +222530,17 @@ export const OperationIds = Object.freeze({
   "RapplerHeadlines": "rappler-headlines",
   "RapplerNews": "rappler-news",
   "RapplerSections": "rappler-sections",
+  "RateMyProfessorsRatemyprofessorsProfessorCourses": "ratemyprofessors-professor-courses",
+  "RateMyProfessorsRatemyprofessorsProfessorDepartmentFilters": "ratemyprofessors-professor-department-filters",
+  "RateMyProfessorsRatemyprofessorsProfessorProfile": "ratemyprofessors-professor-profile",
+  "RateMyProfessorsRatemyprofessorsProfessorRatings": "ratemyprofessors-professor-ratings",
+  "RateMyProfessorsRatemyprofessorsProfessorSearch": "ratemyprofessors-professor-search",
+  "RateMyProfessorsRatemyprofessorsRatingTags": "ratemyprofessors-rating-tags",
+  "RateMyProfessorsRatemyprofessorsRelatedProfessors": "ratemyprofessors-related-professors",
+  "RateMyProfessorsRatemyprofessorsSchoolDepartments": "ratemyprofessors-school-departments",
+  "RateMyProfessorsRatemyprofessorsSchoolProfile": "ratemyprofessors-school-profile",
+  "RateMyProfessorsRatemyprofessorsSchoolRatings": "ratemyprofessors-school-ratings",
+  "RateMyProfessorsRatemyprofessorsSchoolSearch": "ratemyprofessors-school-search",
   "RawStoryRawstoryArticle": "rawstory-article",
   "RawStoryRawstoryAuthor": "rawstory-author",
   "RawStoryRawstoryHeadlines": "rawstory-headlines",
@@ -208253,6 +222773,28 @@ export const OperationIds = Object.freeze({
   "ScreenRantScreenrantHeadlines": "screenrant-headlines",
   "ScreenRantScreenrantNews": "screenrant-news",
   "ScreenRantScreenrantSections": "screenrant-sections",
+  "ScryfallAdvancedFilters": "scryfall-advanced-filters",
+  "ScryfallAutocomplete": "scryfall-autocomplete",
+  "ScryfallBulk": "scryfall-bulk",
+  "ScryfallBulkIndex": "scryfall-bulk-index",
+  "ScryfallCard": "scryfall-card",
+  "ScryfallCatalog": "scryfall-catalog",
+  "ScryfallCollection": "scryfall-collection",
+  "ScryfallFilters": "scryfall-filters",
+  "ScryfallManifest": "scryfall-manifest",
+  "ScryfallMigration": "scryfall-migration",
+  "ScryfallMigrations": "scryfall-migrations",
+  "ScryfallNamed": "scryfall-named",
+  "ScryfallParseMana": "scryfall-parse-mana",
+  "ScryfallPrintingTag": "scryfall-printing-tag",
+  "ScryfallRandom": "scryfall-random",
+  "ScryfallRulings": "scryfall-rulings",
+  "ScryfallSearch": "scryfall-search",
+  "ScryfallSet": "scryfall-set",
+  "ScryfallSets": "scryfall-sets",
+  "ScryfallSymbology": "scryfall-symbology",
+  "ScryfallTaggerFilters": "scryfall-tagger-filters",
+  "ScryfallTags": "scryfall-tags",
   "SeatGeekSeatgeekCategories": "seatgeek-categories",
   "SeatGeekSeatgeekCities": "seatgeek-cities",
   "SeatGeekSeatgeekEvent": "seatgeek-event",
@@ -208288,6 +222830,15 @@ export const OperationIds = Object.freeze({
   "SephoraSearch": "sephora-search",
   "SephoraStores": "sephora-stores",
   "SephoraSuggest": "sephora-suggest",
+  "SerebiiAbilitydexAbility": "serebii-abilitydex-ability",
+  "SerebiiAbilitydexAbilityList": "serebii-abilitydex-ability-list",
+  "SerebiiAttackdexMove": "serebii-attackdex-move",
+  "SerebiiAttackdexMoveList": "serebii-attackdex-move-list",
+  "SerebiiItemdexItem": "serebii-itemdex-item",
+  "SerebiiItemdexItemList": "serebii-itemdex-item-list",
+  "SerebiiNews": "serebii-news",
+  "SerebiiPokedexPokemon": "serebii-pokedex-pokemon",
+  "SerebiiPokedexPokemonList": "serebii-pokedex-pokemon-list",
   "SerebiiPokemongoEggs": "serebii-pokemongo-eggs",
   "SerebiiPokemongoEventCategories": "serebii-pokemongo-event-categories",
   "SerebiiPokemongoEventDetailCommunityDay": "serebii-pokemongo-event-detail-community-day",
@@ -208302,9 +222853,14 @@ export const OperationIds = Object.freeze({
   "SerebiiPokemongoEventOnlyMoves": "serebii-pokemongo-event-only-moves",
   "SerebiiPokemongoEventOnlyResearch": "serebii-pokemongo-event-only-research",
   "SerebiiPokemongoEvents": "serebii-pokemongo-events",
+  "SerebiiPokemongoPokemon": "serebii-pokemongo-pokemon",
+  "SerebiiPokemongoPokemonList": "serebii-pokemongo-pokemon-list",
   "SerebiiPokemongoRaidBosses": "serebii-pokemongo-raid-bosses",
   "SerebiiPokemongoSpotlightHours": "serebii-pokemongo-spotlight-hours",
+  "SerebiiPokemongoTeamGoRocket": "serebii-pokemongo-team-go-rocket",
   "SerebiiPokemongoUnownEvents": "serebii-pokemongo-unown-events",
+  "SerebiiScarletvioletTeraRaidEvents": "serebii-scarletviolet-tera-raid-events",
+  "SerebiiSerialCodes": "serebii-serial-codes",
   "SevenNewsAustraliaArticle": "sevennewsau-article",
   "SevenNewsAustraliaAuthor": "sevennewsau-author",
   "SevenNewsAustraliaHeadlines": "sevennewsau-headlines",
@@ -208415,15 +222971,35 @@ export const OperationIds = Object.freeze({
   "SkySportsSkysportsHeadlines": "skysports-headlines",
   "SkySportsSkysportsNews": "skysports-news",
   "SkySportsSkysportsSections": "skysports-sections",
+  "SkyscannerCarhireAirportDeals": "skyscanner-carhire-airport-deals",
+  "SkyscannerCarhireAutosuggest": "skyscanner-carhire-autosuggest",
+  "SkyscannerCarhireCityDeals": "skyscanner-carhire-city-deals",
   "SkyscannerCurrencies": "skyscanner-currencies",
+  "SkyscannerDrops": "skyscanner-drops",
+  "SkyscannerFlightBoard": "skyscanner-flight-board",
+  "SkyscannerFlightStatus": "skyscanner-flight-status",
   "SkyscannerFlightsExplore": "skyscanner-flights-explore",
   "SkyscannerFlightsOptions": "skyscanner-flights-options",
   "SkyscannerFlightsPriceCalendar": "skyscanner-flights-price-calendar",
   "SkyscannerFlightsPriceCalendarMonths": "skyscanner-flights-price-calendar-months",
   "SkyscannerFlightsSearch": "skyscanner-flights-search",
+  "SkyscannerHomeFeed": "skyscanner-home-feed",
+  "SkyscannerHotelsAutosuggest": "skyscanner-hotels-autosuggest",
+  "SkyscannerHotelsDetail": "skyscanner-hotels-detail",
+  "SkyscannerHotelsOptions": "skyscanner-hotels-options",
+  "SkyscannerHotelsPriceInsights": "skyscanner-hotels-price-insights",
+  "SkyscannerHotelsPrices": "skyscanner-hotels-prices",
+  "SkyscannerHotelsReviews": "skyscanner-hotels-reviews",
+  "SkyscannerHotelsSearch": "skyscanner-hotels-search",
   "SkyscannerLocales": "skyscanner-locales",
   "SkyscannerMarkets": "skyscanner-markets",
+  "SkyscannerPlaceEntities": "skyscanner-place-entities",
   "SkyscannerPlacesAutosuggest": "skyscanner-places-autosuggest",
+  "SkyscannerSavingsGeneratorDestinations": "skyscanner-savings-generator-destinations",
+  "SkyscannerSavingsGeneratorInsights": "skyscanner-savings-generator-insights",
+  "SkyscannerSavingsGeneratorMonths": "skyscanner-savings-generator-months",
+  "SkyscannerSavingsGeneratorOrigins": "skyscanner-savings-generator-origins",
+  "SkyscannerSavingsGeneratorSettings": "skyscanner-savings-generator-settings",
   "SlateArticle": "slate-article",
   "SlateCategories": "slate-categories",
   "SlateHeadlines": "slate-headlines",
@@ -208563,6 +223139,28 @@ export const OperationIds = Object.freeze({
   "SofaScoreSofascoreTrendingPlayers": "sofascore-trending-players",
   "SofaScoreSofascoreVenue": "sofascore-venue",
   "SofaScoreSofascoreVenueEvents": "sofascore-venue-events",
+  "SongkickArtist": "songkick-artist",
+  "SongkickArtistCalendar": "songkick-artist-calendar",
+  "SongkickArtistGigography": "songkick-artist-gigography",
+  "SongkickArtistMedia": "songkick-artist-media",
+  "SongkickEvent": "songkick-event",
+  "SongkickFestival": "songkick-festival",
+  "SongkickFestivals": "songkick-festivals",
+  "SongkickFilters": "songkick-filters",
+  "SongkickGenreGuide": "songkick-genre-guide",
+  "SongkickLeaderboard": "songkick-leaderboard",
+  "SongkickLivestreams": "songkick-livestreams",
+  "SongkickMedia": "songkick-media",
+  "SongkickMetroCalendar": "songkick-metro-calendar",
+  "SongkickMetros": "songkick-metros",
+  "SongkickSearch": "songkick-search",
+  "SongkickSimilarConcerts": "songkick-similar-concerts",
+  "SongkickSitemap": "songkick-sitemap",
+  "SongkickSitemapFile": "songkick-sitemap-file",
+  "SongkickSuggestions": "songkick-suggestions",
+  "SongkickVenue": "songkick-venue",
+  "SongkickVenueCalendar": "songkick-venue-calendar",
+  "SongkickVenueGigography": "songkick-venue-gigography",
   "SonicAvailability": "sonic-availability",
   "SonicCategories": "sonic-categories",
   "SonicDeals": "sonic-deals",
@@ -208596,6 +223194,7 @@ export const OperationIds = Object.freeze({
   "SpeedrunComSpeedrunCategoryVariables": "speedrun-category-variables",
   "SpeedrunComSpeedrunGameDetail": "speedrun-game-detail",
   "SpeedrunComSpeedrunGameLeaderboard": "speedrun-game-leaderboard",
+  "SpeedrunComSpeedrunGameSummary": "speedrun-game-summary",
   "SpeedrunComSpeedrunGames": "speedrun-games",
   "SpeedrunComSpeedrunLevelCategories": "speedrun-level-categories",
   "SpeedrunComSpeedrunLevelDetail": "speedrun-level-detail",
@@ -208608,6 +223207,9 @@ export const OperationIds = Object.freeze({
   "SpeedrunComSpeedrunRun": "speedrun-run",
   "SpeedrunComSpeedrunRuns": "speedrun-runs",
   "SpeedrunComSpeedrunRunsOptions": "speedrun-runs-options",
+  "SpeedrunComSpeedrunSeries": "speedrun-series",
+  "SpeedrunComSpeedrunSeriesDetail": "speedrun-series-detail",
+  "SpeedrunComSpeedrunSeriesGames": "speedrun-series-games",
   "SpeedrunComSpeedrunVariables": "speedrun-variables",
   "SportingNewsSportingnewsArticle": "sportingnews-article",
   "SportingNewsSportingnewsAuthor": "sportingnews-author",
@@ -208668,7 +223270,25 @@ export const OperationIds = Object.freeze({
   "SportskeedaWikiOptions": "sportskeeda-wiki-options",
   "SportskeedaWikiPages": "sportskeeda-wiki-pages",
   "SportskeedaWikiSummary": "sportskeeda-wiki-summary",
+  "SpotHeroSpotheroAirport": "spothero-airport",
+  "SpotHeroSpotheroAirportSearch": "spothero-airport-search",
+  "SpotHeroSpotheroAirports": "spothero-airports",
+  "SpotHeroSpotheroCities": "spothero-cities",
+  "SpotHeroSpotheroCity": "spothero-city",
+  "SpotHeroSpotheroCityDestination": "spothero-city-destination",
+  "SpotHeroSpotheroDestination": "spothero-destination",
+  "SpotHeroSpotheroDestinationCategories": "spothero-destination-categories",
+  "SpotHeroSpotheroDestinationRates": "spothero-destination-rates",
+  "SpotHeroSpotheroDestinations": "spothero-destinations",
+  "SpotHeroSpotheroEvent": "spothero-event",
+  "SpotHeroSpotheroEvents": "spothero-events",
+  "SpotHeroSpotheroEventsNearby": "spothero-events-nearby",
+  "SpotHeroSpotheroEventsSearch": "spothero-events-search",
+  "SpotHeroSpotheroFacility": "spothero-facility",
+  "SpotHeroSpotheroFacilityMonthly": "spothero-facility-monthly",
+  "SpotHeroSpotheroFacilityTransient": "spothero-facility-transient",
   "SpotHeroSpotheroMonthlySearch": "spothero-monthly-search",
+  "SpotHeroSpotheroSearchParams": "spothero-search-params",
   "SpotHeroSpotheroTransientSearch": "spothero-transient-search",
   "SpotifyAlbum": "spotify-album",
   "SpotifyAlbumTracks": "spotify-album-tracks",
@@ -209054,7 +223674,6 @@ export const OperationIds = Object.freeze({
   "TiktokChallengeList": "tiktok-challenge-list",
   "TiktokCreativeCenterFilters": "tiktok-creative-center-filters",
   "TiktokCreativeCenterHashtags": "tiktok-creative-center-hashtags",
-  "TiktokCreativeCenterTopContent": "tiktok-creative-center-top-content",
   "TiktokCreativeCenterVideos": "tiktok-creative-center-videos",
   "TiktokExplore": "tiktok-explore",
   "TiktokMobileAnchorList": "tiktok-mobile-anchor-list",
@@ -209386,8 +224005,15 @@ export const OperationIds = Object.freeze({
   "WebExtract": "extract",
   "WebScrape": "web-scrape",
   "WebTechstack": "web-techstack",
+  "WebtoonCanvas": "webtoon-canvas",
+  "WebtoonCommentReplies": "webtoon-comment-replies",
+  "WebtoonComments": "webtoon-comments",
+  "WebtoonCreator": "webtoon-creator",
+  "WebtoonEpisodeLikes": "webtoon-episode-likes",
+  "WebtoonEpisodesFeed": "webtoon-episodes-feed",
   "WebtoonGenre": "webtoon-genre",
   "WebtoonGenres": "webtoon-genres",
+  "WebtoonLocales": "webtoon-locales",
   "WebtoonOriginals": "webtoon-originals",
   "WebtoonRankings": "webtoon-rankings",
   "WebtoonSearch": "webtoon-search",
@@ -209433,8 +224059,20 @@ export const OperationIds = Object.freeze({
   "WoltRestaurantMenuSearch": "wolt-restaurant-menu-search",
   "WoltSearch": "wolt-search",
   "WoltSearchFilters": "wolt-search-filters",
+  "WtaCoach": "wta-coach",
+  "WtaCoaches": "wta-coaches",
   "WtaCountries": "wta-countries",
   "WtaMatchStates": "wta-match-states",
+  "WtaPlayer": "wta-player",
+  "WtaPlayerDetailed": "wta-player-detailed",
+  "WtaPlayerHeadToHead": "wta-player-head-to-head",
+  "WtaPlayerMatches": "wta-player-matches",
+  "WtaPlayerPerformance": "wta-player-performance",
+  "WtaPlayerRankingHistory": "wta-player-ranking-history",
+  "WtaPlayerRecords": "wta-player-records",
+  "WtaPlayerSearch": "wta-player-search",
+  "WtaPlayerTournamentGroups": "wta-player-tournament-groups",
+  "WtaPlayerYear": "wta-player-year",
   "WtaRankings": "wta-rankings",
   "WtaSeasonStats": "wta-season-stats",
   "WtaSeasonStatsOptions": "wta-season-stats-options",
@@ -209444,6 +224082,8 @@ export const OperationIds = Object.freeze({
   "WtaTournamentOrderOfPlay": "wta-tournament-order-of-play",
   "WtaTournamentPlayers": "wta-tournament-players",
   "WtaTournamentSeasons": "wta-tournament-seasons",
+  "WtaTournamentStandings": "wta-tournament-standings",
+  "WtaTournamentWinners": "wta-tournament-winners",
   "WtaTournaments": "wta-tournaments",
   "XPost": "x-post",
   "XPostDetail": "x-post-detail",
