@@ -125077,6 +125077,59 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "nba-all-time-leaders": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-all-time-leaders",
+    "method": "GET",
+    "path": "/nba/all-time-leaders",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "00"
+        ],
+        "in": "query",
+        "name": "league_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "PerGame",
+          "Totals"
+        ],
+        "in": "query",
+        "name": "per_mode",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Regular Season",
+          "Playoffs",
+          "Pre Season",
+          "All Star"
+        ],
+        "in": "query",
+        "name": "season_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "top_x",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "nba-box-score": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -125229,6 +125282,32 @@ export const operations = {
         "in": "query",
         "name": "end_period",
         "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nba-box-score-matchups": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-box-score-matchups",
+    "method": "GET",
+    "path": "/nba/box-score-matchups",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "game_id",
+        "required": true,
+        "type": "string"
       }
     ],
     "security": [
@@ -125457,6 +125536,39 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "nba-cup-standings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-cup-standings",
+    "method": "GET",
+    "path": "/nba/cup-standings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "00"
+        ],
+        "in": "query",
+        "name": "league_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "nba-draft-combine-anthro": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -125484,6 +125596,137 @@ export const operations = {
         ],
         "in": "query",
         "name": "league_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nba-draft-combine-drills": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-draft-combine-drills",
+    "method": "GET",
+    "path": "/nba/draft-combine-drills",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "season_year",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "00"
+        ],
+        "in": "query",
+        "name": "league_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nba-draft-combine-spot-shooting": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-draft-combine-spot-shooting",
+    "method": "GET",
+    "path": "/nba/draft-combine-spot-shooting",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "season_year",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "00"
+        ],
+        "in": "query",
+        "name": "league_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nba-draft-history": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-draft-history",
+    "method": "GET",
+    "path": "/nba/draft-history",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "00"
+        ],
+        "in": "query",
+        "name": "league_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "round_num",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "round_pick",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "overall_pick",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "top_x",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "college",
         "type": "string"
       }
     ],
@@ -125562,6 +125805,502 @@ export const operations = {
         "in": "query",
         "name": "game_id",
         "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nba-game-finder": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-game-finder",
+    "method": "GET",
+    "path": "/nba/game-finder",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "T",
+          "P"
+        ],
+        "in": "query",
+        "name": "player_or_team",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "00"
+        ],
+        "in": "query",
+        "name": "league_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Regular Season",
+          "Playoffs",
+          "Pre Season",
+          "All Star",
+          "PlayIn"
+        ],
+        "in": "query",
+        "name": "season_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "vs_team_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "player_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "W",
+          "L"
+        ],
+        "in": "query",
+        "name": "outcome",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "East",
+          "West"
+        ],
+        "in": "query",
+        "name": "conference",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "East",
+          "West"
+        ],
+        "in": "query",
+        "name": "vs_conference",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Atlantic",
+          "Central",
+          "Southeast",
+          "Northwest",
+          "Pacific",
+          "Southwest"
+        ],
+        "in": "query",
+        "name": "division",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Atlantic",
+          "Central",
+          "Southeast",
+          "Northwest",
+          "Pacific",
+          "Southwest"
+        ],
+        "in": "query",
+        "name": "vs_division",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "draft_year",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "draft_round",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "draft_number",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "gt_pts",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_pts",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_pts",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_ast",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_ast",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_ast",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_reb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_reb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_reb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_oreb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_oreb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_oreb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_dreb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_dreb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_dreb",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_stl",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_stl",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_stl",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_blk",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_blk",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_blk",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_tov",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_tov",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_tov",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_pf",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_pf",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_pf",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_minutes",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_minutes",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_minutes",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_fgm",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_fgm",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_fgm",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_fga",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_fga",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_fga",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_fg3m",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_fg3m",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_fg3m",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_fg3a",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_fg3a",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_fg3a",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_ftm",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_ftm",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_ftm",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_fta",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_fta",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_fta",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_dd",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_dd",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_dd",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_td",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_td",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_td",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_fg_pct",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_fg_pct",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_fg_pct",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_fg3_pct",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_fg3_pct",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_fg3_pct",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "gt_ft_pct",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lt_ft_pct",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "eq_ft_pct",
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nba-game-rotation": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-game-rotation",
+    "method": "GET",
+    "path": "/nba/game-rotation",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "game_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "00"
+        ],
+        "in": "query",
+        "name": "league_id",
         "type": "string"
       }
     ],
@@ -125907,6 +126646,108 @@ export const operations = {
         ],
         "in": "query",
         "name": "sorter",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nba-league-leaders": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nba-league-leaders",
+    "method": "GET",
+    "path": "/nba/league-leaders",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "PTS",
+          "FGM",
+          "FGA",
+          "FG_PCT",
+          "FG3M",
+          "FG3A",
+          "FG3_PCT",
+          "FTM",
+          "FTA",
+          "FT_PCT",
+          "OREB",
+          "DREB",
+          "REB",
+          "AST",
+          "STL",
+          "BLK",
+          "TOV",
+          "PF",
+          "EFF",
+          "AST_TOV",
+          "STL_TOV",
+          "MIN"
+        ],
+        "in": "query",
+        "name": "stat_category",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "00"
+        ],
+        "in": "query",
+        "name": "league_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Regular Season",
+          "Playoffs",
+          "Pre Season",
+          "PlayIn"
+        ],
+        "in": "query",
+        "name": "season_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Totals",
+          "PerGame",
+          "Per48"
+        ],
+        "in": "query",
+        "name": "per_mode",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "S",
+          "Rookies",
+          "RS"
+        ],
+        "in": "query",
+        "name": "scope",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Yes",
+          "No"
+        ],
+        "in": "query",
+        "name": "active_flag",
         "type": "string"
       }
     ],
@@ -215794,20 +216635,28 @@ export const groups = {
     "nationalpostSections": "nationalpost-sections"
   },
   "nba": {
+    "allTimeLeaders": "nba-all-time-leaders",
     "boxScore": "nba-box-score",
     "boxScoreAdvanced": "nba-box-score-advanced",
     "boxScoreDefensive": "nba-box-score-defensive",
     "boxScoreFourFactors": "nba-box-score-four-factors",
+    "boxScoreMatchups": "nba-box-score-matchups",
     "boxScoreMisc": "nba-box-score-misc",
     "boxScorePlayerTrack": "nba-box-score-player-track",
     "boxScoreScoring": "nba-box-score-scoring",
     "boxScoreSummary": "nba-box-score-summary",
     "boxScoreUsage": "nba-box-score-usage",
     "commonAllPlayers": "nba-common-all-players",
+    "cupStandings": "nba-cup-standings",
     "draftCombineAnthro": "nba-draft-combine-anthro",
+    "draftCombineDrills": "nba-draft-combine-drills",
+    "draftCombineSpotShooting": "nba-draft-combine-spot-shooting",
+    "draftHistory": "nba-draft-history",
     "enums": "nba-enums",
     "franchiseHistory": "nba-franchise-history",
     "gameDetail": "nba-game-detail",
+    "gameFinder": "nba-game-finder",
+    "gameRotation": "nba-game-rotation",
     "games": "nba-games",
     "homepageLeaders": "nba-homepage-leaders",
     "homepageV2": "nba-homepage-v2",
@@ -215815,6 +216664,7 @@ export const groups = {
     "hustleStats": "nba-hustle-stats",
     "hustleTeam": "nba-hustle-team",
     "leagueGameLog": "nba-league-game-log",
+    "leagueLeaders": "nba-league-leaders",
     "lineupShotChart": "nba-lineup-shot-chart",
     "lineups": "nba-lineups",
     "news": "nba-news",
@@ -218857,7 +219707,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5451;
+export const operationCount = 5460;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -221785,20 +222635,28 @@ export const OperationIds = Object.freeze({
   "NationalPostNationalpostHeadlines": "nationalpost-headlines",
   "NationalPostNationalpostNews": "nationalpost-news",
   "NationalPostNationalpostSections": "nationalpost-sections",
+  "NbaAllTimeLeaders": "nba-all-time-leaders",
   "NbaBoxScore": "nba-box-score",
   "NbaBoxScoreAdvanced": "nba-box-score-advanced",
   "NbaBoxScoreDefensive": "nba-box-score-defensive",
   "NbaBoxScoreFourFactors": "nba-box-score-four-factors",
+  "NbaBoxScoreMatchups": "nba-box-score-matchups",
   "NbaBoxScoreMisc": "nba-box-score-misc",
   "NbaBoxScorePlayerTrack": "nba-box-score-player-track",
   "NbaBoxScoreScoring": "nba-box-score-scoring",
   "NbaBoxScoreSummary": "nba-box-score-summary",
   "NbaBoxScoreUsage": "nba-box-score-usage",
   "NbaCommonAllPlayers": "nba-common-all-players",
+  "NbaCupStandings": "nba-cup-standings",
   "NbaDraftCombineAnthro": "nba-draft-combine-anthro",
+  "NbaDraftCombineDrills": "nba-draft-combine-drills",
+  "NbaDraftCombineSpotShooting": "nba-draft-combine-spot-shooting",
+  "NbaDraftHistory": "nba-draft-history",
   "NbaEnums": "nba-enums",
   "NbaFranchiseHistory": "nba-franchise-history",
   "NbaGameDetail": "nba-game-detail",
+  "NbaGameFinder": "nba-game-finder",
+  "NbaGameRotation": "nba-game-rotation",
   "NbaGames": "nba-games",
   "NbaHomepageLeaders": "nba-homepage-leaders",
   "NbaHomepageV2": "nba-homepage-v2",
@@ -221806,6 +222664,7 @@ export const OperationIds = Object.freeze({
   "NbaHustleStats": "nba-hustle-stats",
   "NbaHustleTeam": "nba-hustle-team",
   "NbaLeagueGameLog": "nba-league-game-log",
+  "NbaLeagueLeaders": "nba-league-leaders",
   "NbaLineupShotChart": "nba-lineup-shot-chart",
   "NbaLineups": "nba-lineups",
   "NbaNews": "nba-news",
