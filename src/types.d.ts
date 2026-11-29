@@ -4029,6 +4029,12 @@ export interface ModelAptoideHardware {
   "screen"?: string;
 }
 
+export interface ModelAptoideInstalledApp {
+  "package": string;
+  "signature": string;
+  "version_code": number;
+}
+
 export interface ModelAptoideListResponse {
   "apps"?: Array<ModelAptoideApp>;
   "category"?: string;
@@ -4163,6 +4169,28 @@ export interface ModelAptoideStoreResponse {
   "sort"?: string;
   "store"?: ModelAptoideStore;
   "total"?: number;
+}
+
+export interface ModelAptoideStoresResponse {
+  "featured"?: boolean;
+  "limit"?: number;
+  "next_offset"?: number;
+  "offset"?: number;
+  "order"?: string;
+  "stores"?: Array<ModelAptoideStore>;
+  "total"?: number;
+}
+
+export interface ModelAptoideUpdatesOption {
+  "apps": Array<ModelAptoideInstalledApp>;
+  "store"?: string;
+}
+
+export interface ModelAptoideUpdatesResponse {
+  "count"?: number;
+  "requested"?: number;
+  "store"?: string;
+  "updates"?: Array<ModelAptoideApp>;
 }
 
 export interface ModelAptoideVersionsResponse {
@@ -46467,6 +46495,47 @@ export interface ModelHemmingsCatalogPage {
   "source_url"?: string;
 }
 
+export interface ModelHemmingsClub {
+  "address"?: string;
+  "city"?: string;
+  "club_id"?: number;
+  "contact"?: string;
+  "country"?: string;
+  "email"?: string;
+  "fax"?: string;
+  "fields"?: Array<ModelHemmingsLabeledField>;
+  "make"?: string;
+  "members"?: number;
+  "model"?: string;
+  "name"?: string;
+  "phone"?: string;
+  "state"?: string;
+  "type"?: string;
+  "url"?: string;
+  "website"?: string;
+  "zip"?: string;
+}
+
+export interface ModelHemmingsClubSummary {
+  "city"?: string;
+  "club_id"?: number;
+  "location"?: string;
+  "name"?: string;
+  "national"?: boolean;
+  "state"?: string;
+  "url"?: string;
+}
+
+export interface ModelHemmingsClubsPage {
+  "clubs"?: Array<ModelHemmingsClubSummary>;
+  "has_more"?: boolean;
+  "order_by"?: string;
+  "page"?: number;
+  "sorts"?: Array<ModelHemmingsSortOption>;
+  "total"?: number;
+  "total_pages"?: number;
+}
+
 export interface ModelHemmingsDealerDirectory {
   "dealers"?: Array<Record<string, unknown>>;
   "next_page"?: number;
@@ -46491,6 +46560,67 @@ export interface ModelHemmingsDealerSpotlight {
   "listings"?: Array<Record<string, unknown>>;
 }
 
+export interface ModelHemmingsEvent {
+  "auction_id"?: number;
+  "auction_url"?: string;
+  "cost"?: string;
+  "day"?: string;
+  "description"?: string;
+  "fields"?: Array<ModelHemmingsLabeledField>;
+  "listing_id"?: number;
+  "location"?: string;
+  "location_lines"?: Array<string>;
+  "month"?: string;
+  "registration"?: ModelHemmingsEventRegistration;
+  "schedule"?: string;
+  "title"?: string;
+  "url"?: string;
+  "weekday"?: string;
+  "when"?: string;
+}
+
+export interface ModelHemmingsEventFilters {
+  "categories"?: Array<ModelHemmingsFacet>;
+  "category_values"?: Array<ModelHemmingsSortOption>;
+  "default_sort"?: string;
+  "region_values"?: Array<string>;
+  "regions"?: Array<ModelHemmingsFacet>;
+  "sorts"?: Array<ModelHemmingsSortOption>;
+  "states"?: Array<ModelHemmingsFacet>;
+}
+
+export interface ModelHemmingsEventRegistration {
+  "links"?: Array<ModelHemmingsLink>;
+  "text"?: string;
+}
+
+export interface ModelHemmingsEventSummary {
+  "category"?: string;
+  "dates"?: string;
+  "description"?: string;
+  "group"?: string;
+  "listing_id"?: number;
+  "location"?: string;
+  "start_date"?: string;
+  "title"?: string;
+  "url"?: string;
+  "weekday"?: string;
+}
+
+export interface ModelHemmingsEventsPage {
+  "events"?: Array<ModelHemmingsEventSummary>;
+  "has_more"?: boolean;
+  "page"?: number;
+  "sort"?: string;
+  "total_pages"?: number;
+}
+
+export interface ModelHemmingsFacet {
+  "count"?: number;
+  "name"?: string;
+  "value"?: string;
+}
+
 export interface ModelHemmingsFilters {
   "browse_scopes"?: Array<ModelHemmingsBrowseLink>;
   "categories"?: Array<string>;
@@ -46507,8 +46637,60 @@ export interface ModelHemmingsFilters {
   "years"?: Array<number>;
 }
 
+export interface ModelHemmingsLabeledField {
+  "label"?: string;
+  "url"?: string;
+  "value"?: string;
+}
+
+export interface ModelHemmingsLink {
+  "text"?: string;
+  "url"?: string;
+}
+
 export interface ModelHemmingsMetroDirectory {
   "regions"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelHemmingsMuseum {
+  "address"?: string;
+  "admission"?: string;
+  "city"?: string;
+  "country"?: string;
+  "description"?: string;
+  "email"?: string;
+  "fax"?: string;
+  "fields"?: Array<ModelHemmingsLabeledField>;
+  "museum_id"?: number;
+  "name"?: string;
+  "open_hours"?: string;
+  "phone"?: string;
+  "state"?: string;
+  "url"?: string;
+  "website"?: string;
+  "zip"?: string;
+}
+
+export interface ModelHemmingsMuseumFilters {
+  "countries"?: Array<ModelHemmingsFacet>;
+  "makes"?: Array<ModelHemmingsFacet>;
+  "regions"?: Array<ModelHemmingsFacet>;
+  "states"?: Array<ModelHemmingsFacet>;
+}
+
+export interface ModelHemmingsMuseumSummary {
+  "description"?: string;
+  "location"?: string;
+  "museum_id"?: number;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelHemmingsMuseumsPage {
+  "has_more"?: boolean;
+  "museums"?: Array<ModelHemmingsMuseumSummary>;
+  "page"?: number;
+  "total_pages"?: number;
 }
 
 export interface ModelHemmingsPartLink {
@@ -46577,6 +46759,11 @@ export interface ModelHemmingsPriceGuideSummary {
   "highest_asking_price"?: string;
   "lowest_asking_price"?: string;
   "window_years"?: number;
+}
+
+export interface ModelHemmingsSortOption {
+  "label"?: string;
+  "value"?: string;
 }
 
 export type ModelHemmingsSourceObject = Record<string, unknown>;
@@ -63310,6 +63497,29 @@ export interface ModelNetshortHomeResponse {
   "shelves"?: Array<ModelNetshortShelf>;
 }
 
+export interface ModelNetshortHotResponse {
+  "language"?: string;
+  "page"?: number;
+  "page_size"?: number;
+  "titles"?: Array<ModelNetshortHotTitle>;
+  "total"?: number;
+}
+
+export interface ModelNetshortHotTitle {
+  "content_language"?: string;
+  "cover"?: string;
+  "entry_id"?: string;
+  "episode_count"?: number;
+  "hot_url"?: string;
+  "id"?: string;
+  "is_finished"?: boolean;
+  "labels"?: Array<ModelNetshortLabel>;
+  "library_id"?: string;
+  "name"?: string;
+  "synopsis"?: string;
+  "url"?: string;
+}
+
 export interface ModelNetshortLabel {
   "id"?: string;
   "name"?: string;
@@ -63322,6 +63532,18 @@ export interface ModelNetshortListingResponse {
   "page_size"?: number;
   "titles"?: Array<ModelNetshortCard>;
   "total"?: number;
+}
+
+export interface ModelNetshortPopularLabel {
+  "id"?: string;
+  "name"?: string;
+  "path"?: string;
+  "play_count"?: number;
+}
+
+export interface ModelNetshortPopularLabelsResponse {
+  "labels"?: Array<ModelNetshortPopularLabel>;
+  "language"?: string;
 }
 
 export interface ModelNetshortSearchResponse {
@@ -63381,6 +63603,12 @@ export interface ModelNetshortHomeResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelNetshortHotResponseDoc {
+  "code"?: number;
+  "data"?: ModelNetshortHotResponse;
+  "msg"?: string;
+}
+
 export interface ModelNetshortLabelResponseDoc {
   "code"?: number;
   "data"?: ModelNetshortListingResponse;
@@ -63390,6 +63618,12 @@ export interface ModelNetshortLabelResponseDoc {
 export interface ModelNetshortPlotsResponseDoc {
   "code"?: number;
   "data"?: ModelNetshortListingResponse;
+  "msg"?: string;
+}
+
+export interface ModelNetshortPopularLabelsResponseDoc {
+  "code"?: number;
+  "data"?: ModelNetshortPopularLabelsResponse;
   "msg"?: string;
 }
 
@@ -69086,6 +69320,125 @@ export interface ModelPeacockSeasonResponse {
   "title"?: string;
 }
 
+export interface ModelPeacockSitemapAlternate {
+  "href"?: string;
+  "hreflang"?: string;
+}
+
+export interface ModelPeacockSitemapRef {
+  "name"?: string;
+  "scope"?: string;
+  "shard"?: number;
+  "territory"?: string;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelPeacockSitemapUrl {
+  "alternates"?: Array<ModelPeacockSitemapAlternate>;
+  "changefreq"?: string;
+  "kind"?: string;
+  "lastmod"?: string;
+  "loc"?: string;
+  "path"?: string;
+  "priority"?: string;
+  "season"?: number;
+  "series_slug"?: string;
+  "slug"?: string;
+}
+
+export interface ModelPeacockSitemapUrlsResponse {
+  "has_next_page"?: boolean;
+  "kinds"?: Record<string, number>;
+  "page"?: number;
+  "per_page"?: number;
+  "sitemap"?: string;
+  "total"?: number;
+  "url"?: string;
+  "urls"?: Array<ModelPeacockSitemapUrl>;
+}
+
+export interface ModelPeacockSitemapsResponse {
+  "sitemaps"?: Array<ModelPeacockSitemapRef>;
+  "total"?: number;
+  "types"?: Record<string, number>;
+}
+
+export interface ModelPeacockSportsEvent {
+  "available"?: boolean;
+  "channel"?: ModelPeacockSportsEventChannel;
+  "classification"?: string;
+  "content_id"?: string;
+  "display_end_ms"?: number;
+  "display_start_ms"?: number;
+  "duration_minutes"?: number;
+  "duration_seconds"?: number;
+  "extended_offer_end_ms"?: number;
+  "formats"?: Record<string, unknown>;
+  "genre"?: string;
+  "genre_list"?: Array<ModelPeacockSportsEventGenre>;
+  "genres"?: Array<string>;
+  "hide_channel_logo"?: boolean;
+  "images"?: Record<string, string>;
+  "media_type"?: string;
+  "offer_end_ms"?: number;
+  "offer_start_ms"?: number;
+  "playable_end_ms"?: number;
+  "playable_start_ms"?: number;
+  "segments"?: Array<string>;
+  "slug"?: string;
+  "stage"?: string;
+  "synopsis"?: string;
+  "synopsis_brief"?: string;
+  "synopsis_short"?: string;
+  "title"?: string;
+  "title_medium"?: string;
+  "type"?: string;
+  "upcoming"?: boolean;
+  "url"?: string;
+  "visibility_start_ms"?: number;
+}
+
+export interface ModelPeacockSportsEventChannel {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelPeacockSportsEventGenre {
+  "genre"?: Array<string>;
+  "subgenre"?: Array<string>;
+}
+
+export interface ModelPeacockSportsLeague {
+  "key"?: string;
+  "language"?: string;
+  "league"?: string;
+  "url"?: string;
+}
+
+export interface ModelPeacockSportsLeaguesResponse {
+  "leagues"?: Array<ModelPeacockSportsLeague>;
+  "total"?: number;
+}
+
+export interface ModelPeacockSportsRail {
+  "collection"?: string;
+  "header"?: string;
+  "label"?: string;
+  "name"?: string;
+}
+
+export interface ModelPeacockSportsResponse {
+  "events"?: Array<ModelPeacockSportsEvent>;
+  "has_next_page"?: boolean;
+  "league"?: string;
+  "page"?: number;
+  "per_page"?: number;
+  "rail"?: string;
+  "rails"?: Array<ModelPeacockSportsRail>;
+  "title"?: string;
+}
+
 export interface ModelPeacockTitleRef {
   "available"?: boolean;
   "certificate"?: string;
@@ -69130,6 +69483,43 @@ export interface ModelPeacockTitleResponse {
   "url"?: string;
 }
 
+export interface ModelPeacockVodchannel {
+  "access_channel"?: string;
+  "analytics_key"?: string;
+  "classification"?: Array<string>;
+  "color"?: string;
+  "id"?: string;
+  "logo_height_percentage"?: number;
+  "logo_hidden"?: string;
+  "logo_style"?: string;
+  "logos"?: Array<ModelPeacockVodchannelLogo>;
+  "name"?: string;
+  "neighbors"?: Array<ModelPeacockVodchannelNeighbor>;
+  "order"?: number;
+  "provider_id"?: string;
+  "section_navigation"?: string;
+  "sections"?: Array<string>;
+  "type"?: string;
+  "url_name"?: string;
+}
+
+export interface ModelPeacockVodchannelLogo {
+  "key"?: string;
+  "template"?: string;
+  "type"?: string;
+}
+
+export interface ModelPeacockVodchannelNeighbor {
+  "code"?: string;
+  "name"?: string;
+}
+
+export interface ModelPeacockVodchannelsResponse {
+  "channels"?: Array<ModelPeacockVodchannel>;
+  "sections"?: Record<string, number>;
+  "total"?: number;
+}
+
 export interface ModelPeacockChannelsResponseDoc {
   "code"?: number;
   "data"?: ModelPeacockChannelsResponse;
@@ -69160,9 +69550,39 @@ export interface ModelPeacockSeasonResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelPeacockSitemapUrlsResponseDoc {
+  "code"?: number;
+  "data"?: ModelPeacockSitemapUrlsResponse;
+  "msg"?: string;
+}
+
+export interface ModelPeacockSitemapsResponseDoc {
+  "code"?: number;
+  "data"?: ModelPeacockSitemapsResponse;
+  "msg"?: string;
+}
+
+export interface ModelPeacockSportsLeaguesResponseDoc {
+  "code"?: number;
+  "data"?: ModelPeacockSportsLeaguesResponse;
+  "msg"?: string;
+}
+
+export interface ModelPeacockSportsResponseDoc {
+  "code"?: number;
+  "data"?: ModelPeacockSportsResponse;
+  "msg"?: string;
+}
+
 export interface ModelPeacockTitleResponseDoc {
   "code"?: number;
   "data"?: ModelPeacockTitleResponse;
+  "msg"?: string;
+}
+
+export interface ModelPeacockVodChannelsResponseDoc {
+  "code"?: number;
+  "data"?: ModelPeacockVodchannelsResponse;
   "msg"?: string;
 }
 
@@ -111685,6 +112105,35 @@ export interface ModelZedgeCreator {
   "verified"?: boolean;
 }
 
+export interface ModelZedgeCreatorItemsResponse {
+  "content_type"?: string;
+  "creator_id"?: string;
+  "has_more"?: boolean;
+  "items"?: Array<ModelZedgeItem>;
+  "next"?: string;
+}
+
+export interface ModelZedgeCreatorProfile {
+  "avatar_url"?: string;
+  "content_types"?: Array<string>;
+  "description"?: string;
+  "id"?: string;
+  "name"?: string;
+  "page_url"?: string;
+  "profile_type"?: string;
+  "profile_url"?: string;
+  "stats"?: ModelZedgeCreatorStats;
+}
+
+export interface ModelZedgeCreatorResponse {
+  "creator"?: ModelZedgeCreatorProfile;
+}
+
+export interface ModelZedgeCreatorStats {
+  "total_downloads"?: number;
+  "total_uploads"?: number;
+}
+
 export interface ModelZedgeCreatorsResponse {
   "creators"?: Array<ModelZedgeCreator>;
   "has_more"?: boolean;
@@ -113656,6 +114105,20 @@ export interface AptoideStoreParams {
   "order"?: "asc" | "desc";
   "offset"?: number;
   "limit"?: number;
+}
+
+export type AptoideStoresResponse = CrawloraResponse<ModelAptoideStoresResponse>;
+export interface AptoideStoresParams {
+  "order"?: "desc" | "asc";
+  "featured"?: boolean;
+  "offset"?: number;
+  "limit"?: number;
+}
+
+export type AptoideUpdatesBody = CrawloraBody<ModelAptoideUpdatesOption>;
+export type AptoideUpdatesResponse = CrawloraResponse<ModelAptoideUpdatesResponse>;
+export interface AptoideUpdatesParams {
+  "body": AptoideUpdatesBody;
 }
 
 export type AptoideVersionsResponse = CrawloraResponse<ModelAptoideVersionsResponse>;
@@ -126861,6 +127324,21 @@ export interface HemmingsCatalogParams {
   "model"?: string;
 }
 
+export type HemmingsClubsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsClubsPage }>;
+export interface HemmingsClubsParams {
+  "make"?: string;
+  "model"?: string;
+  "state"?: string;
+  "club_name"?: string;
+  "order_by"?: "clubname" | "city";
+  "page"?: number;
+}
+
+export type HemmingsClubResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsClub }>;
+export interface HemmingsClubParams {
+  "club_id": string;
+}
+
 export type HemmingsDealersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsDealerDirectory }>;
 export interface HemmingsDealersParams {
   "page"?: number;
@@ -126874,6 +127352,31 @@ export interface HemmingsDealersByLocationParams {
 
 export type HemmingsDealerShowroomResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsDealerShowroom }>;
 export interface HemmingsDealerShowroomParams {
+}
+
+export type HemmingsEventsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsEventsPage }>;
+export interface HemmingsEventsParams {
+  "start_date"?: string;
+  "end_date"?: string;
+  "category"?: "auction" | "car show" | "convention" | "flea market" | "other" | "swap meet" | "toy show" | "truck show";
+  "state"?: string;
+  "region"?: "Mid-Atlantic" | "Midwest" | "New England" | "South" | "Southwest" | "West";
+  "sort"?: "date" | "state";
+  "page"?: number;
+}
+
+export type HemmingsEventsFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsEventFilters }>;
+export interface HemmingsEventsFiltersParams {
+  "start_date"?: string;
+  "end_date"?: string;
+  "category"?: "auction" | "car show" | "convention" | "flea market" | "other" | "swap meet" | "toy show" | "truck show";
+  "state"?: string;
+  "region"?: "Mid-Atlantic" | "Midwest" | "New England" | "South" | "Southwest" | "West";
+}
+
+export type HemmingsEventResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsEvent }>;
+export interface HemmingsEventParams {
+  "listing_id": string;
 }
 
 export type HemmingsFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsFilters }>;
@@ -126926,6 +127429,32 @@ export interface HemmingsSoldClassifiedsParams {
 
 export type HemmingsMetrosResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsMetroDirectory }>;
 export interface HemmingsMetrosParams {
+}
+
+export type HemmingsMuseumsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsMuseumsPage }>;
+export interface HemmingsMuseumsParams {
+  "keyword"?: string;
+  "name"?: string;
+  "make"?: string;
+  "state"?: string;
+  "country"?: string;
+  "region"?: string;
+  "page"?: number;
+}
+
+export type HemmingsMuseumsFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsMuseumFilters }>;
+export interface HemmingsMuseumsFiltersParams {
+  "keyword"?: string;
+  "name"?: string;
+  "make"?: string;
+  "state"?: string;
+  "country"?: string;
+  "region"?: string;
+}
+
+export type HemmingsMuseumResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsMuseum }>;
+export interface HemmingsMuseumParams {
+  "museum_id": string;
 }
 
 export type HemmingsPartsFiltersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelHemmingsPartsFilters }>;
@@ -133877,6 +134406,12 @@ export interface NetShortNetshortHomeParams {
   "language"?: "en" | "ar" | "cn" | "de" | "es" | "fr" | "hi" | "id" | "it" | "ja" | "ko" | "ms" | "pt" | "th" | "tr" | "vi" | "zh";
 }
 
+export type NetShortNetshortHotResponse = CrawloraResponse<ModelNetshortHotResponseDoc>;
+export interface NetShortNetshortHotParams {
+  "language"?: "en" | "ar" | "cn" | "de" | "es" | "fr" | "hi" | "id" | "it" | "ja" | "ko" | "ms" | "pt" | "th" | "tr" | "vi" | "zh";
+  "page"?: number;
+}
+
 export type NetShortNetshortLabelResponse = CrawloraResponse<ModelNetshortLabelResponseDoc>;
 export interface NetShortNetshortLabelParams {
   "label_id": string;
@@ -133888,6 +134423,11 @@ export type NetShortNetshortPlotsResponse = CrawloraResponse<ModelNetshortPlotsR
 export interface NetShortNetshortPlotsParams {
   "language"?: "en" | "ar" | "cn" | "de" | "es" | "fr" | "hi" | "id" | "it" | "ja" | "ko" | "ms" | "pt" | "th" | "tr" | "vi" | "zh";
   "page"?: number;
+}
+
+export type NetShortNetshortPopularLabelsResponse = CrawloraResponse<ModelNetshortPopularLabelsResponseDoc>;
+export interface NetShortNetshortPopularLabelsParams {
+  "language"?: "en_US" | "ja_JP";
 }
 
 export type NetShortNetshortSearchResponse = CrawloraResponse<ModelNetshortSearchResponseDoc>;
@@ -136004,9 +136544,35 @@ export interface PeacockSeasonParams {
   "season": number;
 }
 
+export type PeacockSitemapUrlsResponse = CrawloraResponse<ModelPeacockSitemapUrlsResponseDoc>;
+export interface PeacockSitemapUrlsParams {
+  "sitemap": string;
+  "page"?: number;
+  "per_page"?: number;
+}
+
+export type PeacockSitemapsResponse = CrawloraResponse<ModelPeacockSitemapsResponseDoc>;
+export interface PeacockSitemapsParams {
+}
+
+export type PeacockSportsResponse = CrawloraResponse<ModelPeacockSportsResponseDoc>;
+export interface PeacockSportsParams {
+  "league"?: string;
+  "page"?: number;
+  "per_page"?: "24" | "30" | "100";
+}
+
+export type PeacockSportsLeaguesResponse = CrawloraResponse<ModelPeacockSportsLeaguesResponseDoc>;
+export interface PeacockSportsLeaguesParams {
+}
+
 export type PeacockTitleResponse = CrawloraResponse<ModelPeacockTitleResponseDoc>;
 export interface PeacockTitleParams {
   "slug": string;
+}
+
+export type PeacockVodChannelsResponse = CrawloraResponse<ModelPeacockVodChannelsResponseDoc>;
+export interface PeacockVodChannelsParams {
 }
 
 export type PeopleArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -148647,6 +149213,19 @@ export interface ZedgeCategoriesParams {
   "item_type"?: "wallpaper" | "ringtone" | "notification_sound";
 }
 
+export type ZedgeCreatorResponse = CrawloraResponse<ModelZedgeCreatorResponse>;
+export interface ZedgeCreatorParams {
+  "id": string;
+}
+
+export type ZedgeCreatorItemsResponse = CrawloraResponse<ModelZedgeCreatorItemsResponse>;
+export interface ZedgeCreatorItemsParams {
+  "id": string;
+  "content_type"?: "wallpaper" | "live_wallpaper" | "ringtone" | "notification_sound";
+  "size"?: number;
+  "next"?: string;
+}
+
 export type ZedgeCreatorsResponse = CrawloraResponse<ModelZedgeCreatorsResponse>;
 export interface ZedgeCreatorsParams {
   "keyword"?: string;
@@ -149020,6 +149599,8 @@ export interface AptoideService {
   search<T = AptoideSearchResponse>(params: AptoideSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   similar<T = AptoideSimilarResponse>(params?: AptoideSimilarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   store<T = AptoideStoreResponse>(params: AptoideStoreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  stores<T = AptoideStoresResponse>(params?: AptoideStoresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  updates<T = AptoideUpdatesResponse>(params: AptoideUpdatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   versions<T = AptoideVersionsResponse>(params?: AptoideVersionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -151480,14 +152061,22 @@ export interface HemmingsService {
   partnerAuctions<T = HemmingsPartnerAuctionsResponse>(params?: HemmingsPartnerAuctionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   soldAuctions<T = HemmingsSoldAuctionsResponse>(params?: HemmingsSoldAuctionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   catalog<T = HemmingsCatalogResponse>(params?: HemmingsCatalogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  clubs<T = HemmingsClubsResponse>(params?: HemmingsClubsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  club<T = HemmingsClubResponse>(params: HemmingsClubParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   dealers<T = HemmingsDealersResponse>(params?: HemmingsDealersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   dealersByLocation<T = HemmingsDealersByLocationResponse>(params: HemmingsDealersByLocationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   dealerShowroom<T = HemmingsDealerShowroomResponse>(params?: HemmingsDealerShowroomParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  events<T = HemmingsEventsResponse>(params?: HemmingsEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  eventsFilters<T = HemmingsEventsFiltersResponse>(params?: HemmingsEventsFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  event<T = HemmingsEventResponse>(params: HemmingsEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filters<T = HemmingsFiltersResponse>(params?: HemmingsFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   listing<T = HemmingsListingResponse>(params: HemmingsListingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = HemmingsSearchResponse>(params?: HemmingsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   soldClassifieds<T = HemmingsSoldClassifiedsResponse>(params?: HemmingsSoldClassifiedsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   metros<T = HemmingsMetrosResponse>(params?: HemmingsMetrosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  museums<T = HemmingsMuseumsResponse>(params?: HemmingsMuseumsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  museumsFilters<T = HemmingsMuseumsFiltersResponse>(params?: HemmingsMuseumsFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  museum<T = HemmingsMuseumResponse>(params: HemmingsMuseumParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   partsFilters<T = HemmingsPartsFiltersResponse>(params?: HemmingsPartsFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   part<T = HemmingsPartResponse>(params: HemmingsPartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   parts<T = HemmingsPartsResponse>(params?: HemmingsPartsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -152800,8 +153389,10 @@ export interface NetShortService {
   netshortBrowse<T = NetShortNetshortBrowseResponse>(params?: NetShortNetshortBrowseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   netshortGenres<T = NetShortNetshortGenresResponse>(params?: NetShortNetshortGenresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   netshortHome<T = NetShortNetshortHomeResponse>(params?: NetShortNetshortHomeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  netshortHot<T = NetShortNetshortHotResponse>(params?: NetShortNetshortHotParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   netshortLabel<T = NetShortNetshortLabelResponse>(params: NetShortNetshortLabelParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   netshortPlots<T = NetShortNetshortPlotsResponse>(params?: NetShortNetshortPlotsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  netshortPopularLabels<T = NetShortNetshortPopularLabelsResponse>(params?: NetShortNetshortPopularLabelsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   netshortSearch<T = NetShortNetshortSearchResponse>(params: NetShortNetshortSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   netshortTitle<T = NetShortNetshortTitleResponse>(params: NetShortNetshortTitleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   netshortToplist<T = NetShortNetshortToplistResponse>(params: NetShortNetshortToplistParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153252,7 +153843,12 @@ export interface PeacockService {
   genres<T = PeacockGenresResponse>(params?: PeacockGenresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   page<T = PeacockPageResponse>(params: PeacockPageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   season<T = PeacockSeasonResponse>(params: PeacockSeasonParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sitemapUrls<T = PeacockSitemapUrlsResponse>(params: PeacockSitemapUrlsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sitemaps<T = PeacockSitemapsResponse>(params?: PeacockSitemapsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sports<T = PeacockSportsResponse>(params?: PeacockSportsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sportsLeagues<T = PeacockSportsLeaguesResponse>(params?: PeacockSportsLeaguesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   title<T = PeacockTitleResponse>(params: PeacockTitleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  vodChannels<T = PeacockVodChannelsResponse>(params?: PeacockVodChannelsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface PeopleService {
@@ -155941,6 +156537,8 @@ export interface ZdnetService {
 export interface ZedgeService {
   browse<T = ZedgeBrowseResponse>(params?: ZedgeBrowseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = ZedgeCategoriesResponse>(params?: ZedgeCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  creator<T = ZedgeCreatorResponse>(params: ZedgeCreatorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  creatorItems<T = ZedgeCreatorItemsResponse>(params: ZedgeCreatorItemsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creators<T = ZedgeCreatorsResponse>(params?: ZedgeCreatorsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   item<T = ZedgeItemResponse>(params: ZedgeItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tags<T = ZedgeTagsResponse>(params: ZedgeTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -156758,6 +157356,8 @@ export interface OperationParamsMap {
   "aptoide-search": AptoideSearchParams;
   "aptoide-similar": AptoideSimilarParams;
   "aptoide-store": AptoideStoreParams;
+  "aptoide-stores": AptoideStoresParams;
+  "aptoide-updates": AptoideUpdatesParams;
   "aptoide-versions": AptoideVersionsParams;
   "arbys-categories": ArbysCategoriesParams;
   "arbys-directory": ArbysDirectoryParams;
@@ -158639,14 +159239,22 @@ export interface OperationParamsMap {
   "hemmings-partner-auctions": HemmingsPartnerAuctionsParams;
   "hemmings-sold-auctions": HemmingsSoldAuctionsParams;
   "hemmings-catalog": HemmingsCatalogParams;
+  "hemmings-clubs": HemmingsClubsParams;
+  "hemmings-club": HemmingsClubParams;
   "hemmings-dealers": HemmingsDealersParams;
   "hemmings-dealers-by-location": HemmingsDealersByLocationParams;
   "hemmings-dealer-showroom": HemmingsDealerShowroomParams;
+  "hemmings-events": HemmingsEventsParams;
+  "hemmings-events-filters": HemmingsEventsFiltersParams;
+  "hemmings-event": HemmingsEventParams;
   "hemmings-filters": HemmingsFiltersParams;
   "hemmings-listing": HemmingsListingParams;
   "hemmings-search": HemmingsSearchParams;
   "hemmings-sold-classifieds": HemmingsSoldClassifiedsParams;
   "hemmings-metros": HemmingsMetrosParams;
+  "hemmings-museums": HemmingsMuseumsParams;
+  "hemmings-museums-filters": HemmingsMuseumsFiltersParams;
+  "hemmings-museum": HemmingsMuseumParams;
   "hemmings-parts-filters": HemmingsPartsFiltersParams;
   "hemmings-part": HemmingsPartParams;
   "hemmings-parts": HemmingsPartsParams;
@@ -159653,8 +160261,10 @@ export interface OperationParamsMap {
   "netshort-browse": NetShortNetshortBrowseParams;
   "netshort-genres": NetShortNetshortGenresParams;
   "netshort-home": NetShortNetshortHomeParams;
+  "netshort-hot": NetShortNetshortHotParams;
   "netshort-label": NetShortNetshortLabelParams;
   "netshort-plots": NetShortNetshortPlotsParams;
+  "netshort-popular-labels": NetShortNetshortPopularLabelsParams;
   "netshort-search": NetShortNetshortSearchParams;
   "netshort-title": NetShortNetshortTitleParams;
   "netshort-toplist": NetShortNetshortToplistParams;
@@ -159994,7 +160604,12 @@ export interface OperationParamsMap {
   "peacock-genres": PeacockGenresParams;
   "peacock-page": PeacockPageParams;
   "peacock-season": PeacockSeasonParams;
+  "peacock-sitemap-urls": PeacockSitemapUrlsParams;
+  "peacock-sitemaps": PeacockSitemapsParams;
+  "peacock-sports": PeacockSportsParams;
+  "peacock-sports-leagues": PeacockSportsLeaguesParams;
   "peacock-title": PeacockTitleParams;
+  "peacock-vod-channels": PeacockVodChannelsParams;
   "people-article": PeopleArticleParams;
   "people-author": PeopleAuthorParams;
   "people-headlines": PeopleHeadlinesParams;
@@ -162026,6 +162641,8 @@ export interface OperationParamsMap {
   "zdnet-sections": ZdnetSectionsParams;
   "zedge-browse": ZedgeBrowseParams;
   "zedge-categories": ZedgeCategoriesParams;
+  "zedge-creator": ZedgeCreatorParams;
+  "zedge-creator-items": ZedgeCreatorItemsParams;
   "zedge-creators": ZedgeCreatorsParams;
   "zedge-item": ZedgeItemParams;
   "zedge-tags": ZedgeTagsParams;
@@ -162253,6 +162870,8 @@ export interface OperationResponseMap {
   "aptoide-search": AptoideSearchResponse;
   "aptoide-similar": AptoideSimilarResponse;
   "aptoide-store": AptoideStoreResponse;
+  "aptoide-stores": AptoideStoresResponse;
+  "aptoide-updates": AptoideUpdatesResponse;
   "aptoide-versions": AptoideVersionsResponse;
   "arbys-categories": ArbysCategoriesResponse;
   "arbys-directory": ArbysDirectoryResponse;
@@ -164134,14 +164753,22 @@ export interface OperationResponseMap {
   "hemmings-partner-auctions": HemmingsPartnerAuctionsResponse;
   "hemmings-sold-auctions": HemmingsSoldAuctionsResponse;
   "hemmings-catalog": HemmingsCatalogResponse;
+  "hemmings-clubs": HemmingsClubsResponse;
+  "hemmings-club": HemmingsClubResponse;
   "hemmings-dealers": HemmingsDealersResponse;
   "hemmings-dealers-by-location": HemmingsDealersByLocationResponse;
   "hemmings-dealer-showroom": HemmingsDealerShowroomResponse;
+  "hemmings-events": HemmingsEventsResponse;
+  "hemmings-events-filters": HemmingsEventsFiltersResponse;
+  "hemmings-event": HemmingsEventResponse;
   "hemmings-filters": HemmingsFiltersResponse;
   "hemmings-listing": HemmingsListingResponse;
   "hemmings-search": HemmingsSearchResponse;
   "hemmings-sold-classifieds": HemmingsSoldClassifiedsResponse;
   "hemmings-metros": HemmingsMetrosResponse;
+  "hemmings-museums": HemmingsMuseumsResponse;
+  "hemmings-museums-filters": HemmingsMuseumsFiltersResponse;
+  "hemmings-museum": HemmingsMuseumResponse;
   "hemmings-parts-filters": HemmingsPartsFiltersResponse;
   "hemmings-part": HemmingsPartResponse;
   "hemmings-parts": HemmingsPartsResponse;
@@ -165148,8 +165775,10 @@ export interface OperationResponseMap {
   "netshort-browse": NetShortNetshortBrowseResponse;
   "netshort-genres": NetShortNetshortGenresResponse;
   "netshort-home": NetShortNetshortHomeResponse;
+  "netshort-hot": NetShortNetshortHotResponse;
   "netshort-label": NetShortNetshortLabelResponse;
   "netshort-plots": NetShortNetshortPlotsResponse;
+  "netshort-popular-labels": NetShortNetshortPopularLabelsResponse;
   "netshort-search": NetShortNetshortSearchResponse;
   "netshort-title": NetShortNetshortTitleResponse;
   "netshort-toplist": NetShortNetshortToplistResponse;
@@ -165489,7 +166118,12 @@ export interface OperationResponseMap {
   "peacock-genres": PeacockGenresResponse;
   "peacock-page": PeacockPageResponse;
   "peacock-season": PeacockSeasonResponse;
+  "peacock-sitemap-urls": PeacockSitemapUrlsResponse;
+  "peacock-sitemaps": PeacockSitemapsResponse;
+  "peacock-sports": PeacockSportsResponse;
+  "peacock-sports-leagues": PeacockSportsLeaguesResponse;
   "peacock-title": PeacockTitleResponse;
+  "peacock-vod-channels": PeacockVodChannelsResponse;
   "people-article": PeopleArticleResponse;
   "people-author": PeopleAuthorResponse;
   "people-headlines": PeopleHeadlinesResponse;
@@ -167521,6 +168155,8 @@ export interface OperationResponseMap {
   "zdnet-sections": ZdnetSectionsResponse;
   "zedge-browse": ZedgeBrowseResponse;
   "zedge-categories": ZedgeCategoriesResponse;
+  "zedge-creator": ZedgeCreatorResponse;
+  "zedge-creator-items": ZedgeCreatorItemsResponse;
   "zedge-creators": ZedgeCreatorsResponse;
   "zedge-item": ZedgeItemResponse;
   "zedge-tags": ZedgeTagsResponse;
@@ -167748,6 +168384,8 @@ export interface OperationRequiredParamsMap {
   "aptoide-search": true;
   "aptoide-similar": false;
   "aptoide-store": true;
+  "aptoide-stores": false;
+  "aptoide-updates": true;
   "aptoide-versions": false;
   "arbys-categories": false;
   "arbys-directory": false;
@@ -169629,14 +170267,22 @@ export interface OperationRequiredParamsMap {
   "hemmings-partner-auctions": false;
   "hemmings-sold-auctions": false;
   "hemmings-catalog": false;
+  "hemmings-clubs": false;
+  "hemmings-club": true;
   "hemmings-dealers": false;
   "hemmings-dealers-by-location": true;
   "hemmings-dealer-showroom": false;
+  "hemmings-events": false;
+  "hemmings-events-filters": false;
+  "hemmings-event": true;
   "hemmings-filters": false;
   "hemmings-listing": true;
   "hemmings-search": false;
   "hemmings-sold-classifieds": false;
   "hemmings-metros": false;
+  "hemmings-museums": false;
+  "hemmings-museums-filters": false;
+  "hemmings-museum": true;
   "hemmings-parts-filters": false;
   "hemmings-part": true;
   "hemmings-parts": false;
@@ -170643,8 +171289,10 @@ export interface OperationRequiredParamsMap {
   "netshort-browse": false;
   "netshort-genres": false;
   "netshort-home": false;
+  "netshort-hot": false;
   "netshort-label": true;
   "netshort-plots": false;
+  "netshort-popular-labels": false;
   "netshort-search": true;
   "netshort-title": true;
   "netshort-toplist": true;
@@ -170984,7 +171632,12 @@ export interface OperationRequiredParamsMap {
   "peacock-genres": false;
   "peacock-page": true;
   "peacock-season": true;
+  "peacock-sitemap-urls": true;
+  "peacock-sitemaps": false;
+  "peacock-sports": false;
+  "peacock-sports-leagues": false;
   "peacock-title": true;
+  "peacock-vod-channels": false;
   "people-article": true;
   "people-author": true;
   "people-headlines": true;
@@ -173016,6 +173669,8 @@ export interface OperationRequiredParamsMap {
   "zdnet-sections": false;
   "zedge-browse": false;
   "zedge-categories": false;
+  "zedge-creator": true;
+  "zedge-creator-items": true;
   "zedge-creators": false;
   "zedge-item": true;
   "zedge-tags": true;
@@ -173250,6 +173905,8 @@ export type OperationIdLiteral =
   | "aptoide-search"
   | "aptoide-similar"
   | "aptoide-store"
+  | "aptoide-stores"
+  | "aptoide-updates"
   | "aptoide-versions"
   | "arbys-categories"
   | "arbys-directory"
@@ -175131,14 +175788,22 @@ export type OperationIdLiteral =
   | "hemmings-partner-auctions"
   | "hemmings-sold-auctions"
   | "hemmings-catalog"
+  | "hemmings-clubs"
+  | "hemmings-club"
   | "hemmings-dealers"
   | "hemmings-dealers-by-location"
   | "hemmings-dealer-showroom"
+  | "hemmings-events"
+  | "hemmings-events-filters"
+  | "hemmings-event"
   | "hemmings-filters"
   | "hemmings-listing"
   | "hemmings-search"
   | "hemmings-sold-classifieds"
   | "hemmings-metros"
+  | "hemmings-museums"
+  | "hemmings-museums-filters"
+  | "hemmings-museum"
   | "hemmings-parts-filters"
   | "hemmings-part"
   | "hemmings-parts"
@@ -176145,8 +176810,10 @@ export type OperationIdLiteral =
   | "netshort-browse"
   | "netshort-genres"
   | "netshort-home"
+  | "netshort-hot"
   | "netshort-label"
   | "netshort-plots"
+  | "netshort-popular-labels"
   | "netshort-search"
   | "netshort-title"
   | "netshort-toplist"
@@ -176486,7 +177153,12 @@ export type OperationIdLiteral =
   | "peacock-genres"
   | "peacock-page"
   | "peacock-season"
+  | "peacock-sitemap-urls"
+  | "peacock-sitemaps"
+  | "peacock-sports"
+  | "peacock-sports-leagues"
   | "peacock-title"
+  | "peacock-vod-channels"
   | "people-article"
   | "people-author"
   | "people-headlines"
@@ -178518,6 +179190,8 @@ export type OperationIdLiteral =
   | "zdnet-sections"
   | "zedge-browse"
   | "zedge-categories"
+  | "zedge-creator"
+  | "zedge-creator-items"
   | "zedge-creators"
   | "zedge-item"
   | "zedge-tags"
@@ -178722,6 +179396,8 @@ export declare const OperationIds: Readonly<{
   AptoideSearch: "aptoide-search";
   AptoideSimilar: "aptoide-similar";
   AptoideStore: "aptoide-store";
+  AptoideStores: "aptoide-stores";
+  AptoideUpdates: "aptoide-updates";
   AptoideVersions: "aptoide-versions";
   ArbysCategories: "arbys-categories";
   ArbysDirectory: "arbys-directory";
@@ -180596,12 +181272,20 @@ export declare const OperationIds: Readonly<{
   HearthstoneNews: "hearthstone-news";
   HemmingsAuction: "hemmings-auction";
   HemmingsCatalog: "hemmings-catalog";
+  HemmingsClub: "hemmings-club";
+  HemmingsClubs: "hemmings-clubs";
   HemmingsDealerShowroom: "hemmings-dealer-showroom";
   HemmingsDealers: "hemmings-dealers";
   HemmingsDealersByLocation: "hemmings-dealers-by-location";
+  HemmingsEvent: "hemmings-event";
+  HemmingsEvents: "hemmings-events";
+  HemmingsEventsFilters: "hemmings-events-filters";
   HemmingsFilters: "hemmings-filters";
   HemmingsListing: "hemmings-listing";
   HemmingsMetros: "hemmings-metros";
+  HemmingsMuseum: "hemmings-museum";
+  HemmingsMuseums: "hemmings-museums";
+  HemmingsMuseumsFilters: "hemmings-museums-filters";
   HemmingsPart: "hemmings-part";
   HemmingsPartnerAuctions: "hemmings-partner-auctions";
   HemmingsParts: "hemmings-parts";
@@ -181583,8 +182267,10 @@ export declare const OperationIds: Readonly<{
   NetShortNetshortBrowse: "netshort-browse";
   NetShortNetshortGenres: "netshort-genres";
   NetShortNetshortHome: "netshort-home";
+  NetShortNetshortHot: "netshort-hot";
   NetShortNetshortLabel: "netshort-label";
   NetShortNetshortPlots: "netshort-plots";
+  NetShortNetshortPopularLabels: "netshort-popular-labels";
   NetShortNetshortSearch: "netshort-search";
   NetShortNetshortTitle: "netshort-title";
   NetShortNetshortToplist: "netshort-toplist";
@@ -181919,7 +182605,12 @@ export declare const OperationIds: Readonly<{
   PeacockGenres: "peacock-genres";
   PeacockPage: "peacock-page";
   PeacockSeason: "peacock-season";
+  PeacockSitemapUrls: "peacock-sitemap-urls";
+  PeacockSitemaps: "peacock-sitemaps";
+  PeacockSports: "peacock-sports";
+  PeacockSportsLeagues: "peacock-sports-leagues";
   PeacockTitle: "peacock-title";
+  PeacockVodChannels: "peacock-vod-channels";
   PeopleArticle: "people-article";
   PeopleAuthor: "people-author";
   PeopleHeadlines: "people-headlines";
@@ -184012,6 +184703,8 @@ export declare const OperationIds: Readonly<{
   ZdnetSections: "zdnet-sections";
   ZedgeBrowse: "zedge-browse";
   ZedgeCategories: "zedge-categories";
+  ZedgeCreator: "zedge-creator";
+  ZedgeCreatorItems: "zedge-creator-items";
   ZedgeCreators: "zedge-creators";
   ZedgeItem: "zedge-item";
   ZedgeTags: "zedge-tags";

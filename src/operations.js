@@ -7723,6 +7723,68 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "aptoide-stores": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "aptoide-stores",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/aptoide/stores",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "desc",
+          "asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "featured",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "aptoide-updates": {
+    "bodyParam": "body",
+    "bodyRequired": true,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "aptoide-updates",
+    "method": "POST",
+    "path": "/aptoide/updates",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "aptoide-versions": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -86667,6 +86729,83 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "hemmings-club": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-club",
+    "method": "GET",
+    "path": "/hemmings/clubs/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "club_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-clubs": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-clubs",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hemmings/clubs",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "model",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "club_name",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "clubname",
+          "city"
+        ],
+        "in": "query",
+        "name": "order_by",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "hemmings-dealer-showroom": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -86736,6 +86875,167 @@ export const operations = {
         "in": "query",
         "name": "location",
         "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-event": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-event",
+    "method": "GET",
+    "path": "/hemmings/events/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "listing_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-events": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-events",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hemmings/events",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "start_date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "end_date",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "auction",
+          "car show",
+          "convention",
+          "flea market",
+          "other",
+          "swap meet",
+          "toy show",
+          "truck show"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Mid-Atlantic",
+          "Midwest",
+          "New England",
+          "South",
+          "Southwest",
+          "West"
+        ],
+        "in": "query",
+        "name": "region",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "date",
+          "state"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-events-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-events-filters",
+    "method": "GET",
+    "path": "/hemmings/events/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "start_date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "end_date",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "auction",
+          "car show",
+          "convention",
+          "flea market",
+          "other",
+          "swap meet",
+          "toy show",
+          "truck show"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Mid-Atlantic",
+          "Midwest",
+          "New England",
+          "South",
+          "Southwest",
+          "West"
+        ],
+        "in": "query",
+        "name": "region",
         "type": "string"
       }
     ],
@@ -86823,6 +87123,132 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-museum": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-museum",
+    "method": "GET",
+    "path": "/hemmings/museums/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "museum_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-museums": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-museums",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hemmings/museums",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "keyword",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "region",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hemmings-museums-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hemmings-museums-filters",
+    "method": "GET",
+    "path": "/hemmings/museums/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "keyword",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "make",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "region",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -130941,6 +131367,56 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "netshort-hot": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "netshort-hot",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/netshort/hot",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en",
+          "ar",
+          "cn",
+          "de",
+          "es",
+          "fr",
+          "hi",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ms",
+          "pt",
+          "th",
+          "tr",
+          "vi",
+          "zh"
+        ],
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "netshort-label": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -131023,6 +131499,35 @@ export const operations = {
         "in": "query",
         "name": "page",
         "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "netshort-popular-labels": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "netshort-popular-labels",
+    "method": "GET",
+    "path": "/netshort/popular-labels",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "en_US",
+          "ja_JP"
+        ],
+        "in": "query",
+        "name": "language",
+        "type": "string"
       }
     ],
     "security": [
@@ -142850,6 +143355,122 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "peacock-sitemap-urls": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "peacock-sitemap-urls",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/peacock/sitemap-urls",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "sitemap",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "peacock-sitemaps": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "peacock-sitemaps",
+    "method": "GET",
+    "path": "/peacock/sitemaps",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "peacock-sports": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "peacock-sports",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/peacock/sports",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "league",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "24",
+          "30",
+          "100"
+        ],
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "peacock-sports-leagues": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "peacock-sports-leagues",
+    "method": "GET",
+    "path": "/peacock/sports/leagues",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "peacock-title": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -142872,6 +143493,25 @@ export const operations = {
         "type": "string"
       }
     ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "peacock-vod-channels": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "peacock-vod-channels",
+    "method": "GET",
+    "path": "/peacock/vod-channels",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
     "security": [
       "ApiKeyAuth"
     ]
@@ -213581,6 +214221,79 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "zedge-creator": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "zedge-creator",
+    "method": "GET",
+    "path": "/zedge/creator",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "zedge-creator-items": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "cursorParams": [
+      "next"
+    ],
+    "formParams": [],
+    "id": "zedge-creator-items",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/zedge/creator/items",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "wallpaper",
+          "live_wallpaper",
+          "ringtone",
+          "notification_sound"
+        ],
+        "in": "query",
+        "name": "content_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "size",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "next",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "zedge-creators": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -214263,6 +214976,8 @@ export const groups = {
     "search": "aptoide-search",
     "similar": "aptoide-similar",
     "store": "aptoide-store",
+    "stores": "aptoide-stores",
+    "updates": "aptoide-updates",
     "versions": "aptoide-versions"
   },
   "arbys": {
@@ -216513,12 +217228,20 @@ export const groups = {
   "hemmings": {
     "auction": "hemmings-auction",
     "catalog": "hemmings-catalog",
+    "club": "hemmings-club",
+    "clubs": "hemmings-clubs",
     "dealerShowroom": "hemmings-dealer-showroom",
     "dealers": "hemmings-dealers",
     "dealersByLocation": "hemmings-dealers-by-location",
+    "event": "hemmings-event",
+    "events": "hemmings-events",
+    "eventsFilters": "hemmings-events-filters",
     "filters": "hemmings-filters",
     "listing": "hemmings-listing",
     "metros": "hemmings-metros",
+    "museum": "hemmings-museum",
+    "museums": "hemmings-museums",
+    "museumsFilters": "hemmings-museums-filters",
     "part": "hemmings-part",
     "partnerAuctions": "hemmings-partner-auctions",
     "parts": "hemmings-parts",
@@ -217696,8 +218419,10 @@ export const groups = {
     "netshortBrowse": "netshort-browse",
     "netshortGenres": "netshort-genres",
     "netshortHome": "netshort-home",
+    "netshortHot": "netshort-hot",
     "netshortLabel": "netshort-label",
     "netshortPlots": "netshort-plots",
+    "netshortPopularLabels": "netshort-popular-labels",
     "netshortSearch": "netshort-search",
     "netshortTitle": "netshort-title",
     "netshortToplist": "netshort-toplist"
@@ -218104,7 +218829,12 @@ export const groups = {
     "genres": "peacock-genres",
     "page": "peacock-page",
     "season": "peacock-season",
-    "title": "peacock-title"
+    "sitemapUrls": "peacock-sitemap-urls",
+    "sitemaps": "peacock-sitemaps",
+    "sports": "peacock-sports",
+    "sportsLeagues": "peacock-sports-leagues",
+    "title": "peacock-title",
+    "vodChannels": "peacock-vod-channels"
   },
   "people": {
     "article": "people-article",
@@ -220649,6 +221379,8 @@ export const groups = {
   "zedge": {
     "browse": "zedge-browse",
     "categories": "zedge-categories",
+    "creator": "zedge-creator",
+    "creatorItems": "zedge-creator-items",
     "creators": "zedge-creators",
     "item": "zedge-item",
     "tags": "zedge-tags",
@@ -220669,7 +221401,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5492;
+export const operationCount = 5511;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -220863,6 +221595,8 @@ export const OperationIds = Object.freeze({
   "AptoideSearch": "aptoide-search",
   "AptoideSimilar": "aptoide-similar",
   "AptoideStore": "aptoide-store",
+  "AptoideStores": "aptoide-stores",
+  "AptoideUpdates": "aptoide-updates",
   "AptoideVersions": "aptoide-versions",
   "ArbysCategories": "arbys-categories",
   "ArbysDirectory": "arbys-directory",
@@ -222737,12 +223471,20 @@ export const OperationIds = Object.freeze({
   "HearthstoneNews": "hearthstone-news",
   "HemmingsAuction": "hemmings-auction",
   "HemmingsCatalog": "hemmings-catalog",
+  "HemmingsClub": "hemmings-club",
+  "HemmingsClubs": "hemmings-clubs",
   "HemmingsDealerShowroom": "hemmings-dealer-showroom",
   "HemmingsDealers": "hemmings-dealers",
   "HemmingsDealersByLocation": "hemmings-dealers-by-location",
+  "HemmingsEvent": "hemmings-event",
+  "HemmingsEvents": "hemmings-events",
+  "HemmingsEventsFilters": "hemmings-events-filters",
   "HemmingsFilters": "hemmings-filters",
   "HemmingsListing": "hemmings-listing",
   "HemmingsMetros": "hemmings-metros",
+  "HemmingsMuseum": "hemmings-museum",
+  "HemmingsMuseums": "hemmings-museums",
+  "HemmingsMuseumsFilters": "hemmings-museums-filters",
   "HemmingsPart": "hemmings-part",
   "HemmingsPartnerAuctions": "hemmings-partner-auctions",
   "HemmingsParts": "hemmings-parts",
@@ -223724,8 +224466,10 @@ export const OperationIds = Object.freeze({
   "NetShortNetshortBrowse": "netshort-browse",
   "NetShortNetshortGenres": "netshort-genres",
   "NetShortNetshortHome": "netshort-home",
+  "NetShortNetshortHot": "netshort-hot",
   "NetShortNetshortLabel": "netshort-label",
   "NetShortNetshortPlots": "netshort-plots",
+  "NetShortNetshortPopularLabels": "netshort-popular-labels",
   "NetShortNetshortSearch": "netshort-search",
   "NetShortNetshortTitle": "netshort-title",
   "NetShortNetshortToplist": "netshort-toplist",
@@ -224060,7 +224804,12 @@ export const OperationIds = Object.freeze({
   "PeacockGenres": "peacock-genres",
   "PeacockPage": "peacock-page",
   "PeacockSeason": "peacock-season",
+  "PeacockSitemapUrls": "peacock-sitemap-urls",
+  "PeacockSitemaps": "peacock-sitemaps",
+  "PeacockSports": "peacock-sports",
+  "PeacockSportsLeagues": "peacock-sports-leagues",
   "PeacockTitle": "peacock-title",
+  "PeacockVodChannels": "peacock-vod-channels",
   "PeopleArticle": "people-article",
   "PeopleAuthor": "people-author",
   "PeopleHeadlines": "people-headlines",
@@ -226153,6 +226902,8 @@ export const OperationIds = Object.freeze({
   "ZdnetSections": "zdnet-sections",
   "ZedgeBrowse": "zedge-browse",
   "ZedgeCategories": "zedge-categories",
+  "ZedgeCreator": "zedge-creator",
+  "ZedgeCreatorItems": "zedge-creator-items",
   "ZedgeCreators": "zedge-creators",
   "ZedgeItem": "zedge-item",
   "ZedgeTags": "zedge-tags",
