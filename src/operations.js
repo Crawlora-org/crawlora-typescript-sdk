@@ -28091,6 +28091,23 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "copart-todays-auctions": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "copart-todays-auctions",
+    "method": "GET",
+    "path": "/copart/todays-auctions",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "costco-categories": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -29158,6 +29175,51 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "courtyard-user": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "courtyard-user",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/courtyard/user",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "user",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "internal",
+          "external",
+          "both"
+        ],
+        "in": "query",
+        "name": "wallet_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "craigslist-areas": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -29361,6 +29423,110 @@ export const operations = {
         "name": "lon",
         "required": true,
         "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "craigslist-new-postings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "craigslist-new-postings",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/craigslist/new-postings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "area",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "bbb",
+          "ccc",
+          "eee",
+          "ggg",
+          "hhh",
+          "jjj",
+          "rrr",
+          "sss"
+        ],
+        "in": "query",
+        "name": "section",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "days_ago",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "craigslist-new-postings-index": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "craigslist-new-postings-index",
+    "method": "GET",
+    "path": "/craigslist/new-postings/index",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "days_ago",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "area",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "bbb",
+          "ccc",
+          "eee",
+          "ggg",
+          "hhh",
+          "jjj",
+          "rrr",
+          "sss"
+        ],
+        "in": "query",
+        "name": "section",
+        "type": "string"
       }
     ],
     "security": [
@@ -124940,6 +125106,35 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "mtggoldfish-card-decks": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "mtggoldfish-card-decks",
+    "method": "GET",
+    "path": "/mtggoldfish/card-decks",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "card_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "formats",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "mtggoldfish-deck": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -170869,6 +171064,73 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "snkrdunk-market": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "snkrdunk-market",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/snkrdunk/market",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "sneakers",
+          "streetwear"
+        ],
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "hottest",
+          "underRetail",
+          "newDrop",
+          "priceDown",
+          "releaseCalendar",
+          "all"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "USD",
+          "JPY",
+          "SGD",
+          "AUD",
+          "NZD",
+          "HKD",
+          "KRW",
+          "THB",
+          "CAD"
+        ],
+        "in": "query",
+        "name": "currency",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "snkrdunk-price-chart": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -215612,7 +215874,8 @@ export const groups = {
     "lot": "copart-lot",
     "lotImages": "copart-lot-images",
     "search": "copart-search",
-    "suggest": "copart-suggest"
+    "suggest": "copart-suggest",
+    "todaysAuctions": "copart-todays-auctions"
   },
   "costco": {
     "categories": "costco-categories",
@@ -215654,7 +215917,8 @@ export const groups = {
     "priceSets": "courtyard-price-sets",
     "recentPulls": "courtyard-recent-pulls",
     "recentlyListed": "courtyard-recently-listed",
-    "transaction": "courtyard-transaction"
+    "transaction": "courtyard-transaction",
+    "user": "courtyard-user"
   },
   "craigslist": {
     "areas": "craigslist-areas",
@@ -215663,6 +215927,8 @@ export const groups = {
     "categoryFilters": "craigslist-category-filters",
     "likelyCategories": "craigslist-likely-categories",
     "locations": "craigslist-locations",
+    "newPostings": "craigslist-new-postings",
+    "newPostingsIndex": "craigslist-new-postings-index",
     "posting": "craigslist-posting",
     "search": "craigslist-search",
     "suggest": "craigslist-suggest"
@@ -218266,6 +218532,7 @@ export const groups = {
     "archetype": "mtggoldfish-archetype",
     "autocomplete": "mtggoldfish-autocomplete",
     "card": "mtggoldfish-card",
+    "cardDecks": "mtggoldfish-card-decks",
     "deck": "mtggoldfish-deck",
     "deckSearch": "mtggoldfish-deck-search",
     "filters": "mtggoldfish-filters",
@@ -219802,6 +220069,7 @@ export const groups = {
     "brands": "snkrdunk-brands",
     "categories": "snkrdunk-categories",
     "filters": "snkrdunk-filters",
+    "market": "snkrdunk-market",
     "priceChart": "snkrdunk-price-chart",
     "product": "snkrdunk-product",
     "productListings": "snkrdunk-product-listings",
@@ -221401,7 +221669,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5511;
+export const operationCount = 5517;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -222096,6 +222364,7 @@ export const OperationIds = Object.freeze({
   "CopartLotImages": "copart-lot-images",
   "CopartSearch": "copart-search",
   "CopartSuggest": "copart-suggest",
+  "CopartTodaysAuctions": "copart-todays-auctions",
   "CostcoCategories": "costco-categories",
   "CostcoProduct": "costco-product",
   "CostcoProductAvailability": "costco-product-availability",
@@ -222132,12 +222401,15 @@ export const OperationIds = Object.freeze({
   "CourtyardRecentPulls": "courtyard-recent-pulls",
   "CourtyardRecentlyListed": "courtyard-recently-listed",
   "CourtyardTransaction": "courtyard-transaction",
+  "CourtyardUser": "courtyard-user",
   "CraigslistAreas": "craigslist-areas",
   "CraigslistCategories": "craigslist-categories",
   "CraigslistCategoryCounts": "craigslist-category-counts",
   "CraigslistCategoryFilters": "craigslist-category-filters",
   "CraigslistLikelyCategories": "craigslist-likely-categories",
   "CraigslistLocations": "craigslist-locations",
+  "CraigslistNewPostings": "craigslist-new-postings",
+  "CraigslistNewPostingsIndex": "craigslist-new-postings-index",
   "CraigslistPosting": "craigslist-posting",
   "CraigslistSearch": "craigslist-search",
   "CraigslistSuggest": "craigslist-suggest",
@@ -224327,6 +224599,7 @@ export const OperationIds = Object.freeze({
   "MtggoldfishArchetype": "mtggoldfish-archetype",
   "MtggoldfishAutocomplete": "mtggoldfish-autocomplete",
   "MtggoldfishCard": "mtggoldfish-card",
+  "MtggoldfishCardDecks": "mtggoldfish-card-decks",
   "MtggoldfishDeck": "mtggoldfish-deck",
   "MtggoldfishDeckSearch": "mtggoldfish-deck-search",
   "MtggoldfishFilters": "mtggoldfish-filters",
@@ -225615,6 +225888,7 @@ export const OperationIds = Object.freeze({
   "SnkrdunkBrands": "snkrdunk-brands",
   "SnkrdunkCategories": "snkrdunk-categories",
   "SnkrdunkFilters": "snkrdunk-filters",
+  "SnkrdunkMarket": "snkrdunk-market",
   "SnkrdunkPriceChart": "snkrdunk-price-chart",
   "SnkrdunkProduct": "snkrdunk-product",
   "SnkrdunkProductListings": "snkrdunk-product-listings",

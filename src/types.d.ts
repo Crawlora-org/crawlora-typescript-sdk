@@ -16183,6 +16183,7 @@ export interface ModelContactVerifyResponseDoc {
 
 export interface ModelCopartAuctionsResponse {
   "sales"?: Array<ModelCopartSale>;
+  "todays_auction_date"?: string;
 }
 
 export interface ModelCopartFilterGroup {
@@ -16278,23 +16279,36 @@ export interface ModelCopartLotResponse {
 }
 
 export interface ModelCopartSale {
+  "auction_host_id"?: number;
   "auction_id"?: number;
   "brand"?: string;
+  "closed_flag"?: string;
   "date"?: string;
   "display_time"?: string;
+  "end_of_pre_bid"?: string;
   "highlights"?: string;
+  "is_live"?: boolean;
+  "lanes"?: Array<Record<string, unknown>>;
   "live"?: boolean;
+  "live_bid"?: boolean;
+  "locations"?: Array<Record<string, unknown>>;
   "name"?: string;
+  "next_starts_at"?: string;
   "platform"?: string;
+  "region_name"?: string;
+  "sale_type"?: string;
   "start_time"?: string;
+  "starts_at"?: string;
   "time_zone_code"?: string;
   "virtual"?: boolean;
+  "yard_number"?: number;
   "yards"?: Array<ModelCopartSaleYard>;
 }
 
 export interface ModelCopartSaleYard {
   "name"?: string;
   "number"?: number;
+  "sale_type"?: string;
 }
 
 export interface ModelCopartSearchResponse {
@@ -16308,6 +16322,12 @@ export interface ModelCopartSearchResponse {
 export interface ModelCopartSuggestResponse {
   "query"?: string;
   "suggestions"?: Array<string>;
+}
+
+export interface ModelCopartTodaysAuctionsResponse {
+  "later_sales"?: Array<ModelCopartSale>;
+  "live_sales"?: Array<ModelCopartSale>;
+  "total"?: number;
 }
 
 export interface ModelCopartYard {
@@ -16847,6 +16867,15 @@ export interface ModelCourtyardPriceSetPage {
   "total_value"?: string;
 }
 
+export interface ModelCourtyardUserResponse {
+  "holdings"?: Record<string, unknown>;
+  "lookup"?: string;
+  "profile"?: Record<string, unknown>;
+  "user_id"?: string;
+  "username"?: string;
+  "wallet_record"?: Record<string, unknown>;
+}
+
 export type ModelCourtyardSourceObject = Record<string, unknown>;
 
 export interface ModelCraigslistAppliedArea {
@@ -17002,6 +17031,50 @@ export interface ModelCraigslistLocationsResponse {
   "locations"?: Array<ModelCraigslistLocation>;
 }
 
+export interface ModelCraigslistNewPosting {
+  "id"?: string;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelCraigslistNewPostingsFile {
+  "area"?: string;
+  "area_abbreviation"?: string;
+  "date"?: string;
+  "last_modified"?: string;
+  "section"?: string;
+  "section_name"?: string;
+  "url"?: string;
+}
+
+export interface ModelCraigslistNewPostingsIndexResponse {
+  "date"?: string;
+  "days_ago"?: number;
+  "files"?: Array<ModelCraigslistNewPostingsFile>;
+  "sections"?: Array<string>;
+  "source_url"?: string;
+  "total"?: number;
+  "window_end"?: string;
+  "window_start"?: string;
+}
+
+export interface ModelCraigslistNewPostingsResponse {
+  "area"?: string;
+  "area_abbreviation"?: string;
+  "area_id"?: number;
+  "date"?: string;
+  "has_more"?: boolean;
+  "limit"?: number;
+  "next_offset"?: number;
+  "offset"?: number;
+  "postings"?: Array<ModelCraigslistNewPosting>;
+  "section"?: string;
+  "section_name"?: string;
+  "source_url"?: string;
+  "total"?: number;
+  "upstream_cap_reached"?: boolean;
+}
+
 export interface ModelCraigslistPostingResponse {
   "address"?: string;
   "attributes"?: Array<ModelCraigslistAttribute>;
@@ -17081,6 +17154,18 @@ export interface ModelCraigslistLikelyCategoriesResponseDoc {
 export interface ModelCraigslistLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelCraigslistLocationsResponse;
+  "msg"?: string;
+}
+
+export interface ModelCraigslistNewPostingsIndexResponseDoc {
+  "code"?: number;
+  "data"?: ModelCraigslistNewPostingsIndexResponse;
+  "msg"?: string;
+}
+
+export interface ModelCraigslistNewPostingsResponseDoc {
+  "code"?: number;
+  "data"?: ModelCraigslistNewPostingsResponse;
   "msg"?: string;
 }
 
@@ -26021,7 +26106,7 @@ export interface ModelEbaySearchItem {
 export interface ModelEbaySearchOption {
   "keyword": string;
   "limit"?: "60" | "120" | "240";
-  "listing_type"?: "active" | "sold" | "completed" | "sold_completed";
+  "listing_type"?: "active";
   "page"?: number;
 }
 
@@ -62360,6 +62445,25 @@ export interface ModelMtggoldfishBreakdownCard {
   "section"?: string;
 }
 
+export interface ModelMtggoldfishCardDeck {
+  "archetype"?: string;
+  "archetype_slug"?: string;
+  "colors"?: string;
+  "deck_count"?: number;
+  "format"?: string;
+  "price_paper"?: number;
+  "rank"?: number;
+  "url"?: string;
+}
+
+export interface ModelMtggoldfishCardDecksResponse {
+  "card_id"?: string;
+  "card_name"?: string;
+  "decks"?: Array<ModelMtggoldfishCardDeck>;
+  "fetched_at"?: string;
+  "formats"?: Array<string>;
+}
+
 export interface ModelMtggoldfishCardRef {
   "card_id"?: string;
   "card_path"?: string;
@@ -62470,6 +62574,7 @@ export interface ModelMtggoldfishEventDecks {
 }
 
 export interface ModelMtggoldfishFiltersResponse {
+  "card_deck_formats"?: Array<string>;
   "deck_boards"?: Array<string>;
   "deck_search_formats"?: Array<string>;
   "deck_search_types"?: Array<string>;
@@ -62768,6 +62873,12 @@ export interface ModelMtggoldfishArchetypeResponseDoc {
 export interface ModelMtggoldfishAutocompleteResponseDoc {
   "code"?: number;
   "data"?: ModelMtggoldfishAutocompleteResponse;
+  "msg"?: string;
+}
+
+export interface ModelMtggoldfishCardDecksResponseDoc {
+  "code"?: number;
+  "data"?: ModelMtggoldfishCardDecksResponse;
   "msg"?: string;
 }
 
@@ -86784,6 +86895,9 @@ export interface ModelSnkrdunkFiltersResponse {
   "graded_conditions"?: Array<string>;
   "list_max_per_page"?: number;
   "listing_types"?: Array<string>;
+  "market_currencies"?: Array<string>;
+  "market_departments"?: Array<ModelSnkrdunkMarketDepartment>;
+  "market_per_page"?: number;
   "related_types"?: Array<string>;
   "search_max_per_page"?: number;
   "search_sorts"?: Array<string>;
@@ -86819,6 +86933,41 @@ export interface ModelSnkrdunkListingsResponse {
   "page_info"?: ModelSnkrdunkPageInfo;
   "product_code"?: string;
   "product_name"?: string;
+}
+
+export interface ModelSnkrdunkMarketDepartment {
+  "department"?: string;
+  "types"?: Array<string>;
+}
+
+export interface ModelSnkrdunkMarketItem {
+  "below_regular_price"?: boolean;
+  "code"?: string;
+  "id"?: string;
+  "is_new_release"?: boolean;
+  "listing_count"?: number;
+  "listing_count_plus"?: boolean;
+  "min_price"?: ModelSnkrdunkPrice;
+  "min_price_format"?: string;
+  "name"?: string;
+  "offer_count"?: number;
+  "offer_count_plus"?: boolean;
+  "product_number"?: string;
+  "released_at"?: string;
+  "thumbnail_url"?: string;
+  "url"?: string;
+}
+
+export interface ModelSnkrdunkMarketResponse {
+  "country"?: string;
+  "currency"?: string;
+  "department"?: string;
+  "fetched_at"?: string;
+  "has_more"?: boolean;
+  "items"?: Array<ModelSnkrdunkMarketItem>;
+  "page"?: number;
+  "per_page"?: number;
+  "type"?: string;
 }
 
 export interface ModelSnkrdunkPageInfo {
@@ -87064,6 +87213,12 @@ export interface ModelSnkrdunkFiltersResponseDoc {
 export interface ModelSnkrdunkListingsResponseDoc {
   "code"?: number;
   "data"?: ModelSnkrdunkListingsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSnkrdunkMarketResponseDoc {
+  "code"?: number;
+  "data"?: ModelSnkrdunkMarketResponse;
   "msg"?: string;
 }
 
@@ -117459,6 +117614,10 @@ export interface CopartSuggestParams {
   "query": string;
 }
 
+export type CopartTodaysAuctionsResponse = CrawloraResponse<ModelCopartTodaysAuctionsResponse>;
+export interface CopartTodaysAuctionsParams {
+}
+
 export type CostcoCategoriesResponse = CrawloraResponse<ModelCostcoCategoriesResponseDoc>;
 export interface CostcoCategoriesParams {
   "query"?: string;
@@ -117674,6 +117833,14 @@ export interface CourtyardRecentPullsParams {
   "vending_machine_ids"?: Array<string>;
 }
 
+export type CourtyardUserResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelCourtyardUserResponse }>;
+export interface CourtyardUserParams {
+  "user": string;
+  "wallet_type"?: "internal" | "external" | "both";
+  "offset"?: number;
+  "limit"?: number;
+}
+
 export type CraigslistAreasResponse = CrawloraResponse<ModelCraigslistAreasResponseDoc>;
 export interface CraigslistAreasParams {
   "group"?: "US" | "Canada" | "Europe" | "Asia/Pacific/Middle East" | "Oceania" | "Latin America" | "Africa";
@@ -117713,6 +117880,23 @@ export type CraigslistLocationsResponse = CrawloraResponse<ModelCraigslistLocati
 export interface CraigslistLocationsParams {
   "lat": number;
   "lon": number;
+}
+
+export type CraigslistNewPostingsResponse = CrawloraResponse<ModelCraigslistNewPostingsResponseDoc>;
+export interface CraigslistNewPostingsParams {
+  "area": string;
+  "section": "bbb" | "ccc" | "eee" | "ggg" | "hhh" | "jjj" | "rrr" | "sss";
+  "date"?: string;
+  "days_ago"?: number;
+  "limit"?: number;
+  "offset"?: number;
+}
+
+export type CraigslistNewPostingsIndexResponse = CrawloraResponse<ModelCraigslistNewPostingsIndexResponseDoc>;
+export interface CraigslistNewPostingsIndexParams {
+  "days_ago"?: number;
+  "area"?: string;
+  "section"?: "bbb" | "ccc" | "eee" | "ggg" | "hhh" | "jjj" | "rrr" | "sss";
 }
 
 export type CraigslistPostingResponse = CrawloraResponse<ModelCraigslistPostingResponseDoc>;
@@ -133339,6 +133523,12 @@ export interface MtggoldfishCardParams {
   "path": string;
 }
 
+export type MtggoldfishCardDecksResponse = CrawloraResponse<ModelMtggoldfishCardDecksResponseDoc>;
+export interface MtggoldfishCardDecksParams {
+  "card_id": string;
+  "formats"?: string;
+}
+
 export type MtggoldfishDeckResponse = CrawloraResponse<ModelMtggoldfishDeckResponseDoc>;
 export interface MtggoldfishDeckParams {
   "id": string;
@@ -141488,6 +141678,15 @@ export interface SnkrdunkCategoriesParams {
 
 export type SnkrdunkFiltersResponse = CrawloraResponse<ModelSnkrdunkFiltersResponseDoc>;
 export interface SnkrdunkFiltersParams {
+}
+
+export type SnkrdunkMarketResponse = CrawloraResponse<ModelSnkrdunkMarketResponseDoc>;
+export interface SnkrdunkMarketParams {
+  "department"?: "sneakers" | "streetwear";
+  "type"?: "hottest" | "underRetail" | "newDrop" | "priceDown" | "releaseCalendar" | "all";
+  "currency"?: "USD" | "JPY" | "SGD" | "AUD" | "NZD" | "HKD" | "KRW" | "THB" | "CAD";
+  "country"?: string;
+  "page"?: number;
 }
 
 export type SnkrdunkProductResponse = CrawloraResponse<ModelSnkrdunkProductResponseDoc>;
@@ -150313,6 +150512,7 @@ export interface CopartService {
   lotImages<T = CopartLotImagesResponse>(params: CopartLotImagesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = CopartSearchResponse>(params?: CopartSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   suggest<T = CopartSuggestResponse>(params: CopartSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  todaysAuctions<T = CopartTodaysAuctionsResponse>(params?: CopartTodaysAuctionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface CostcoService {
@@ -150358,6 +150558,7 @@ export interface CourtyardService {
   priceSet<T = CourtyardPriceSetResponse>(params: CourtyardPriceSetParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   priceSets<T = CourtyardPriceSetsResponse>(params: CourtyardPriceSetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   recentPulls<T = CourtyardRecentPullsResponse>(params?: CourtyardRecentPullsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  user<T = CourtyardUserResponse>(params: CourtyardUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface CraigslistService {
@@ -150367,6 +150568,8 @@ export interface CraigslistService {
   categoryFilters<T = CraigslistCategoryFiltersResponse>(params: CraigslistCategoryFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   likelyCategories<T = CraigslistLikelyCategoriesResponse>(params: CraigslistLikelyCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   locations<T = CraigslistLocationsResponse>(params: CraigslistLocationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  newPostings<T = CraigslistNewPostingsResponse>(params: CraigslistNewPostingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  newPostingsIndex<T = CraigslistNewPostingsIndexResponse>(params?: CraigslistNewPostingsIndexParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   posting<T = CraigslistPostingResponse>(params?: CraigslistPostingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = CraigslistSearchResponse>(params: CraigslistSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   suggest<T = CraigslistSuggestResponse>(params: CraigslistSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153221,6 +153424,7 @@ export interface MtggoldfishService {
   archetype<T = MtggoldfishArchetypeResponse>(params: MtggoldfishArchetypeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   autocomplete<T = MtggoldfishAutocompleteResponse>(params: MtggoldfishAutocompleteParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   card<T = MtggoldfishCardResponse>(params: MtggoldfishCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cardDecks<T = MtggoldfishCardDecksResponse>(params: MtggoldfishCardDecksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   deck<T = MtggoldfishDeckResponse>(params: MtggoldfishDeckParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   deckSearch<T = MtggoldfishDeckSearchResponse>(params?: MtggoldfishDeckSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filters<T = MtggoldfishFiltersResponse>(params?: MtggoldfishFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154886,6 +155090,7 @@ export interface SnkrdunkService {
   brands<T = SnkrdunkBrandsResponse>(params?: SnkrdunkBrandsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = SnkrdunkCategoriesResponse>(params?: SnkrdunkCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filters<T = SnkrdunkFiltersResponse>(params?: SnkrdunkFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  market<T = SnkrdunkMarketResponse>(params?: SnkrdunkMarketParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   product<T = SnkrdunkProductResponse>(params: SnkrdunkProductParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   productListings<T = SnkrdunkProductListingsResponse>(params: SnkrdunkProductListingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   priceChart<T = SnkrdunkPriceChartResponse>(params: SnkrdunkPriceChartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -157858,6 +158063,7 @@ export interface OperationParamsMap {
   "copart-lot-images": CopartLotImagesParams;
   "copart-search": CopartSearchParams;
   "copart-suggest": CopartSuggestParams;
+  "copart-todays-auctions": CopartTodaysAuctionsParams;
   "costco-categories": CostcoCategoriesParams;
   "costco-product": CostcoProductParams;
   "costco-product-availability": CostcoProductAvailabilityParams;
@@ -157894,12 +158100,15 @@ export interface OperationParamsMap {
   "courtyard-price-set": CourtyardPriceSetParams;
   "courtyard-price-sets": CourtyardPriceSetsParams;
   "courtyard-recent-pulls": CourtyardRecentPullsParams;
+  "courtyard-user": CourtyardUserParams;
   "craigslist-areas": CraigslistAreasParams;
   "craigslist-categories": CraigslistCategoriesParams;
   "craigslist-category-counts": CraigslistCategoryCountsParams;
   "craigslist-category-filters": CraigslistCategoryFiltersParams;
   "craigslist-likely-categories": CraigslistLikelyCategoriesParams;
   "craigslist-locations": CraigslistLocationsParams;
+  "craigslist-new-postings": CraigslistNewPostingsParams;
+  "craigslist-new-postings-index": CraigslistNewPostingsIndexParams;
   "craigslist-posting": CraigslistPostingParams;
   "craigslist-search": CraigslistSearchParams;
   "craigslist-suggest": CraigslistSuggestParams;
@@ -160117,6 +160326,7 @@ export interface OperationParamsMap {
   "mtggoldfish-archetype": MtggoldfishArchetypeParams;
   "mtggoldfish-autocomplete": MtggoldfishAutocompleteParams;
   "mtggoldfish-card": MtggoldfishCardParams;
+  "mtggoldfish-card-decks": MtggoldfishCardDecksParams;
   "mtggoldfish-deck": MtggoldfishDeckParams;
   "mtggoldfish-deck-search": MtggoldfishDeckSearchParams;
   "mtggoldfish-filters": MtggoldfishFiltersParams;
@@ -161392,6 +161602,7 @@ export interface OperationParamsMap {
   "snkrdunk-brands": SnkrdunkBrandsParams;
   "snkrdunk-categories": SnkrdunkCategoriesParams;
   "snkrdunk-filters": SnkrdunkFiltersParams;
+  "snkrdunk-market": SnkrdunkMarketParams;
   "snkrdunk-product": SnkrdunkProductParams;
   "snkrdunk-product-listings": SnkrdunkProductListingsParams;
   "snkrdunk-price-chart": SnkrdunkPriceChartParams;
@@ -163372,6 +163583,7 @@ export interface OperationResponseMap {
   "copart-lot-images": CopartLotImagesResponse;
   "copart-search": CopartSearchResponse;
   "copart-suggest": CopartSuggestResponse;
+  "copart-todays-auctions": CopartTodaysAuctionsResponse;
   "costco-categories": CostcoCategoriesResponse;
   "costco-product": CostcoProductResponse;
   "costco-product-availability": CostcoProductAvailabilityResponse;
@@ -163408,12 +163620,15 @@ export interface OperationResponseMap {
   "courtyard-price-set": CourtyardPriceSetResponse;
   "courtyard-price-sets": CourtyardPriceSetsResponse;
   "courtyard-recent-pulls": CourtyardRecentPullsResponse;
+  "courtyard-user": CourtyardUserResponse;
   "craigslist-areas": CraigslistAreasResponse;
   "craigslist-categories": CraigslistCategoriesResponse;
   "craigslist-category-counts": CraigslistCategoryCountsResponse;
   "craigslist-category-filters": CraigslistCategoryFiltersResponse;
   "craigslist-likely-categories": CraigslistLikelyCategoriesResponse;
   "craigslist-locations": CraigslistLocationsResponse;
+  "craigslist-new-postings": CraigslistNewPostingsResponse;
+  "craigslist-new-postings-index": CraigslistNewPostingsIndexResponse;
   "craigslist-posting": CraigslistPostingResponse;
   "craigslist-search": CraigslistSearchResponse;
   "craigslist-suggest": CraigslistSuggestResponse;
@@ -165631,6 +165846,7 @@ export interface OperationResponseMap {
   "mtggoldfish-archetype": MtggoldfishArchetypeResponse;
   "mtggoldfish-autocomplete": MtggoldfishAutocompleteResponse;
   "mtggoldfish-card": MtggoldfishCardResponse;
+  "mtggoldfish-card-decks": MtggoldfishCardDecksResponse;
   "mtggoldfish-deck": MtggoldfishDeckResponse;
   "mtggoldfish-deck-search": MtggoldfishDeckSearchResponse;
   "mtggoldfish-filters": MtggoldfishFiltersResponse;
@@ -166906,6 +167122,7 @@ export interface OperationResponseMap {
   "snkrdunk-brands": SnkrdunkBrandsResponse;
   "snkrdunk-categories": SnkrdunkCategoriesResponse;
   "snkrdunk-filters": SnkrdunkFiltersResponse;
+  "snkrdunk-market": SnkrdunkMarketResponse;
   "snkrdunk-product": SnkrdunkProductResponse;
   "snkrdunk-product-listings": SnkrdunkProductListingsResponse;
   "snkrdunk-price-chart": SnkrdunkPriceChartResponse;
@@ -168886,6 +169103,7 @@ export interface OperationRequiredParamsMap {
   "copart-lot-images": true;
   "copart-search": false;
   "copart-suggest": true;
+  "copart-todays-auctions": false;
   "costco-categories": false;
   "costco-product": true;
   "costco-product-availability": true;
@@ -168922,12 +169140,15 @@ export interface OperationRequiredParamsMap {
   "courtyard-price-set": true;
   "courtyard-price-sets": true;
   "courtyard-recent-pulls": false;
+  "courtyard-user": true;
   "craigslist-areas": false;
   "craigslist-categories": false;
   "craigslist-category-counts": true;
   "craigslist-category-filters": true;
   "craigslist-likely-categories": true;
   "craigslist-locations": true;
+  "craigslist-new-postings": true;
+  "craigslist-new-postings-index": false;
   "craigslist-posting": false;
   "craigslist-search": true;
   "craigslist-suggest": true;
@@ -171145,6 +171366,7 @@ export interface OperationRequiredParamsMap {
   "mtggoldfish-archetype": true;
   "mtggoldfish-autocomplete": true;
   "mtggoldfish-card": true;
+  "mtggoldfish-card-decks": true;
   "mtggoldfish-deck": true;
   "mtggoldfish-deck-search": false;
   "mtggoldfish-filters": false;
@@ -172420,6 +172642,7 @@ export interface OperationRequiredParamsMap {
   "snkrdunk-brands": false;
   "snkrdunk-categories": false;
   "snkrdunk-filters": false;
+  "snkrdunk-market": false;
   "snkrdunk-product": true;
   "snkrdunk-product-listings": true;
   "snkrdunk-price-chart": true;
@@ -174407,6 +174630,7 @@ export type OperationIdLiteral =
   | "copart-lot-images"
   | "copart-search"
   | "copart-suggest"
+  | "copart-todays-auctions"
   | "costco-categories"
   | "costco-product"
   | "costco-product-availability"
@@ -174443,12 +174667,15 @@ export type OperationIdLiteral =
   | "courtyard-price-set"
   | "courtyard-price-sets"
   | "courtyard-recent-pulls"
+  | "courtyard-user"
   | "craigslist-areas"
   | "craigslist-categories"
   | "craigslist-category-counts"
   | "craigslist-category-filters"
   | "craigslist-likely-categories"
   | "craigslist-locations"
+  | "craigslist-new-postings"
+  | "craigslist-new-postings-index"
   | "craigslist-posting"
   | "craigslist-search"
   | "craigslist-suggest"
@@ -176666,6 +176893,7 @@ export type OperationIdLiteral =
   | "mtggoldfish-archetype"
   | "mtggoldfish-autocomplete"
   | "mtggoldfish-card"
+  | "mtggoldfish-card-decks"
   | "mtggoldfish-deck"
   | "mtggoldfish-deck-search"
   | "mtggoldfish-filters"
@@ -177941,6 +178169,7 @@ export type OperationIdLiteral =
   | "snkrdunk-brands"
   | "snkrdunk-categories"
   | "snkrdunk-filters"
+  | "snkrdunk-market"
   | "snkrdunk-product"
   | "snkrdunk-product-listings"
   | "snkrdunk-price-chart"
@@ -179897,6 +180126,7 @@ export declare const OperationIds: Readonly<{
   CopartLotImages: "copart-lot-images";
   CopartSearch: "copart-search";
   CopartSuggest: "copart-suggest";
+  CopartTodaysAuctions: "copart-todays-auctions";
   CostcoCategories: "costco-categories";
   CostcoProduct: "costco-product";
   CostcoProductAvailability: "costco-product-availability";
@@ -179933,12 +180163,15 @@ export declare const OperationIds: Readonly<{
   CourtyardRecentPulls: "courtyard-recent-pulls";
   CourtyardRecentlyListed: "courtyard-recently-listed";
   CourtyardTransaction: "courtyard-transaction";
+  CourtyardUser: "courtyard-user";
   CraigslistAreas: "craigslist-areas";
   CraigslistCategories: "craigslist-categories";
   CraigslistCategoryCounts: "craigslist-category-counts";
   CraigslistCategoryFilters: "craigslist-category-filters";
   CraigslistLikelyCategories: "craigslist-likely-categories";
   CraigslistLocations: "craigslist-locations";
+  CraigslistNewPostings: "craigslist-new-postings";
+  CraigslistNewPostingsIndex: "craigslist-new-postings-index";
   CraigslistPosting: "craigslist-posting";
   CraigslistSearch: "craigslist-search";
   CraigslistSuggest: "craigslist-suggest";
@@ -182128,6 +182361,7 @@ export declare const OperationIds: Readonly<{
   MtggoldfishArchetype: "mtggoldfish-archetype";
   MtggoldfishAutocomplete: "mtggoldfish-autocomplete";
   MtggoldfishCard: "mtggoldfish-card";
+  MtggoldfishCardDecks: "mtggoldfish-card-decks";
   MtggoldfishDeck: "mtggoldfish-deck";
   MtggoldfishDeckSearch: "mtggoldfish-deck-search";
   MtggoldfishFilters: "mtggoldfish-filters";
@@ -183416,6 +183650,7 @@ export declare const OperationIds: Readonly<{
   SnkrdunkBrands: "snkrdunk-brands";
   SnkrdunkCategories: "snkrdunk-categories";
   SnkrdunkFilters: "snkrdunk-filters";
+  SnkrdunkMarket: "snkrdunk-market";
   SnkrdunkPriceChart: "snkrdunk-price-chart";
   SnkrdunkProduct: "snkrdunk-product";
   SnkrdunkProductListings: "snkrdunk-product-listings";
