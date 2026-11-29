@@ -5080,19 +5080,26 @@ export interface ModelAutoscout24Listing {
   "description_html"?: string;
   "equipment"?: Array<ModelAutoscout24EquipmentGroup>;
   "has_leasing"?: boolean;
+  "has_three_sixty_content"?: boolean;
+  "header_image"?: string;
   "id"?: string;
   "images"?: Array<string>;
+  "is_deliverable"?: boolean;
   "is_new"?: boolean;
   "leads_range"?: string;
   "location"?: ModelAutoscout24Location;
   "offer_reference"?: string;
+  "partner_integrations"?: Array<ModelAutoscout24PartnerIntegration>;
   "price"?: ModelAutoscout24ListingPrice;
+  "search_result_type"?: string;
   "seller"?: ModelAutoscout24ListingSeller;
   "status"?: string;
   "title"?: string;
+  "twinner_url"?: string;
   "url"?: string;
   "vehicle"?: ModelAutoscout24Vehicle;
   "vehicle_report_url"?: string;
+  "vehicle_report_url_fr"?: string;
   "vehicle_type"?: string;
   "video_url"?: string;
   "warranty_months"?: number;
@@ -5237,6 +5244,12 @@ export interface ModelAutoscout24OpeningHours {
 export interface ModelAutoscout24Option {
   "label"?: string;
   "value"?: string;
+}
+
+export interface ModelAutoscout24PartnerIntegration {
+  "name"?: string;
+  "type"?: string;
+  "url"?: string;
 }
 
 export interface ModelAutoscout24Phone {
@@ -9403,6 +9416,91 @@ export interface ModelBoardgamegeekArticleAdminStatus {
   "visibility"?: string;
 }
 
+export interface ModelBoardgamegeekBlog {
+  "bannerimageid"?: number;
+  "canonical_link"?: string;
+  "description"?: string;
+  "href"?: string;
+  "id"?: string;
+  "images"?: Record<string, unknown>;
+  "logoimageid"?: number;
+  "name"?: string;
+  "postCount"?: number;
+  "subscriptionCount"?: number;
+  "type"?: string;
+}
+
+export interface ModelBoardgamegeekBlogPost {
+  "author"?: number;
+  "body"?: string;
+  "bodyXml"?: string;
+  "canonical_link"?: string;
+  "categories"?: Array<Record<string, unknown>>;
+  "commentsAllowed"?: boolean;
+  "creator"?: Record<string, unknown>;
+  "domains"?: Array<string>;
+  "editdate"?: string;
+  "hasAngularLink"?: boolean;
+  "href"?: string;
+  "id"?: string;
+  "linkedItems"?: Array<Record<string, unknown>>;
+  "links"?: Array<ModelBoardgamegeekApilink>;
+  "name"?: string;
+  "parent"?: Record<string, unknown>;
+  "postdate"?: string;
+  "status"?: string;
+  "type"?: string;
+}
+
+export interface ModelBoardgamegeekBlogPostResponse {
+  "count"?: number;
+  "fetched_at"?: string;
+  "post"?: ModelBoardgamegeekBlogPost;
+  "source_url"?: string;
+}
+
+export interface ModelBoardgamegeekBlogPostSummary {
+  "creator"?: Record<string, unknown>;
+  "hasAngularLink"?: boolean;
+  "href"?: string;
+  "id"?: string;
+  "imageSets"?: Record<string, unknown>;
+  "name"?: string;
+  "numreplies"?: number;
+  "numthumbs"?: number;
+  "parent"?: Record<string, unknown>;
+  "reactions"?: Record<string, unknown>;
+  "type"?: string;
+}
+
+export interface ModelBoardgamegeekBlogPostsResponse {
+  "bloggerid"?: string;
+  "count"?: number;
+  "fetched_at"?: string;
+  "posts"?: Array<ModelBoardgamegeekBlogPostSummary>;
+  "sort"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelBoardgamegeekBlogResponse {
+  "blog"?: ModelBoardgamegeekBlog;
+  "count"?: number;
+  "fetched_at"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelBoardgamegeekBlogsResponse {
+  "blogs"?: Array<ModelBoardgamegeekBlog>;
+  "count"?: number;
+  "fetched_at"?: string;
+  "operations"?: Array<Record<string, unknown>>;
+  "pageid"?: number;
+  "per_page"?: number;
+  "sort"?: string;
+  "source_url"?: string;
+  "total"?: number;
+}
+
 export interface ModelBoardgamegeekCardSet {
   "addon"?: boolean;
   "cardTypes"?: Array<ModelBoardgamegeekCardType>;
@@ -9977,6 +10075,8 @@ export interface ModelBoardgamegeekTaxonomyObjectType {
 }
 
 export interface ModelBoardgamegeekTaxonomyResponse {
+  "blog_sorts"?: Array<string>;
+  "blogpost_sorts"?: Array<string>;
   "count"?: number;
   "entity_types"?: Array<string>;
   "fetched_at"?: string;
@@ -30134,6 +30234,7 @@ export interface ModelFaceitChampionshipJoinChecks {
   "max_skill_level"?: number;
   "min_skill_level"?: number;
   "whitelist_geo_countries"?: Array<string>;
+  "whitelist_geo_countries_min_players"?: number;
 }
 
 export interface ModelFaceitChampionshipMatchConfiguration {
@@ -30145,8 +30246,10 @@ export interface ModelFaceitChampionshipMatchConfiguration {
   "label_en"?: string;
   "max_players"?: number;
   "name"?: string;
+  "overview"?: Record<string, unknown>;
   "region"?: string;
   "team_size"?: number;
+  "tree"?: Record<string, unknown>;
 }
 
 export interface ModelFaceitChampionshipMember {
@@ -30201,8 +30304,14 @@ export interface ModelFaceitChampionshipResponse {
 }
 
 export interface ModelFaceitChampionshipRole {
+  "chat_visibility_editable"?: boolean;
+  "color"?: string;
   "id"?: string;
   "name"?: string;
+  "permission_groups"?: Array<Record<string, unknown>>;
+  "permissions"?: Array<string>;
+  "ranking"?: number;
+  "visible_on_chat"?: boolean;
 }
 
 export interface ModelFaceitChampionshipSchedule {
@@ -30413,6 +30522,7 @@ export interface ModelFaceitHubChatSettings {
 
 export interface ModelFaceitHubChild {
   "category"?: string;
+  "club"?: boolean;
   "current_players_joined"?: number;
   "game"?: string;
   "guid"?: string;
@@ -30421,6 +30531,7 @@ export interface ModelFaceitHubChild {
   "published"?: boolean;
   "region"?: string;
   "relationship_type"?: string;
+  "whitelist_roles"?: Array<string>;
 }
 
 export interface ModelFaceitHubCompetition {
@@ -30521,11 +30632,15 @@ export interface ModelFaceitHubResponse {
 }
 
 export interface ModelFaceitHubRole {
+  "chat_visibility_editable"?: boolean;
   "color"?: string;
   "guid"?: string;
   "name"?: string;
+  "permission_groups"?: Array<Record<string, unknown>>;
+  "permissions"?: Array<string>;
   "ranking"?: number;
   "type"?: string;
+  "visible_on_chat"?: boolean;
 }
 
 export interface ModelFaceitHubSelectionSettings {
@@ -30601,7 +30716,10 @@ export interface ModelFaceitLeaderboard {
 }
 
 export interface ModelFaceitLeaderboardDetail {
+  "account_linkage_required"?: unknown;
+  "allow_unfollow"?: unknown;
   "balanced_scoring"?: unknown;
+  "block_non_admin_editions"?: unknown;
   "bracket_placement"?: number;
   "bye_team_result_action"?: string;
   "conclusion_criteria"?: string;
@@ -30611,6 +30729,7 @@ export interface ModelFaceitLeaderboardDetail {
   "drops_information"?: unknown;
   "end_date"?: string;
   "entities"?: Array<ModelFaceitLeaderboardEntityRef>;
+  "entity_for_shop_prizes_reservation"?: unknown;
   "entity_id"?: string;
   "entity_type"?: string;
   "ffa_points"?: Record<string, number>;
@@ -30618,6 +30737,7 @@ export interface ModelFaceitLeaderboardDetail {
   "group"?: number;
   "hidden"?: boolean;
   "id"?: string;
+  "is_user_unfollowed"?: unknown;
   "last_modified"?: string;
   "leaderboard_mode"?: string;
   "leaderboard_name"?: string;
@@ -30625,9 +30745,16 @@ export interface ModelFaceitLeaderboardDetail {
   "membership_requirement"?: unknown;
   "metadata"?: unknown;
   "min_matches"?: number;
+  "multi_competition_id"?: unknown;
   "notify_points_updates"?: boolean;
   "organizer_id"?: string;
+  "part_of_multi_competition"?: unknown;
+  "party_penalty_enabled"?: unknown;
+  "payment_expiration_time"?: unknown;
+  "payment_schedule_time"?: unknown;
   "penalty"?: unknown;
+  "pinned"?: unknown;
+  "platform"?: unknown;
   "points_per"?: unknown;
   "points_per_draw"?: number;
   "points_per_loss"?: number;
@@ -30642,17 +30769,25 @@ export interface ModelFaceitLeaderboardDetail {
   "region"?: string;
   "relegation_target"?: unknown;
   "requirement"?: unknown;
+  "roles_white_list"?: unknown;
   "round"?: number;
   "rules"?: unknown;
   "schedule"?: string;
+  "scoring_for_points_multiplier"?: unknown;
+  "scoring_for_tag"?: unknown;
   "season"?: number;
+  "source_entities"?: unknown;
   "start_date"?: string;
   "starting_points"?: number;
   "status"?: string;
   "subtype"?: unknown;
   "tag_requirement"?: unknown;
   "technical_name"?: string;
+  "user_unfollowed"?: unknown;
   "version"?: number;
+  "win_streak_bonus"?: unknown;
+  "win_streak_enabled"?: unknown;
+  "win_streak_wins_required"?: unknown;
 }
 
 export interface ModelFaceitLeaderboardDetailResponse {
@@ -30720,6 +30855,7 @@ export interface ModelFaceitOrganizer {
   "featured"?: boolean;
   "features"?: Array<string>;
   "featuring_countries"?: Array<string>;
+  "featuring_order"?: number;
   "freemium_hub_enabled"?: boolean;
   "games"?: Array<string>;
   "geo_regions"?: Array<string>;
@@ -30737,6 +30873,7 @@ export interface ModelFaceitOrganizer {
 
 export interface ModelFaceitOrganizerAdmin {
   "avatar_url"?: string;
+  "guid"?: string;
   "nickname"?: string;
   "role"?: string;
 }
@@ -30751,21 +30888,40 @@ export interface ModelFaceitOrganizerResponse {
 export interface ModelFaceitOrganizerSponsor {
   "guid"?: string;
   "image"?: string;
+  "is_about"?: Record<string, unknown>;
   "name"?: string;
   "priority"?: number;
   "url"?: string;
 }
 
 export interface ModelFaceitOrganizerTier {
+  "admin_tool_settings_enabled"?: boolean;
+  "afk_loss_settings_enabled"?: boolean;
+  "allowed_championship_types"?: Array<string>;
   "allowed_concurrent_competitions"?: number;
   "allowed_concurrent_hubs"?: number;
+  "allowed_to_set_on_hold"?: boolean;
+  "ban_settings_enabled"?: boolean;
+  "competition_admin_settings_enabled"?: boolean;
+  "competition_auto_start_editing_enabled"?: boolean;
+  "competitions_configuration"?: Record<string, unknown>;
+  "create_posts"?: boolean;
   "custom_prizes_enabled"?: boolean;
+  "donations_enabled"?: boolean;
   "faceit_points_prizes_enabled"?: boolean;
+  "faceit_points_purchasing_enabled"?: boolean;
   "level"?: number;
+  "live_streaming_enabled"?: boolean;
   "max_competition_slots"?: number;
   "max_rules"?: number;
   "min_competition_slots"?: number;
+  "partner_icon_enabled"?: boolean;
+  "permissions"?: Array<string>;
   "prize_money_settings_enabled"?: boolean;
+  "rules_settings_enabled"?: boolean;
+  "sponsors_enabled"?: boolean;
+  "transfers_enabled"?: boolean;
+  "upgrade_cta_enabled"?: boolean;
 }
 
 export interface ModelFaceitPlayer {
@@ -30776,17 +30932,22 @@ export interface ModelFaceitPlayer {
   "cover_image_url"?: string;
   "created_at"?: string;
   "flag"?: string;
+  "friends"?: Array<string>;
   "games"?: Record<string, ModelFaceitPlayerGame>;
   "id"?: string;
   "matching_sound"?: string;
   "memberships"?: Array<string>;
   "nickname"?: string;
+  "platforms"?: Record<string, unknown>;
   "registration_status"?: string;
   "registration_status_v2"?: string;
+  "streaming"?: ModelFaceitPlayerStreaming;
   "tags"?: Array<string>;
   "timezone"?: string;
+  "updated_by"?: string;
   "user_type"?: string;
   "verified"?: boolean;
+  "version"?: number;
 }
 
 export interface ModelFaceitPlayerGame {
@@ -30819,6 +30980,10 @@ export interface ModelFaceitPlayerResponse {
   "fetched_at"?: string;
   "player"?: ModelFaceitPlayer;
   "source_url"?: string;
+}
+
+export interface ModelFaceitPlayerStreaming {
+  "twitch_id"?: string;
 }
 
 export interface ModelFaceitRankingEntry {
@@ -30854,11 +31019,13 @@ export interface ModelFaceitRegionsResponse {
 export interface ModelFaceitRule {
   "body"?: string;
   "created_at"?: string;
+  "created_by"?: string;
   "game"?: string;
   "guid"?: string;
   "name"?: string;
   "organizer"?: string;
   "updated_at"?: string;
+  "updated_by"?: string;
 }
 
 export interface ModelFaceitRuleResponse {
@@ -30941,6 +31108,7 @@ export interface ModelFaceitTeam {
   "country"?: string;
   "cover"?: string;
   "created_at"?: string;
+  "created_by"?: string;
   "description"?: string;
   "entity_type"?: string;
   "facebook"?: string;
@@ -30951,11 +31119,14 @@ export interface ModelFaceitTeam {
   "members_ids"?: Array<string>;
   "name"?: string;
   "nickname"?: string;
+  "officers"?: Array<Record<string, unknown>>;
+  "pending_members"?: Array<Record<string, unknown>>;
   "pending_members_ids"?: Array<string>;
   "status"?: string;
   "team_type"?: string;
   "twitter"?: string;
   "updated_at"?: string;
+  "updated_by"?: string;
   "website"?: string;
   "youtube"?: string;
 }
@@ -30966,6 +31137,7 @@ export interface ModelFaceitTeamMember {
   "games"?: Array<string>;
   "guid"?: string;
   "nickname"?: string;
+  "tags"?: Array<string>;
 }
 
 export interface ModelFaceitTeamResponse {
@@ -47612,10 +47784,33 @@ export interface ModelHltbCommunity {
   "total_count"?: number;
 }
 
+export interface ModelHltbCompletionLevels {
+  "co_op"?: number;
+  "combined"?: number;
+  "multiplayer"?: number;
+  "platform"?: number;
+  "single_player"?: number;
+  "speedrun"?: number;
+}
+
 export interface ModelHltbContentRatings {
   "cero"?: string;
   "esrb"?: string;
   "pegi"?: string;
+}
+
+export interface ModelHltbExternalIds {
+  "ign"?: string;
+  "itch"?: number;
+  "steam"?: number;
+  "steam_alt"?: number;
+}
+
+export interface ModelHltbExtraTimeEstimates {
+  "co_op"?: ModelHltbTimeEstimate;
+  "multiplayer"?: ModelHltbTimeEstimate;
+  "speedrun"?: ModelHltbTimeEstimate;
+  "speedrun_100"?: ModelHltbTimeEstimate;
 }
 
 export interface ModelHltbFilterCatalog {
@@ -47637,17 +47832,29 @@ export interface ModelHltbFilterOption {
 }
 
 export interface ModelHltbGame {
+  "added_stats_at"?: string;
   "aliases"?: Array<string>;
   "community"?: ModelHltbCommunity;
+  "completion_levels"?: ModelHltbCompletionLevels;
   "content_ratings"?: ModelHltbContentRatings;
+  "custom_count"?: number;
   "developers"?: Array<string>;
+  "discussion_count"?: number;
+  "external_ids"?: ModelHltbExternalIds;
+  "extra_time_estimates"?: ModelHltbExtraTimeEstimates;
   "genres"?: Array<string>;
   "id"?: number;
+  "ign_wiki_slug"?: string;
+  "image"?: string;
   "name"?: string;
   "parent_id"?: number;
+  "platform_estimates"?: Array<Record<string, unknown>>;
+  "platform_groups"?: Array<Record<string, unknown>>;
   "platforms"?: Array<string>;
   "publishers"?: Array<string>;
+  "relationships"?: Array<Record<string, unknown>>;
   "release_dates"?: ModelHltbReleaseDates;
+  "summary"?: string;
   "time_estimates"?: ModelHltbTimeEstimates;
   "type"?: string;
 }
@@ -54267,33 +54474,61 @@ export interface ModelKickstarterUpdatesResponseDoc {
 export interface ModelKlookActivityResponse {
   "activity_id"?: number;
   "activity_type"?: string;
+  "booked"?: string;
   "city_id"?: number;
   "city_name"?: string;
+  "country_code"?: string;
   "country_id"?: number;
   "country_name"?: string;
+  "date_description"?: string;
+  "discount_percent"?: number;
+  "first_publish_time"?: string;
+  "hot_state"?: string;
+  "image_file"?: string;
   "image_url"?: string;
+  "language"?: string;
   "latitude"?: number;
+  "leaf_category_id"?: number;
   "longitude"?: number;
+  "min_trip"?: number;
+  "package_count"?: number;
+  "package_id"?: number;
   "price"?: ModelKlookPrice;
+  "published"?: boolean;
+  "published_languages"?: Array<string>;
   "rating"?: number;
   "review_count"?: number;
   "sold_out"?: boolean;
+  "start_time"?: string;
+  "sub_category_id"?: number;
   "tags"?: Array<string>;
   "title"?: string;
   "url"?: string;
+  "video_url"?: string;
 }
 
 export interface ModelKlookActivitySummary {
   "activity_id"?: number;
   "booked"?: string;
   "category_id"?: number;
+  "display_price_value"?: number;
+  "image_alt"?: string;
+  "image_url"?: string;
+  "images"?: Array<string>;
+  "original_price_value"?: number;
+  "participant_count"?: number;
   "price"?: ModelKlookPrice;
+  "promo_tags"?: Array<ModelKlookPromoTag>;
+  "publish_status"?: number;
   "rating"?: number;
   "review_count"?: number;
+  "seo_description"?: string;
   "sold_out"?: boolean;
+  "summaries"?: Array<string>;
   "tags"?: Array<string>;
   "title"?: string;
   "url"?: string;
+  "video_url"?: string;
 }
 
 export interface ModelKlookAttractionCountry {
@@ -54364,18 +54599,34 @@ export interface ModelKlookDestinationArea {
   "city_id"?: number;
   "country_id"?: number;
   "name"?: string;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelKlookDestinationGroup {
+  "area_type"?: number;
+  "cities"?: Array<ModelKlookDestinationArea>;
+  "city_id"?: number;
+  "country_id"?: number;
+  "klook_id"?: number;
+  "name"?: string;
+  "slug"?: string;
   "url"?: string;
 }
 
 export interface ModelKlookDestinationRegion {
   "areas"?: Array<ModelKlookDestinationArea>;
+  "groups"?: Array<ModelKlookDestinationGroup>;
+  "popular_names"?: Array<string>;
   "region_name"?: string;
 }
 
 export interface ModelKlookDestinationsResponse {
   "area_count"?: number;
+  "city_count"?: number;
   "countries"?: Array<ModelKlookCountry>;
   "country_count"?: number;
+  "group_count"?: number;
   "regions"?: Array<ModelKlookDestinationRegion>;
 }
 
@@ -54466,17 +54717,34 @@ export interface ModelKlookHotKeywordsResponse {
 
 export interface ModelKlookHotResponse {
   "categories"?: ModelKlookHotGroup;
+  "city_count"?: number;
   "groups"?: Array<ModelKlookHotGroup>;
   "verticals"?: Array<ModelKlookVertical>;
 }
 
 export interface ModelKlookHotValue {
+  "business_name"?: string;
   "country_name"?: string;
+  "favorite"?: boolean;
+  "hot_state"?: string;
   "id"?: number;
+  "image_url"?: string;
+  "instant"?: boolean;
+  "is_current_location"?: boolean;
+  "market_price"?: number;
+  "market_price_text"?: string;
   "name"?: string;
+  "participants"?: number;
+  "participants_format"?: string;
   "score"?: number;
+  "selling_price"?: number;
+  "selling_price_text"?: string;
+  "seo_url"?: string;
+  "sold_out"?: boolean;
+  "start_time"?: string;
   "type"?: string;
   "url"?: string;
+  "video"?: boolean;
 }
 
 export interface ModelKlookInterestEntry {
@@ -54501,6 +54769,25 @@ export interface ModelKlookNearbyCity {
   "url"?: string;
 }
 
+export interface ModelKlookPlaceEntry {
+  "city_id"?: number;
+  "country_id"?: number;
+  "last_modified"?: string;
+  "slug"?: string;
+  "url"?: string;
+}
+
+export interface ModelKlookPlacesResponse {
+  "count"?: number;
+  "entries"?: Array<ModelKlookPlaceEntry>;
+  "page"?: number;
+  "per_page"?: number;
+  "query"?: string;
+  "scope"?: string;
+  "sitemap_total"?: number;
+  "total"?: number;
+}
+
 export interface ModelKlookPrice {
   "currency"?: string;
   "currency_symbol"?: string;
@@ -54508,6 +54795,14 @@ export interface ModelKlookPrice {
   "from_price"?: string;
   "original_price"?: string;
   "sale_price"?: string;
+  "to_price"?: string;
+}
+
+export interface ModelKlookPromoTag {
+  "tag_key"?: string;
+  "tag_text"?: string;
+  "text"?: string;
+  "type"?: string;
 }
 
 export interface ModelKlookRecommendationCategory {
@@ -54534,6 +54829,7 @@ export interface ModelKlookReview {
   "review_id"?: number;
   "score"?: number;
   "time"?: string;
+  "user_name"?: string;
 }
 
 export interface ModelKlookReviewsResponse {
@@ -54570,20 +54866,50 @@ export interface ModelKlookSearchResponse {
 
 export interface ModelKlookSuggestActivity {
   "activity_id"?: number;
+  "booked"?: string;
   "category_id"?: number;
   "category_name"?: string;
   "city_id"?: number;
   "city_name"?: string;
+  "country_id"?: number;
+  "country_name"?: string;
+  "currency"?: string;
+  "discount_percent"?: number;
+  "from_price"?: string;
+  "hot_state"?: string;
+  "image_alt"?: string;
   "image_url"?: string;
+  "latitude"?: number;
+  "leaf_category_id"?: number;
+  "leaf_category_name"?: string;
+  "longitude"?: number;
+  "market_price"?: string;
+  "min_trip"?: number;
+  "participant_count"?: number;
+  "published"?: boolean;
+  "rating"?: number;
+  "review_count"?: number;
+  "sell_price"?: string;
+  "seo_description"?: string;
+  "sold_out"?: boolean;
+  "start_time"?: string;
+  "subtitle"?: string;
+  "tags"?: Array<string>;
   "title"?: string;
   "url"?: string;
+  "video_url"?: string;
 }
 
 export interface ModelKlookSuggestCity {
+  "banner_path"?: string;
   "city_id"?: number;
   "country_id"?: number;
   "country_name"?: string;
+  "disabled"?: boolean;
+  "image_path"?: string;
+  "keyword_level"?: number;
   "name"?: string;
+  "slug"?: string;
   "url"?: string;
 }
 
@@ -59223,6 +59549,7 @@ export interface ModelMaxprepsRankingsGroupingsResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsRankingsGroupingsData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59245,6 +59572,7 @@ export interface ModelMaxprepsRequestEnumsResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsRequestEnumsData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59341,6 +59669,7 @@ export interface ModelMaxprepsSchoolContestsResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsSchoolContest>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59404,6 +59733,7 @@ export interface ModelMaxprepsSchoolProximalResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsSchool>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59414,6 +59744,7 @@ export interface ModelMaxprepsSchoolResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsSchoolDetail;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59424,6 +59755,7 @@ export interface ModelMaxprepsSchoolSearchResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsSchool>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59459,6 +59791,7 @@ export interface ModelMaxprepsSchoolSeasonsResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsSchoolSeason>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59479,6 +59812,7 @@ export interface ModelMaxprepsSchoolZipSearchResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsSchool>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59496,6 +59830,7 @@ export interface ModelMaxprepsScoreboardResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsScoreboardData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59512,6 +59847,7 @@ export interface ModelMaxprepsSeasonNavigationResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsSeasonNavigationData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59556,6 +59892,7 @@ export interface ModelMaxprepsSportsResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsGenderSportGroup>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59607,6 +59944,7 @@ export interface ModelMaxprepsStatesResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsState>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59704,6 +60042,7 @@ export interface ModelMaxprepsTeamContextResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsTeamContextData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59748,6 +60087,7 @@ export interface ModelMaxprepsTeamNextContestResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsTeamNextContestData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59772,6 +60112,7 @@ export interface ModelMaxprepsTeamRankingsResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsRankingsBlock>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59782,6 +60123,7 @@ export interface ModelMaxprepsTeamResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsTeam;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59800,6 +60142,7 @@ export interface ModelMaxprepsTeamRosterSummaryResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsTeamRosterSummaryData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59810,6 +60153,7 @@ export interface ModelMaxprepsTeamScheduleResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: Array<ModelMaxprepsScheduleEntry>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59828,6 +60172,7 @@ export interface ModelMaxprepsTeamStatLeadersResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsTeamStatLeadersData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -59847,6 +60192,7 @@ export interface ModelMaxprepsTournamentSportsResponse {
   "cacheResult"?: string;
   "count"?: number;
   "data"?: ModelMaxprepsTournamentSportsData;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "message"?: string;
   "source_url"?: string;
@@ -72079,6 +72425,7 @@ export interface ModelPokedataFacetCount {
 export interface ModelPokedataListing {
   "ask_price"?: number;
   "asset"?: ModelPokedataListingAsset;
+  "buyer_id"?: string;
   "certification"?: string;
   "condition"?: string;
   "condition_label"?: string;
@@ -72087,14 +72434,24 @@ export interface ModelPokedataListing {
   "custom_title"?: string;
   "grade"?: number;
   "grade_label"?: string;
+  "has_active_accepted_offer"?: boolean;
   "id"?: string;
   "image_urls"?: Array<string>;
+  "marketplace_id"?: string;
   "notes"?: string;
+  "reservation_expires_at"?: string;
+  "reservation_seconds_remaining"?: number;
   "reserved"?: boolean;
+  "reserved_at"?: string;
+  "reserved_by_user_id"?: string;
+  "reserved_payment_intent_id"?: string;
   "seller_handle"?: string;
+  "seller_id"?: string;
+  "seller_marketplace_restricted"?: boolean;
   "seller_rating"?: number;
   "seller_review_count"?: number;
   "shipping_price"?: number;
+  "show_market_price"?: boolean;
   "sold_at"?: string;
   "status"?: string;
   "title"?: string;
@@ -72128,7 +72485,9 @@ export interface ModelPokedataMarketplaceSearchResponse {
 export interface ModelPokedataPortfolioCard {
   "card_id"?: number;
   "cost_basis"?: number;
+  "date_modified"?: string;
   "grade"?: number;
+  "holding_id"?: number;
   "image_url"?: string;
   "language"?: string;
   "market_value"?: number;
@@ -72138,19 +72497,24 @@ export interface ModelPokedataPortfolioCard {
   "secret"?: boolean;
   "set_id"?: number;
   "set_name"?: string;
+  "tcg"?: string;
 }
 
 export interface ModelPokedataPortfolioDetail {
+  "contest"?: Record<string, unknown>;
   "cost_basis"?: number;
   "description"?: string;
   "hide_prices"?: boolean;
   "market_value"?: number;
   "name"?: string;
   "portfolio_id"?: string;
+  "show_realized_gain"?: boolean;
 }
 
 export interface ModelPokedataPortfolioProduct {
   "cost_basis"?: number;
+  "date_modified"?: string;
+  "holding_id"?: number;
   "image_url"?: string;
   "language"?: string;
   "market_value"?: number;
@@ -72160,6 +72524,7 @@ export interface ModelPokedataPortfolioProduct {
   "release_date"?: string;
   "set_id"?: number;
   "set_name"?: string;
+  "tcg"?: string;
   "type"?: string;
 }
 
@@ -72182,13 +72547,16 @@ export interface ModelPokedataPortfolioSummary {
   "handle"?: string;
   "hide_prices"?: boolean;
   "image_urls"?: Array<string>;
+  "indexed_at"?: string;
   "like_count"?: number;
   "market_value"?: number;
   "name"?: string;
   "portfolio_id"?: string;
+  "portfolio_uuid"?: string;
   "product_count"?: number;
   "profit_loss"?: number;
   "profit_loss_percent"?: number;
+  "source_updated_at"?: string;
   "updated_at"?: string;
   "url"?: string;
   "view_count"?: number;
@@ -72353,12 +72721,16 @@ export interface ModelPokedataSetsResponse {
 }
 
 export interface ModelPokedataSoldListing {
+  "card_id"?: number;
   "date_sold"?: string;
   "grade"?: ModelPokedataStatSource;
   "id"?: number;
   "item_id"?: string;
   "marketplace"?: string;
   "num_bids"?: number;
+  "product_id"?: number;
+  "seller_handle"?: string;
+  "set_id"?: number;
   "sold_price"?: number;
   "title"?: string;
 }
@@ -72407,7 +72779,10 @@ export interface ModelPokedataTcg {
 }
 
 export interface ModelPokedataTcgplayerSale {
+  "created_at"?: string;
   "date"?: string;
+  "id"?: number;
+  "product_id"?: number;
   "sold_price"?: number;
 }
 
@@ -72531,6 +72906,7 @@ export interface ModelPoketraceCard {
   "last_updated"?: string;
   "market"?: string;
   "name"?: string;
+  "population"?: ModelPoketracePopulation;
   "price_history"?: Record<string, Array<ModelPoketraceHistoryPoint>>;
   "prices"?: Record<string, ModelPoketraceSourcePrice>;
   "product_family"?: string;
@@ -72629,8 +73005,18 @@ export interface ModelPoketraceGradedTop {
   "trend"?: string;
 }
 
+export interface ModelPoketraceHistoryLanguagePoint {
+  "approx_sale_count"?: boolean;
+  "price"?: number;
+  "sale_count"?: number;
+}
+
 export interface ModelPoketraceHistoryPoint {
   "date"?: string;
+  "languages"?: Record<string, ModelPoketraceHistoryLanguagePoint>;
+  "median_30d"?: number;
+  "median_3d"?: number;
+  "median_7d"?: number;
   "price"?: number;
 }
 
@@ -72638,6 +73024,19 @@ export interface ModelPoketracePagination {
   "count"?: number;
   "has_more"?: boolean;
   "next_cursor"?: string;
+}
+
+export interface ModelPoketracePopulation {
+  "gem_rate"?: number;
+  "grades"?: Array<ModelPoketracePopulationGrade>;
+  "total"?: number;
+  "updated_at"?: string;
+}
+
+export interface ModelPoketracePopulationGrade {
+  "count"?: number;
+  "grade"?: string;
+  "qualified"?: number;
 }
 
 export interface ModelPoketraceSetFacet {
@@ -72660,11 +73059,19 @@ export interface ModelPoketraceSourcePrice {
   "volatility"?: string;
 }
 
+export interface ModelPoketraceTierLanguagePrice {
+  "average"?: number;
+  "high"?: number;
+  "low"?: number;
+  "sale_count"?: number;
+}
+
 export interface ModelPoketraceTierPrice {
   "average"?: number;
   "average_7d"?: number;
   "confidence"?: string;
   "high"?: number;
+  "languages"?: Record<string, ModelPoketraceTierLanguagePrice>;
   "last_updated"?: string;
   "low"?: number;
   "sale_count"?: number;
@@ -91695,13 +92102,19 @@ export interface ModelSongkickArtistCalendarPage {
 export interface ModelSongkickArtistProfile {
   "biography"?: ModelSongkickArtistBiography;
   "events"?: Array<Record<string, unknown>>;
+  "fans_tracking"?: number;
   "live_reviews"?: Array<ModelSongkickArtistReview>;
   "more_events_url"?: string;
   "next_page"?: number;
+  "past_event_count"?: number;
   "photos"?: ModelSongkickMediaPreview;
   "related_artists"?: Array<ModelSongkickArtistRecommendation>;
   "related_events"?: Array<ModelSongkickEventRecommendation>;
   "resource"?: Record<string, unknown>;
+  "stats"?: ModelSongkickArtistStats;
+  "status"?: string;
+  "upcoming_event_count"?: number;
+  "verified"?: boolean;
   "videos"?: ModelSongkickMediaPreview;
 }
 
@@ -91716,6 +92129,26 @@ export interface ModelSongkickArtistReview {
   "avatar"?: ModelSongkickMediaImage;
   "id"?: string;
   "paragraphs"?: Array<string>;
+}
+
+export interface ModelSongkickArtistStatCard {
+  "kind"?: string;
+  "rows"?: Array<ModelSongkickArtistStatRow>;
+  "title"?: string;
+}
+
+export interface ModelSongkickArtistStatRow {
+  "count"?: number;
+  "current"?: boolean;
+  "image"?: ModelSongkickMediaImage;
+  "label"?: string;
+  "rank"?: number;
+  "url"?: string;
+  "value"?: string;
+}
+
+export interface ModelSongkickArtistStats {
+  "cards"?: Array<ModelSongkickArtistStatCard>;
 }
 
 export interface ModelSongkickCalendar {
@@ -91889,6 +92322,7 @@ export interface ModelSongkickMetroCalendarPage {
   "genres"?: Array<string>;
   "next_page"?: number;
   "periods"?: Array<string>;
+  "popular_tickets"?: Array<ModelSongkickMetroTicketCard>;
   "resource"?: Record<string, unknown>;
   "upcoming_count"?: number;
 }
@@ -91899,6 +92333,18 @@ export interface ModelSongkickMetroEntry {
   "periods"?: Array<string>;
   "slug"?: string;
   "url"?: string;
+}
+
+export interface ModelSongkickMetroTicketCard {
+  "artist"?: string;
+  "artist_id"?: string;
+  "artist_url"?: string;
+  "date"?: string;
+  "event_id"?: string;
+  "event_url"?: string;
+  "image"?: ModelSongkickMediaImage;
+  "location"?: string;
+  "venue"?: string;
 }
 
 export interface ModelSongkickSearchHit {
@@ -91941,6 +92387,25 @@ export interface ModelSongkickSimilarConcertsPage {
 export interface ModelSongkickSitemapEntry {
   "last_modified"?: string;
   "url"?: string;
+}
+
+export interface ModelSongkickVenueFact {
+  "label"?: string;
+  "url"?: string;
+  "value"?: string;
+}
+
+export interface ModelSongkickVenueProfile {
+  "description"?: string;
+  "events"?: Array<Record<string, unknown>>;
+  "facts"?: Array<ModelSongkickVenueFact>;
+  "location"?: string;
+  "metro_url"?: string;
+  "next_page"?: number;
+  "past_concert_count"?: number;
+  "photos"?: ModelSongkickMediaPreview;
+  "resource"?: Record<string, unknown>;
+  "upcoming_concert_count"?: number;
 }
 
 export type ModelSongkickSourceObject = Record<string, unknown>;
@@ -116728,6 +117193,28 @@ export interface Bo3ValorantLeaderboardParams {
   "limit"?: number;
 }
 
+export type BoardGameGeekBoardgamegeekBlogResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelBoardgamegeekBlogResponse }>;
+export interface BoardGameGeekBoardgamegeekBlogParams {
+  "id": string;
+}
+
+export type BoardGameGeekBoardgamegeekBlogpostResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelBoardgamegeekBlogPostResponse }>;
+export interface BoardGameGeekBoardgamegeekBlogpostParams {
+  "id": string;
+}
+
+export type BoardGameGeekBoardgamegeekBlogpostsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelBoardgamegeekBlogPostsResponse }>;
+export interface BoardGameGeekBoardgamegeekBlogpostsParams {
+  "sort"?: "recent" | "hot";
+  "bloggerid"?: number;
+}
+
+export type BoardGameGeekBoardgamegeekBlogsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelBoardgamegeekBlogsResponse }>;
+export interface BoardGameGeekBoardgamegeekBlogsParams {
+  "sort"?: "active" | "recent";
+  "pageid"?: number;
+}
+
 export type BoardGameGeekBoardgamegeekCardsetsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelBoardgamegeekCardsetsResponse }>;
 export interface BoardGameGeekBoardgamegeekCardsetsParams {
   "id": string;
@@ -123317,7 +123804,6 @@ export type EpicGamesStoreEpicgamesFreePromotionsResponse = CrawloraResponse<Mod
 export interface EpicGamesStoreEpicgamesFreePromotionsParams {
   "locale"?: string;
   "country"?: string;
-  "allowCountries"?: string;
 }
 
 export type EspnAthleteResponse = CrawloraResponse<ModelEspnAthleteResponseDoc>;
@@ -126380,6 +126866,49 @@ export type FutGgFutggFc27CatalogResponse = CrawloraResponse<ModelFutggResponseD
 export interface FutGgFutggFc27CatalogParams {
 }
 
+export type FutGgFutggFc27CheapestByRatingResponse = CrawloraResponse<ModelFutggResponseDoc>;
+export interface FutGgFutggFc27CheapestByRatingParams {
+  "platform"?: "ps5" | "pc";
+  "nation_id"?: number;
+  "league_id"?: number;
+  "club_id"?: number;
+  "rarity_id"?: number;
+  "rarity_squad_id"?: Array<number>;
+  "excluded_rarity_squad_id"?: Array<number>;
+  "positions"?: Array<"0" | "3" | "5" | "7" | "10" | "12" | "14" | "16" | "18" | "23" | "25" | "27">;
+  "foot"?: Array<"1" | "2">;
+  "gender"?: Array<"1" | "2">;
+  "body_types"?: Array<"1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10">;
+  "accelerate_types"?: Array<"1" | "2" | "3">;
+  "name"?: string;
+  "skill_moves"?: Array<"1" | "2" | "3" | "4" | "5">;
+  "weak_foot"?: Array<"1" | "2" | "3" | "4" | "5">;
+  "holographic_type"?: Array<"1" | "2">;
+  "show_holographics"?: "true" | "only";
+  "overall__gte"?: number;
+  "overall__lte"?: number;
+  "grading_score__gte"?: number;
+  "grading_score__lte"?: number;
+  "price__gte"?: number;
+  "price__lte"?: number;
+  "number_of_positions__gte"?: number;
+  "number_of_positions__lte"?: number;
+  "playstyles_count__gte"?: number;
+  "playstyles_count__lte"?: number;
+  "playstyles_plus_count__gte"?: number;
+  "playstyles_plus_count__lte"?: number;
+  "role_plus_count__gte"?: number;
+  "role_plus_count__lte"?: number;
+  "role_plus_plus_count__gte"?: number;
+  "role_plus_plus_count__lte"?: number;
+  "pc_price__gte"?: number;
+  "pc_price__lte"?: number;
+}
+
+export type FutGgFutggFc27CheapestPricePerRatingResponse = CrawloraResponse<ModelFutggResponseDoc>;
+export interface FutGgFutggFc27CheapestPricePerRatingParams {
+}
+
 export type FutGgFutggFc27ChemistryStyleRolesResponse = CrawloraResponse<ModelFutggResponseDoc>;
 export interface FutGgFutggFc27ChemistryStyleRolesParams {
 }
@@ -126533,6 +127062,15 @@ export interface FutGgFutggFc27PriceRangeChangesParams {
 export type FutGgFutggFc27PricesResponse = CrawloraResponse<ModelFutggResponseDoc>;
 export interface FutGgFutggFc27PricesParams {
   "dataset"?: "player-prices-ps5" | "player-prices-pc" | "player-prices-ps5-dyn" | "player-prices-pc-dyn";
+}
+
+export type FutGgFutggFc27RecentChangesResponse = CrawloraResponse<ModelFutggResponseDoc>;
+export interface FutGgFutggFc27RecentChangesParams {
+  "page"?: number;
+}
+
+export type FutGgFutggFc27RushResponse = CrawloraResponse<ModelFutggResponseDoc>;
+export interface FutGgFutggFc27RushParams {
 }
 
 export type FutGgFutggFc27SbcCategoriesResponse = CrawloraResponse<ModelFutggResponseDoc>;
@@ -131169,6 +131707,14 @@ export type KlookCategoriesResponse = CrawloraResponse<ModelKlookCategoriesRespo
 export interface KlookCategoriesParams {
 }
 
+export type KlookCitiesResponse = CrawloraResponse<ModelKlookPlacesResponse>;
+export interface KlookCitiesParams {
+  "scope"?: "city" | "country";
+  "query"?: string;
+  "page"?: number;
+  "per_page"?: number;
+}
+
 export type KlookDestinationsResponse = CrawloraResponse<ModelKlookDestinationsResponse>;
 export interface KlookDestinationsParams {
 }
@@ -134707,6 +135253,16 @@ export interface ModrinthProjectDisclosuresParams {
   "id": string;
 }
 
+export type ModrinthProjectMembersResponse = CrawloraResponse<ModelModrinthArrayResponseDoc>;
+export interface ModrinthProjectMembersParams {
+  "id": string;
+}
+
+export type ModrinthProjectOrganizationResponse = CrawloraResponse<ModelModrinthObjectResponseDoc>;
+export interface ModrinthProjectOrganizationParams {
+  "id": string;
+}
+
 export type ModrinthProjectVersionsResponse = CrawloraResponse<ModelModrinthArrayResponseDoc>;
 export interface ModrinthProjectVersionsParams {
   "id": string;
@@ -134755,10 +135311,40 @@ export interface ModrinthTagsParams {
   "type": "category" | "loader" | "game_version" | "license" | "donation_platform" | "report_type" | "project_type" | "side_type";
 }
 
+export type ModrinthTeamMembersResponse = CrawloraResponse<ModelModrinthArrayResponseDoc>;
+export interface ModrinthTeamMembersParams {
+  "id": string;
+}
+
+export type ModrinthTeamsResponse = CrawloraResponse<ModelModrinthArrayResponseDoc>;
+export interface ModrinthTeamsParams {
+  "ids": string;
+}
+
 export type ModrinthForgeUpdatesResponse = CrawloraResponse<ModelModrinthObjectResponseDoc>;
 export interface ModrinthForgeUpdatesParams {
   "id": string;
   "neoforge"?: "include" | "only";
+}
+
+export type ModrinthUserResponse = CrawloraResponse<ModelModrinthObjectResponseDoc>;
+export interface ModrinthUserParams {
+  "id": string;
+}
+
+export type ModrinthUserCollectionsResponse = CrawloraResponse<ModelModrinthArrayResponseDoc>;
+export interface ModrinthUserCollectionsParams {
+  "id": string;
+}
+
+export type ModrinthUserProjectsResponse = CrawloraResponse<ModelModrinthArrayResponseDoc>;
+export interface ModrinthUserProjectsParams {
+  "id": string;
+}
+
+export type ModrinthUsersResponse = CrawloraResponse<ModelModrinthArrayResponseDoc>;
+export interface ModrinthUsersParams {
+  "ids": string;
 }
 
 export type ModrinthSearchV3Response = CrawloraResponse<ModelModrinthObjectResponseDoc>;
@@ -144280,7 +144866,7 @@ export interface SongkickVenueGigographyParams {
   "page"?: number;
 }
 
-export type SongkickVenueResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickCalendar }>;
+export type SongkickVenueResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSongkickVenueProfile }>;
 export interface SongkickVenueParams {
   "venue": string;
 }
@@ -151891,6 +152477,10 @@ export interface Bo3Service {
 }
 
 export interface BoardGameGeekService {
+  boardgamegeekBlog<T = BoardGameGeekBoardgamegeekBlogResponse>(params: BoardGameGeekBoardgamegeekBlogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  boardgamegeekBlogpost<T = BoardGameGeekBoardgamegeekBlogpostResponse>(params: BoardGameGeekBoardgamegeekBlogpostParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  boardgamegeekBlogposts<T = BoardGameGeekBoardgamegeekBlogpostsResponse>(params?: BoardGameGeekBoardgamegeekBlogpostsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  boardgamegeekBlogs<T = BoardGameGeekBoardgamegeekBlogsResponse>(params?: BoardGameGeekBoardgamegeekBlogsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boardgamegeekCardsets<T = BoardGameGeekBoardgamegeekCardsetsResponse>(params: BoardGameGeekBoardgamegeekCardsetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boardgamegeekEntity<T = BoardGameGeekBoardgamegeekEntityResponse>(params: BoardGameGeekBoardgamegeekEntityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boardgamegeekGame<T = BoardGameGeekBoardgamegeekGameResponse>(params: BoardGameGeekBoardgamegeekGameParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153639,6 +154229,8 @@ export interface FussballDeService {
 export interface FutGgService {
   futggFc27CampaignSquads<T = FutGgFutggFc27CampaignSquadsResponse>(params?: FutGgFutggFc27CampaignSquadsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27Catalog<T = FutGgFutggFc27CatalogResponse>(params?: FutGgFutggFc27CatalogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  futggFc27CheapestByRating<T = FutGgFutggFc27CheapestByRatingResponse>(params?: FutGgFutggFc27CheapestByRatingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  futggFc27CheapestPricePerRating<T = FutGgFutggFc27CheapestPricePerRatingResponse>(params?: FutGgFutggFc27CheapestPricePerRatingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27ChemistryStyleRoles<T = FutGgFutggFc27ChemistryStyleRolesResponse>(params?: FutGgFutggFc27ChemistryStyleRolesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27Definitions<T = FutGgFutggFc27DefinitionsResponse>(params: FutGgFutggFc27DefinitionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27Evolutions<T = FutGgFutggFc27EvolutionsResponse>(params?: FutGgFutggFc27EvolutionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153660,6 +154252,8 @@ export interface FutGgService {
   futggFc27PriceIndex<T = FutGgFutggFc27PriceIndexResponse>(params?: FutGgFutggFc27PriceIndexParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27PriceRangeChanges<T = FutGgFutggFc27PriceRangeChangesResponse>(params?: FutGgFutggFc27PriceRangeChangesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27Prices<T = FutGgFutggFc27PricesResponse>(params?: FutGgFutggFc27PricesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  futggFc27RecentChanges<T = FutGgFutggFc27RecentChangesResponse>(params?: FutGgFutggFc27RecentChangesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  futggFc27Rush<T = FutGgFutggFc27RushResponse>(params?: FutGgFutggFc27RushParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27SbcCategories<T = FutGgFutggFc27SbcCategoriesResponse>(params?: FutGgFutggFc27SbcCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27SbcSets<T = FutGgFutggFc27SbcSetsResponse>(params?: FutGgFutggFc27SbcSetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   futggFc27SbcSetByChallenge<T = FutGgFutggFc27SbcSetByChallengeResponse>(params: FutGgFutggFc27SbcSetByChallengeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154616,6 +155210,7 @@ export interface KlookService {
   attractionsSearch<T = KlookAttractionsSearchResponse>(params?: KlookAttractionsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   attractionsSuggest<T = KlookAttractionsSuggestResponse>(params: KlookAttractionsSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = KlookCategoriesResponse>(params?: KlookCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cities<T = KlookCitiesResponse>(params?: KlookCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   destinations<T = KlookDestinationsResponse>(params?: KlookDestinationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   hot<T = KlookHotResponse>(params?: KlookHotParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   interests<T = KlookInterestsResponse>(params?: KlookInterestsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -155209,6 +155804,8 @@ export interface ModrinthService {
   checkProject<T = ModrinthCheckProjectResponse>(params: ModrinthCheckProjectParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   dependencies<T = ModrinthDependenciesResponse>(params: ModrinthDependenciesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   projectDisclosures<T = ModrinthProjectDisclosuresResponse>(params: ModrinthProjectDisclosuresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  projectMembers<T = ModrinthProjectMembersResponse>(params: ModrinthProjectMembersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  projectOrganization<T = ModrinthProjectOrganizationResponse>(params: ModrinthProjectOrganizationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   projectVersions<T = ModrinthProjectVersionsResponse>(params: ModrinthProjectVersionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   projectVersion<T = ModrinthProjectVersionResponse>(params: ModrinthProjectVersionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   projects<T = ModrinthProjectsResponse>(params: ModrinthProjectsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -155217,7 +155814,13 @@ export interface ModrinthService {
   statistics<T = ModrinthStatisticsResponse>(params?: ModrinthStatisticsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   license<T = ModrinthLicenseResponse>(params: ModrinthLicenseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tags<T = ModrinthTagsResponse>(params: ModrinthTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teamMembers<T = ModrinthTeamMembersResponse>(params: ModrinthTeamMembersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teams<T = ModrinthTeamsResponse>(params: ModrinthTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   forgeUpdates<T = ModrinthForgeUpdatesResponse>(params: ModrinthForgeUpdatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  user<T = ModrinthUserResponse>(params: ModrinthUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userCollections<T = ModrinthUserCollectionsResponse>(params: ModrinthUserCollectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userProjects<T = ModrinthUserProjectsResponse>(params: ModrinthUserProjectsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  users<T = ModrinthUsersResponse>(params: ModrinthUsersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchV3<T = ModrinthSearchV3Response>(params?: ModrinthSearchV3Params, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchV3Body<T = ModrinthSearchV3BodyResponse>(params: ModrinthSearchV3BodyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchV3Options<T = ModrinthSearchV3OptionsResponse>(params?: ModrinthSearchV3OptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -159653,6 +160256,10 @@ export interface OperationParamsMap {
   "bo3-tournaments": Bo3TournamentsParams;
   "bo3-transfers": Bo3TransfersParams;
   "bo3-valorant-leaderboard": Bo3ValorantLeaderboardParams;
+  "boardgamegeek-blog": BoardGameGeekBoardgamegeekBlogParams;
+  "boardgamegeek-blogpost": BoardGameGeekBoardgamegeekBlogpostParams;
+  "boardgamegeek-blogposts": BoardGameGeekBoardgamegeekBlogpostsParams;
+  "boardgamegeek-blogs": BoardGameGeekBoardgamegeekBlogsParams;
   "boardgamegeek-cardsets": BoardGameGeekBoardgamegeekCardsetsParams;
   "boardgamegeek-entity": BoardGameGeekBoardgamegeekEntityParams;
   "boardgamegeek-game": BoardGameGeekBoardgamegeekGameParams;
@@ -161005,6 +161612,8 @@ export interface OperationParamsMap {
   "fussballde-top-scorers": FussballDeFussballdeTopScorersParams;
   "futgg-fc27-campaign-squads": FutGgFutggFc27CampaignSquadsParams;
   "futgg-fc27-catalog": FutGgFutggFc27CatalogParams;
+  "futgg-fc27-cheapest-by-rating": FutGgFutggFc27CheapestByRatingParams;
+  "futgg-fc27-cheapest-price-per-rating": FutGgFutggFc27CheapestPricePerRatingParams;
   "futgg-fc27-chemistry-style-roles": FutGgFutggFc27ChemistryStyleRolesParams;
   "futgg-fc27-definitions": FutGgFutggFc27DefinitionsParams;
   "futgg-fc27-evolutions": FutGgFutggFc27EvolutionsParams;
@@ -161026,6 +161635,8 @@ export interface OperationParamsMap {
   "futgg-fc27-price-index": FutGgFutggFc27PriceIndexParams;
   "futgg-fc27-price-range-changes": FutGgFutggFc27PriceRangeChangesParams;
   "futgg-fc27-prices": FutGgFutggFc27PricesParams;
+  "futgg-fc27-recent-changes": FutGgFutggFc27RecentChangesParams;
+  "futgg-fc27-rush": FutGgFutggFc27RushParams;
   "futgg-fc27-sbc-categories": FutGgFutggFc27SbcCategoriesParams;
   "futgg-fc27-sbc-sets": FutGgFutggFc27SbcSetsParams;
   "futgg-fc27-sbc-set-by-challenge": FutGgFutggFc27SbcSetByChallengeParams;
@@ -161739,6 +162350,7 @@ export interface OperationParamsMap {
   "klook-attractions-search": KlookAttractionsSearchParams;
   "klook-attractions-suggest": KlookAttractionsSuggestParams;
   "klook-categories": KlookCategoriesParams;
+  "klook-cities": KlookCitiesParams;
   "klook-destinations": KlookDestinationsParams;
   "klook-hot": KlookHotParams;
   "klook-interests": KlookInterestsParams;
@@ -162203,6 +162815,8 @@ export interface OperationParamsMap {
   "modrinth-check-project": ModrinthCheckProjectParams;
   "modrinth-dependencies": ModrinthDependenciesParams;
   "modrinth-project-disclosures": ModrinthProjectDisclosuresParams;
+  "modrinth-project-members": ModrinthProjectMembersParams;
+  "modrinth-project-organization": ModrinthProjectOrganizationParams;
   "modrinth-project-versions": ModrinthProjectVersionsParams;
   "modrinth-project-version": ModrinthProjectVersionParams;
   "modrinth-projects": ModrinthProjectsParams;
@@ -162211,7 +162825,13 @@ export interface OperationParamsMap {
   "modrinth-statistics": ModrinthStatisticsParams;
   "modrinth-license": ModrinthLicenseParams;
   "modrinth-tags": ModrinthTagsParams;
+  "modrinth-team-members": ModrinthTeamMembersParams;
+  "modrinth-teams": ModrinthTeamsParams;
   "modrinth-forge-updates": ModrinthForgeUpdatesParams;
+  "modrinth-user": ModrinthUserParams;
+  "modrinth-user-collections": ModrinthUserCollectionsParams;
+  "modrinth-user-projects": ModrinthUserProjectsParams;
+  "modrinth-users": ModrinthUsersParams;
   "modrinth-search-v3": ModrinthSearchV3Params;
   "modrinth-search-v3-body": ModrinthSearchV3BodyParams;
   "modrinth-search-v3-options": ModrinthSearchV3OptionsParams;
@@ -165247,6 +165867,10 @@ export interface OperationResponseMap {
   "bo3-tournaments": Bo3TournamentsResponse;
   "bo3-transfers": Bo3TransfersResponse;
   "bo3-valorant-leaderboard": Bo3ValorantLeaderboardResponse;
+  "boardgamegeek-blog": BoardGameGeekBoardgamegeekBlogResponse;
+  "boardgamegeek-blogpost": BoardGameGeekBoardgamegeekBlogpostResponse;
+  "boardgamegeek-blogposts": BoardGameGeekBoardgamegeekBlogpostsResponse;
+  "boardgamegeek-blogs": BoardGameGeekBoardgamegeekBlogsResponse;
   "boardgamegeek-cardsets": BoardGameGeekBoardgamegeekCardsetsResponse;
   "boardgamegeek-entity": BoardGameGeekBoardgamegeekEntityResponse;
   "boardgamegeek-game": BoardGameGeekBoardgamegeekGameResponse;
@@ -166599,6 +167223,8 @@ export interface OperationResponseMap {
   "fussballde-top-scorers": FussballDeFussballdeTopScorersResponse;
   "futgg-fc27-campaign-squads": FutGgFutggFc27CampaignSquadsResponse;
   "futgg-fc27-catalog": FutGgFutggFc27CatalogResponse;
+  "futgg-fc27-cheapest-by-rating": FutGgFutggFc27CheapestByRatingResponse;
+  "futgg-fc27-cheapest-price-per-rating": FutGgFutggFc27CheapestPricePerRatingResponse;
   "futgg-fc27-chemistry-style-roles": FutGgFutggFc27ChemistryStyleRolesResponse;
   "futgg-fc27-definitions": FutGgFutggFc27DefinitionsResponse;
   "futgg-fc27-evolutions": FutGgFutggFc27EvolutionsResponse;
@@ -166620,6 +167246,8 @@ export interface OperationResponseMap {
   "futgg-fc27-price-index": FutGgFutggFc27PriceIndexResponse;
   "futgg-fc27-price-range-changes": FutGgFutggFc27PriceRangeChangesResponse;
   "futgg-fc27-prices": FutGgFutggFc27PricesResponse;
+  "futgg-fc27-recent-changes": FutGgFutggFc27RecentChangesResponse;
+  "futgg-fc27-rush": FutGgFutggFc27RushResponse;
   "futgg-fc27-sbc-categories": FutGgFutggFc27SbcCategoriesResponse;
   "futgg-fc27-sbc-sets": FutGgFutggFc27SbcSetsResponse;
   "futgg-fc27-sbc-set-by-challenge": FutGgFutggFc27SbcSetByChallengeResponse;
@@ -167333,6 +167961,7 @@ export interface OperationResponseMap {
   "klook-attractions-search": KlookAttractionsSearchResponse;
   "klook-attractions-suggest": KlookAttractionsSuggestResponse;
   "klook-categories": KlookCategoriesResponse;
+  "klook-cities": KlookCitiesResponse;
   "klook-destinations": KlookDestinationsResponse;
   "klook-hot": KlookHotResponse;
   "klook-interests": KlookInterestsResponse;
@@ -167797,6 +168426,8 @@ export interface OperationResponseMap {
   "modrinth-check-project": ModrinthCheckProjectResponse;
   "modrinth-dependencies": ModrinthDependenciesResponse;
   "modrinth-project-disclosures": ModrinthProjectDisclosuresResponse;
+  "modrinth-project-members": ModrinthProjectMembersResponse;
+  "modrinth-project-organization": ModrinthProjectOrganizationResponse;
   "modrinth-project-versions": ModrinthProjectVersionsResponse;
   "modrinth-project-version": ModrinthProjectVersionResponse;
   "modrinth-projects": ModrinthProjectsResponse;
@@ -167805,7 +168436,13 @@ export interface OperationResponseMap {
   "modrinth-statistics": ModrinthStatisticsResponse;
   "modrinth-license": ModrinthLicenseResponse;
   "modrinth-tags": ModrinthTagsResponse;
+  "modrinth-team-members": ModrinthTeamMembersResponse;
+  "modrinth-teams": ModrinthTeamsResponse;
   "modrinth-forge-updates": ModrinthForgeUpdatesResponse;
+  "modrinth-user": ModrinthUserResponse;
+  "modrinth-user-collections": ModrinthUserCollectionsResponse;
+  "modrinth-user-projects": ModrinthUserProjectsResponse;
+  "modrinth-users": ModrinthUsersResponse;
   "modrinth-search-v3": ModrinthSearchV3Response;
   "modrinth-search-v3-body": ModrinthSearchV3BodyResponse;
   "modrinth-search-v3-options": ModrinthSearchV3OptionsResponse;
@@ -170841,6 +171478,10 @@ export interface OperationRequiredParamsMap {
   "bo3-tournaments": false;
   "bo3-transfers": false;
   "bo3-valorant-leaderboard": false;
+  "boardgamegeek-blog": true;
+  "boardgamegeek-blogpost": true;
+  "boardgamegeek-blogposts": false;
+  "boardgamegeek-blogs": false;
   "boardgamegeek-cardsets": true;
   "boardgamegeek-entity": true;
   "boardgamegeek-game": true;
@@ -172193,6 +172834,8 @@ export interface OperationRequiredParamsMap {
   "fussballde-top-scorers": true;
   "futgg-fc27-campaign-squads": false;
   "futgg-fc27-catalog": false;
+  "futgg-fc27-cheapest-by-rating": false;
+  "futgg-fc27-cheapest-price-per-rating": false;
   "futgg-fc27-chemistry-style-roles": false;
   "futgg-fc27-definitions": true;
   "futgg-fc27-evolutions": false;
@@ -172214,6 +172857,8 @@ export interface OperationRequiredParamsMap {
   "futgg-fc27-price-index": false;
   "futgg-fc27-price-range-changes": false;
   "futgg-fc27-prices": false;
+  "futgg-fc27-recent-changes": false;
+  "futgg-fc27-rush": false;
   "futgg-fc27-sbc-categories": false;
   "futgg-fc27-sbc-sets": false;
   "futgg-fc27-sbc-set-by-challenge": true;
@@ -172927,6 +173572,7 @@ export interface OperationRequiredParamsMap {
   "klook-attractions-search": false;
   "klook-attractions-suggest": true;
   "klook-categories": false;
+  "klook-cities": false;
   "klook-destinations": false;
   "klook-hot": false;
   "klook-interests": false;
@@ -173391,6 +174037,8 @@ export interface OperationRequiredParamsMap {
   "modrinth-check-project": true;
   "modrinth-dependencies": true;
   "modrinth-project-disclosures": true;
+  "modrinth-project-members": true;
+  "modrinth-project-organization": true;
   "modrinth-project-versions": true;
   "modrinth-project-version": true;
   "modrinth-projects": true;
@@ -173399,7 +174047,13 @@ export interface OperationRequiredParamsMap {
   "modrinth-statistics": false;
   "modrinth-license": true;
   "modrinth-tags": true;
+  "modrinth-team-members": true;
+  "modrinth-teams": true;
   "modrinth-forge-updates": true;
+  "modrinth-user": true;
+  "modrinth-user-collections": true;
+  "modrinth-user-projects": true;
+  "modrinth-users": true;
   "modrinth-search-v3": false;
   "modrinth-search-v3-body": true;
   "modrinth-search-v3-options": false;
@@ -176442,6 +177096,10 @@ export type OperationIdLiteral =
   | "bo3-tournaments"
   | "bo3-transfers"
   | "bo3-valorant-leaderboard"
+  | "boardgamegeek-blog"
+  | "boardgamegeek-blogpost"
+  | "boardgamegeek-blogposts"
+  | "boardgamegeek-blogs"
   | "boardgamegeek-cardsets"
   | "boardgamegeek-entity"
   | "boardgamegeek-game"
@@ -177794,6 +178452,8 @@ export type OperationIdLiteral =
   | "fussballde-top-scorers"
   | "futgg-fc27-campaign-squads"
   | "futgg-fc27-catalog"
+  | "futgg-fc27-cheapest-by-rating"
+  | "futgg-fc27-cheapest-price-per-rating"
   | "futgg-fc27-chemistry-style-roles"
   | "futgg-fc27-definitions"
   | "futgg-fc27-evolutions"
@@ -177815,6 +178475,8 @@ export type OperationIdLiteral =
   | "futgg-fc27-price-index"
   | "futgg-fc27-price-range-changes"
   | "futgg-fc27-prices"
+  | "futgg-fc27-recent-changes"
+  | "futgg-fc27-rush"
   | "futgg-fc27-sbc-categories"
   | "futgg-fc27-sbc-sets"
   | "futgg-fc27-sbc-set-by-challenge"
@@ -178528,6 +179190,7 @@ export type OperationIdLiteral =
   | "klook-attractions-search"
   | "klook-attractions-suggest"
   | "klook-categories"
+  | "klook-cities"
   | "klook-destinations"
   | "klook-hot"
   | "klook-interests"
@@ -178992,6 +179655,8 @@ export type OperationIdLiteral =
   | "modrinth-check-project"
   | "modrinth-dependencies"
   | "modrinth-project-disclosures"
+  | "modrinth-project-members"
+  | "modrinth-project-organization"
   | "modrinth-project-versions"
   | "modrinth-project-version"
   | "modrinth-projects"
@@ -179000,7 +179665,13 @@ export type OperationIdLiteral =
   | "modrinth-statistics"
   | "modrinth-license"
   | "modrinth-tags"
+  | "modrinth-team-members"
+  | "modrinth-teams"
   | "modrinth-forge-updates"
+  | "modrinth-user"
+  | "modrinth-user-collections"
+  | "modrinth-user-projects"
+  | "modrinth-users"
   | "modrinth-search-v3"
   | "modrinth-search-v3-body"
   | "modrinth-search-v3-options"
@@ -182013,6 +182684,10 @@ export declare const OperationIds: Readonly<{
   Bo3Tournaments: "bo3-tournaments";
   Bo3Transfers: "bo3-transfers";
   Bo3ValorantLeaderboard: "bo3-valorant-leaderboard";
+  BoardGameGeekBoardgamegeekBlog: "boardgamegeek-blog";
+  BoardGameGeekBoardgamegeekBlogpost: "boardgamegeek-blogpost";
+  BoardGameGeekBoardgamegeekBlogposts: "boardgamegeek-blogposts";
+  BoardGameGeekBoardgamegeekBlogs: "boardgamegeek-blogs";
   BoardGameGeekBoardgamegeekCardsets: "boardgamegeek-cardsets";
   BoardGameGeekBoardgamegeekEntity: "boardgamegeek-entity";
   BoardGameGeekBoardgamegeekGame: "boardgamegeek-game";
@@ -183353,6 +184028,8 @@ export declare const OperationIds: Readonly<{
   FussballDeFussballdeTopScorers: "fussballde-top-scorers";
   FutGgFutggFc27CampaignSquads: "futgg-fc27-campaign-squads";
   FutGgFutggFc27Catalog: "futgg-fc27-catalog";
+  FutGgFutggFc27CheapestByRating: "futgg-fc27-cheapest-by-rating";
+  FutGgFutggFc27CheapestPricePerRating: "futgg-fc27-cheapest-price-per-rating";
   FutGgFutggFc27ChemistryStyleRoles: "futgg-fc27-chemistry-style-roles";
   FutGgFutggFc27Definitions: "futgg-fc27-definitions";
   FutGgFutggFc27Evolution: "futgg-fc27-evolution";
@@ -183374,6 +184051,8 @@ export declare const OperationIds: Readonly<{
   FutGgFutggFc27PriceIndex: "futgg-fc27-price-index";
   FutGgFutggFc27PriceRangeChanges: "futgg-fc27-price-range-changes";
   FutGgFutggFc27Prices: "futgg-fc27-prices";
+  FutGgFutggFc27RecentChanges: "futgg-fc27-recent-changes";
+  FutGgFutggFc27Rush: "futgg-fc27-rush";
   FutGgFutggFc27SbcCategories: "futgg-fc27-sbc-categories";
   FutGgFutggFc27SbcSet: "futgg-fc27-sbc-set";
   FutGgFutggFc27SbcSetByChallenge: "futgg-fc27-sbc-set-by-challenge";
@@ -184067,6 +184746,7 @@ export declare const OperationIds: Readonly<{
   KlookAttractionsSearch: "klook-attractions-search";
   KlookAttractionsSuggest: "klook-attractions-suggest";
   KlookCategories: "klook-categories";
+  KlookCities: "klook-cities";
   KlookDestinations: "klook-destinations";
   KlookHot: "klook-hot";
   KlookInterests: "klook-interests";
@@ -184548,6 +185228,8 @@ export declare const OperationIds: Readonly<{
   ModrinthOrganizations: "modrinth-organizations";
   ModrinthProject: "modrinth-project";
   ModrinthProjectDisclosures: "modrinth-project-disclosures";
+  ModrinthProjectMembers: "modrinth-project-members";
+  ModrinthProjectOrganization: "modrinth-project-organization";
   ModrinthProjectVersion: "modrinth-project-version";
   ModrinthProjectVersions: "modrinth-project-versions";
   ModrinthProjects: "modrinth-projects";
@@ -184558,6 +185240,12 @@ export declare const OperationIds: Readonly<{
   ModrinthSearchV3Options: "modrinth-search-v3-options";
   ModrinthStatistics: "modrinth-statistics";
   ModrinthTags: "modrinth-tags";
+  ModrinthTeamMembers: "modrinth-team-members";
+  ModrinthTeams: "modrinth-teams";
+  ModrinthUser: "modrinth-user";
+  ModrinthUserCollections: "modrinth-user-collections";
+  ModrinthUserProjects: "modrinth-user-projects";
+  ModrinthUsers: "modrinth-users";
   ModrinthVersion: "modrinth-version";
   ModrinthVersions: "modrinth-versions";
   MonclerCategories: "moncler-categories";
