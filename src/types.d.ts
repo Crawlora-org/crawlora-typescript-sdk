@@ -1330,9 +1330,45 @@ export interface ModelAljazeeraTopicResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelAllrecipesAuthorResponse {
+  "bio"?: Array<string>;
+  "content"?: Array<ModelAllrecipesTaxonomyContent>;
+  "description"?: string;
+  "image_alt"?: string;
+  "image_credit"?: string;
+  "image_url"?: string;
+  "job_title"?: string;
+  "name"?: string;
+  "same_as"?: Array<string>;
+  "source_url"?: string;
+  "url"?: string;
+}
+
 export interface ModelAllrecipesCategoryIndexResponse {
   "categories"?: Array<ModelAllrecipesTaxonomyLink>;
   "source_url"?: string;
+}
+
+export interface ModelAllrecipesRecipeCallout {
+  "heading"?: string;
+  "text"?: string;
+}
+
+export interface ModelAllrecipesRecipeDetail {
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelAllrecipesRecipeIngredient {
+  "name"?: string;
+  "nutritionix_id"?: string;
+  "quantity"?: string;
+  "unit"?: string;
+}
+
+export interface ModelAllrecipesRecipeLink {
+  "name"?: string;
+  "url"?: string;
 }
 
 export interface ModelAllrecipesRecipeNutrition {
@@ -1348,32 +1384,104 @@ export interface ModelAllrecipesRecipeNutrition {
   "unsaturated_fat_content"?: string;
 }
 
+export interface ModelAllrecipesRecipeNutritionLabel {
+  "calories"?: string;
+  "rows"?: Array<ModelAllrecipesRecipeNutritionRow>;
+  "servings_per_recipe"?: string;
+}
+
+export interface ModelAllrecipesRecipeNutritionRow {
+  "amount"?: string;
+  "daily_value"?: string;
+  "name"?: string;
+}
+
+export interface ModelAllrecipesRecipePerson {
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesRecipePhoto {
+  "alt"?: string;
+  "credit"?: string;
+  "height"?: number;
+  "image_url"?: string;
+  "width"?: number;
+}
+
 export interface ModelAllrecipesRecipeRating {
   "average"?: number;
   "count"?: number;
 }
 
+export interface ModelAllrecipesRecipeRelated {
+  "description"?: string;
+  "doc_id"?: number;
+  "image_alt"?: string;
+  "image_url"?: string;
+  "rating"?: number;
+  "ratings_count"?: number;
+  "recipe_url"?: string;
+  "section"?: string;
+  "time"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
 export interface ModelAllrecipesRecipeResponse {
   "author"?: string;
   "author_url"?: string;
+  "authors"?: Array<ModelAllrecipesRecipePerson>;
+  "breadcrumbs"?: Array<ModelAllrecipesRecipeLink>;
+  "callouts"?: Array<ModelAllrecipesRecipeCallout>;
   "category"?: Array<string>;
   "cook_time_minutes"?: number;
   "cuisine"?: Array<string>;
   "description"?: string;
+  "details"?: Array<ModelAllrecipesRecipeDetail>;
+  "doc_id"?: number;
+  "image_credit"?: string;
+  "image_height"?: number;
   "image_url"?: string;
+  "image_width"?: number;
+  "ingredient_items"?: Array<ModelAllrecipesRecipeIngredient>;
   "ingredients"?: Array<string>;
   "instructions"?: Array<string>;
+  "intro"?: Array<ModelAllrecipesRecipeSection>;
+  "keywords"?: Array<string>;
   "nutrition"?: ModelAllrecipesRecipeNutrition;
+  "nutrition_label"?: ModelAllrecipesRecipeNutritionLabel;
+  "photo_count"?: number;
+  "photos"?: Array<ModelAllrecipesRecipePhoto>;
   "prep_time_minutes"?: number;
   "published_at"?: string;
+  "publisher"?: ModelAllrecipesRecipePerson;
   "rating"?: ModelAllrecipesRecipeRating;
+  "related"?: Array<ModelAllrecipesRecipeRelated>;
+  "review_count"?: number;
+  "reviewed_by"?: Array<ModelAllrecipesRecipePerson>;
+  "reviews"?: Array<ModelAllrecipesRecipeSampleReview>;
   "servings"?: string;
   "steps"?: Array<ModelAllrecipesRecipeStep>;
+  "subheading"?: string;
   "title"?: string;
   "total_time_minutes"?: number;
   "updated_at"?: string;
   "url"?: string;
   "video"?: ModelAllrecipesRecipeVideo;
+  "yield"?: Array<string>;
+}
+
+export interface ModelAllrecipesRecipeSampleReview {
+  "author"?: string;
+  "body"?: string;
+  "published_at"?: string;
+  "rating"?: number;
+}
+
+export interface ModelAllrecipesRecipeSection {
+  "heading"?: string;
+  "paragraphs"?: Array<string>;
 }
 
 export interface ModelAllrecipesRecipeStep {
@@ -1382,28 +1490,90 @@ export interface ModelAllrecipesRecipeStep {
 }
 
 export interface ModelAllrecipesRecipeVideo {
+  "description"?: string;
   "duration_seconds"?: number;
+  "name"?: string;
   "thumbnail_url"?: string;
+  "uploaded_at"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesReview {
+  "author"?: string;
+  "badges"?: Array<Record<string, unknown>>;
+  "chips"?: Array<string>;
+  "created_at"?: string;
+  "created_ms"?: number;
+  "edited_at"?: string;
+  "helpful_count"?: number;
+  "html"?: string;
+  "id"?: string;
+  "photos"?: Array<ModelAllrecipesReviewPhoto>;
+  "profile_url"?: string;
+  "rating"?: number;
+  "reply_count"?: number;
+  "text"?: string;
+  "user_id_suffix"?: string;
+}
+
+export interface ModelAllrecipesReviewPhoto {
+  "height"?: number;
+  "mime_type"?: string;
+  "url"?: string;
+  "width"?: number;
+}
+
+export interface ModelAllrecipesReviewsResponse {
+  "doc_id"?: number;
+  "limit"?: number;
+  "next_cursor"?: string;
+  "recipe_url"?: string;
+  "reviews"?: Array<ModelAllrecipesReview>;
+  "sort"?: string;
+  "source_url"?: string;
+  "stars"?: Array<number>;
+  "total"?: number;
+  "with_photo"?: boolean;
+}
+
+export interface ModelAllrecipesSearchArticle {
+  "doc_id"?: number;
+  "image_alt"?: string;
+  "image_url"?: string;
+  "tag"?: string;
+  "title"?: string;
   "url"?: string;
 }
 
 export interface ModelAllrecipesSearchResponse {
+  "articles"?: Array<ModelAllrecipesSearchArticle>;
+  "next_offset"?: number;
+  "offset"?: number;
   "query"?: string;
   "results"?: Array<ModelAllrecipesSearchResult>;
   "source_url"?: string;
 }
 
 export interface ModelAllrecipesSearchResult {
+  "doc_id"?: number;
   "id"?: string;
+  "image_alt"?: string;
   "image_url"?: string;
+  "rating"?: number;
   "ratings_count"?: number;
+  "tag"?: string;
   "title"?: string;
   "url"?: string;
 }
 
 export interface ModelAllrecipesTaxonomyContent {
+  "doc_id"?: number;
+  "image_alt"?: string;
   "image_url"?: string;
+  "rating"?: number;
+  "ratings_count"?: number;
   "recipe_url"?: string;
+  "tag"?: string;
   "title"?: string;
   "url"?: string;
 }
@@ -1424,6 +1594,12 @@ export interface ModelAllrecipesTaxonomyResponse {
   "url"?: string;
 }
 
+export interface ModelAllrecipesAuthorResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesAuthorResponse;
+  "msg"?: string;
+}
+
 export interface ModelAllrecipesCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelAllrecipesCategoryIndexResponse;
@@ -1439,6 +1615,12 @@ export interface ModelAllrecipesCuisinesResponseDoc {
 export interface ModelAllrecipesRecipeResponseDoc {
   "code"?: number;
   "data"?: ModelAllrecipesRecipeResponse;
+  "msg"?: string;
+}
+
+export interface ModelAllrecipesReviewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesReviewsResponse;
   "msg"?: string;
 }
 
@@ -24198,6 +24380,7 @@ export interface ModelDiscordApp {
   "is_discoverable"?: boolean;
   "is_monetized"?: boolean;
   "is_verified"?: boolean;
+  "linked_games"?: Array<Record<string, unknown>>;
   "max_participants"?: number;
   "name"?: string;
   "primary_sku"?: Record<string, unknown>;
@@ -24257,6 +24440,40 @@ export interface ModelDiscordAppCategory {
 export interface ModelDiscordAppCategoryCount {
   "category_id"?: number;
   "count"?: number;
+}
+
+export interface ModelDiscordAppCollection {
+  "active_state"?: number;
+  "description"?: string;
+  "extra_fields"?: Record<string, unknown>;
+  "flags"?: number;
+  "id"?: string;
+  "items"?: Array<ModelDiscordAppCollectionItem>;
+  "platforms"?: number;
+  "position"?: number;
+  "surface"?: number;
+  "surface_name"?: string;
+  "title"?: string;
+  "type"?: number;
+}
+
+export interface ModelDiscordAppCollectionItem {
+  "application"?: ModelDiscordApp;
+  "extra_fields"?: Record<string, unknown>;
+  "flags"?: number;
+  "id"?: string;
+  "image_hash"?: string;
+  "position"?: number;
+  "type"?: number;
+}
+
+export interface ModelDiscordAppCollectionsResponse {
+  "collections"?: Array<ModelDiscordAppCollection>;
+  "locale"?: string;
+  "platform"?: number;
+  "surface"?: number;
+  "surface_name"?: string;
+  "total"?: number;
 }
 
 export interface ModelDiscordAppDirectoryCategory {
@@ -24343,26 +24560,44 @@ export interface ModelDiscordAppsResponse {
 }
 
 export interface ModelDiscordChannel {
+  "extra_fields"?: Record<string, unknown>;
   "id"?: string;
   "name"?: string;
   "type"?: number;
   "type_name"?: string;
 }
 
+export interface ModelDiscordDirectoryCategoryCount {
+  "id"?: number;
+  "name"?: string;
+  "server_count"?: number;
+}
+
 export interface ModelDiscordDirectoryServer {
+  "banner"?: string;
+  "banner_url"?: string;
   "description"?: string;
+  "discovery_splash"?: string;
+  "extra_fields"?: Record<string, unknown>;
+  "features"?: Array<string>;
   "guild_id"?: string;
   "icon_url"?: string;
+  "is_partnered"?: boolean;
+  "is_verified"?: boolean;
   "member_count"?: number;
   "name"?: string;
   "online_count"?: number;
   "position"?: number;
+  "preferred_locale"?: string;
+  "splash_url"?: string;
   "url"?: string;
 }
 
 export interface ModelDiscordGuild {
   "banner_url"?: string;
   "description"?: string;
+  "discovery_splash_url"?: string;
+  "extra_fields"?: Record<string, unknown>;
   "features"?: Array<string>;
   "icon_url"?: string;
   "id"?: string;
@@ -24385,8 +24620,12 @@ export interface ModelDiscordInvite {
   "channel"?: ModelDiscordChannel;
   "code"?: string;
   "expires_at"?: string;
+  "extra_fields"?: Record<string, unknown>;
   "flags"?: number;
   "guild"?: ModelDiscordGuild;
+  "guild_id"?: string;
+  "id"?: string;
+  "profile"?: Record<string, unknown>;
   "type"?: number;
   "type_name"?: string;
   "url"?: string;
@@ -24398,32 +24637,50 @@ export interface ModelDiscordInviteResponse {
 
 export interface ModelDiscordReasonToJoin {
   "emoji"?: string;
+  "emoji_id"?: string;
   "reason"?: string;
 }
 
 export interface ModelDiscordServer {
   "about"?: string;
+  "announcement_channels"?: Array<Record<string, unknown>>;
   "approximate_member_count"?: number;
   "approximate_presence_count"?: number;
+  "auto_published"?: boolean;
+  "auto_removed"?: boolean;
   "banner_url"?: string;
+  "categories"?: Array<ModelDiscordServerCategory>;
   "category_ids"?: Array<number>;
+  "content_type"?: string;
   "created_at"?: string;
   "description"?: string;
   "discovery_splash_url"?: string;
+  "extra_fields"?: Record<string, unknown>;
   "features"?: Array<string>;
   "icon_url"?: string;
   "id"?: string;
+  "is_published"?: boolean;
   "keywords"?: Array<string>;
   "name"?: string;
+  "nsfw_properties"?: Record<string, unknown>;
+  "page_type"?: string;
+  "parent_id"?: string;
   "preferred_locale"?: string;
   "premium_subscription_count"?: number;
   "primary_category_id"?: number;
   "primary_category_name"?: string;
   "reasons_to_join"?: Array<ModelDiscordReasonToJoin>;
+  "seo"?: Record<string, unknown>;
   "social_links"?: Array<string>;
   "splash_url"?: string;
   "url"?: string;
   "vanity_url_code"?: string;
+}
+
+export interface ModelDiscordServerCategory {
+  "id"?: number;
+  "name"?: string;
+  "primary"?: boolean;
 }
 
 export interface ModelDiscordServerResponse {
@@ -24432,11 +24689,60 @@ export interface ModelDiscordServerResponse {
 
 export interface ModelDiscordServersResponse {
   "category"?: string;
+  "category_counts"?: Array<ModelDiscordDirectoryCategoryCount>;
   "next_offset"?: number;
   "offset"?: number;
   "query"?: string;
   "servers"?: Array<ModelDiscordDirectoryServer>;
   "total"?: number;
+}
+
+export interface ModelDiscordTemplate {
+  "code"?: string;
+  "created_at"?: string;
+  "creator"?: Record<string, unknown>;
+  "creator_id"?: string;
+  "description"?: string;
+  "extra_fields"?: Record<string, unknown>;
+  "is_dirty"?: boolean;
+  "name"?: string;
+  "serialized_source_guild"?: Record<string, unknown>;
+  "source_guild_id"?: string;
+  "updated_at"?: string;
+  "url"?: string;
+  "usage_count"?: number;
+}
+
+export interface ModelDiscordTemplateResponse {
+  "template"?: ModelDiscordTemplate;
+}
+
+export interface ModelDiscordWidgetChannel {
+  "extra_fields"?: Record<string, unknown>;
+  "id"?: string;
+  "name"?: string;
+  "position"?: number;
+}
+
+export interface ModelDiscordWidgetMember {
+  "activity"?: Record<string, unknown>;
+  "avatar"?: string;
+  "avatar_url"?: string;
+  "discriminator"?: string;
+  "extra_fields"?: Record<string, unknown>;
+  "id"?: string;
+  "status"?: string;
+  "username"?: string;
+}
+
+export interface ModelDiscordWidgetResponse {
+  "channels"?: Array<ModelDiscordWidgetChannel>;
+  "extra_fields"?: Record<string, unknown>;
+  "id"?: string;
+  "instant_invite"?: string;
+  "members"?: Array<ModelDiscordWidgetMember>;
+  "name"?: string;
+  "presence_count"?: number;
 }
 
 export interface ModelDollartreeBlogArticleResponse {
@@ -46608,6 +46914,8 @@ export interface ModelHealthgradesSuggestionsResponseDoc {
 }
 
 export interface ModelHearthstoneCardFiltersResponse {
+  "card_api_settings"?: Record<string, unknown>;
+  "config_values"?: Record<string, unknown>;
   "filters"?: Record<string, unknown>;
   "query_options"?: Record<string, Array<string>>;
   "sort_groups"?: Array<string>;
@@ -55958,6 +56266,31 @@ export interface ModelLimitlessArchetypeShare {
   "variant_id"?: string;
 }
 
+export interface ModelLimitlessAverageCard {
+  "avg_count"?: number;
+  "id"?: string;
+  "lang"?: string;
+  "name"?: string;
+  "number"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "set"?: string;
+  "set_name"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessAverageCardSection {
+  "avg_count"?: number;
+  "cards"?: Array<ModelLimitlessAverageCard>;
+  "name"?: string;
+}
+
+export interface ModelLimitlessAverageChoice {
+  "decklists"?: number;
+  "label"?: string;
+  "value"?: string;
+}
+
 export interface ModelLimitlessCardAbility {
   "effect"?: string;
   "name"?: string;
@@ -55968,6 +56301,59 @@ export interface ModelLimitlessCardAttack {
   "damage"?: string;
   "effect"?: string;
   "name"?: string;
+}
+
+export interface ModelLimitlessCardDecklistRef {
+  "decklist_id"?: string;
+  "decklist_url"?: string;
+  "icons"?: Array<string>;
+  "placing"?: number;
+  "title"?: string;
+  "tournament"?: ModelLimitlessTournamentRef;
+}
+
+export interface ModelLimitlessCardFormatGroup {
+  "formats"?: Array<ModelLimitlessCardLegality>;
+  "name"?: string;
+}
+
+export interface ModelLimitlessCardLegality {
+  "format"?: string;
+  "legal"?: boolean;
+  "name"?: string;
+  "status"?: string;
+}
+
+export interface ModelLimitlessCardPageResponse {
+  "artist"?: string;
+  "city_league_decklists_total"?: number;
+  "city_league_decklists_url"?: string;
+  "decklists"?: Array<ModelLimitlessCardDecklistRef>;
+  "decklists_total"?: number;
+  "decklists_url"?: string;
+  "fetched_at"?: string;
+  "format_groups"?: Array<ModelLimitlessCardFormatGroup>;
+  "legality"?: Array<ModelLimitlessCardLegality>;
+  "name"?: string;
+  "number"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "prints"?: Array<ModelLimitlessCardPrint>;
+  "regulation_mark"?: string;
+  "set"?: string;
+  "source"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessCardPrint {
+  "current"?: boolean;
+  "number"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "region"?: string;
+  "set"?: string;
+  "set_name"?: string;
+  "url"?: string;
 }
 
 export interface ModelLimitlessCardResponse {
@@ -56035,6 +56421,28 @@ export interface ModelLimitlessCoreCard {
   "set"?: string;
   "share_pct"?: number;
   "url"?: string;
+}
+
+export interface ModelLimitlessDeckCardsResponse {
+  "decklist_count"?: number;
+  "fetched_at"?: string;
+  "format"?: string;
+  "format_name"?: string;
+  "formats"?: Array<ModelLimitlessAverageChoice>;
+  "id"?: number;
+  "label"?: string;
+  "lang"?: string;
+  "mode"?: string;
+  "name"?: string;
+  "note"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "sections"?: Array<ModelLimitlessAverageCardSection>;
+  "total_money_usd"?: number;
+  "total_points"?: number;
+  "url"?: string;
+  "variant"?: string;
+  "variants"?: Array<ModelLimitlessDeckVariant>;
 }
 
 export interface ModelLimitlessDeckPlayer {
@@ -56379,6 +56787,28 @@ export interface ModelLimitlessOnlineOrganizer {
   "name"?: string;
 }
 
+export interface ModelLimitlessOnlineOrganizerRef {
+  "id"?: number;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessOnlineOrganizerResponse {
+  "completed"?: Array<ModelLimitlessOnlineScheduleRow>;
+  "description"?: string;
+  "description_html"?: string;
+  "fetched_at"?: string;
+  "id"?: number;
+  "in_progress"?: Array<ModelLimitlessOnlineScheduleRow>;
+  "links"?: Array<string>;
+  "logo_url"?: string;
+  "name"?: string;
+  "series"?: Array<ModelLimitlessOnlineSeries>;
+  "socials"?: Array<ModelLimitlessOnlineSocialLink>;
+  "upcoming"?: Array<ModelLimitlessOnlineScheduleRow>;
+  "url"?: string;
+}
+
 export interface ModelLimitlessOnlinePairing {
   "bans"?: Record<string, unknown>;
   "games"?: Record<string, unknown>;
@@ -56406,10 +56836,63 @@ export interface ModelLimitlessOnlinePhase {
   "type"?: string;
 }
 
+export interface ModelLimitlessOnlinePlatformRef {
+  "code"?: string;
+  "name"?: string;
+}
+
 export interface ModelLimitlessOnlineRecord {
   "losses"?: number;
   "ties"?: number;
   "wins"?: number;
+}
+
+export interface ModelLimitlessOnlineScheduleResponse {
+  "fetched_at"?: string;
+  "format"?: string;
+  "game"?: string;
+  "page"?: number;
+  "per_page"?: number;
+  "platform"?: string;
+  "status"?: string;
+  "time"?: string;
+  "total_pages"?: number;
+  "tournaments"?: Array<ModelLimitlessOnlineScheduleRow>;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessOnlineScheduleRow {
+  "attributes"?: Record<string, string>;
+  "capacity"?: number;
+  "date"?: string;
+  "format"?: string;
+  "game"?: string;
+  "id"?: string;
+  "in_person"?: boolean;
+  "name"?: string;
+  "organizer"?: ModelLimitlessOnlineOrganizerRef;
+  "platform"?: ModelLimitlessOnlinePlatformRef;
+  "players"?: number;
+  "register_url"?: string;
+  "registration_open"?: boolean;
+  "registrations"?: string;
+  "tags"?: Array<string>;
+  "url"?: string;
+  "winner"?: ModelLimitlessOnlineWinnerRef;
+}
+
+export interface ModelLimitlessOnlineSeries {
+  "name"?: string;
+  "slug"?: string;
+  "status"?: string;
+  "tournaments"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessOnlineSocialLink {
+  "kind"?: string;
+  "url"?: string;
 }
 
 export interface ModelLimitlessOnlineStanding {
@@ -56472,6 +56955,12 @@ export interface ModelLimitlessOnlineTournamentsResponse {
   "organizer_id"?: number;
   "page"?: number;
   "tournaments"?: Array<ModelLimitlessOnlineTournamentSummary>;
+}
+
+export interface ModelLimitlessOnlineWinnerRef {
+  "country"?: string;
+  "name"?: string;
+  "username"?: string;
 }
 
 export interface ModelLimitlessPlayerRanking {
@@ -56624,6 +57113,31 @@ export interface ModelLimitlessTopCutStats {
   "total"?: number;
 }
 
+export interface ModelLimitlessTournamentCardsResponse {
+  "country"?: string;
+  "country_name"?: string;
+  "date"?: string;
+  "deck"?: string;
+  "deck_name"?: string;
+  "decklist_count"?: number;
+  "decks"?: Array<ModelLimitlessAverageChoice>;
+  "division"?: string;
+  "divisions"?: Array<string>;
+  "fetched_at"?: string;
+  "format"?: ModelLimitlessFormat;
+  "id"?: number;
+  "label"?: string;
+  "lang"?: string;
+  "mode"?: string;
+  "name"?: string;
+  "note"?: string;
+  "players"?: number;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "sections"?: Array<ModelLimitlessAverageCardSection>;
+  "url"?: string;
+}
+
 export interface ModelLimitlessTournamentDeckStat {
   "count"?: number;
   "icons"?: Array<string>;
@@ -56709,6 +57223,12 @@ export interface ModelLimitlessTournamentsResponse {
   "tournaments"?: Array<ModelLimitlessTournamentSummary>;
 }
 
+export interface ModelLimitlessCardPageResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessCardPageResponse;
+  "msg"?: string;
+}
+
 export interface ModelLimitlessCardResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessCardResponse;
@@ -56718,6 +57238,12 @@ export interface ModelLimitlessCardResponseDoc {
 export interface ModelLimitlessCardsResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessCardsResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessDeckCardsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessDeckCardsResponse;
   "msg"?: string;
 }
 
@@ -56787,9 +57313,21 @@ export interface ModelLimitlessOnlineMetagameResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelLimitlessOnlineOrganizerResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessOnlineOrganizerResponse;
+  "msg"?: string;
+}
+
 export interface ModelLimitlessOnlinePairingsResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessOnlinePairingsResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessOnlineScheduleResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessOnlineScheduleResponse;
   "msg"?: string;
 }
 
@@ -56832,6 +57370,12 @@ export interface ModelLimitlessPocketCardResponseDoc {
 export interface ModelLimitlessPocketCardsResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessPocketCardsResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessTournamentCardsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessTournamentCardsResponse;
   "msg"?: string;
 }
 
@@ -93377,6 +93921,10 @@ export interface ModelSpotheroDistance {
   "walking_meters"?: number;
 }
 
+export interface ModelSpotheroEventDetailsResponse {
+  "event"?: Record<string, unknown>;
+}
+
 export interface ModelSpotheroEventResponse {
   "event"?: Record<string, unknown>;
 }
@@ -93398,6 +93946,14 @@ export interface ModelSpotheroEventsSearchResponse {
   "events"?: Array<Record<string, unknown>>;
 }
 
+export interface ModelSpotheroFacilitiesLookupResponse {
+  "count"?: number;
+  "facilities"?: Array<Record<string, unknown>>;
+  "has_next"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export interface ModelSpotheroFacility {
   "common"?: ModelSpotheroFacilityCommon;
 }
@@ -93411,6 +93967,10 @@ export interface ModelSpotheroFacilityCommon {
   "title"?: string;
 }
 
+export interface ModelSpotheroFacilityDetailsResponse {
+  "details"?: Record<string, unknown>;
+}
+
 export interface ModelSpotheroFacilityRatesResponse {
   "result"?: Record<string, unknown>;
   "tracking"?: Record<string, unknown>;
@@ -93418,6 +93978,31 @@ export interface ModelSpotheroFacilityRatesResponse {
 
 export interface ModelSpotheroFacilityResponse {
   "facility"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroFacilityReviewsResponse {
+  "count"?: number;
+  "facility_id"?: number;
+  "has_next"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+  "reviews"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelSpotheroPerformerResponse {
+  "performer"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroPerformersResponse {
+  "count"?: number;
+  "has_next"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+  "performers"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelSpotheroPerformersSearchResponse {
+  "performers"?: Array<Record<string, unknown>>;
 }
 
 export interface ModelSpotheroRating {
@@ -106535,7 +107120,9 @@ export interface ModelWebtoonComment {
   "is_recent_top"?: boolean;
   "is_top"?: boolean;
   "like_count"?: number;
+  "page_id"?: string;
   "page_owner_reply_count"?: number;
+  "page_url"?: string;
   "parent_id"?: string;
   "reply_count"?: number;
   "root_id"?: string;
@@ -106549,7 +107136,10 @@ export interface ModelWebtoonComment {
 export interface ModelWebtoonCommentAuthor {
   "badges"?: Array<Record<string, unknown>>;
   "cuid"?: string;
+  "enc_user_id"?: string;
+  "home_page_id"?: string;
   "home_page_status"?: string;
+  "home_page_url"?: string;
   "id"?: string;
   "is_creator"?: boolean;
   "is_page_owner"?: boolean;
@@ -106735,6 +107325,17 @@ export interface ModelWebtoonRankingsResponse {
   "titles"?: Array<ModelWebtoonTitle>;
 }
 
+export interface ModelWebtoonRelatedSeries {
+  "authors"?: Array<string>;
+  "genre"?: string;
+  "is_adult"?: boolean;
+  "thumbnail"?: string;
+  "title"?: string;
+  "title_no"?: number;
+  "url"?: string;
+  "view_count"?: string;
+}
+
 export interface ModelWebtoonSearchResponse {
   "has_next_page"?: boolean;
   "keyword"?: string;
@@ -106750,6 +107351,15 @@ export interface ModelWebtoonSearchSection {
   "total"?: number;
 }
 
+export interface ModelWebtoonSearchSuggestResponse {
+  "authors"?: Array<ModelWebtoonSuggestAuthor>;
+  "display"?: number;
+  "keyword"?: string;
+  "language"?: string;
+  "start"?: number;
+  "titles"?: Array<ModelWebtoonSuggestTitle>;
+}
+
 export interface ModelWebtoonSearchTitle {
   "authors"?: Array<string>;
   "genre"?: string;
@@ -106763,31 +107373,65 @@ export interface ModelWebtoonSearchTitle {
   "webtoon_type"?: string;
 }
 
+export interface ModelWebtoonSeriesCredit {
+  "description"?: string;
+  "links"?: Array<string>;
+  "name"?: string;
+  "role"?: string;
+}
+
 export interface ModelWebtoonSeriesResponse {
   "authors"?: Array<string>;
   "creators"?: Array<ModelWebtoonCreator>;
+  "credits"?: Array<ModelWebtoonSeriesCredit>;
+  "episode_count"?: number;
   "episodes"?: Array<ModelWebtoonEpisode>;
+  "first_episode_url"?: string;
   "genre"?: string;
   "has_next_page"?: boolean;
   "is_up"?: boolean;
+  "keywords"?: Array<string>;
   "language"?: string;
+  "other_works"?: Array<ModelWebtoonRelatedSeries>;
   "page"?: number;
+  "paywall_note"?: string;
   "per_page"?: number;
   "rss_url"?: string;
+  "similar"?: Array<ModelWebtoonRelatedSeries>;
+  "sort"?: string;
+  "square_thumbnail"?: string;
   "subscribe_count"?: string;
   "summary"?: string;
   "thumbnail"?: string;
   "title"?: string;
   "title_no"?: number;
+  "total_pages"?: number;
   "type"?: string;
   "update_day"?: string;
   "url"?: string;
   "view_count"?: string;
 }
 
+export interface ModelWebtoonSuggestAuthor {
+  "name"?: string;
+  "titles"?: Array<string>;
+}
+
+export interface ModelWebtoonSuggestTitle {
+  "authors"?: Array<string>;
+  "badges"?: Array<string>;
+  "genre"?: string;
+  "is_adult"?: boolean;
+  "read_count"?: number;
+  "thumbnail"?: string;
+  "title"?: string;
+  "title_no"?: number;
+}
+
 export interface ModelWebtoonTitle {
   "authors"?: Array<string>;
   "genre"?: string;
+  "is_adult"?: boolean;
   "is_up"?: boolean;
   "rank"?: number;
   "thumbnail"?: string;
@@ -106795,6 +107439,7 @@ export interface ModelWebtoonTitle {
   "title_no"?: number;
   "url"?: string;
   "view_count"?: string;
+  "webtoon_type"?: string;
 }
 
 export interface ModelWebtoonCanvasResponseDoc {
@@ -106866,6 +107511,12 @@ export interface ModelWebtoonRankingsResponseDoc {
 export interface ModelWebtoonSearchResponseDoc {
   "code"?: number;
   "data"?: ModelWebtoonSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelWebtoonSearchSuggestResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonSearchSuggestResponse;
   "msg"?: string;
 }
 
@@ -113929,6 +114580,11 @@ export type AllbirdsStoreResponse = CrawloraResponse<ModelShopifybrandsStoreResp
 export interface AllbirdsStoreParams {
 }
 
+export type AllRecipesAllrecipesAuthorResponse = CrawloraResponse<ModelAllrecipesAuthorResponseDoc>;
+export interface AllRecipesAllrecipesAuthorParams {
+  "url": string;
+}
+
 export type AllRecipesAllrecipesCategoriesResponse = CrawloraResponse<ModelAllrecipesCategoriesResponseDoc>;
 export interface AllRecipesAllrecipesCategoriesParams {
 }
@@ -113942,9 +114598,21 @@ export interface AllRecipesAllrecipesRecipeParams {
   "url": string;
 }
 
+export type AllRecipesAllrecipesReviewsResponse = CrawloraResponse<ModelAllrecipesReviewsResponseDoc>;
+export interface AllRecipesAllrecipesReviewsParams {
+  "doc_id"?: number;
+  "url"?: string;
+  "sort"?: "newest" | "oldest" | "most_helpful" | "most_positive" | "least_positive";
+  "stars"?: string;
+  "with_photo"?: boolean;
+  "limit"?: number;
+  "cursor"?: string;
+}
+
 export type AllRecipesAllrecipesSearchResponse = CrawloraResponse<ModelAllrecipesSearchResponseDoc>;
 export interface AllRecipesAllrecipesSearchParams {
   "q": string;
+  "offset"?: number;
 }
 
 export type AllRecipesAllrecipesTaxonomyResponse = CrawloraResponse<ModelAllrecipesTaxonomyResponseDoc>;
@@ -121873,6 +122541,13 @@ export interface DiscordAppCategoriesParams {
   "locale"?: "id" | "da" | "de" | "en-GB" | "en-US" | "es-ES" | "es-419" | "fr" | "hr" | "it" | "lt" | "hu" | "nl" | "no" | "pl" | "pt-BR" | "ro" | "fi" | "sv-SE" | "vi" | "tr" | "cs" | "el" | "bg" | "ru" | "uk" | "hi" | "th" | "zh-CN" | "ja" | "zh-TW" | "ko";
 }
 
+export type DiscordAppCollectionsResponse = CrawloraResponse<ModelDiscordAppCollectionsResponse>;
+export interface DiscordAppCollectionsParams {
+  "surface"?: "1" | "2" | "3";
+  "platform"?: number;
+  "locale"?: "id" | "da" | "de" | "en-GB" | "en-US" | "es-ES" | "es-419" | "fr" | "hr" | "it" | "lt" | "hu" | "nl" | "no" | "pl" | "pt-BR" | "ro" | "fi" | "sv-SE" | "vi" | "tr" | "cs" | "el" | "bg" | "ru" | "uk" | "hi" | "th" | "zh-CN" | "ja" | "zh-TW" | "ko";
+}
+
 export type DiscordAppRpcResponse = CrawloraResponse<ModelDiscordAppRpcresponse>;
 export interface DiscordAppRpcParams {
   "app_id": string;
@@ -121912,6 +122587,16 @@ export interface DiscordServersParams {
   "category"?: "all" | "gaming" | "music" | "education" | "science_tech" | "entertainment";
   "query"?: string;
   "offset"?: number;
+}
+
+export type DiscordTemplateResponse = CrawloraResponse<ModelDiscordTemplateResponse>;
+export interface DiscordTemplateParams {
+  "code": string;
+}
+
+export type DiscordWidgetResponse = CrawloraResponse<ModelDiscordWidgetResponse>;
+export interface DiscordWidgetParams {
+  "guild_id": string;
 }
 
 export type DollarTreeDollartreeBlogArticleResponse = CrawloraResponse<ModelDollartreeBlogArticleResponseDoc>;
@@ -127981,6 +128666,7 @@ export interface HearthstoneCardParams {
 
 export type HearthstoneCardsResponse = CrawloraResponse<ModelHearthstoneCardsListResponseDoc>;
 export interface HearthstoneCardsParams {
+  "ids"?: Array<string>;
   "page"?: number;
   "pageSize"?: number;
   "locale"?: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW" | "zh_CN";
@@ -127988,34 +128674,24 @@ export interface HearthstoneCardsParams {
   "set"?: string;
   "sort"?: string;
   "order"?: "asc" | "desc";
-  "gameMode"?: string;
+  "gameMode"?: "arena" | "battlegrounds" | "duels" | "mercenaries";
   "collectible"?: Array<"0" | "1">;
   "textFilter"?: string;
-  "filterLocale"?: string;
-  "deckcode"?: string;
-  "cardSetId"?: Array<number>;
-  "spellSchoolId"?: Array<number>;
-  "rarityId"?: Array<number>;
-  "cardTypeId"?: Array<number>;
+  "filterLocale"?: "de-de" | "en-gb" | "en-us" | "es-es" | "es-mx" | "fr-fr" | "it-it" | "ja-jp" | "ko-kr" | "pl-pl" | "pt-br" | "ru-ru" | "th-th" | "zh-tw";
   "manaCost"?: Array<string>;
   "attack"?: Array<string>;
   "health"?: Array<string>;
-  "armor"?: Array<string>;
   "rarity"?: string;
   "type"?: Array<string>;
   "bgCardType"?: string;
   "keyword"?: string;
   "minionType"?: string;
-  "deckFormat"?: string;
   "tier"?: Array<"1" | "2" | "3" | "4" | "5" | "6" | "7">;
-  "mercenaryRole"?: string;
-  "mercenaryFaction"?: string;
-  "viewMode"?: "grid" | "table";
-  "cardBackCategory"?: string;
+  "mercenaryRole"?: "caster" | "fighter" | "tank";
+  "mercenaryFaction"?: "alliance" | "horde" | "empire" | "explorer" | "legion" | "pirate" | "scourge";
   "spellSchool"?: string;
-  "faction"?: string;
-  "bgGameMode"?: string;
-  "zilliaxMod"?: boolean;
+  "faction"?: "grimy_goons" | "jade_lotus" | "kabal" | "zerg" | "terran" | "protoss";
+  "bgGameMode"?: "solos" | "duos";
 }
 
 export type HearthstoneDeckResponse = CrawloraResponse<ModelHearthstoneDeckResponseDoc>;
@@ -131383,6 +132059,14 @@ export interface LimitlessTcgLimitlessCardParams {
   "lang"?: "en" | "de" | "fr" | "it" | "es" | "la" | "pt" | "jp" | "jp-en";
 }
 
+export type LimitlessTcgLimitlessCardPageResponse = CrawloraResponse<ModelLimitlessCardPageResponseDoc>;
+export interface LimitlessTcgLimitlessCardPageParams {
+  "set": string;
+  "number": string;
+  "source"?: "global" | "japan";
+  "all_formats"?: boolean;
+}
+
 export type LimitlessTcgLimitlessCardsResponse = CrawloraResponse<ModelLimitlessCardsResponseDoc>;
 export interface LimitlessTcgLimitlessCardsParams {
   "q": string;
@@ -131398,6 +132082,15 @@ export interface LimitlessTcgLimitlessDeckParams {
   "id": string;
   "variant"?: string;
   "format"?: string;
+}
+
+export type LimitlessTcgLimitlessDeckCardsResponse = CrawloraResponse<ModelLimitlessDeckCardsResponseDoc>;
+export interface LimitlessTcgLimitlessDeckCardsParams {
+  "id": string;
+  "variant"?: string;
+  "format"?: string;
+  "lang"?: "en" | "jp" | "de" | "fr" | "it" | "es" | "la" | "pt";
+  "mode"?: "regular" | "bling" | "cheapest" | "chaos";
 }
 
 export type LimitlessTcgLimitlessDecklistResponse = CrawloraResponse<ModelLimitlessDecklistResponseDoc>;
@@ -131474,9 +132167,26 @@ export interface LimitlessTcgLimitlessOnlineMetagameFiltersParams {
   "format"?: string;
 }
 
+export type LimitlessTcgLimitlessOnlineOrganizerResponse = CrawloraResponse<ModelLimitlessOnlineOrganizerResponseDoc>;
+export interface LimitlessTcgLimitlessOnlineOrganizerParams {
+  "id": number;
+}
+
 export type LimitlessTcgLimitlessOnlinePairingsResponse = CrawloraResponse<ModelLimitlessOnlinePairingsResponseDoc>;
 export interface LimitlessTcgLimitlessOnlinePairingsParams {
   "id": string;
+}
+
+export type LimitlessTcgLimitlessOnlineScheduleResponse = CrawloraResponse<ModelLimitlessOnlineScheduleResponseDoc>;
+export interface LimitlessTcgLimitlessOnlineScheduleParams {
+  "status"?: "upcoming" | "ongoing" | "completed";
+  "game"?: Array<"PTCG" | "VGC" | "OP" | "DCG" | "FW" | "DBS" | "BSS" | "GUNDAM" | "LORCANA" | "SWU" | "RB" | "POCKET" | "PGO" | "other">;
+  "format"?: string;
+  "platform"?: Array<"PTCGL" | "PTCGO" | "SIM" | "CAM" | "SWITCH" | "PB" | "TTS">;
+  "type"?: Array<"online" | "irl" | "3v3" | "featured" | "special" | "multideck">;
+  "time"?: string;
+  "page"?: number;
+  "per_page"?: "25" | "50" | "100";
 }
 
 export type LimitlessTcgLimitlessOnlineStandingsResponse = CrawloraResponse<ModelLimitlessOnlineStandingsResponseDoc>;
@@ -131544,6 +132254,15 @@ export interface LimitlessTcgLimitlessTournamentParams {
   "id": string;
   "source"?: "global" | "japan";
   "division"?: "masters" | "seniors" | "juniors";
+}
+
+export type LimitlessTcgLimitlessTournamentCardsResponse = CrawloraResponse<ModelLimitlessTournamentCardsResponseDoc>;
+export interface LimitlessTcgLimitlessTournamentCardsParams {
+  "id": string;
+  "division"?: "masters" | "seniors" | "juniors";
+  "deck"?: string;
+  "lang"?: "en" | "jp" | "de" | "fr" | "it" | "es" | "la" | "pt";
+  "mode"?: "regular" | "bling" | "cheapest" | "chaos";
 }
 
 export type LimitlessTcgLimitlessTournamentStatisticsResponse = CrawloraResponse<ModelLimitlessTournamentStatisticsResponseDoc>;
@@ -144358,7 +145077,9 @@ export interface SpotHeroSpotheroDestinationRatesParams {
 
 export type SpotHeroSpotheroEventsResponse = CrawloraResponse<ModelSpotheroEventsResponse>;
 export interface SpotHeroSpotheroEventsParams {
-  "destination_id": number;
+  "destination_id"?: number;
+  "city"?: string;
+  "ordering"?: "starts" | "-starts" | "ends" | "-ends" | "title" | "-title";
   "starts"?: string;
   "ends"?: string;
   "page"?: number;
@@ -144379,6 +145100,7 @@ export interface SpotHeroSpotheroEventsSearchParams {
   "lat"?: string;
   "lon"?: string;
   "limit"?: number;
+  "ends"?: string;
 }
 
 export type SpotHeroSpotheroEventResponse = CrawloraResponse<ModelSpotheroEventResponse>;
@@ -144386,8 +145108,25 @@ export interface SpotHeroSpotheroEventParams {
   "id": number;
 }
 
+export type SpotHeroSpotheroEventDetailsResponse = CrawloraResponse<ModelSpotheroEventDetailsResponse>;
+export interface SpotHeroSpotheroEventDetailsParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroFacilitiesLookupResponse = CrawloraResponse<ModelSpotheroFacilitiesLookupResponse>;
+export interface SpotHeroSpotheroFacilitiesLookupParams {
+  "ids": string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type SpotHeroSpotheroFacilityResponse = CrawloraResponse<ModelSpotheroFacilityResponse>;
 export interface SpotHeroSpotheroFacilityParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroFacilityDetailsResponse = CrawloraResponse<ModelSpotheroFacilityDetailsResponse>;
+export interface SpotHeroSpotheroFacilityDetailsParams {
   "id": number;
 }
 
@@ -144395,6 +145134,12 @@ export type SpotHeroSpotheroFacilityMonthlyResponse = CrawloraResponse<ModelSpot
 export interface SpotHeroSpotheroFacilityMonthlyParams {
   "id": number;
   "starts"?: string;
+}
+
+export type SpotHeroSpotheroFacilityReviewsResponse = CrawloraResponse<ModelSpotheroFacilityReviewsResponse>;
+export interface SpotHeroSpotheroFacilityReviewsParams {
+  "id": number;
+  "page"?: number;
 }
 
 export type SpotHeroSpotheroFacilityTransientResponse = CrawloraResponse<ModelSpotheroFacilityRatesResponse>;
@@ -144417,6 +145162,23 @@ export interface SpotHeroSpotheroMonthlySearchParams {
   "show_unavailable"?: "true" | "false";
   "sort_by"?: "relevance";
   "after"?: string;
+}
+
+export type SpotHeroSpotheroPerformersResponse = CrawloraResponse<ModelSpotheroPerformersResponse>;
+export interface SpotHeroSpotheroPerformersParams {
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type SpotHeroSpotheroPerformersSearchResponse = CrawloraResponse<ModelSpotheroPerformersSearchResponse>;
+export interface SpotHeroSpotheroPerformersSearchParams {
+  "query": string;
+  "limit"?: number;
+}
+
+export type SpotHeroSpotheroPerformerResponse = CrawloraResponse<ModelSpotheroPerformerResponse>;
+export interface SpotHeroSpotheroPerformerParams {
+  "id": number;
 }
 
 export type SpotHeroSpotheroSearchParamsResponse = CrawloraResponse<ModelSpotheroSearchParamsResponse>;
@@ -148730,11 +149492,20 @@ export interface WebtoonSearchParams {
   "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
 }
 
+export type WebtoonSearchSuggestResponse = CrawloraResponse<ModelWebtoonSearchSuggestResponseDoc>;
+export interface WebtoonSearchSuggestParams {
+  "keyword": string;
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
+  "start"?: number;
+  "display"?: number;
+}
+
 export type WebtoonSeriesResponse = CrawloraResponse<ModelWebtoonSeriesResponseDoc>;
 export interface WebtoonSeriesParams {
   "title_no": number;
   "page"?: number;
   "type"?: "originals" | "canvas";
+  "sort"?: "newest" | "oldest";
 }
 
 export type WendysCategoriesResponse = CrawloraResponse<ModelWendysCategoriesResponseDoc>;
@@ -150668,9 +151439,11 @@ export interface AllbirdsService {
 }
 
 export interface AllRecipesService {
+  allrecipesAuthor<T = AllRecipesAllrecipesAuthorResponse>(params: AllRecipesAllrecipesAuthorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesCategories<T = AllRecipesAllrecipesCategoriesResponse>(params?: AllRecipesAllrecipesCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesCuisines<T = AllRecipesAllrecipesCuisinesResponse>(params?: AllRecipesAllrecipesCuisinesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesRecipe<T = AllRecipesAllrecipesRecipeResponse>(params: AllRecipesAllrecipesRecipeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  allrecipesReviews<T = AllRecipesAllrecipesReviewsResponse>(params?: AllRecipesAllrecipesReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesSearch<T = AllRecipesAllrecipesSearchResponse>(params: AllRecipesAllrecipesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesTaxonomy<T = AllRecipesAllrecipesTaxonomyResponse>(params: AllRecipesAllrecipesTaxonomyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -152044,12 +152817,15 @@ export interface DiscogsService {
 export interface DiscordService {
   app<T = DiscordAppResponse>(params: DiscordAppParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appCategories<T = DiscordAppCategoriesResponse>(params?: DiscordAppCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appCollections<T = DiscordAppCollectionsResponse>(params?: DiscordAppCollectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appRpc<T = DiscordAppRpcResponse>(params: DiscordAppRpcParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appSimilar<T = DiscordAppSimilarResponse>(params: DiscordAppSimilarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   apps<T = DiscordAppsResponse>(params?: DiscordAppsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   invite<T = DiscordInviteResponse>(params: DiscordInviteParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   server<T = DiscordServerResponse>(params: DiscordServerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   servers<T = DiscordServersResponse>(params?: DiscordServersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  template<T = DiscordTemplateResponse>(params: DiscordTemplateParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  widget<T = DiscordWidgetResponse>(params: DiscordWidgetParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface DollarTreeService {
@@ -153987,8 +154763,10 @@ export interface LichessService {
 
 export interface LimitlessTcgService {
   limitlessCard<T = LimitlessTcgLimitlessCardResponse>(params: LimitlessTcgLimitlessCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessCardPage<T = LimitlessTcgLimitlessCardPageResponse>(params: LimitlessTcgLimitlessCardPageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessCards<T = LimitlessTcgLimitlessCardsResponse>(params: LimitlessTcgLimitlessCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessDeck<T = LimitlessTcgLimitlessDeckResponse>(params: LimitlessTcgLimitlessDeckParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessDeckCards<T = LimitlessTcgLimitlessDeckCardsResponse>(params: LimitlessTcgLimitlessDeckCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessDecklist<T = LimitlessTcgLimitlessDecklistResponse>(params: LimitlessTcgLimitlessDecklistParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessDecklists<T = LimitlessTcgLimitlessDecklistsResponse>(params?: LimitlessTcgLimitlessDecklistsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessDecks<T = LimitlessTcgLimitlessDecksResponse>(params?: LimitlessTcgLimitlessDecksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153998,7 +154776,9 @@ export interface LimitlessTcgService {
   limitlessOnepieceCards<T = LimitlessTcgLimitlessOnepieceCardsResponse>(params: LimitlessTcgLimitlessOnepieceCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineMetagame<T = LimitlessTcgLimitlessOnlineMetagameResponse>(params?: LimitlessTcgLimitlessOnlineMetagameParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineMetagameFilters<T = LimitlessTcgLimitlessOnlineMetagameFiltersResponse>(params?: LimitlessTcgLimitlessOnlineMetagameFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessOnlineOrganizer<T = LimitlessTcgLimitlessOnlineOrganizerResponse>(params: LimitlessTcgLimitlessOnlineOrganizerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlinePairings<T = LimitlessTcgLimitlessOnlinePairingsResponse>(params: LimitlessTcgLimitlessOnlinePairingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessOnlineSchedule<T = LimitlessTcgLimitlessOnlineScheduleResponse>(params?: LimitlessTcgLimitlessOnlineScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineStandings<T = LimitlessTcgLimitlessOnlineStandingsResponse>(params: LimitlessTcgLimitlessOnlineStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineTournament<T = LimitlessTcgLimitlessOnlineTournamentResponse>(params: LimitlessTcgLimitlessOnlineTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineTournaments<T = LimitlessTcgLimitlessOnlineTournamentsResponse>(params?: LimitlessTcgLimitlessOnlineTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154007,6 +154787,7 @@ export interface LimitlessTcgService {
   limitlessPocketCard<T = LimitlessTcgLimitlessPocketCardResponse>(params: LimitlessTcgLimitlessPocketCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessPocketCards<T = LimitlessTcgLimitlessPocketCardsResponse>(params: LimitlessTcgLimitlessPocketCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournament<T = LimitlessTcgLimitlessTournamentResponse>(params: LimitlessTcgLimitlessTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessTournamentCards<T = LimitlessTcgLimitlessTournamentCardsResponse>(params: LimitlessTcgLimitlessTournamentCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournamentStatistics<T = LimitlessTcgLimitlessTournamentStatisticsResponse>(params: LimitlessTcgLimitlessTournamentStatisticsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournaments<T = LimitlessTcgLimitlessTournamentsResponse>(params?: LimitlessTcgLimitlessTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournamentsJapan<T = LimitlessTcgLimitlessTournamentsJapanResponse>(params?: LimitlessTcgLimitlessTournamentsJapanParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -156469,14 +157250,21 @@ export interface SpotHeroService {
   spotheroDestinations<T = SpotHeroSpotheroDestinationsResponse>(params?: SpotHeroSpotheroDestinationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroDestination<T = SpotHeroSpotheroDestinationResponse>(params: SpotHeroSpotheroDestinationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroDestinationRates<T = SpotHeroSpotheroDestinationRatesResponse>(params: SpotHeroSpotheroDestinationRatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  spotheroEvents<T = SpotHeroSpotheroEventsResponse>(params: SpotHeroSpotheroEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroEvents<T = SpotHeroSpotheroEventsResponse>(params?: SpotHeroSpotheroEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroEventsNearby<T = SpotHeroSpotheroEventsNearbyResponse>(params: SpotHeroSpotheroEventsNearbyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroEventsSearch<T = SpotHeroSpotheroEventsSearchResponse>(params: SpotHeroSpotheroEventsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroEvent<T = SpotHeroSpotheroEventResponse>(params: SpotHeroSpotheroEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroEventDetails<T = SpotHeroSpotheroEventDetailsResponse>(params: SpotHeroSpotheroEventDetailsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacilitiesLookup<T = SpotHeroSpotheroFacilitiesLookupResponse>(params: SpotHeroSpotheroFacilitiesLookupParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroFacility<T = SpotHeroSpotheroFacilityResponse>(params: SpotHeroSpotheroFacilityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacilityDetails<T = SpotHeroSpotheroFacilityDetailsResponse>(params: SpotHeroSpotheroFacilityDetailsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroFacilityMonthly<T = SpotHeroSpotheroFacilityMonthlyResponse>(params: SpotHeroSpotheroFacilityMonthlyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacilityReviews<T = SpotHeroSpotheroFacilityReviewsResponse>(params: SpotHeroSpotheroFacilityReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroFacilityTransient<T = SpotHeroSpotheroFacilityTransientResponse>(params: SpotHeroSpotheroFacilityTransientParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroMonthlySearch<T = SpotHeroSpotheroMonthlySearchResponse>(params: SpotHeroSpotheroMonthlySearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroPerformers<T = SpotHeroSpotheroPerformersResponse>(params?: SpotHeroSpotheroPerformersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroPerformersSearch<T = SpotHeroSpotheroPerformersSearchResponse>(params: SpotHeroSpotheroPerformersSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroPerformer<T = SpotHeroSpotheroPerformerResponse>(params: SpotHeroSpotheroPerformerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroSearchParams<T = SpotHeroSpotheroSearchParamsResponse>(params?: SpotHeroSpotheroSearchParamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroTransientSearch<T = SpotHeroSpotheroTransientSearchResponse>(params: SpotHeroSpotheroTransientSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -157439,6 +158227,7 @@ export interface WebtoonService {
   originals<T = WebtoonOriginalsResponse>(params: WebtoonOriginalsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   rankings<T = WebtoonRankingsResponse>(params?: WebtoonRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = WebtoonSearchResponse>(params: WebtoonSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchSuggest<T = WebtoonSearchSuggestResponse>(params: WebtoonSearchSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   series<T = WebtoonSeriesResponse>(params: WebtoonSeriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -158528,9 +159317,11 @@ export interface OperationParamsMap {
   "allbirds-sitemap-urls": AllbirdsSitemapUrlsParams;
   "allbirds-sitemaps": AllbirdsSitemapsParams;
   "allbirds-store": AllbirdsStoreParams;
+  "allrecipes-author": AllRecipesAllrecipesAuthorParams;
   "allrecipes-categories": AllRecipesAllrecipesCategoriesParams;
   "allrecipes-cuisines": AllRecipesAllrecipesCuisinesParams;
   "allrecipes-recipe": AllRecipesAllrecipesRecipeParams;
+  "allrecipes-reviews": AllRecipesAllrecipesReviewsParams;
   "allrecipes-search": AllRecipesAllrecipesSearchParams;
   "allrecipes-taxonomy": AllRecipesAllrecipesTaxonomyParams;
   "alt-asset": AltAssetParams;
@@ -159563,12 +160354,15 @@ export interface OperationParamsMap {
   "discogs-search": DiscogsSearchParams;
   "discord-app": DiscordAppParams;
   "discord-app-categories": DiscordAppCategoriesParams;
+  "discord-app-collections": DiscordAppCollectionsParams;
   "discord-app-rpc": DiscordAppRpcParams;
   "discord-app-similar": DiscordAppSimilarParams;
   "discord-apps": DiscordAppsParams;
   "discord-invite": DiscordInviteParams;
   "discord-server": DiscordServerParams;
   "discord-servers": DiscordServersParams;
+  "discord-template": DiscordTemplateParams;
+  "discord-widget": DiscordWidgetParams;
   "dollartree-blog-article": DollarTreeDollartreeBlogArticleParams;
   "dollartree-categories": DollarTreeDollartreeCategoriesParams;
   "dollartree-price": DollarTreeDollartreePriceParams;
@@ -161058,8 +161852,10 @@ export interface OperationParamsMap {
   "lichess-users-status": LichessUsersStatusParams;
   "lichess-version": LichessVersionParams;
   "limitless-card": LimitlessTcgLimitlessCardParams;
+  "limitless-card-page": LimitlessTcgLimitlessCardPageParams;
   "limitless-cards": LimitlessTcgLimitlessCardsParams;
   "limitless-deck": LimitlessTcgLimitlessDeckParams;
+  "limitless-deck-cards": LimitlessTcgLimitlessDeckCardsParams;
   "limitless-decklist": LimitlessTcgLimitlessDecklistParams;
   "limitless-decklists": LimitlessTcgLimitlessDecklistsParams;
   "limitless-decks": LimitlessTcgLimitlessDecksParams;
@@ -161069,7 +161865,9 @@ export interface OperationParamsMap {
   "limitless-onepiece-cards": LimitlessTcgLimitlessOnepieceCardsParams;
   "limitless-online-metagame": LimitlessTcgLimitlessOnlineMetagameParams;
   "limitless-online-metagame-filters": LimitlessTcgLimitlessOnlineMetagameFiltersParams;
+  "limitless-online-organizer": LimitlessTcgLimitlessOnlineOrganizerParams;
   "limitless-online-pairings": LimitlessTcgLimitlessOnlinePairingsParams;
+  "limitless-online-schedule": LimitlessTcgLimitlessOnlineScheduleParams;
   "limitless-online-standings": LimitlessTcgLimitlessOnlineStandingsParams;
   "limitless-online-tournament": LimitlessTcgLimitlessOnlineTournamentParams;
   "limitless-online-tournaments": LimitlessTcgLimitlessOnlineTournamentsParams;
@@ -161078,6 +161876,7 @@ export interface OperationParamsMap {
   "limitless-pocket-card": LimitlessTcgLimitlessPocketCardParams;
   "limitless-pocket-cards": LimitlessTcgLimitlessPocketCardsParams;
   "limitless-tournament": LimitlessTcgLimitlessTournamentParams;
+  "limitless-tournament-cards": LimitlessTcgLimitlessTournamentCardsParams;
   "limitless-tournament-statistics": LimitlessTcgLimitlessTournamentStatisticsParams;
   "limitless-tournaments": LimitlessTcgLimitlessTournamentsParams;
   "limitless-tournaments-japan": LimitlessTcgLimitlessTournamentsJapanParams;
@@ -163007,10 +163806,17 @@ export interface OperationParamsMap {
   "spothero-events-nearby": SpotHeroSpotheroEventsNearbyParams;
   "spothero-events-search": SpotHeroSpotheroEventsSearchParams;
   "spothero-event": SpotHeroSpotheroEventParams;
+  "spothero-event-details": SpotHeroSpotheroEventDetailsParams;
+  "spothero-facilities-lookup": SpotHeroSpotheroFacilitiesLookupParams;
   "spothero-facility": SpotHeroSpotheroFacilityParams;
+  "spothero-facility-details": SpotHeroSpotheroFacilityDetailsParams;
   "spothero-facility-monthly": SpotHeroSpotheroFacilityMonthlyParams;
+  "spothero-facility-reviews": SpotHeroSpotheroFacilityReviewsParams;
   "spothero-facility-transient": SpotHeroSpotheroFacilityTransientParams;
   "spothero-monthly-search": SpotHeroSpotheroMonthlySearchParams;
+  "spothero-performers": SpotHeroSpotheroPerformersParams;
+  "spothero-performers-search": SpotHeroSpotheroPerformersSearchParams;
+  "spothero-performer": SpotHeroSpotheroPerformerParams;
   "spothero-search-params": SpotHeroSpotheroSearchParamsParams;
   "spothero-transient-search": SpotHeroSpotheroTransientSearchParams;
   "spotify-podcasts-categories": SpotifyPodcastsCategoriesParams;
@@ -163706,6 +164512,7 @@ export interface OperationParamsMap {
   "webtoon-originals": WebtoonOriginalsParams;
   "webtoon-rankings": WebtoonRankingsParams;
   "webtoon-search": WebtoonSearchParams;
+  "webtoon-search-suggest": WebtoonSearchSuggestParams;
   "webtoon-series": WebtoonSeriesParams;
   "wendys-categories": WendysCategoriesParams;
   "wendys-directory": WendysDirectoryParams;
@@ -164103,9 +164910,11 @@ export interface OperationResponseMap {
   "allbirds-sitemap-urls": AllbirdsSitemapUrlsResponse;
   "allbirds-sitemaps": AllbirdsSitemapsResponse;
   "allbirds-store": AllbirdsStoreResponse;
+  "allrecipes-author": AllRecipesAllrecipesAuthorResponse;
   "allrecipes-categories": AllRecipesAllrecipesCategoriesResponse;
   "allrecipes-cuisines": AllRecipesAllrecipesCuisinesResponse;
   "allrecipes-recipe": AllRecipesAllrecipesRecipeResponse;
+  "allrecipes-reviews": AllRecipesAllrecipesReviewsResponse;
   "allrecipes-search": AllRecipesAllrecipesSearchResponse;
   "allrecipes-taxonomy": AllRecipesAllrecipesTaxonomyResponse;
   "alt-asset": AltAssetResponse;
@@ -165138,12 +165947,15 @@ export interface OperationResponseMap {
   "discogs-search": DiscogsSearchResponse;
   "discord-app": DiscordAppResponse;
   "discord-app-categories": DiscordAppCategoriesResponse;
+  "discord-app-collections": DiscordAppCollectionsResponse;
   "discord-app-rpc": DiscordAppRpcResponse;
   "discord-app-similar": DiscordAppSimilarResponse;
   "discord-apps": DiscordAppsResponse;
   "discord-invite": DiscordInviteResponse;
   "discord-server": DiscordServerResponse;
   "discord-servers": DiscordServersResponse;
+  "discord-template": DiscordTemplateResponse;
+  "discord-widget": DiscordWidgetResponse;
   "dollartree-blog-article": DollarTreeDollartreeBlogArticleResponse;
   "dollartree-categories": DollarTreeDollartreeCategoriesResponse;
   "dollartree-price": DollarTreeDollartreePriceResponse;
@@ -166633,8 +167445,10 @@ export interface OperationResponseMap {
   "lichess-users-status": LichessUsersStatusResponse;
   "lichess-version": LichessVersionResponse;
   "limitless-card": LimitlessTcgLimitlessCardResponse;
+  "limitless-card-page": LimitlessTcgLimitlessCardPageResponse;
   "limitless-cards": LimitlessTcgLimitlessCardsResponse;
   "limitless-deck": LimitlessTcgLimitlessDeckResponse;
+  "limitless-deck-cards": LimitlessTcgLimitlessDeckCardsResponse;
   "limitless-decklist": LimitlessTcgLimitlessDecklistResponse;
   "limitless-decklists": LimitlessTcgLimitlessDecklistsResponse;
   "limitless-decks": LimitlessTcgLimitlessDecksResponse;
@@ -166644,7 +167458,9 @@ export interface OperationResponseMap {
   "limitless-onepiece-cards": LimitlessTcgLimitlessOnepieceCardsResponse;
   "limitless-online-metagame": LimitlessTcgLimitlessOnlineMetagameResponse;
   "limitless-online-metagame-filters": LimitlessTcgLimitlessOnlineMetagameFiltersResponse;
+  "limitless-online-organizer": LimitlessTcgLimitlessOnlineOrganizerResponse;
   "limitless-online-pairings": LimitlessTcgLimitlessOnlinePairingsResponse;
+  "limitless-online-schedule": LimitlessTcgLimitlessOnlineScheduleResponse;
   "limitless-online-standings": LimitlessTcgLimitlessOnlineStandingsResponse;
   "limitless-online-tournament": LimitlessTcgLimitlessOnlineTournamentResponse;
   "limitless-online-tournaments": LimitlessTcgLimitlessOnlineTournamentsResponse;
@@ -166653,6 +167469,7 @@ export interface OperationResponseMap {
   "limitless-pocket-card": LimitlessTcgLimitlessPocketCardResponse;
   "limitless-pocket-cards": LimitlessTcgLimitlessPocketCardsResponse;
   "limitless-tournament": LimitlessTcgLimitlessTournamentResponse;
+  "limitless-tournament-cards": LimitlessTcgLimitlessTournamentCardsResponse;
   "limitless-tournament-statistics": LimitlessTcgLimitlessTournamentStatisticsResponse;
   "limitless-tournaments": LimitlessTcgLimitlessTournamentsResponse;
   "limitless-tournaments-japan": LimitlessTcgLimitlessTournamentsJapanResponse;
@@ -168582,10 +169399,17 @@ export interface OperationResponseMap {
   "spothero-events-nearby": SpotHeroSpotheroEventsNearbyResponse;
   "spothero-events-search": SpotHeroSpotheroEventsSearchResponse;
   "spothero-event": SpotHeroSpotheroEventResponse;
+  "spothero-event-details": SpotHeroSpotheroEventDetailsResponse;
+  "spothero-facilities-lookup": SpotHeroSpotheroFacilitiesLookupResponse;
   "spothero-facility": SpotHeroSpotheroFacilityResponse;
+  "spothero-facility-details": SpotHeroSpotheroFacilityDetailsResponse;
   "spothero-facility-monthly": SpotHeroSpotheroFacilityMonthlyResponse;
+  "spothero-facility-reviews": SpotHeroSpotheroFacilityReviewsResponse;
   "spothero-facility-transient": SpotHeroSpotheroFacilityTransientResponse;
   "spothero-monthly-search": SpotHeroSpotheroMonthlySearchResponse;
+  "spothero-performers": SpotHeroSpotheroPerformersResponse;
+  "spothero-performers-search": SpotHeroSpotheroPerformersSearchResponse;
+  "spothero-performer": SpotHeroSpotheroPerformerResponse;
   "spothero-search-params": SpotHeroSpotheroSearchParamsResponse;
   "spothero-transient-search": SpotHeroSpotheroTransientSearchResponse;
   "spotify-podcasts-categories": SpotifyPodcastsCategoriesResponse;
@@ -169281,6 +170105,7 @@ export interface OperationResponseMap {
   "webtoon-originals": WebtoonOriginalsResponse;
   "webtoon-rankings": WebtoonRankingsResponse;
   "webtoon-search": WebtoonSearchResponse;
+  "webtoon-search-suggest": WebtoonSearchSuggestResponse;
   "webtoon-series": WebtoonSeriesResponse;
   "wendys-categories": WendysCategoriesResponse;
   "wendys-directory": WendysDirectoryResponse;
@@ -169678,9 +170503,11 @@ export interface OperationRequiredParamsMap {
   "allbirds-sitemap-urls": false;
   "allbirds-sitemaps": false;
   "allbirds-store": false;
+  "allrecipes-author": true;
   "allrecipes-categories": false;
   "allrecipes-cuisines": false;
   "allrecipes-recipe": true;
+  "allrecipes-reviews": false;
   "allrecipes-search": true;
   "allrecipes-taxonomy": true;
   "alt-asset": true;
@@ -170713,12 +171540,15 @@ export interface OperationRequiredParamsMap {
   "discogs-search": true;
   "discord-app": true;
   "discord-app-categories": false;
+  "discord-app-collections": false;
   "discord-app-rpc": true;
   "discord-app-similar": true;
   "discord-apps": false;
   "discord-invite": true;
   "discord-server": true;
   "discord-servers": false;
+  "discord-template": true;
+  "discord-widget": true;
   "dollartree-blog-article": true;
   "dollartree-categories": false;
   "dollartree-price": true;
@@ -172208,8 +173038,10 @@ export interface OperationRequiredParamsMap {
   "lichess-users-status": true;
   "lichess-version": false;
   "limitless-card": true;
+  "limitless-card-page": true;
   "limitless-cards": true;
   "limitless-deck": true;
+  "limitless-deck-cards": true;
   "limitless-decklist": true;
   "limitless-decklists": false;
   "limitless-decks": false;
@@ -172219,7 +173051,9 @@ export interface OperationRequiredParamsMap {
   "limitless-onepiece-cards": true;
   "limitless-online-metagame": false;
   "limitless-online-metagame-filters": false;
+  "limitless-online-organizer": true;
   "limitless-online-pairings": true;
+  "limitless-online-schedule": false;
   "limitless-online-standings": true;
   "limitless-online-tournament": true;
   "limitless-online-tournaments": false;
@@ -172228,6 +173062,7 @@ export interface OperationRequiredParamsMap {
   "limitless-pocket-card": true;
   "limitless-pocket-cards": true;
   "limitless-tournament": true;
+  "limitless-tournament-cards": true;
   "limitless-tournament-statistics": true;
   "limitless-tournaments": false;
   "limitless-tournaments-japan": false;
@@ -174153,14 +174988,21 @@ export interface OperationRequiredParamsMap {
   "spothero-destinations": false;
   "spothero-destination": true;
   "spothero-destination-rates": true;
-  "spothero-events": true;
+  "spothero-events": false;
   "spothero-events-nearby": true;
   "spothero-events-search": true;
   "spothero-event": true;
+  "spothero-event-details": true;
+  "spothero-facilities-lookup": true;
   "spothero-facility": true;
+  "spothero-facility-details": true;
   "spothero-facility-monthly": true;
+  "spothero-facility-reviews": true;
   "spothero-facility-transient": true;
   "spothero-monthly-search": true;
+  "spothero-performers": false;
+  "spothero-performers-search": true;
+  "spothero-performer": true;
   "spothero-search-params": false;
   "spothero-transient-search": true;
   "spotify-podcasts-categories": false;
@@ -174856,6 +175698,7 @@ export interface OperationRequiredParamsMap {
   "webtoon-originals": true;
   "webtoon-rankings": false;
   "webtoon-search": true;
+  "webtoon-search-suggest": true;
   "webtoon-series": true;
   "wendys-categories": false;
   "wendys-directory": false;
@@ -175260,9 +176103,11 @@ export type OperationIdLiteral =
   | "allbirds-sitemap-urls"
   | "allbirds-sitemaps"
   | "allbirds-store"
+  | "allrecipes-author"
   | "allrecipes-categories"
   | "allrecipes-cuisines"
   | "allrecipes-recipe"
+  | "allrecipes-reviews"
   | "allrecipes-search"
   | "allrecipes-taxonomy"
   | "alt-asset"
@@ -176295,12 +177140,15 @@ export type OperationIdLiteral =
   | "discogs-search"
   | "discord-app"
   | "discord-app-categories"
+  | "discord-app-collections"
   | "discord-app-rpc"
   | "discord-app-similar"
   | "discord-apps"
   | "discord-invite"
   | "discord-server"
   | "discord-servers"
+  | "discord-template"
+  | "discord-widget"
   | "dollartree-blog-article"
   | "dollartree-categories"
   | "dollartree-price"
@@ -177790,8 +178638,10 @@ export type OperationIdLiteral =
   | "lichess-users-status"
   | "lichess-version"
   | "limitless-card"
+  | "limitless-card-page"
   | "limitless-cards"
   | "limitless-deck"
+  | "limitless-deck-cards"
   | "limitless-decklist"
   | "limitless-decklists"
   | "limitless-decks"
@@ -177801,7 +178651,9 @@ export type OperationIdLiteral =
   | "limitless-onepiece-cards"
   | "limitless-online-metagame"
   | "limitless-online-metagame-filters"
+  | "limitless-online-organizer"
   | "limitless-online-pairings"
+  | "limitless-online-schedule"
   | "limitless-online-standings"
   | "limitless-online-tournament"
   | "limitless-online-tournaments"
@@ -177810,6 +178662,7 @@ export type OperationIdLiteral =
   | "limitless-pocket-card"
   | "limitless-pocket-cards"
   | "limitless-tournament"
+  | "limitless-tournament-cards"
   | "limitless-tournament-statistics"
   | "limitless-tournaments"
   | "limitless-tournaments-japan"
@@ -179739,10 +180592,17 @@ export type OperationIdLiteral =
   | "spothero-events-nearby"
   | "spothero-events-search"
   | "spothero-event"
+  | "spothero-event-details"
+  | "spothero-facilities-lookup"
   | "spothero-facility"
+  | "spothero-facility-details"
   | "spothero-facility-monthly"
+  | "spothero-facility-reviews"
   | "spothero-facility-transient"
   | "spothero-monthly-search"
+  | "spothero-performers"
+  | "spothero-performers-search"
+  | "spothero-performer"
   | "spothero-search-params"
   | "spothero-transient-search"
   | "spotify-podcasts-categories"
@@ -180438,6 +181298,7 @@ export type OperationIdLiteral =
   | "webtoon-originals"
   | "webtoon-rankings"
   | "webtoon-search"
+  | "webtoon-search-suggest"
   | "webtoon-series"
   | "wendys-categories"
   | "wendys-directory"
@@ -180801,9 +181662,11 @@ export declare const OperationIds: Readonly<{
   AliExpressAliexpressSearchFilters: "aliexpress-search-filters";
   AliExpressAliexpressSuggest: "aliexpress-suggest";
   AliExpressAliexpressTrendingSearches: "aliexpress-trending-searches";
+  AllRecipesAllrecipesAuthor: "allrecipes-author";
   AllRecipesAllrecipesCategories: "allrecipes-categories";
   AllRecipesAllrecipesCuisines: "allrecipes-cuisines";
   AllRecipesAllrecipesRecipe: "allrecipes-recipe";
+  AllRecipesAllrecipesReviews: "allrecipes-reviews";
   AllRecipesAllrecipesSearch: "allrecipes-search";
   AllRecipesAllrecipesTaxonomy: "allrecipes-taxonomy";
   AllbirdsCollectionProducts: "allbirds-collection-products";
@@ -181833,12 +182696,15 @@ export declare const OperationIds: Readonly<{
   DiscogsSearch: "discogs-search";
   DiscordApp: "discord-app";
   DiscordAppCategories: "discord-app-categories";
+  DiscordAppCollections: "discord-app-collections";
   DiscordAppRpc: "discord-app-rpc";
   DiscordAppSimilar: "discord-app-similar";
   DiscordApps: "discord-apps";
   DiscordInvite: "discord-invite";
   DiscordServer: "discord-server";
   DiscordServers: "discord-servers";
+  DiscordTemplate: "discord-template";
+  DiscordWidget: "discord-widget";
   DollarTreeDollartreeBlogArticle: "dollartree-blog-article";
   DollarTreeDollartreeCategories: "dollartree-categories";
   DollarTreeDollartreeKeywordTypeahead: "dollartree-keyword-typeahead";
@@ -183306,8 +184172,10 @@ export declare const OperationIds: Readonly<{
   LichessUsersStatus: "lichess-users-status";
   LichessVersion: "lichess-version";
   LimitlessTcgLimitlessCard: "limitless-card";
+  LimitlessTcgLimitlessCardPage: "limitless-card-page";
   LimitlessTcgLimitlessCards: "limitless-cards";
   LimitlessTcgLimitlessDeck: "limitless-deck";
+  LimitlessTcgLimitlessDeckCards: "limitless-deck-cards";
   LimitlessTcgLimitlessDecklist: "limitless-decklist";
   LimitlessTcgLimitlessDecklists: "limitless-decklists";
   LimitlessTcgLimitlessDecks: "limitless-decks";
@@ -183317,7 +184185,9 @@ export declare const OperationIds: Readonly<{
   LimitlessTcgLimitlessOnepieceCards: "limitless-onepiece-cards";
   LimitlessTcgLimitlessOnlineMetagame: "limitless-online-metagame";
   LimitlessTcgLimitlessOnlineMetagameFilters: "limitless-online-metagame-filters";
+  LimitlessTcgLimitlessOnlineOrganizer: "limitless-online-organizer";
   LimitlessTcgLimitlessOnlinePairings: "limitless-online-pairings";
+  LimitlessTcgLimitlessOnlineSchedule: "limitless-online-schedule";
   LimitlessTcgLimitlessOnlineStandings: "limitless-online-standings";
   LimitlessTcgLimitlessOnlineTournament: "limitless-online-tournament";
   LimitlessTcgLimitlessOnlineTournaments: "limitless-online-tournaments";
@@ -183326,6 +184196,7 @@ export declare const OperationIds: Readonly<{
   LimitlessTcgLimitlessPocketCard: "limitless-pocket-card";
   LimitlessTcgLimitlessPocketCards: "limitless-pocket-cards";
   LimitlessTcgLimitlessTournament: "limitless-tournament";
+  LimitlessTcgLimitlessTournamentCards: "limitless-tournament-cards";
   LimitlessTcgLimitlessTournamentStatistics: "limitless-tournament-statistics";
   LimitlessTcgLimitlessTournaments: "limitless-tournaments";
   LimitlessTcgLimitlessTournamentsJapan: "limitless-tournaments-japan";
@@ -185272,13 +186143,20 @@ export declare const OperationIds: Readonly<{
   SpotHeroSpotheroDestinationRates: "spothero-destination-rates";
   SpotHeroSpotheroDestinations: "spothero-destinations";
   SpotHeroSpotheroEvent: "spothero-event";
+  SpotHeroSpotheroEventDetails: "spothero-event-details";
   SpotHeroSpotheroEvents: "spothero-events";
   SpotHeroSpotheroEventsNearby: "spothero-events-nearby";
   SpotHeroSpotheroEventsSearch: "spothero-events-search";
+  SpotHeroSpotheroFacilitiesLookup: "spothero-facilities-lookup";
   SpotHeroSpotheroFacility: "spothero-facility";
+  SpotHeroSpotheroFacilityDetails: "spothero-facility-details";
   SpotHeroSpotheroFacilityMonthly: "spothero-facility-monthly";
+  SpotHeroSpotheroFacilityReviews: "spothero-facility-reviews";
   SpotHeroSpotheroFacilityTransient: "spothero-facility-transient";
   SpotHeroSpotheroMonthlySearch: "spothero-monthly-search";
+  SpotHeroSpotheroPerformer: "spothero-performer";
+  SpotHeroSpotheroPerformers: "spothero-performers";
+  SpotHeroSpotheroPerformersSearch: "spothero-performers-search";
   SpotHeroSpotheroSearchParams: "spothero-search-params";
   SpotHeroSpotheroTransientSearch: "spothero-transient-search";
   SpotifyAlbum: "spotify-album";
@@ -186014,6 +186892,7 @@ export declare const OperationIds: Readonly<{
   WebtoonOriginals: "webtoon-originals";
   WebtoonRankings: "webtoon-rankings";
   WebtoonSearch: "webtoon-search";
+  WebtoonSearchSuggest: "webtoon-search-suggest";
   WebtoonSeries: "webtoon-series";
   WendysCategories: "wendys-categories";
   WendysDirectory: "wendys-directory";

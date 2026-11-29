@@ -2842,6 +2842,32 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "allrecipes-author": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "allrecipes-author",
+    "method": "GET",
+    "path": "/allrecipes/author",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "allrecipes-categories": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -2906,6 +2932,72 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "allrecipes-reviews": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "allrecipes-reviews",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/allrecipes/reviews",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "doc_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "newest",
+          "oldest",
+          "most_helpful",
+          "most_positive",
+          "least_positive"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "stars",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "with_photo",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "allrecipes-search": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -2915,6 +3007,7 @@ export const operations = {
     "formParams": [],
     "id": "allrecipes-search",
     "method": "GET",
+    "paginatable": true,
     "path": "/allrecipes/search",
     "pathParams": [],
     "produces": [
@@ -2926,6 +3019,11 @@ export const operations = {
         "name": "q",
         "required": true,
         "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
       }
     ],
     "security": [
@@ -49501,6 +49599,78 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "discord-app-collections": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "discord-app-collections",
+    "method": "GET",
+    "path": "/discord/app-collections",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "surface",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "platform",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "id",
+          "da",
+          "de",
+          "en-GB",
+          "en-US",
+          "es-ES",
+          "es-419",
+          "fr",
+          "hr",
+          "it",
+          "lt",
+          "hu",
+          "nl",
+          "no",
+          "pl",
+          "pt-BR",
+          "ro",
+          "fi",
+          "sv-SE",
+          "vi",
+          "tr",
+          "cs",
+          "el",
+          "bg",
+          "ru",
+          "uk",
+          "hi",
+          "th",
+          "zh-CN",
+          "ja",
+          "zh-TW",
+          "ko"
+        ],
+        "in": "query",
+        "name": "locale",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "discord-app-rpc": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -49749,6 +49919,54 @@ export const operations = {
         "in": "query",
         "name": "offset",
         "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "discord-template": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "discord-template",
+    "method": "GET",
+    "path": "/discord/template",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "code",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "discord-widget": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "discord-widget",
+    "method": "GET",
+    "path": "/discord/widget",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "guild_id",
+        "required": true,
+        "type": "string"
       }
     ],
     "security": [
@@ -86541,6 +86759,12 @@ export const operations = {
     ],
     "queryParams": [
       {
+        "collectionFormat": "csv",
+        "in": "query",
+        "name": "ids",
+        "type": "array"
+      },
+      {
         "in": "query",
         "name": "page",
         "type": "integer"
@@ -86597,6 +86821,12 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "arena",
+          "battlegrounds",
+          "duels",
+          "mercenaries"
+        ],
         "in": "query",
         "name": "gameMode",
         "type": "string"
@@ -86617,38 +86847,25 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "de-de",
+          "en-gb",
+          "en-us",
+          "es-es",
+          "es-mx",
+          "fr-fr",
+          "it-it",
+          "ja-jp",
+          "ko-kr",
+          "pl-pl",
+          "pt-br",
+          "ru-ru",
+          "th-th",
+          "zh-tw"
+        ],
         "in": "query",
         "name": "filterLocale",
         "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "deckcode",
-        "type": "string"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "cardSetId",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "spellSchoolId",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "rarityId",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "cardTypeId",
-        "type": "array"
       },
       {
         "collectionFormat": "csv",
@@ -86666,12 +86883,6 @@ export const operations = {
         "collectionFormat": "csv",
         "in": "query",
         "name": "health",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "armor",
         "type": "array"
       },
       {
@@ -86701,11 +86912,6 @@ export const operations = {
         "type": "string"
       },
       {
-        "in": "query",
-        "name": "deckFormat",
-        "type": "string"
-      },
-      {
         "collectionFormat": "csv",
         "enum": [
           "1",
@@ -86721,27 +86927,27 @@ export const operations = {
         "type": "array"
       },
       {
+        "enum": [
+          "caster",
+          "fighter",
+          "tank"
+        ],
         "in": "query",
         "name": "mercenaryRole",
         "type": "string"
       },
       {
-        "in": "query",
-        "name": "mercenaryFaction",
-        "type": "string"
-      },
-      {
         "enum": [
-          "grid",
-          "table"
+          "alliance",
+          "horde",
+          "empire",
+          "explorer",
+          "legion",
+          "pirate",
+          "scourge"
         ],
         "in": "query",
-        "name": "viewMode",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "cardBackCategory",
+        "name": "mercenaryFaction",
         "type": "string"
       },
       {
@@ -86750,19 +86956,26 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "grimy_goons",
+          "jade_lotus",
+          "kabal",
+          "zerg",
+          "terran",
+          "protoss"
+        ],
         "in": "query",
         "name": "faction",
         "type": "string"
       },
       {
+        "enum": [
+          "solos",
+          "duos"
+        ],
         "in": "query",
         "name": "bgGameMode",
         "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "zilliaxMod",
-        "type": "boolean"
       }
     ],
     "security": [
@@ -105527,6 +105740,50 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "limitless-card-page": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-card-page",
+    "method": "GET",
+    "path": "/limitless/card/page",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "set",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "number",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "global",
+          "japan"
+        ],
+        "in": "query",
+        "name": "source",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "all_formats",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "limitless-cards": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -105635,6 +105892,66 @@ export const operations = {
       {
         "in": "query",
         "name": "format",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "limitless-deck-cards": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-deck-cards",
+    "method": "GET",
+    "path": "/limitless/deck/cards",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "variant",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "jp",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "la",
+          "pt"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "regular",
+          "bling",
+          "cheapest",
+          "chaos"
+        ],
+        "in": "query",
+        "name": "mode",
         "type": "string"
       }
     ],
@@ -106142,6 +106459,30 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "limitless-online-organizer": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-online-organizer",
+    "method": "GET",
+    "path": "/limitless/online/organizer",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "limitless-online-pairings": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -106160,6 +106501,111 @@ export const operations = {
         "name": "id",
         "required": true,
         "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "limitless-online-schedule": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-online-schedule",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/limitless/online/schedule",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "upcoming",
+          "ongoing",
+          "completed"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "PTCG",
+          "VGC",
+          "OP",
+          "DCG",
+          "FW",
+          "DBS",
+          "BSS",
+          "GUNDAM",
+          "LORCANA",
+          "SWU",
+          "RB",
+          "POCKET",
+          "PGO",
+          "other"
+        ],
+        "in": "query",
+        "name": "game",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "PTCGL",
+          "PTCGO",
+          "SIM",
+          "CAM",
+          "SWITCH",
+          "PB",
+          "TTS"
+        ],
+        "in": "query",
+        "name": "platform",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "online",
+          "irl",
+          "3v3",
+          "featured",
+          "special",
+          "multideck"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "time",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "25",
+          "50",
+          "100"
+        ],
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
       }
     ],
     "security": [
@@ -106606,6 +107052,71 @@ export const operations = {
         ],
         "in": "query",
         "name": "division",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "limitless-tournament-cards": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "limitless-tournament-cards",
+    "method": "GET",
+    "path": "/limitless/tournament/cards",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "masters",
+          "seniors",
+          "juniors"
+        ],
+        "in": "query",
+        "name": "division",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "deck",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "jp",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "la",
+          "pt"
+        ],
+        "in": "query",
+        "name": "lang",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "regular",
+          "bling",
+          "cheapest",
+          "chaos"
+        ],
+        "in": "query",
+        "name": "mode",
         "type": "string"
       }
     ],
@@ -183635,6 +184146,25 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "spothero-event-details": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-event-details",
+    "method": "GET",
+    "path": "/spothero/events/{id}/details",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "spothero-events": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -183652,8 +184182,25 @@ export const operations = {
       {
         "in": "query",
         "name": "destination_id",
-        "required": true,
         "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "starts",
+          "-starts",
+          "ends",
+          "-ends",
+          "title",
+          "-title"
+        ],
+        "in": "query",
+        "name": "ordering",
+        "type": "string"
       },
       {
         "in": "query",
@@ -183757,6 +184304,46 @@ export const operations = {
         "in": "query",
         "name": "limit",
         "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "ends",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-facilities-lookup": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-facilities-lookup",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/spothero/facilities/lookup",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ids",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
       }
     ],
     "security": [
@@ -183771,6 +184358,25 @@ export const operations = {
     "id": "spothero-facility",
     "method": "GET",
     "path": "/spothero/facilities/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-facility-details": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-facility-details",
+    "method": "GET",
+    "path": "/spothero/facilities/{id}/details",
     "pathParams": [
       "id"
     ],
@@ -183801,6 +184407,32 @@ export const operations = {
         "in": "query",
         "name": "starts",
         "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-facility-reviews": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-facility-reviews",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/spothero/facilities/{id}/reviews",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
       }
     ],
     "security": [
@@ -183921,6 +184553,83 @@ export const operations = {
         "in": "query",
         "name": "after",
         "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-performer": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-performer",
+    "method": "GET",
+    "path": "/spothero/performers/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-performers": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-performers",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/spothero/performers",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "spothero-performers-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "spothero-performers-search",
+    "method": "GET",
+    "path": "/spothero/performers/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
       }
     ],
     "security": [
@@ -207764,6 +208473,60 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "webtoon-search-suggest": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "webtoon-search-suggest",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/webtoon/search-suggest",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "keyword",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "en",
+          "zh-hant",
+          "th",
+          "id",
+          "es",
+          "fr",
+          "de"
+        ],
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "display",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "webtoon-series": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -207798,6 +208561,15 @@ export const operations = {
         ],
         "in": "query",
         "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "newest",
+          "oldest"
+        ],
+        "in": "query",
+        "name": "sort",
         "type": "string"
       }
     ],
@@ -218018,9 +218790,11 @@ export const groups = {
     "aliexpressTrendingSearches": "aliexpress-trending-searches"
   },
   "allRecipes": {
+    "allrecipesAuthor": "allrecipes-author",
     "allrecipesCategories": "allrecipes-categories",
     "allrecipesCuisines": "allrecipes-cuisines",
     "allrecipesRecipe": "allrecipes-recipe",
+    "allrecipesReviews": "allrecipes-reviews",
     "allrecipesSearch": "allrecipes-search",
     "allrecipesTaxonomy": "allrecipes-taxonomy"
   },
@@ -219264,12 +220038,15 @@ export const groups = {
   "discord": {
     "app": "discord-app",
     "appCategories": "discord-app-categories",
+    "appCollections": "discord-app-collections",
     "appRpc": "discord-app-rpc",
     "appSimilar": "discord-app-similar",
     "apps": "discord-apps",
     "invite": "discord-invite",
     "server": "discord-server",
-    "servers": "discord-servers"
+    "servers": "discord-servers",
+    "template": "discord-template",
+    "widget": "discord-widget"
   },
   "dollarTree": {
     "dollartreeBlogArticle": "dollartree-blog-article",
@@ -221029,8 +221806,10 @@ export const groups = {
   },
   "limitlessTcg": {
     "limitlessCard": "limitless-card",
+    "limitlessCardPage": "limitless-card-page",
     "limitlessCards": "limitless-cards",
     "limitlessDeck": "limitless-deck",
+    "limitlessDeckCards": "limitless-deck-cards",
     "limitlessDecklist": "limitless-decklist",
     "limitlessDecklists": "limitless-decklists",
     "limitlessDecks": "limitless-decks",
@@ -221040,7 +221819,9 @@ export const groups = {
     "limitlessOnepieceCards": "limitless-onepiece-cards",
     "limitlessOnlineMetagame": "limitless-online-metagame",
     "limitlessOnlineMetagameFilters": "limitless-online-metagame-filters",
+    "limitlessOnlineOrganizer": "limitless-online-organizer",
     "limitlessOnlinePairings": "limitless-online-pairings",
+    "limitlessOnlineSchedule": "limitless-online-schedule",
     "limitlessOnlineStandings": "limitless-online-standings",
     "limitlessOnlineTournament": "limitless-online-tournament",
     "limitlessOnlineTournaments": "limitless-online-tournaments",
@@ -221049,6 +221830,7 @@ export const groups = {
     "limitlessPocketCard": "limitless-pocket-card",
     "limitlessPocketCards": "limitless-pocket-cards",
     "limitlessTournament": "limitless-tournament",
+    "limitlessTournamentCards": "limitless-tournament-cards",
     "limitlessTournamentStatistics": "limitless-tournament-statistics",
     "limitlessTournaments": "limitless-tournaments",
     "limitlessTournamentsJapan": "limitless-tournaments-japan",
@@ -223347,13 +224129,20 @@ export const groups = {
     "spotheroDestinationRates": "spothero-destination-rates",
     "spotheroDestinations": "spothero-destinations",
     "spotheroEvent": "spothero-event",
+    "spotheroEventDetails": "spothero-event-details",
     "spotheroEvents": "spothero-events",
     "spotheroEventsNearby": "spothero-events-nearby",
     "spotheroEventsSearch": "spothero-events-search",
+    "spotheroFacilitiesLookup": "spothero-facilities-lookup",
     "spotheroFacility": "spothero-facility",
+    "spotheroFacilityDetails": "spothero-facility-details",
     "spotheroFacilityMonthly": "spothero-facility-monthly",
+    "spotheroFacilityReviews": "spothero-facility-reviews",
     "spotheroFacilityTransient": "spothero-facility-transient",
     "spotheroMonthlySearch": "spothero-monthly-search",
+    "spotheroPerformer": "spothero-performer",
+    "spotheroPerformers": "spothero-performers",
+    "spotheroPerformersSearch": "spothero-performers-search",
     "spotheroSearchParams": "spothero-search-params",
     "spotheroTransientSearch": "spothero-transient-search"
   },
@@ -224291,6 +225080,7 @@ export const groups = {
     "originals": "webtoon-originals",
     "rankings": "webtoon-rankings",
     "search": "webtoon-search",
+    "searchSuggest": "webtoon-search-suggest",
     "series": "webtoon-series"
   },
   "wendys": {
@@ -224664,7 +225454,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5572;
+export const operationCount = 5590;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -224728,9 +225518,11 @@ export const OperationIds = Object.freeze({
   "AliExpressAliexpressSearchFilters": "aliexpress-search-filters",
   "AliExpressAliexpressSuggest": "aliexpress-suggest",
   "AliExpressAliexpressTrendingSearches": "aliexpress-trending-searches",
+  "AllRecipesAllrecipesAuthor": "allrecipes-author",
   "AllRecipesAllrecipesCategories": "allrecipes-categories",
   "AllRecipesAllrecipesCuisines": "allrecipes-cuisines",
   "AllRecipesAllrecipesRecipe": "allrecipes-recipe",
+  "AllRecipesAllrecipesReviews": "allrecipes-reviews",
   "AllRecipesAllrecipesSearch": "allrecipes-search",
   "AllRecipesAllrecipesTaxonomy": "allrecipes-taxonomy",
   "AllbirdsCollectionProducts": "allbirds-collection-products",
@@ -225760,12 +226552,15 @@ export const OperationIds = Object.freeze({
   "DiscogsSearch": "discogs-search",
   "DiscordApp": "discord-app",
   "DiscordAppCategories": "discord-app-categories",
+  "DiscordAppCollections": "discord-app-collections",
   "DiscordAppRpc": "discord-app-rpc",
   "DiscordAppSimilar": "discord-app-similar",
   "DiscordApps": "discord-apps",
   "DiscordInvite": "discord-invite",
   "DiscordServer": "discord-server",
   "DiscordServers": "discord-servers",
+  "DiscordTemplate": "discord-template",
+  "DiscordWidget": "discord-widget",
   "DollarTreeDollartreeBlogArticle": "dollartree-blog-article",
   "DollarTreeDollartreeCategories": "dollartree-categories",
   "DollarTreeDollartreeKeywordTypeahead": "dollartree-keyword-typeahead",
@@ -227233,8 +228028,10 @@ export const OperationIds = Object.freeze({
   "LichessUsersStatus": "lichess-users-status",
   "LichessVersion": "lichess-version",
   "LimitlessTcgLimitlessCard": "limitless-card",
+  "LimitlessTcgLimitlessCardPage": "limitless-card-page",
   "LimitlessTcgLimitlessCards": "limitless-cards",
   "LimitlessTcgLimitlessDeck": "limitless-deck",
+  "LimitlessTcgLimitlessDeckCards": "limitless-deck-cards",
   "LimitlessTcgLimitlessDecklist": "limitless-decklist",
   "LimitlessTcgLimitlessDecklists": "limitless-decklists",
   "LimitlessTcgLimitlessDecks": "limitless-decks",
@@ -227244,7 +228041,9 @@ export const OperationIds = Object.freeze({
   "LimitlessTcgLimitlessOnepieceCards": "limitless-onepiece-cards",
   "LimitlessTcgLimitlessOnlineMetagame": "limitless-online-metagame",
   "LimitlessTcgLimitlessOnlineMetagameFilters": "limitless-online-metagame-filters",
+  "LimitlessTcgLimitlessOnlineOrganizer": "limitless-online-organizer",
   "LimitlessTcgLimitlessOnlinePairings": "limitless-online-pairings",
+  "LimitlessTcgLimitlessOnlineSchedule": "limitless-online-schedule",
   "LimitlessTcgLimitlessOnlineStandings": "limitless-online-standings",
   "LimitlessTcgLimitlessOnlineTournament": "limitless-online-tournament",
   "LimitlessTcgLimitlessOnlineTournaments": "limitless-online-tournaments",
@@ -227253,6 +228052,7 @@ export const OperationIds = Object.freeze({
   "LimitlessTcgLimitlessPocketCard": "limitless-pocket-card",
   "LimitlessTcgLimitlessPocketCards": "limitless-pocket-cards",
   "LimitlessTcgLimitlessTournament": "limitless-tournament",
+  "LimitlessTcgLimitlessTournamentCards": "limitless-tournament-cards",
   "LimitlessTcgLimitlessTournamentStatistics": "limitless-tournament-statistics",
   "LimitlessTcgLimitlessTournaments": "limitless-tournaments",
   "LimitlessTcgLimitlessTournamentsJapan": "limitless-tournaments-japan",
@@ -229199,13 +229999,20 @@ export const OperationIds = Object.freeze({
   "SpotHeroSpotheroDestinationRates": "spothero-destination-rates",
   "SpotHeroSpotheroDestinations": "spothero-destinations",
   "SpotHeroSpotheroEvent": "spothero-event",
+  "SpotHeroSpotheroEventDetails": "spothero-event-details",
   "SpotHeroSpotheroEvents": "spothero-events",
   "SpotHeroSpotheroEventsNearby": "spothero-events-nearby",
   "SpotHeroSpotheroEventsSearch": "spothero-events-search",
+  "SpotHeroSpotheroFacilitiesLookup": "spothero-facilities-lookup",
   "SpotHeroSpotheroFacility": "spothero-facility",
+  "SpotHeroSpotheroFacilityDetails": "spothero-facility-details",
   "SpotHeroSpotheroFacilityMonthly": "spothero-facility-monthly",
+  "SpotHeroSpotheroFacilityReviews": "spothero-facility-reviews",
   "SpotHeroSpotheroFacilityTransient": "spothero-facility-transient",
   "SpotHeroSpotheroMonthlySearch": "spothero-monthly-search",
+  "SpotHeroSpotheroPerformer": "spothero-performer",
+  "SpotHeroSpotheroPerformers": "spothero-performers",
+  "SpotHeroSpotheroPerformersSearch": "spothero-performers-search",
   "SpotHeroSpotheroSearchParams": "spothero-search-params",
   "SpotHeroSpotheroTransientSearch": "spothero-transient-search",
   "SpotifyAlbum": "spotify-album",
@@ -229941,6 +230748,7 @@ export const OperationIds = Object.freeze({
   "WebtoonOriginals": "webtoon-originals",
   "WebtoonRankings": "webtoon-rankings",
   "WebtoonSearch": "webtoon-search",
+  "WebtoonSearchSuggest": "webtoon-search-suggest",
   "WebtoonSeries": "webtoon-series",
   "WendysCategories": "wendys-categories",
   "WendysDirectory": "wendys-directory",
