@@ -112827,6 +112827,93 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "maxpreps-season-brackets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "maxpreps-season-brackets",
+    "method": "GET",
+    "path": "/maxpreps/season-brackets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "AL",
+          "AK",
+          "AZ",
+          "AR",
+          "CA",
+          "CO",
+          "CT",
+          "DE",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IL",
+          "IN",
+          "IA",
+          "KS",
+          "KY",
+          "LA",
+          "ME",
+          "MD",
+          "MA",
+          "MI",
+          "MN",
+          "MS",
+          "MO",
+          "MT",
+          "NE",
+          "NV",
+          "NH",
+          "NJ",
+          "NM",
+          "NY",
+          "NC",
+          "ND",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VT",
+          "VA",
+          "WA",
+          "DC",
+          "WV",
+          "WI",
+          "WY",
+          "NN",
+          "PS"
+        ],
+        "in": "query",
+        "name": "stateCode",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sportSeasonId",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "maxpreps-season-navigation": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -113158,6 +113245,70 @@ export const operations = {
     "id": "maxpreps-team-schedule",
     "method": "GET",
     "path": "/maxpreps/team-schedule",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "teamId",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sportSeasonId",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "maxpreps-team-season-game-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "maxpreps-team-season-game-stats",
+    "method": "GET",
+    "path": "/maxpreps/team-season-game-stats",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "teamId",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sportSeasonId",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "maxpreps-team-season-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "maxpreps-team-season-stats",
+    "method": "GET",
+    "path": "/maxpreps/team-season-stats",
     "pathParams": [],
     "produces": [
       "application/json"
@@ -222699,6 +222850,7 @@ export const groups = {
     "maxprepsSchoolSeasons": "maxpreps-school-seasons",
     "maxprepsSchoolZipSearch": "maxpreps-school-zip-search",
     "maxprepsScoreboard": "maxpreps-scoreboard",
+    "maxprepsSeasonBrackets": "maxpreps-season-brackets",
     "maxprepsSeasonNavigation": "maxpreps-season-navigation",
     "maxprepsSports": "maxpreps-sports",
     "maxprepsStates": "maxpreps-states",
@@ -222708,6 +222860,8 @@ export const groups = {
     "maxprepsTeamRankings": "maxpreps-team-rankings",
     "maxprepsTeamRosterSummary": "maxpreps-team-roster-summary",
     "maxprepsTeamSchedule": "maxpreps-team-schedule",
+    "maxprepsTeamSeasonGameStats": "maxpreps-team-season-game-stats",
+    "maxprepsTeamSeasonStats": "maxpreps-team-season-stats",
     "maxprepsTeamStatLeaders": "maxpreps-team-stat-leaders",
     "maxprepsTournamentSports": "maxpreps-tournament-sports"
   },
@@ -226163,7 +226317,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5608;
+export const operationCount = 5611;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -228903,6 +229057,7 @@ export const OperationIds = Object.freeze({
   "MaxPrepsMaxprepsSchoolSeasons": "maxpreps-school-seasons",
   "MaxPrepsMaxprepsSchoolZipSearch": "maxpreps-school-zip-search",
   "MaxPrepsMaxprepsScoreboard": "maxpreps-scoreboard",
+  "MaxPrepsMaxprepsSeasonBrackets": "maxpreps-season-brackets",
   "MaxPrepsMaxprepsSeasonNavigation": "maxpreps-season-navigation",
   "MaxPrepsMaxprepsSports": "maxpreps-sports",
   "MaxPrepsMaxprepsStates": "maxpreps-states",
@@ -228912,6 +229067,8 @@ export const OperationIds = Object.freeze({
   "MaxPrepsMaxprepsTeamRankings": "maxpreps-team-rankings",
   "MaxPrepsMaxprepsTeamRosterSummary": "maxpreps-team-roster-summary",
   "MaxPrepsMaxprepsTeamSchedule": "maxpreps-team-schedule",
+  "MaxPrepsMaxprepsTeamSeasonGameStats": "maxpreps-team-season-game-stats",
+  "MaxPrepsMaxprepsTeamSeasonStats": "maxpreps-team-season-stats",
   "MaxPrepsMaxprepsTeamStatLeaders": "maxpreps-team-stat-leaders",
   "MaxPrepsMaxprepsTournamentSports": "maxpreps-tournament-sports",
   "McDonaldsMcdonaldsCategories": "mcdonalds-categories",

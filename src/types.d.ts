@@ -37828,6 +37828,7 @@ export interface ModelFlashscoreTournamentStandingsViewsResponseDoc {
 }
 
 export interface ModelFlickreelsCategory {
+  "extras"?: Record<string, unknown>;
   "name"?: string;
   "slug"?: string;
   "tag_id"?: number;
@@ -37836,6 +37837,7 @@ export interface ModelFlickreelsCategory {
 
 export interface ModelFlickreelsClassifyResponse {
   "empty"?: boolean;
+  "extras"?: Record<string, unknown>;
   "has_next_page"?: boolean;
   "name"?: string;
   "page"?: number;
@@ -37848,6 +37850,7 @@ export interface ModelFlickreelsClassifyResponse {
 
 export interface ModelFlickreelsEpisode {
   "duration_seconds"?: number;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "locked"?: boolean;
   "number"?: number;
@@ -37856,17 +37859,20 @@ export interface ModelFlickreelsEpisode {
 
 export interface ModelFlickreelsGenresResponse {
   "categories"?: Array<ModelFlickreelsCategory>;
+  "extras"?: Record<string, unknown>;
   "language"?: string;
   "languages"?: Array<ModelFlickreelsLanguage>;
 }
 
 export interface ModelFlickreelsHomeResponse {
+  "extras"?: Record<string, unknown>;
   "language"?: string;
   "shelves"?: Array<ModelFlickreelsShelf>;
 }
 
 export interface ModelFlickreelsLanguage {
   "code"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "name"?: string;
   "name_zh"?: string;
@@ -37876,6 +37882,7 @@ export interface ModelFlickreelsMovieResponse {
   "cover"?: string;
   "episode_count"?: number;
   "episodes"?: Array<ModelFlickreelsEpisode>;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "labels"?: Array<string>;
   "published_at"?: string;
@@ -37887,6 +37894,7 @@ export interface ModelFlickreelsMovieResponse {
 }
 
 export interface ModelFlickreelsShelf {
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "slug"?: string;
   "title"?: string;
@@ -37896,6 +37904,7 @@ export interface ModelFlickreelsShelf {
 
 export interface ModelFlickreelsShelfResponse {
   "empty"?: boolean;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "page"?: number;
   "slug"?: string;
@@ -37907,6 +37916,7 @@ export interface ModelFlickreelsShelfResponse {
 export interface ModelFlickreelsTitle {
   "cover"?: string;
   "episode_count"?: number;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "slug"?: string;
   "tags"?: Array<string>;
@@ -59388,6 +59398,32 @@ export interface ModelMaxprepsContextEnum {
   "value"?: string;
 }
 
+export interface ModelMaxprepsGameStatCell {
+  "caption"?: unknown;
+  "href"?: string;
+  "schoolNameAcronym"?: string;
+  "value"?: string;
+}
+
+export interface ModelMaxprepsGameStatColumn {
+  "columnType"?: number;
+  "displayName"?: string;
+  "header"?: string;
+  "isSortedColumn"?: boolean;
+  "name"?: string;
+  "overallValue"?: string;
+  "sortDirection"?: number;
+}
+
+export interface ModelMaxprepsGameStatRow {
+  "columns"?: Array<ModelMaxprepsGameStatCell>;
+}
+
+export interface ModelMaxprepsGameStatTable {
+  "columns"?: Array<ModelMaxprepsGameStatColumn>;
+  "rows"?: Array<ModelMaxprepsGameStatRow>;
+}
+
 export interface ModelMaxprepsGenderSportGroup {
   "gender"?: string;
   "sports"?: Array<ModelMaxprepsSportEntry>;
@@ -59554,6 +59590,7 @@ export interface ModelMaxprepsRankingsGroupingsResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsRequestEnumsData {
@@ -59577,6 +59614,7 @@ export interface ModelMaxprepsRequestEnumsResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsScheduleEntry {
@@ -59674,6 +59712,7 @@ export interface ModelMaxprepsSchoolContestsResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsSchoolDetail {
@@ -59738,6 +59777,7 @@ export interface ModelMaxprepsSchoolProximalResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsSchoolResponse {
@@ -59749,6 +59789,7 @@ export interface ModelMaxprepsSchoolResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsSchoolSearchResponse {
@@ -59760,6 +59801,7 @@ export interface ModelMaxprepsSchoolSearchResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsSchoolSeason {
@@ -59796,6 +59838,7 @@ export interface ModelMaxprepsSchoolSeasonsResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsSchoolTeamRef {
@@ -59817,6 +59860,7 @@ export interface ModelMaxprepsSchoolZipSearchResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsScoreboardData {
@@ -59835,6 +59879,66 @@ export interface ModelMaxprepsScoreboardResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
+}
+
+export interface ModelMaxprepsSeasonBracket {
+  "autoAdvanceMatchupSeeding"?: boolean;
+  "bracketLevel"?: string;
+  "canonicalUrl"?: string;
+  "championshipText"?: string;
+  "city"?: string;
+  "finalFourText"?: string;
+  "gamesInMatchup"?: number;
+  "guaranteedGameCount"?: number;
+  "hasLogo"?: boolean;
+  "hideGameNumbers"?: boolean;
+  "hideLogo"?: boolean;
+  "index"?: number;
+  "isPublished"?: boolean;
+  "lastModifiedOn"?: string;
+  "lockGameDetails"?: boolean;
+  "logoClickUrl"?: string;
+  "logoHeight"?: number;
+  "logoWidth"?: number;
+  "losersBracketMustWinTwice"?: boolean;
+  "losersPlayBackIn"?: boolean;
+  "name"?: string;
+  "notes"?: string;
+  "pdfDate"?: string;
+  "pdfFileName"?: string;
+  "publishedOn"?: unknown;
+  "quadName1"?: string;
+  "quadName2"?: string;
+  "quadName3"?: string;
+  "quadName4"?: string;
+  "sortOrder"?: number;
+  "sportSeasonId"?: string;
+  "teamCount"?: number;
+  "timeZone"?: unknown;
+  "tournamentBracketId"?: string;
+  "tournamentId"?: string;
+  "tournamentOrganizationId"?: string;
+  "type"?: string;
+  "victoryPlacement"?: unknown;
+  "victoryPlacementCount"?: number;
+}
+
+export interface ModelMaxprepsSeasonBracketsData {
+  "brackets"?: Array<ModelMaxprepsSeasonBracket>;
+  "tournaments"?: Array<ModelMaxprepsSeasonTournament>;
+}
+
+export interface ModelMaxprepsSeasonBracketsResponse {
+  "cacheResult"?: string;
+  "count"?: number;
+  "data"?: ModelMaxprepsSeasonBracketsData;
+  "extras"?: Record<string, unknown>;
+  "fetched_at"?: string;
+  "message"?: string;
+  "source_url"?: string;
+  "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsSeasonNavigationData {
@@ -59852,6 +59956,30 @@ export interface ModelMaxprepsSeasonNavigationResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
+}
+
+export interface ModelMaxprepsSeasonTournament {
+  "allowReportedScores"?: boolean;
+  "city"?: string;
+  "defaultGameTime"?: string;
+  "endsOn"?: string;
+  "hasLogo"?: boolean;
+  "hideLogo"?: boolean;
+  "isDeleted"?: boolean;
+  "isPlayOff"?: boolean;
+  "lastModifiedOn"?: string;
+  "logoClickUrl"?: string;
+  "logoHeight"?: number;
+  "logoWidth"?: number;
+  "name"?: string;
+  "notes"?: string;
+  "splitBrackets"?: boolean;
+  "sportSeasonId"?: string;
+  "startsOn"?: string;
+  "state"?: string;
+  "tournamentId"?: string;
+  "tournamentOrganizationId"?: string;
 }
 
 export interface ModelMaxprepsSportEntry {
@@ -59897,6 +60025,7 @@ export interface ModelMaxprepsSportsResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsStandingsBlock {
@@ -59949,6 +60078,15 @@ export interface ModelMaxprepsStatesResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
+}
+
+export interface ModelMaxprepsStatsLastUpdated {
+  "personId"?: unknown;
+  "stdOn"?: unknown;
+  "timeStamp"?: string;
+  "userName"?: unknown;
+  "userPosition"?: unknown;
 }
 
 export interface ModelMaxprepsSupportingMaterial {
@@ -60047,6 +60185,7 @@ export interface ModelMaxprepsTeamContextResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsTeamDataAvailability {
@@ -60092,6 +60231,7 @@ export interface ModelMaxprepsTeamNextContestResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsTeamRankingSummary {
@@ -60117,6 +60257,7 @@ export interface ModelMaxprepsTeamRankingsResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsTeamResponse {
@@ -60128,6 +60269,7 @@ export interface ModelMaxprepsTeamResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsTeamRosterSummaryData {
@@ -60147,6 +60289,7 @@ export interface ModelMaxprepsTeamRosterSummaryResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsTeamScheduleResponse {
@@ -60158,6 +60301,77 @@ export interface ModelMaxprepsTeamScheduleResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
+}
+
+export interface ModelMaxprepsTeamSeasonGameStatsData {
+  "groups"?: Array<ModelMaxprepsTeamSeasonGameStatsGroup>;
+  "lastUpdated"?: ModelMaxprepsStatsLastUpdated;
+  "sportSeasonId"?: string;
+  "statSupplier"?: unknown;
+  "teamId"?: string;
+}
+
+export interface ModelMaxprepsTeamSeasonGameStatsGroup {
+  "name"?: string;
+  "subgroups"?: Array<ModelMaxprepsTeamSeasonGameStatsSubgroup>;
+}
+
+export interface ModelMaxprepsTeamSeasonGameStatsResponse {
+  "cacheResult"?: string;
+  "count"?: number;
+  "data"?: ModelMaxprepsTeamSeasonGameStatsData;
+  "extras"?: Record<string, unknown>;
+  "fetched_at"?: string;
+  "message"?: string;
+  "source_url"?: string;
+  "status"?: number;
+  "warnings"?: Array<string>;
+}
+
+export interface ModelMaxprepsTeamSeasonGameStatsSubgroup {
+  "name"?: string;
+  "stats"?: ModelMaxprepsGameStatTable;
+}
+
+export interface ModelMaxprepsTeamSeasonStat {
+  "displayName"?: string;
+  "header"?: string;
+  "isSortedColumn"?: boolean;
+  "name"?: string;
+  "nationalValue"?: string;
+  "sortDirection"?: number;
+  "teamLeagueValue"?: unknown;
+  "teamOverallValue"?: string;
+}
+
+export interface ModelMaxprepsTeamSeasonStatsData {
+  "groups"?: Array<ModelMaxprepsTeamSeasonStatsGroup>;
+  "lastUpdated"?: ModelMaxprepsStatsLastUpdated;
+  "sportSeasonId"?: string;
+  "teamId"?: string;
+}
+
+export interface ModelMaxprepsTeamSeasonStatsGroup {
+  "name"?: string;
+  "subgroups"?: Array<ModelMaxprepsTeamSeasonStatsSubgroup>;
+}
+
+export interface ModelMaxprepsTeamSeasonStatsResponse {
+  "cacheResult"?: string;
+  "count"?: number;
+  "data"?: ModelMaxprepsTeamSeasonStatsData;
+  "extras"?: Record<string, unknown>;
+  "fetched_at"?: string;
+  "message"?: string;
+  "source_url"?: string;
+  "status"?: number;
+  "warnings"?: Array<string>;
+}
+
+export interface ModelMaxprepsTeamSeasonStatsSubgroup {
+  "name"?: string;
+  "stats"?: Array<ModelMaxprepsTeamSeasonStat>;
 }
 
 export interface ModelMaxprepsTeamStatLeadersData {
@@ -60177,6 +60391,7 @@ export interface ModelMaxprepsTeamStatLeadersResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMaxprepsTournamentSport {
@@ -60197,6 +60412,7 @@ export interface ModelMaxprepsTournamentSportsResponse {
   "message"?: string;
   "source_url"?: string;
   "status"?: number;
+  "warnings"?: Array<string>;
 }
 
 export interface ModelMcdonaldsCategoriesResponse {
@@ -65263,6 +65479,7 @@ export interface ModelNewyorkerHeadlineItem {
 export interface ModelNfhsActivitiesResponse {
   "activities"?: Array<ModelNfhsActivity>;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "source_url"?: string;
 }
@@ -65317,6 +65534,7 @@ export interface ModelNfhsAffiliate {
 export interface ModelNfhsAffiliateResponse {
   "affiliate"?: ModelNfhsAffiliate;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "source_url"?: string;
 }
@@ -65324,6 +65542,7 @@ export interface ModelNfhsAffiliateResponse {
 export interface ModelNfhsAffiliatesResponse {
   "affiliates"?: Array<ModelNfhsAffiliate>;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "next_cursor"?: string;
   "size"?: number;
@@ -65367,6 +65586,7 @@ export interface ModelNfhsAssociation {
 export interface ModelNfhsAssociationResponse {
   "association"?: ModelNfhsAssociation;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "source_url"?: string;
 }
@@ -65374,6 +65594,7 @@ export interface ModelNfhsAssociationResponse {
 export interface ModelNfhsAssociationsResponse {
   "associations"?: Array<ModelNfhsAssociation>;
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "next_cursor"?: string;
   "size"?: number;
@@ -65452,6 +65673,7 @@ export interface ModelNfhsEventExtension {
 export interface ModelNfhsEventResponse {
   "count"?: number;
   "event"?: ModelNfhsEvent;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "source_url"?: string;
 }
@@ -65459,6 +65681,7 @@ export interface ModelNfhsEventResponse {
 export interface ModelNfhsEventsResponse {
   "count"?: number;
   "events"?: Array<ModelNfhsEvent>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "next_cursor"?: string;
   "size"?: number;
@@ -65480,6 +65703,7 @@ export interface ModelNfhsFilterValues {
 
 export interface ModelNfhsFiltersResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "filters"?: ModelNfhsFilterValues;
   "source_url"?: string;
@@ -65527,6 +65751,7 @@ export interface ModelNfhsHighlightBadge {
 
 export interface ModelNfhsHighlightsResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "highlights"?: Array<ModelNfhsHighlight>;
   "next_cursor"?: string;
@@ -65567,6 +65792,7 @@ export interface ModelNfhsProducerProfile {
 
 export interface ModelNfhsProducerResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "producer"?: ModelNfhsProducerProfile;
   "source_url"?: string;
@@ -65641,6 +65867,7 @@ export interface ModelNfhsPublisherProfile {
 
 export interface ModelNfhsPublisherResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "publisher"?: ModelNfhsPublisherProfile;
   "source_url"?: string;
@@ -65726,6 +65953,7 @@ export interface ModelNfhsSchool {
 
 export interface ModelNfhsSchoolResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "school"?: ModelNfhsSchool;
   "source_url"?: string;
@@ -65733,6 +65961,7 @@ export interface ModelNfhsSchoolResponse {
 
 export interface ModelNfhsSchoolsResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "next_cursor"?: string;
   "schools"?: Array<ModelNfhsSchool>;
@@ -65775,6 +66004,7 @@ export interface ModelNfhsSearchItem {
 
 export interface ModelNfhsSearchResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "items"?: Array<ModelNfhsSearchItem>;
   "next_cursor"?: string;
@@ -65791,6 +66021,7 @@ export interface ModelNfhsSportFlags {
 
 export interface ModelNfhsSportsResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "source_url"?: string;
   "sports"?: Record<string, ModelNfhsSportFlags>;
@@ -65810,6 +66041,7 @@ export interface ModelNfhsStateRef {
 
 export interface ModelNfhsStatesResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "source_url"?: string;
   "states"?: Array<ModelNfhsState>;
@@ -65817,6 +66049,7 @@ export interface ModelNfhsStatesResponse {
 
 export interface ModelNfhsSuggestResponse {
   "count"?: number;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "items"?: Array<ModelNfhsSchool>;
   "next_cursor"?: string;
@@ -68809,6 +69042,7 @@ export interface ModelPandaexpressAvailability {
 }
 
 export interface ModelPandaexpressCalendar {
+  "extras"?: Record<string, unknown>;
   "label"?: string;
   "ranges"?: Array<ModelPandaexpressCalendarRange>;
   "type"?: string;
@@ -68827,6 +69061,7 @@ export interface ModelPandaexpressCategoriesResponse {
 
 export interface ModelPandaexpressCategory {
   "description"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "image_url"?: string;
   "name"?: string;
@@ -68858,6 +69093,7 @@ export interface ModelPandaexpressItemResponse {
 
 export interface ModelPandaexpressMenuCategory {
   "description"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "image_url"?: string;
   "name"?: string;
@@ -68881,6 +69117,7 @@ export interface ModelPandaexpressOption {
   "adjusts_parent_price"?: boolean;
   "base_calories"?: number;
   "chain_option_id"?: number;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "is_default"?: boolean;
   "name"?: string;
@@ -68891,6 +69128,7 @@ export interface ModelPandaexpressOption {
 export interface ModelPandaexpressOptionGroup {
   "chain_modifier_id"?: number;
   "explanation"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "mandatory"?: boolean;
   "max_selects"?: number;
@@ -68905,6 +69143,7 @@ export interface ModelPandaexpressProduct {
   "category_id"?: number;
   "chain_product_id"?: number;
   "description"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: number;
   "image_url"?: string;
   "labels"?: Array<string>;
@@ -68933,6 +69172,7 @@ export interface ModelPandaexpressStore {
   "customer_message"?: string;
   "delivery_fee"?: number;
   "distance_miles"?: number;
+  "extras"?: Record<string, unknown>;
   "handoff_modes"?: Record<string, string>;
   "id"?: number;
   "is_available"?: boolean;
@@ -70449,6 +70689,7 @@ export interface ModelPartifulCityFacetsResponse {
   "available_category_facets"?: Array<string>;
   "available_date_facets"?: Array<string>;
   "date_range_label"?: string;
+  "extras"?: Record<string, unknown>;
   "facet"?: string;
   "facet_label"?: string;
   "facet_value"?: string;
@@ -70461,6 +70702,7 @@ export interface ModelPartifulCityFacetsResponse {
 
 export interface ModelPartifulCityFeedResponse {
   "active_category_facets"?: Array<string>;
+  "extras"?: Record<string, unknown>;
   "feed_items"?: Array<ModelPartifulEventSummary>;
   "region"?: string;
   "region_label"?: string;
@@ -70470,12 +70712,14 @@ export interface ModelPartifulCityFeedResponse {
 
 export interface ModelPartifulCityRef {
   "code"?: string;
+  "extras"?: Record<string, unknown>;
   "label"?: string;
 }
 
 export interface ModelPartifulEventResponse {
   "description"?: string;
   "end_date"?: string;
+  "extras"?: Record<string, unknown>;
   "hosts"?: Array<string>;
   "id"?: string;
   "image_url"?: string;
@@ -70492,6 +70736,7 @@ export interface ModelPartifulEventResponse {
 
 export interface ModelPartifulEventSummary {
   "end_date"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "image_url"?: string;
   "start_date"?: string;
@@ -70503,11 +70748,13 @@ export interface ModelPartifulEventSummary {
 }
 
 export interface ModelPartifulExploreCitiesResponse {
+  "extras"?: Record<string, unknown>;
   "regions"?: Array<ModelPartifulHubRegion>;
 }
 
 export interface ModelPartifulHubRegion {
   "events"?: Array<ModelPartifulEventSummary>;
+  "extras"?: Record<string, unknown>;
   "icon"?: string;
   "region"?: string;
   "region_label"?: string;
@@ -70518,11 +70765,13 @@ export interface ModelPartifulHubRegion {
 export interface ModelPartifulOffer {
   "availability"?: string;
   "currency"?: string;
+  "extras"?: Record<string, unknown>;
   "price"?: number;
 }
 
 export interface ModelPartifulSection {
   "events"?: Array<ModelPartifulEventSummary>;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "region"?: string;
   "subtitle"?: string;
@@ -71542,6 +71791,7 @@ export interface ModelPinedramaBanner {
 export interface ModelPinedramaBrowseResponse {
   "collections"?: Array<ModelPinedramaCollection>;
   "cursor"?: string;
+  "extras"?: Record<string, unknown>;
   "has_more"?: boolean;
 }
 
@@ -71549,6 +71799,7 @@ export interface ModelPinedramaCollection {
   "categories"?: string;
   "cover"?: ModelPinedramaCover;
   "episode_count"?: number;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "label_hot"?: boolean;
   "label_new"?: boolean;
@@ -71571,10 +71822,12 @@ export interface ModelPinedramaDramaResponse {
   "creator_uid"?: string;
   "episode_count"?: number;
   "episodes"?: Array<ModelPinedramaEpisode>;
+  "extras"?: Record<string, unknown>;
   "short_cut_num"?: number;
 }
 
 export interface ModelPinedramaEpisode {
+  "extras"?: Record<string, unknown>;
   "has_purchased"?: boolean;
   "is_intro"?: boolean;
   "is_paid"?: boolean;
@@ -71603,6 +71856,7 @@ export interface ModelPinedramaHomeResponse {
   "banner"?: ModelPinedramaBanner;
   "collections"?: Array<ModelPinedramaCollection>;
   "cursor"?: string;
+  "extras"?: Record<string, unknown>;
   "has_more"?: boolean;
   "pagination_note"?: string;
   "scene"?: number;
@@ -71621,6 +71875,7 @@ export interface ModelPinedramaTag {
 }
 
 export interface ModelPinedramaTaxonomyResponse {
+  "extras"?: Record<string, unknown>;
   "filtering_note"?: string;
   "groups"?: Array<ModelPinedramaFilterGroup>;
   "total_values"?: number;
@@ -84003,6 +84258,7 @@ export interface ModelSevenbrewDirectoryEntry {
 export interface ModelSevenbrewDirectoryResponse {
   "city"?: string;
   "entries"?: Array<ModelSevenbrewDirectoryEntry>;
+  "extras"?: Record<string, unknown>;
   "level"?: string;
   "name"?: string;
   "state"?: string;
@@ -84096,6 +84352,7 @@ export interface ModelSevenbrewNameCount {
 }
 
 export interface ModelSevenbrewNearbyResponse {
+  "extras"?: Record<string, unknown>;
   "has_more"?: boolean;
   "limit"?: number;
   "mode"?: string;
@@ -84173,6 +84430,7 @@ export interface ModelSevenbrewStore {
 }
 
 export interface ModelSevenbrewStoreResponse {
+  "extras"?: Record<string, unknown>;
   "store"?: ModelSevenbrewStore;
 }
 
@@ -86969,6 +87227,7 @@ export interface ModelSkyscannerFlightBoardFlight {
   "departure_airport_name"?: string;
   "estimated_departure_time"?: string;
   "estimated_time"?: string;
+  "extras"?: Record<string, unknown>;
   "flight_number"?: string;
   "flight_tracker_url"?: string;
   "gate"?: string;
@@ -86998,6 +87257,7 @@ export interface ModelSkyscannerFlightBoardPlace {
 export interface ModelSkyscannerFlightBoardResponse {
   "airport"?: ModelSkyscannerFlightBoardAirport;
   "direction"?: string;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "flights"?: Array<ModelSkyscannerFlightBoardFlight>;
   "include_flight_tracker_urls"?: boolean;
@@ -87544,6 +87804,7 @@ export interface ModelSkyscannerPlace {
 
 export interface ModelSkyscannerPlaceEntitiesResponse {
   "entities"?: Array<ModelSkyscannerPlaceEntity>;
+  "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "locale"?: string;
   "total"?: number;
@@ -87552,6 +87813,7 @@ export interface ModelSkyscannerPlaceEntitiesResponse {
 export interface ModelSkyscannerPlaceEntity {
   "country_code"?: string;
   "entity_id"?: string;
+  "extras"?: Record<string, unknown>;
   "literals"?: ModelSkyscannerPlaceLiterals;
   "type"?: string;
 }
@@ -97706,6 +97968,7 @@ export interface ModelSunoAlbumRef {
 
 export interface ModelSunoAlbumSummary {
   "album_type"?: string;
+  "extras"?: Record<string, unknown>;
   "feed_id"?: string;
   "id"?: string;
   "image_url"?: string;
@@ -97723,6 +97986,7 @@ export interface ModelSunoContest {
   "category"?: string;
   "description"?: string;
   "end_time"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "judging_end"?: string;
   "judging_start"?: string;
@@ -97739,10 +98003,12 @@ export interface ModelSunoContest {
 export interface ModelSunoContestResponse {
   "contest"?: ModelSunoContest;
   "contest_song"?: ModelSunoSong;
+  "extras"?: Record<string, unknown>;
 }
 
 export interface ModelSunoContestsResponse {
   "contests"?: Array<ModelSunoContest>;
+  "extras"?: Record<string, unknown>;
 }
 
 export interface ModelSunoCreator {
@@ -97756,12 +98022,14 @@ export interface ModelSunoCreator {
 
 export interface ModelSunoExploreResponse {
   "collection"?: string;
+  "extras"?: Record<string, unknown>;
   "has_more"?: boolean;
   "next_cursor"?: string;
   "shelves"?: Array<ModelSunoShelf>;
 }
 
 export interface ModelSunoFeedResponse {
+  "extras"?: Record<string, unknown>;
   "has_more"?: boolean;
   "shelf"?: ModelSunoShelf;
 }
@@ -97772,6 +98040,7 @@ export interface ModelSunoGenresResponse {
 
 export interface ModelSunoPlaylist {
   "description"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "image_url"?: string;
   "name"?: string;
@@ -97785,6 +98054,7 @@ export interface ModelSunoPlaylist {
 }
 
 export interface ModelSunoPlaylistRef {
+  "extras"?: Record<string, unknown>;
   "image_url"?: string;
   "name"?: string;
   "owner_display_name"?: string;
@@ -97800,6 +98070,7 @@ export interface ModelSunoPlaylistResponse {
 
 export interface ModelSunoPlaylistSummary {
   "description"?: string;
+  "extras"?: Record<string, unknown>;
   "id"?: string;
   "image_url"?: string;
   "name"?: string;
@@ -97811,6 +98082,7 @@ export interface ModelSunoPlaylistSummary {
 
 export interface ModelSunoPlaylistTrack {
   "added_at"?: string;
+  "extras"?: Record<string, unknown>;
   "position"?: number;
   "song"?: ModelSunoSong;
 }
@@ -97820,6 +98092,7 @@ export interface ModelSunoProfile {
   "clips_sort_by"?: string;
   "description"?: string;
   "display_name"?: string;
+  "extras"?: Record<string, unknown>;
   "handle"?: string;
   "has_more"?: boolean;
   "is_verified"?: boolean;
@@ -97847,6 +98120,7 @@ export interface ModelSunoShelf {
   "container_id"?: string;
   "container_type"?: string;
   "description"?: string;
+  "extras"?: Record<string, unknown>;
   "feed_id"?: string;
   "image_url"?: string;
   "item_count"?: number;
@@ -97863,6 +98137,7 @@ export interface ModelSunoShelfItem {
   "content_id"?: string;
   "content_type"?: string;
   "contest"?: ModelSunoContest;
+  "extras"?: Record<string, unknown>;
   "playlist"?: ModelSunoPlaylistRef;
   "shelf"?: ModelSunoShelf;
   "song"?: ModelSunoSong;
@@ -97876,6 +98151,7 @@ export interface ModelSunoSong {
   "display_tags"?: string;
   "duration_seconds"?: number;
   "explicit"?: boolean;
+  "extras"?: Record<string, unknown>;
   "has_vocal"?: boolean;
   "id"?: string;
   "image_large_url"?: string;
@@ -133716,6 +133992,12 @@ export interface MaxPrepsMaxprepsScoreboardParams {
   "nationalTeamCount"?: number;
 }
 
+export type MaxPrepsMaxprepsSeasonBracketsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelMaxprepsSeasonBracketsResponse }>;
+export interface MaxPrepsMaxprepsSeasonBracketsParams {
+  "stateCode": "AL" | "AK" | "AZ" | "AR" | "CA" | "CO" | "CT" | "DE" | "FL" | "GA" | "HI" | "ID" | "IL" | "IN" | "IA" | "KS" | "KY" | "LA" | "ME" | "MD" | "MA" | "MI" | "MN" | "MS" | "MO" | "MT" | "NE" | "NV" | "NH" | "NJ" | "NM" | "NY" | "NC" | "ND" | "OH" | "OK" | "OR" | "PA" | "RI" | "SC" | "SD" | "TN" | "TX" | "UT" | "VT" | "VA" | "WA" | "DC" | "WV" | "WI" | "WY" | "NN" | "PS";
+  "sportSeasonId": string;
+}
+
 export type MaxPrepsMaxprepsSeasonNavigationResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelMaxprepsSeasonNavigationResponse }>;
 export interface MaxPrepsMaxprepsSeasonNavigationParams {
   "allSeasonId": string;
@@ -133768,6 +134050,18 @@ export interface MaxPrepsMaxprepsTeamRosterSummaryParams {
 
 export type MaxPrepsMaxprepsTeamScheduleResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelMaxprepsTeamScheduleResponse }>;
 export interface MaxPrepsMaxprepsTeamScheduleParams {
+  "teamId": string;
+  "sportSeasonId": string;
+}
+
+export type MaxPrepsMaxprepsTeamSeasonGameStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelMaxprepsTeamSeasonGameStatsResponse }>;
+export interface MaxPrepsMaxprepsTeamSeasonGameStatsParams {
+  "teamId": string;
+  "sportSeasonId": string;
+}
+
+export type MaxPrepsMaxprepsTeamSeasonStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelMaxprepsTeamSeasonStatsResponse }>;
+export interface MaxPrepsMaxprepsTeamSeasonStatsParams {
   "teamId": string;
   "sportSeasonId": string;
 }
@@ -155590,6 +155884,7 @@ export interface MaxPrepsService {
   maxprepsSchoolSeasons<T = MaxPrepsMaxprepsSchoolSeasonsResponse>(params: MaxPrepsMaxprepsSchoolSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsSchoolZipSearch<T = MaxPrepsMaxprepsSchoolZipSearchResponse>(params: MaxPrepsMaxprepsSchoolZipSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsScoreboard<T = MaxPrepsMaxprepsScoreboardResponse>(params: MaxPrepsMaxprepsScoreboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  maxprepsSeasonBrackets<T = MaxPrepsMaxprepsSeasonBracketsResponse>(params: MaxPrepsMaxprepsSeasonBracketsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsSeasonNavigation<T = MaxPrepsMaxprepsSeasonNavigationResponse>(params: MaxPrepsMaxprepsSeasonNavigationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsSports<T = MaxPrepsMaxprepsSportsResponse>(params?: MaxPrepsMaxprepsSportsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsStates<T = MaxPrepsMaxprepsStatesResponse>(params?: MaxPrepsMaxprepsStatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -155599,6 +155894,8 @@ export interface MaxPrepsService {
   maxprepsTeamRankings<T = MaxPrepsMaxprepsTeamRankingsResponse>(params: MaxPrepsMaxprepsTeamRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsTeamRosterSummary<T = MaxPrepsMaxprepsTeamRosterSummaryResponse>(params: MaxPrepsMaxprepsTeamRosterSummaryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsTeamSchedule<T = MaxPrepsMaxprepsTeamScheduleResponse>(params: MaxPrepsMaxprepsTeamScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  maxprepsTeamSeasonGameStats<T = MaxPrepsMaxprepsTeamSeasonGameStatsResponse>(params: MaxPrepsMaxprepsTeamSeasonGameStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  maxprepsTeamSeasonStats<T = MaxPrepsMaxprepsTeamSeasonStatsResponse>(params: MaxPrepsMaxprepsTeamSeasonStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsTeamStatLeaders<T = MaxPrepsMaxprepsTeamStatLeadersResponse>(params: MaxPrepsMaxprepsTeamStatLeadersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   maxprepsTournamentSports<T = MaxPrepsMaxprepsTournamentSportsResponse>(params?: MaxPrepsMaxprepsTournamentSportsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -162646,6 +162943,7 @@ export interface OperationParamsMap {
   "maxpreps-school-seasons": MaxPrepsMaxprepsSchoolSeasonsParams;
   "maxpreps-school-zip-search": MaxPrepsMaxprepsSchoolZipSearchParams;
   "maxpreps-scoreboard": MaxPrepsMaxprepsScoreboardParams;
+  "maxpreps-season-brackets": MaxPrepsMaxprepsSeasonBracketsParams;
   "maxpreps-season-navigation": MaxPrepsMaxprepsSeasonNavigationParams;
   "maxpreps-sports": MaxPrepsMaxprepsSportsParams;
   "maxpreps-states": MaxPrepsMaxprepsStatesParams;
@@ -162655,6 +162953,8 @@ export interface OperationParamsMap {
   "maxpreps-team-rankings": MaxPrepsMaxprepsTeamRankingsParams;
   "maxpreps-team-roster-summary": MaxPrepsMaxprepsTeamRosterSummaryParams;
   "maxpreps-team-schedule": MaxPrepsMaxprepsTeamScheduleParams;
+  "maxpreps-team-season-game-stats": MaxPrepsMaxprepsTeamSeasonGameStatsParams;
+  "maxpreps-team-season-stats": MaxPrepsMaxprepsTeamSeasonStatsParams;
   "maxpreps-team-stat-leaders": MaxPrepsMaxprepsTeamStatLeadersParams;
   "maxpreps-tournament-sports": MaxPrepsMaxprepsTournamentSportsParams;
   "mcdonalds-categories": McDonaldsMcdonaldsCategoriesParams;
@@ -168257,6 +168557,7 @@ export interface OperationResponseMap {
   "maxpreps-school-seasons": MaxPrepsMaxprepsSchoolSeasonsResponse;
   "maxpreps-school-zip-search": MaxPrepsMaxprepsSchoolZipSearchResponse;
   "maxpreps-scoreboard": MaxPrepsMaxprepsScoreboardResponse;
+  "maxpreps-season-brackets": MaxPrepsMaxprepsSeasonBracketsResponse;
   "maxpreps-season-navigation": MaxPrepsMaxprepsSeasonNavigationResponse;
   "maxpreps-sports": MaxPrepsMaxprepsSportsResponse;
   "maxpreps-states": MaxPrepsMaxprepsStatesResponse;
@@ -168266,6 +168567,8 @@ export interface OperationResponseMap {
   "maxpreps-team-rankings": MaxPrepsMaxprepsTeamRankingsResponse;
   "maxpreps-team-roster-summary": MaxPrepsMaxprepsTeamRosterSummaryResponse;
   "maxpreps-team-schedule": MaxPrepsMaxprepsTeamScheduleResponse;
+  "maxpreps-team-season-game-stats": MaxPrepsMaxprepsTeamSeasonGameStatsResponse;
+  "maxpreps-team-season-stats": MaxPrepsMaxprepsTeamSeasonStatsResponse;
   "maxpreps-team-stat-leaders": MaxPrepsMaxprepsTeamStatLeadersResponse;
   "maxpreps-tournament-sports": MaxPrepsMaxprepsTournamentSportsResponse;
   "mcdonalds-categories": McDonaldsMcdonaldsCategoriesResponse;
@@ -173868,6 +174171,7 @@ export interface OperationRequiredParamsMap {
   "maxpreps-school-seasons": true;
   "maxpreps-school-zip-search": true;
   "maxpreps-scoreboard": true;
+  "maxpreps-season-brackets": true;
   "maxpreps-season-navigation": true;
   "maxpreps-sports": false;
   "maxpreps-states": false;
@@ -173877,6 +174181,8 @@ export interface OperationRequiredParamsMap {
   "maxpreps-team-rankings": true;
   "maxpreps-team-roster-summary": true;
   "maxpreps-team-schedule": true;
+  "maxpreps-team-season-game-stats": true;
+  "maxpreps-team-season-stats": true;
   "maxpreps-team-stat-leaders": true;
   "maxpreps-tournament-sports": false;
   "mcdonalds-categories": false;
@@ -179486,6 +179792,7 @@ export type OperationIdLiteral =
   | "maxpreps-school-seasons"
   | "maxpreps-school-zip-search"
   | "maxpreps-scoreboard"
+  | "maxpreps-season-brackets"
   | "maxpreps-season-navigation"
   | "maxpreps-sports"
   | "maxpreps-states"
@@ -179495,6 +179802,8 @@ export type OperationIdLiteral =
   | "maxpreps-team-rankings"
   | "maxpreps-team-roster-summary"
   | "maxpreps-team-schedule"
+  | "maxpreps-team-season-game-stats"
+  | "maxpreps-team-season-stats"
   | "maxpreps-team-stat-leaders"
   | "maxpreps-tournament-sports"
   | "mcdonalds-categories"
@@ -185042,6 +185351,7 @@ export declare const OperationIds: Readonly<{
   MaxPrepsMaxprepsSchoolSeasons: "maxpreps-school-seasons";
   MaxPrepsMaxprepsSchoolZipSearch: "maxpreps-school-zip-search";
   MaxPrepsMaxprepsScoreboard: "maxpreps-scoreboard";
+  MaxPrepsMaxprepsSeasonBrackets: "maxpreps-season-brackets";
   MaxPrepsMaxprepsSeasonNavigation: "maxpreps-season-navigation";
   MaxPrepsMaxprepsSports: "maxpreps-sports";
   MaxPrepsMaxprepsStates: "maxpreps-states";
@@ -185051,6 +185361,8 @@ export declare const OperationIds: Readonly<{
   MaxPrepsMaxprepsTeamRankings: "maxpreps-team-rankings";
   MaxPrepsMaxprepsTeamRosterSummary: "maxpreps-team-roster-summary";
   MaxPrepsMaxprepsTeamSchedule: "maxpreps-team-schedule";
+  MaxPrepsMaxprepsTeamSeasonGameStats: "maxpreps-team-season-game-stats";
+  MaxPrepsMaxprepsTeamSeasonStats: "maxpreps-team-season-stats";
   MaxPrepsMaxprepsTeamStatLeaders: "maxpreps-team-stat-leaders";
   MaxPrepsMaxprepsTournamentSports: "maxpreps-tournament-sports";
   McDonaldsMcdonaldsCategories: "mcdonalds-categories";
