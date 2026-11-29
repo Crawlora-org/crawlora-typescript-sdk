@@ -16637,6 +16637,61 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "booksy-treatments": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "booksy-treatments",
+    "method": "GET",
+    "path": "/booksy/treatments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "ar",
+          "au",
+          "br",
+          "ca",
+          "cl",
+          "co",
+          "de",
+          "es",
+          "fr",
+          "gb",
+          "ie",
+          "it",
+          "mx",
+          "nl",
+          "pl",
+          "pt",
+          "us",
+          "za"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "boots-search": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -219226,7 +219281,8 @@ export const groups = {
     "businessReviews": "booksy-business-reviews",
     "businesses": "booksy-businesses",
     "categories": "booksy-categories",
-    "treatmentHints": "booksy-treatment-hints"
+    "treatmentHints": "booksy-treatment-hints",
+    "treatments": "booksy-treatments"
   },
   "boots": {
     "search": "boots-search",
@@ -225454,7 +225510,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5590;
+export const operationCount = 5591;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -225869,6 +225925,7 @@ export const OperationIds = Object.freeze({
   "BooksyBusinesses": "booksy-businesses",
   "BooksyCategories": "booksy-categories",
   "BooksyTreatmentHints": "booksy-treatment-hints",
+  "BooksyTreatments": "booksy-treatments",
   "BootsSearch": "boots-search",
   "BootsSuggest": "boots-suggest",
   "BostonGlobeBostonglobeNews": "bostonglobe-news",

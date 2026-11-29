@@ -10870,6 +10870,21 @@ export interface ModelBooksyTreatmentHintsResponse {
   "treatment_count"?: number;
 }
 
+export interface ModelBooksyTreatmentRecord {
+  "id"?: number;
+  "name"?: string;
+  "slug"?: string;
+}
+
+export interface ModelBooksyTreatmentsResponse {
+  "category"?: number;
+  "count"?: number;
+  "country"?: string;
+  "limit"?: number;
+  "treatments"?: Array<ModelBooksyTreatmentRecord>;
+  "truncated"?: boolean;
+}
+
 export interface ModelBooksyBusinessResponseDoc {
   "code"?: number;
   "data"?: ModelBooksyBusinessResponse;
@@ -10903,6 +10918,12 @@ export interface ModelBooksyCategoriesResponseDoc {
 export interface ModelBooksyTreatmentHintsResponseDoc {
   "code"?: number;
   "data"?: ModelBooksyTreatmentHintsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBooksyTreatmentsResponseDoc {
+  "code"?: number;
+  "data"?: ModelBooksyTreatmentsResponse;
   "msg"?: string;
 }
 
@@ -116979,6 +117000,13 @@ export interface BooksyTreatmentHintsParams {
   "country"?: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za";
 }
 
+export type BooksyTreatmentsResponse = CrawloraResponse<ModelBooksyTreatmentsResponseDoc>;
+export interface BooksyTreatmentsParams {
+  "category"?: number;
+  "limit"?: number;
+  "country"?: "ar" | "au" | "br" | "ca" | "cl" | "co" | "de" | "es" | "fr" | "gb" | "ie" | "it" | "mx" | "nl" | "pl" | "pt" | "us" | "za";
+}
+
 export type BootsSearchResponse = CrawloraResponse<ModelBootsSearchResponseDoc>;
 export interface BootsSearchParams {
   "q"?: string;
@@ -151905,6 +151933,7 @@ export interface BooksyService {
   businesses<T = BooksyBusinessesResponse>(params?: BooksyBusinessesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = BooksyCategoriesResponse>(params?: BooksyCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   treatmentHints<T = BooksyTreatmentHintsResponse>(params: BooksyTreatmentHintsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  treatments<T = BooksyTreatmentsResponse>(params?: BooksyTreatmentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface BootsService {
@@ -159657,6 +159686,7 @@ export interface OperationParamsMap {
   "booksy-businesses": BooksyBusinessesParams;
   "booksy-categories": BooksyCategoriesParams;
   "booksy-treatment-hints": BooksyTreatmentHintsParams;
+  "booksy-treatments": BooksyTreatmentsParams;
   "boots-search": BootsSearchParams;
   "boots-suggest": BootsSuggestParams;
   "bostonglobe-news": BostonGlobeBostonglobeNewsParams;
@@ -165250,6 +165280,7 @@ export interface OperationResponseMap {
   "booksy-businesses": BooksyBusinessesResponse;
   "booksy-categories": BooksyCategoriesResponse;
   "booksy-treatment-hints": BooksyTreatmentHintsResponse;
+  "booksy-treatments": BooksyTreatmentsResponse;
   "boots-search": BootsSearchResponse;
   "boots-suggest": BootsSuggestResponse;
   "bostonglobe-news": BostonGlobeBostonglobeNewsResponse;
@@ -170843,6 +170874,7 @@ export interface OperationRequiredParamsMap {
   "booksy-businesses": false;
   "booksy-categories": false;
   "booksy-treatment-hints": true;
+  "booksy-treatments": false;
   "boots-search": false;
   "boots-suggest": true;
   "bostonglobe-news": false;
@@ -176443,6 +176475,7 @@ export type OperationIdLiteral =
   | "booksy-businesses"
   | "booksy-categories"
   | "booksy-treatment-hints"
+  | "booksy-treatments"
   | "boots-search"
   | "boots-suggest"
   | "bostonglobe-news"
@@ -182013,6 +182046,7 @@ export declare const OperationIds: Readonly<{
   BooksyBusinesses: "booksy-businesses";
   BooksyCategories: "booksy-categories";
   BooksyTreatmentHints: "booksy-treatment-hints";
+  BooksyTreatments: "booksy-treatments";
   BootsSearch: "boots-search";
   BootsSuggest: "boots-suggest";
   BostonGlobeBostonglobeNews: "bostonglobe-news";
