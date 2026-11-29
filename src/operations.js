@@ -14995,6 +14995,116 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "boardgamegeek-blog": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "boardgamegeek-blog",
+    "method": "GET",
+    "path": "/boardgamegeek/blog/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "boardgamegeek-blogpost": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "boardgamegeek-blogpost",
+    "method": "GET",
+    "path": "/boardgamegeek/blogpost/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "boardgamegeek-blogposts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "boardgamegeek-blogposts",
+    "method": "GET",
+    "path": "/boardgamegeek/blogposts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "recent",
+          "hot"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "bloggerid",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "boardgamegeek-blogs": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "boardgamegeek-blogs",
+    "method": "GET",
+    "path": "/boardgamegeek/blogs",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "active",
+          "recent"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pageid",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "boardgamegeek-cardsets": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -53823,11 +53933,6 @@ export const operations = {
         "in": "query",
         "name": "country",
         "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "allowCountries",
-        "type": "string"
       }
     ],
     "security": [
@@ -73233,6 +73338,291 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "futgg-fc27-cheapest-by-rating": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "futgg-fc27-cheapest-by-rating",
+    "method": "GET",
+    "path": "/futgg/fc27/cheapest-by-rating",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "ps5",
+          "pc"
+        ],
+        "in": "query",
+        "name": "platform",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "nation_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "league_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "club_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "rarity_id",
+        "type": "integer"
+      },
+      {
+        "collectionFormat": "csv",
+        "in": "query",
+        "name": "rarity_squad_id",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "in": "query",
+        "name": "excluded_rarity_squad_id",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "0",
+          "3",
+          "5",
+          "7",
+          "10",
+          "12",
+          "14",
+          "16",
+          "18",
+          "23",
+          "25",
+          "27"
+        ],
+        "in": "query",
+        "name": "positions",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "1",
+          "2"
+        ],
+        "in": "query",
+        "name": "foot",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "1",
+          "2"
+        ],
+        "in": "query",
+        "name": "gender",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "in": "query",
+        "name": "body_types",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "accelerate_types",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "in": "query",
+        "name": "skill_moves",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "in": "query",
+        "name": "weak_foot",
+        "type": "array"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "1",
+          "2"
+        ],
+        "in": "query",
+        "name": "holographic_type",
+        "type": "array"
+      },
+      {
+        "enum": [
+          "true",
+          "only"
+        ],
+        "in": "query",
+        "name": "show_holographics",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "overall__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "overall__lte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "grading_score__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "grading_score__lte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "price__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "price__lte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "number_of_positions__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "number_of_positions__lte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "playstyles_count__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "playstyles_count__lte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "playstyles_plus_count__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "playstyles_plus_count__lte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "role_plus_count__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "role_plus_count__lte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "role_plus_plus_count__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "role_plus_plus_count__lte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "pc_price__gte",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "pc_price__lte",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "futgg-fc27-cheapest-price-per-rating": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "futgg-fc27-cheapest-price-per-rating",
+    "method": "GET",
+    "path": "/futgg/fc27/cheapest-price-per-rating",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "futgg-fc27-chemistry-style-roles": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -74294,6 +74684,47 @@ export const operations = {
         "type": "string"
       }
     ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "futgg-fc27-recent-changes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "futgg-fc27-recent-changes",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/futgg/fc27/recent-changes",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "futgg-fc27-rush": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "futgg-fc27-rush",
+    "method": "GET",
+    "path": "/futgg/fc27/rush",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
     "security": [
       "ApiKeyAuth"
     ]
@@ -100908,6 +101339,49 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "klook-cities": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "klook-cities",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/klook/cities",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "city",
+          "country"
+        ],
+        "in": "query",
+        "name": "scope",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "query",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "klook-destinations": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -125606,6 +126080,44 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "modrinth-project-members": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "modrinth-project-members",
+    "method": "GET",
+    "path": "/modrinth/project/{id}/members",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "modrinth-project-organization": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "modrinth-project-organization",
+    "method": "GET",
+    "path": "/modrinth/project/{id}/organization",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "modrinth-project-version": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -125917,6 +126429,130 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "modrinth-team-members": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "modrinth-team-members",
+    "method": "GET",
+    "path": "/modrinth/team/{id}/members",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "modrinth-teams": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "modrinth-teams",
+    "method": "GET",
+    "path": "/modrinth/teams",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ids",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "modrinth-user": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "modrinth-user",
+    "method": "GET",
+    "path": "/modrinth/user/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "modrinth-user-collections": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "modrinth-user-collections",
+    "method": "GET",
+    "path": "/modrinth/user/{id}/collections",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "modrinth-user-projects": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "modrinth-user-projects",
+    "method": "GET",
+    "path": "/modrinth/user/{id}/projects",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "modrinth-users": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "modrinth-users",
+    "method": "GET",
+    "path": "/modrinth/users",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ids",
+        "required": true,
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -219243,6 +219879,10 @@ export const groups = {
     "valorantLeaderboard": "bo3-valorant-leaderboard"
   },
   "boardGameGeek": {
+    "boardgamegeekBlog": "boardgamegeek-blog",
+    "boardgamegeekBlogpost": "boardgamegeek-blogpost",
+    "boardgamegeekBlogposts": "boardgamegeek-blogposts",
+    "boardgamegeekBlogs": "boardgamegeek-blogs",
     "boardgamegeekCardsets": "boardgamegeek-cardsets",
     "boardgamegeekEntity": "boardgamegeek-entity",
     "boardgamegeekGame": "boardgamegeek-game",
@@ -220835,6 +221475,8 @@ export const groups = {
   "futGg": {
     "futggFc27CampaignSquads": "futgg-fc27-campaign-squads",
     "futggFc27Catalog": "futgg-fc27-catalog",
+    "futggFc27CheapestByRating": "futgg-fc27-cheapest-by-rating",
+    "futggFc27CheapestPricePerRating": "futgg-fc27-cheapest-price-per-rating",
     "futggFc27ChemistryStyleRoles": "futgg-fc27-chemistry-style-roles",
     "futggFc27Definitions": "futgg-fc27-definitions",
     "futggFc27Evolution": "futgg-fc27-evolution",
@@ -220856,6 +221498,8 @@ export const groups = {
     "futggFc27PriceIndex": "futgg-fc27-price-index",
     "futggFc27PriceRangeChanges": "futgg-fc27-price-range-changes",
     "futggFc27Prices": "futgg-fc27-prices",
+    "futggFc27RecentChanges": "futgg-fc27-recent-changes",
+    "futggFc27Rush": "futgg-fc27-rush",
     "futggFc27SbcCategories": "futgg-fc27-sbc-categories",
     "futggFc27SbcSet": "futgg-fc27-sbc-set",
     "futggFc27SbcSetByChallenge": "futgg-fc27-sbc-set-by-challenge",
@@ -221703,6 +222347,7 @@ export const groups = {
     "attractionsSearch": "klook-attractions-search",
     "attractionsSuggest": "klook-attractions-suggest",
     "categories": "klook-categories",
+    "cities": "klook-cities",
     "destinations": "klook-destinations",
     "hot": "klook-hot",
     "interests": "klook-interests",
@@ -222276,6 +222921,8 @@ export const groups = {
     "organizations": "modrinth-organizations",
     "project": "modrinth-project",
     "projectDisclosures": "modrinth-project-disclosures",
+    "projectMembers": "modrinth-project-members",
+    "projectOrganization": "modrinth-project-organization",
     "projectVersion": "modrinth-project-version",
     "projectVersions": "modrinth-project-versions",
     "projects": "modrinth-projects",
@@ -222286,6 +222933,12 @@ export const groups = {
     "searchV3Options": "modrinth-search-v3-options",
     "statistics": "modrinth-statistics",
     "tags": "modrinth-tags",
+    "teamMembers": "modrinth-team-members",
+    "teams": "modrinth-teams",
+    "user": "modrinth-user",
+    "userCollections": "modrinth-user-collections",
+    "userProjects": "modrinth-user-projects",
+    "users": "modrinth-users",
     "version": "modrinth-version",
     "versions": "modrinth-versions"
   },
@@ -225510,7 +226163,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5591;
+export const operationCount = 5608;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -225892,6 +226545,10 @@ export const OperationIds = Object.freeze({
   "Bo3Tournaments": "bo3-tournaments",
   "Bo3Transfers": "bo3-transfers",
   "Bo3ValorantLeaderboard": "bo3-valorant-leaderboard",
+  "BoardGameGeekBoardgamegeekBlog": "boardgamegeek-blog",
+  "BoardGameGeekBoardgamegeekBlogpost": "boardgamegeek-blogpost",
+  "BoardGameGeekBoardgamegeekBlogposts": "boardgamegeek-blogposts",
+  "BoardGameGeekBoardgamegeekBlogs": "boardgamegeek-blogs",
   "BoardGameGeekBoardgamegeekCardsets": "boardgamegeek-cardsets",
   "BoardGameGeekBoardgamegeekEntity": "boardgamegeek-entity",
   "BoardGameGeekBoardgamegeekGame": "boardgamegeek-game",
@@ -227232,6 +227889,8 @@ export const OperationIds = Object.freeze({
   "FussballDeFussballdeTopScorers": "fussballde-top-scorers",
   "FutGgFutggFc27CampaignSquads": "futgg-fc27-campaign-squads",
   "FutGgFutggFc27Catalog": "futgg-fc27-catalog",
+  "FutGgFutggFc27CheapestByRating": "futgg-fc27-cheapest-by-rating",
+  "FutGgFutggFc27CheapestPricePerRating": "futgg-fc27-cheapest-price-per-rating",
   "FutGgFutggFc27ChemistryStyleRoles": "futgg-fc27-chemistry-style-roles",
   "FutGgFutggFc27Definitions": "futgg-fc27-definitions",
   "FutGgFutggFc27Evolution": "futgg-fc27-evolution",
@@ -227253,6 +227912,8 @@ export const OperationIds = Object.freeze({
   "FutGgFutggFc27PriceIndex": "futgg-fc27-price-index",
   "FutGgFutggFc27PriceRangeChanges": "futgg-fc27-price-range-changes",
   "FutGgFutggFc27Prices": "futgg-fc27-prices",
+  "FutGgFutggFc27RecentChanges": "futgg-fc27-recent-changes",
+  "FutGgFutggFc27Rush": "futgg-fc27-rush",
   "FutGgFutggFc27SbcCategories": "futgg-fc27-sbc-categories",
   "FutGgFutggFc27SbcSet": "futgg-fc27-sbc-set",
   "FutGgFutggFc27SbcSetByChallenge": "futgg-fc27-sbc-set-by-challenge",
@@ -227946,6 +228607,7 @@ export const OperationIds = Object.freeze({
   "KlookAttractionsSearch": "klook-attractions-search",
   "KlookAttractionsSuggest": "klook-attractions-suggest",
   "KlookCategories": "klook-categories",
+  "KlookCities": "klook-cities",
   "KlookDestinations": "klook-destinations",
   "KlookHot": "klook-hot",
   "KlookInterests": "klook-interests",
@@ -228427,6 +229089,8 @@ export const OperationIds = Object.freeze({
   "ModrinthOrganizations": "modrinth-organizations",
   "ModrinthProject": "modrinth-project",
   "ModrinthProjectDisclosures": "modrinth-project-disclosures",
+  "ModrinthProjectMembers": "modrinth-project-members",
+  "ModrinthProjectOrganization": "modrinth-project-organization",
   "ModrinthProjectVersion": "modrinth-project-version",
   "ModrinthProjectVersions": "modrinth-project-versions",
   "ModrinthProjects": "modrinth-projects",
@@ -228437,6 +229101,12 @@ export const OperationIds = Object.freeze({
   "ModrinthSearchV3Options": "modrinth-search-v3-options",
   "ModrinthStatistics": "modrinth-statistics",
   "ModrinthTags": "modrinth-tags",
+  "ModrinthTeamMembers": "modrinth-team-members",
+  "ModrinthTeams": "modrinth-teams",
+  "ModrinthUser": "modrinth-user",
+  "ModrinthUserCollections": "modrinth-user-collections",
+  "ModrinthUserProjects": "modrinth-user-projects",
+  "ModrinthUsers": "modrinth-users",
   "ModrinthVersion": "modrinth-version",
   "ModrinthVersions": "modrinth-versions",
   "MonclerCategories": "moncler-categories",
