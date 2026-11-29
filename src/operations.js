@@ -16415,6 +16415,26 @@ export const operations = {
       },
       {
         "in": "query",
+        "name": "has_online_services",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "accept_booksy_pay",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "accept_booksy_gift_cards",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "has_traveling_services",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
         "name": "business_ids",
         "type": "string"
       }
@@ -70956,6 +70976,71 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "fresha-landing-pages": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fresha-landing-pages",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/fresha/landing-pages",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "city",
+          "business_type_city",
+          "treatment_type_city",
+          "business_type_country",
+          "global_business_type",
+          "global_treatment_type"
+        ],
+        "in": "query",
+        "name": "kind",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "business_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "treatment_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "fresha-landing-venues": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -70974,7 +71059,6 @@ export const operations = {
       {
         "in": "query",
         "name": "city",
-        "required": true,
         "type": "string"
       },
       {
@@ -70985,6 +71069,16 @@ export const operations = {
       {
         "in": "query",
         "name": "treatment_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "district",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
         "type": "string"
       }
     ],
@@ -89033,6 +89127,103 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "hltv-events-archive": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hltv-events-archive",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hltv/events-archive",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "start_date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "end_date",
+        "type": "string"
+      },
+      {
+        "collectionFormat": "multi",
+        "enum": [
+          "MAJOR",
+          "INTLLAN",
+          "REGIONALLAN",
+          "LOCALLAN",
+          "ONLINE",
+          "OTHER"
+        ],
+        "in": "query",
+        "name": "event_type",
+        "type": "array"
+      },
+      {
+        "enum": [
+          "CS16"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "RANKED",
+          "UNRANKED"
+        ],
+        "in": "query",
+        "name": "valve_ranked",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "prize_min",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "prize_max",
+        "type": "integer"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "team",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "require_all_teams",
+        "type": "boolean"
+      },
+      {
+        "collectionFormat": "multi",
+        "in": "query",
+        "name": "player",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "require_all_players",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "hltv-match": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -89210,6 +89401,45 @@ export const operations = {
         "in": "query",
         "name": "team",
         "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "player",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "opponent",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "1",
+          "3",
+          "5"
+        ],
+        "in": "query",
+        "name": "best_of",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "GRAND_FINAL",
+          "PLAYOFFS",
+          "PRE_PLAYOFF"
+        ],
+        "in": "query",
+        "name": "playoff_match_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "RANKED",
+          "UNRANKED"
+        ],
+        "in": "query",
+        "name": "valve_ranked",
+        "type": "string"
       },
       {
         "in": "query",
@@ -102507,6 +102737,44 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "levelsfyi-community-comments": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-community-comments",
+    "method": "GET",
+    "path": "/levelsfyi/community-comments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "thread_id",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "DESC",
+          "ASC"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "levelsfyi-community-feed": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -102523,7 +102791,9 @@ export const operations = {
       {
         "enum": [
           "trending",
-          "new"
+          "new",
+          "relevance",
+          "topOfLastMonth"
         ],
         "in": "query",
         "name": "type",
@@ -102544,6 +102814,12 @@ export const operations = {
         "in": "query",
         "name": "limit",
         "type": "integer"
+      },
+      {
+        "collectionFormat": "csv",
+        "in": "query",
+        "name": "skip_thread_ids",
+        "type": "array"
       }
     ],
     "security": [
@@ -102785,6 +103061,35 @@ export const operations = {
         "name": "slugs",
         "required": true,
         "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "levelsfyi-news-stories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "levelsfyi-news-stories",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/levelsfyi/news-stories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
       }
     ],
     "security": [
@@ -109973,6 +110278,73 @@ export const operations = {
         "in": "query",
         "name": "longitude",
         "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "luma-user": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "luma-user",
+    "method": "GET",
+    "path": "/luma/user",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "user",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "luma-user-events": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "luma-user-events",
+    "method": "GET",
+    "path": "/luma/user-events",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "user",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "future",
+          "past"
+        ],
+        "in": "query",
+        "name": "period",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "pagination_limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "pagination_cursor",
+        "type": "string"
       }
     ],
     "security": [
@@ -126276,6 +126648,25 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "motogp-team": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "motogp-team",
+    "method": "GET",
+    "path": "/motogp/teams/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "motogp-teams": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -126322,7 +126713,8 @@ export const operations = {
       {
         "enum": [
           "team",
-          "constructor"
+          "constructor",
+          "rider"
         ],
         "in": "query",
         "name": "type",
@@ -127098,6 +127490,26 @@ export const operations = {
     "method": "GET",
     "path": "/nascar/standings/drivers/{series}",
     "pathParams": [
+      "series"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nascar-final-driver-standings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "nascar-final-driver-standings",
+    "method": "GET",
+    "path": "/nascar/standings/final-drivers/{season}/{series}",
+    "pathParams": [
+      "season",
       "series"
     ],
     "produces": [
@@ -129192,7 +129604,13 @@ export const operations = {
       {
         "enum": [
           "Points",
-          "Rebounds"
+          "Rebounds",
+          "Assists",
+          "Defense",
+          "Clutch",
+          "Efficiency",
+          "Fast Break",
+          "Scoring Breakdown"
         ],
         "in": "query",
         "name": "stat_category",
@@ -129200,20 +129618,27 @@ export const operations = {
       },
       {
         "enum": [
-          "Team"
+          "Team",
+          "Player"
         ],
         "in": "query",
         "name": "player_or_team",
         "type": "string"
       },
       {
+        "enum": [
+          "All Players",
+          "Rookies"
+        ],
         "in": "query",
         "name": "player_scope",
         "type": "string"
       },
       {
         "enum": [
-          "Season"
+          "Season",
+          "Last 10",
+          "Yesterday"
         ],
         "in": "query",
         "name": "game_scope",
@@ -129262,20 +129687,27 @@ export const operations = {
       },
       {
         "enum": [
-          "Season"
+          "Season",
+          "Last 10",
+          "Yesterday"
         ],
         "in": "query",
         "name": "game_scope",
         "type": "string"
       },
       {
+        "enum": [
+          "All Players",
+          "Rookies"
+        ],
         "in": "query",
         "name": "player_scope",
         "type": "string"
       },
       {
         "enum": [
-          "Player"
+          "Player",
+          "Team"
         ],
         "in": "query",
         "name": "player_or_team",
@@ -129283,7 +129715,9 @@ export const operations = {
       },
       {
         "enum": [
-          "Traditional"
+          "Traditional",
+          "Advanced",
+          "Tracking"
         ],
         "in": "query",
         "name": "stat_type",
@@ -129717,6 +130151,9 @@ export const operations = {
       },
       {
         "enum": [
+          "2",
+          "3",
+          "4",
           "5"
         ],
         "in": "query",
@@ -130026,7 +130463,13 @@ export const operations = {
       },
       {
         "enum": [
-          "Last 5 Minutes"
+          "Last 5 Minutes",
+          "Last 4 Minutes",
+          "Last 3 Minutes",
+          "Last 2 Minutes",
+          "Last 1 Minute",
+          "Last 30 Seconds",
+          "Last 10 Seconds"
         ],
         "in": "query",
         "name": "clutch_time",
@@ -130034,16 +130477,15 @@ export const operations = {
       },
       {
         "enum": [
-          "Ahead or Behind"
+          "Ahead or Behind",
+          "Behind or Tied",
+          "Ahead or Tied"
         ],
         "in": "query",
         "name": "ahead_behind",
         "type": "string"
       },
       {
-        "enum": [
-          "5"
-        ],
         "in": "query",
         "name": "point_diff",
         "type": "integer"
@@ -130774,7 +131216,9 @@ export const operations = {
     "queryParams": [
       {
         "enum": [
-          "00"
+          "00",
+          "20",
+          "10"
         ],
         "in": "query",
         "name": "league_id",
@@ -130790,7 +131234,9 @@ export const operations = {
           "Regular Season",
           "Playoffs",
           "Pre Season",
-          "All Star"
+          "All Star",
+          "PlayIn",
+          "IST"
         ],
         "in": "query",
         "name": "season_type",
@@ -130803,7 +131249,7 @@ export const operations = {
           "Misc",
           "Scoring",
           "Defense",
-          "Opponent"
+          "Usage"
         ],
         "in": "query",
         "name": "measure_type",
@@ -130815,12 +131261,219 @@ export const operations = {
           "Totals",
           "Per36",
           "Per48",
+          "Per40",
+          "PerMinute",
           "Per100Possessions",
+          "Per100Plays",
           "MinutesPer",
           "PerPossession"
         ],
         "in": "query",
         "name": "per_mode",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Home",
+          "Road"
+        ],
+        "in": "query",
+        "name": "location",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "W",
+          "L"
+        ],
+        "in": "query",
+        "name": "outcome",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Pre All-Star",
+          "Post All-Star"
+        ],
+        "in": "query",
+        "name": "season_segment",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "First Half",
+          "Second Half",
+          "Overtime"
+        ],
+        "in": "query",
+        "name": "game_segment",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last_n_games",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "month",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "period",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "East",
+          "West"
+        ],
+        "in": "query",
+        "name": "conference",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "East",
+          "West"
+        ],
+        "in": "query",
+        "name": "vs_conference",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Atlantic",
+          "Central",
+          "Southeast",
+          "Northwest",
+          "Pacific",
+          "Southwest"
+        ],
+        "in": "query",
+        "name": "division",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Atlantic",
+          "Central",
+          "Southeast",
+          "Northwest",
+          "Pacific",
+          "Southwest"
+        ],
+        "in": "query",
+        "name": "vs_division",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "opponent_team_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "G",
+          "F",
+          "C"
+        ],
+        "in": "query",
+        "name": "player_position",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Starters",
+          "Bench"
+        ],
+        "in": "query",
+        "name": "starter_bench",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Rookie",
+          "Sophomore",
+          "Veteran"
+        ],
+        "in": "query",
+        "name": "player_experience",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Y",
+          "N"
+        ],
+        "in": "query",
+        "name": "plus_minus",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Y",
+          "N"
+        ],
+        "in": "query",
+        "name": "pace_adjust",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "24-22",
+          "22-18 Very Early",
+          "18-15 Early",
+          "15-7 Average",
+          "7-4 Late",
+          "4-0 Very Late",
+          "ShotClock Off"
+        ],
+        "in": "query",
+        "name": "shot_clock_range",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "college",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "draft_year",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "1st Round",
+          "2nd Round",
+          "1st Pick",
+          "Lottery Pick",
+          "Undrafted"
+        ],
+        "in": "query",
+        "name": "draft_pick",
         "type": "string"
       }
     ],
@@ -131038,7 +131691,11 @@ export const operations = {
       {
         "enum": [
           "Overall",
-          "3 Pointers"
+          "3 Pointers",
+          "2 Pointers",
+          "Less Than 6Ft",
+          "Less Than 10Ft",
+          "Greater Than 15Ft"
         ],
         "in": "query",
         "name": "defense_category",
@@ -131095,10 +131752,30 @@ export const operations = {
       },
       {
         "enum": [
-          "SpeedDistance"
+          "SpeedDistance",
+          "Drives",
+          "Defense",
+          "CatchShoot",
+          "Passing",
+          "Possessions",
+          "PullUpShot",
+          "Rebounding",
+          "Efficiency",
+          "ElbowTouch",
+          "PostTouch",
+          "PaintTouch"
         ],
         "in": "query",
         "name": "pt_measure_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Player",
+          "Team"
+        ],
+        "in": "query",
+        "name": "player_or_team",
         "type": "string"
       }
     ],
@@ -131193,7 +131870,17 @@ export const operations = {
       {
         "enum": [
           "FGA",
-          "FG_PCT"
+          "FGM",
+          "FG3A",
+          "FG3M",
+          "FG_PCT",
+          "FG3_PCT",
+          "EFG_PCT",
+          "TS_PCT",
+          "PTS",
+          "PTS_FB",
+          "PTS_OFF_TOV",
+          "PTS_2ND_CHANCE"
         ],
         "in": "query",
         "name": "context_measure",
@@ -131286,7 +131973,16 @@ export const operations = {
       },
       {
         "enum": [
-          "Isolation"
+          "Cut",
+          "Handoff",
+          "Isolation",
+          "Misc",
+          "OffScreen",
+          "Postup",
+          "PRBallHandler",
+          "PRRollMan",
+          "Spotup",
+          "Transition"
         ],
         "in": "query",
         "name": "play_type",
@@ -131302,7 +131998,8 @@ export const operations = {
       },
       {
         "enum": [
-          "T"
+          "T",
+          "P"
         ],
         "in": "query",
         "name": "player_or_team",
@@ -131310,7 +132007,8 @@ export const operations = {
       },
       {
         "enum": [
-          "offensive"
+          "offensive",
+          "defensive"
         ],
         "in": "query",
         "name": "type_grouping",
@@ -132137,6 +132835,11 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "By Zone",
+          "5ft Range",
+          "8ft Range"
+        ],
         "in": "query",
         "name": "distance_range",
         "type": "string"
@@ -132163,7 +132866,9 @@ export const operations = {
     "queryParams": [
       {
         "enum": [
-          "00"
+          "00",
+          "20",
+          "10"
         ],
         "in": "query",
         "name": "league_id",
@@ -132179,7 +132884,9 @@ export const operations = {
           "Regular Season",
           "Playoffs",
           "Pre Season",
-          "All Star"
+          "All Star",
+          "PlayIn",
+          "IST"
         ],
         "in": "query",
         "name": "season_type",
@@ -132192,7 +132899,8 @@ export const operations = {
           "Misc",
           "Scoring",
           "Defense",
-          "Opponent"
+          "Opponent",
+          "Four Factors"
         ],
         "in": "query",
         "name": "measure_type",
@@ -132204,12 +132912,192 @@ export const operations = {
           "Totals",
           "Per36",
           "Per48",
+          "Per40",
+          "PerMinute",
           "Per100Possessions",
+          "Per100Plays",
           "MinutesPer",
           "PerPossession"
         ],
         "in": "query",
         "name": "per_mode",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Home",
+          "Road"
+        ],
+        "in": "query",
+        "name": "location",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "W",
+          "L"
+        ],
+        "in": "query",
+        "name": "outcome",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Pre All-Star",
+          "Post All-Star"
+        ],
+        "in": "query",
+        "name": "season_segment",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "First Half",
+          "Second Half",
+          "Overtime"
+        ],
+        "in": "query",
+        "name": "game_segment",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last_n_games",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "month",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "period",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "East",
+          "West"
+        ],
+        "in": "query",
+        "name": "conference",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "East",
+          "West"
+        ],
+        "in": "query",
+        "name": "vs_conference",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Atlantic",
+          "Central",
+          "Southeast",
+          "Northwest",
+          "Pacific",
+          "Southwest"
+        ],
+        "in": "query",
+        "name": "division",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Atlantic",
+          "Central",
+          "Southeast",
+          "Northwest",
+          "Pacific",
+          "Southwest"
+        ],
+        "in": "query",
+        "name": "vs_division",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "opponent_team_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "G",
+          "F",
+          "C"
+        ],
+        "in": "query",
+        "name": "player_position",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Starters",
+          "Bench"
+        ],
+        "in": "query",
+        "name": "starter_bench",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Rookie",
+          "Sophomore",
+          "Veteran"
+        ],
+        "in": "query",
+        "name": "player_experience",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Y",
+          "N"
+        ],
+        "in": "query",
+        "name": "plus_minus",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Y",
+          "N"
+        ],
+        "in": "query",
+        "name": "pace_adjust",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "24-22",
+          "22-18 Very Early",
+          "18-15 Early",
+          "15-7 Average",
+          "7-4 Late",
+          "4-0 Very Late",
+          "ShotClock Off"
+        ],
+        "in": "query",
+        "name": "shot_clock_range",
         "type": "string"
       }
     ],
@@ -132235,11 +133123,27 @@ export const operations = {
       {
         "enum": [
           "PTS",
+          "FGM",
+          "FGA",
+          "FG_PCT",
+          "FG3M",
+          "FG3A",
+          "FG3_PCT",
+          "FTM",
+          "FTA",
+          "FT_PCT",
+          "OREB",
+          "DREB",
           "REB",
           "AST",
-          "BLK",
           "STL",
-          "TOV"
+          "BLK",
+          "TOV",
+          "PF",
+          "EFF",
+          "AST_TOV",
+          "STL_TOV",
+          "MIN"
         ],
         "in": "query",
         "name": "stat_category",
@@ -132264,7 +133168,7 @@ export const operations = {
           "Regular Season",
           "Playoffs",
           "Pre Season",
-          "All Star"
+          "PlayIn"
         ],
         "in": "query",
         "name": "season_type",
@@ -132274,11 +133178,7 @@ export const operations = {
         "enum": [
           "PerGame",
           "Totals",
-          "Per36",
-          "Per48",
-          "Per100Possessions",
-          "MinutesPer",
-          "PerPossession"
+          "Per48"
         ],
         "in": "query",
         "name": "per_mode",
@@ -132286,7 +133186,9 @@ export const operations = {
       },
       {
         "enum": [
-          "S"
+          "S",
+          "Rookies",
+          "RS"
         ],
         "in": "query",
         "name": "scope",
@@ -134669,6 +135571,113 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "nhl-club-schedule": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-club-schedule",
+    "method": "GET",
+    "path": "/nhl/club-schedule",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "team",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "month",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "week",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-club-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-club-stats",
+    "method": "GET",
+    "path": "/nhl/club-stats",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "team",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "2",
+          "3"
+        ],
+        "in": "query",
+        "name": "game_type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-club-stats-seasons": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-club-stats-seasons",
+    "method": "GET",
+    "path": "/nhl/club-stats/seasons",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "team",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "nhl-countries": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -134788,6 +135797,18 @@ export const operations = {
         "in": "query",
         "name": "game_type",
         "type": "string"
+      },
+      {
+        "enum": [
+          "detail",
+          "comparison",
+          "5v5",
+          "shot-location",
+          "save-percentage"
+        ],
+        "in": "query",
+        "name": "section",
+        "type": "string"
       }
     ],
     "security": [
@@ -134828,6 +135849,20 @@ export const operations = {
         "in": "query",
         "name": "game_type",
         "type": "string"
+      },
+      {
+        "enum": [
+          "detail",
+          "comparison",
+          "shot-speed",
+          "skating-speed",
+          "skating-distance",
+          "zone-time",
+          "shot-location"
+        ],
+        "in": "query",
+        "name": "section",
+        "type": "string"
       }
     ],
     "security": [
@@ -134867,6 +135902,20 @@ export const operations = {
         ],
         "in": "query",
         "name": "game_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "detail",
+          "comparison",
+          "zone-time",
+          "shot-speed",
+          "skating-speed",
+          "skating-distance",
+          "shot-location"
+        ],
+        "in": "query",
+        "name": "section",
         "type": "string"
       }
     ],
@@ -134988,6 +136037,32 @@ export const operations = {
     "id": "nhl-gamecenter-shifts",
     "method": "GET",
     "path": "/nhl/gamecenter/shifts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "game_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-gamecenter-story": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-gamecenter-story",
+    "method": "GET",
+    "path": "/nhl/gamecenter/story",
     "pathParams": [],
     "produces": [
       "application/json"
@@ -135177,6 +136252,46 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "nhl-players-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-players-search",
+    "method": "GET",
+    "path": "/nhl/players/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "in": "query",
+        "name": "active",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "nhl-playoff-bracket": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -135195,6 +136310,32 @@ export const operations = {
       {
         "in": "query",
         "name": "year",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-prospects": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-prospects",
+    "method": "GET",
+    "path": "/nhl/prospects",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "team",
         "required": true,
         "type": "string"
       }
@@ -135350,6 +136491,25 @@ export const operations = {
         "type": "string"
       }
     ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "nhl-standings-seasons": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "nhl-standings-seasons",
+    "method": "GET",
+    "path": "/nhl/standings/seasons",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
     "security": [
       "ApiKeyAuth"
     ]
@@ -145643,6 +146803,35 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "pgatour-hole-by-hole": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-hole-by-hole",
+    "method": "GET",
+    "path": "/pgatour/hole-by-hole",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "tournament_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "round",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "pgatour-leaderboard": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -145821,6 +147010,76 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "pgatour-priority-rankings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-priority-rankings",
+    "method": "GET",
+    "path": "/pgatour/priority-rankings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "R",
+          "S",
+          "H",
+          "Y"
+        ],
+        "in": "query",
+        "name": "tour",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-record-stat": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-record-stat",
+    "method": "GET",
+    "path": "/pgatour/records/{record_id}",
+    "pathParams": [
+      "record_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-records": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-records",
+    "method": "GET",
+    "path": "/pgatour/records",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "pgatour-schedule": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -145976,6 +147235,23 @@ export const operations = {
         "type": "integer"
       }
     ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-signature-standings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-signature-standings",
+    "method": "GET",
+    "path": "/pgatour/signature-standings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
     "security": [
       "ApiKeyAuth"
     ]
@@ -146154,6 +147430,30 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "pgatour-tournament-leaderboard": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pgatour-tournament-leaderboard",
+    "method": "GET",
+    "path": "/pgatour/tournament-leaderboard",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "tournament_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -178613,6 +179913,137 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "speedrun-derived-games": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "speedrun-derived-games",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/speedrun/games/{id}/derived-games",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "abbreviation",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "released",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "platform",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "region",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "gametype",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "engine",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "developer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "publisher",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "name.int",
+          "name.jap",
+          "abbreviation",
+          "released",
+          "created",
+          "similarity"
+        ],
+        "in": "query",
+        "name": "orderby",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "in": "query",
+        "name": "direction",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "_bulk",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "romhack",
+        "type": "boolean"
+      },
+      {
+        "collectionFormat": "csv",
+        "enum": [
+          "categories",
+          "levels",
+          "variables",
+          "platforms",
+          "regions",
+          "gametypes",
+          "genres",
+          "engines",
+          "developers",
+          "publishers"
+        ],
+        "in": "query",
+        "name": "embed",
+        "type": "array"
+      },
+      {
+        "in": "query",
+        "name": "max",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "offset",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "speedrun-game-detail": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -207728,6 +209159,27 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "wta-match-point-by-point": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-match-point-by-point",
+    "method": "GET",
+    "path": "/wta/tournaments/{group_id}/{year}/matches/{match_id}/point-by-point",
+    "pathParams": [
+      "group_id",
+      "year",
+      "match_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "wta-match-states": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -207737,6 +209189,27 @@ export const operations = {
     "method": "GET",
     "path": "/wta/match-states",
     "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "wta-match-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "wta-match-stats",
+    "method": "GET",
+    "path": "/wta/tournaments/{group_id}/{year}/matches/{match_id}/stats",
+    "pathParams": [
+      "group_id",
+      "year",
+      "match_id"
+    ],
     "produces": [
       "application/json"
     ],
@@ -218481,6 +219954,7 @@ export const groups = {
     "freemalaysiatodaySections": "freemalaysiatoday-sections"
   },
   "fresha": {
+    "landingPages": "fresha-landing-pages",
     "landingVenues": "fresha-landing-venues",
     "searchCount": "fresha-search-count",
     "searchVenues": "fresha-search-venues",
@@ -219007,6 +220481,7 @@ export const groups = {
     "coach": "hltv-coach",
     "event": "hltv-event",
     "events": "hltv-events",
+    "eventsArchive": "hltv-events-archive",
     "match": "hltv-match",
     "matches": "hltv-matches",
     "news": "hltv-news",
@@ -219472,6 +220947,7 @@ export const groups = {
   "levelsFyi": {
     "levelsfyiCities": "levelsfyi-cities",
     "levelsfyiCommunities": "levelsfyi-communities",
+    "levelsfyiCommunityComments": "levelsfyi-community-comments",
     "levelsfyiCommunityFeed": "levelsfyi-community-feed",
     "levelsfyiCommunityThread": "levelsfyi-community-thread",
     "levelsfyiCompaniesByLevel": "levelsfyi-companies-by-level",
@@ -219484,6 +220960,7 @@ export const groups = {
     "levelsfyiJobFamilies": "levelsfyi-job-families",
     "levelsfyiJobTitles": "levelsfyi-job-titles",
     "levelsfyiLocations": "levelsfyi-locations",
+    "levelsfyiNewsStories": "levelsfyi-news-stories",
     "levelsfyiSalaries": "levelsfyi-salaries",
     "levelsfyiSitemap": "levelsfyi-sitemap",
     "levelsfyiTopCompanies": "levelsfyi-top-companies"
@@ -219671,7 +221148,9 @@ export const groups = {
     "place": "luma-place",
     "placeCalendars": "luma-place-calendars",
     "placeEvents": "luma-place-events",
-    "places": "luma-places"
+    "places": "luma-places",
+    "user": "luma-user",
+    "userEvents": "luma-user-events"
   },
   "macRumors": {
     "macrumorsArticle": "macrumors-article",
@@ -220020,6 +221499,7 @@ export const groups = {
     "motogpStandings": "motogp-standings",
     "motogpStandingsFiles": "motogp-standings-files",
     "motogpStartingGrid": "motogp-starting-grid",
+    "motogpTeam": "motogp-team",
     "motogpTeams": "motogp-teams",
     "motogpWorldStandings": "motogp-world-standings"
   },
@@ -220045,6 +221525,7 @@ export const groups = {
   },
   "nascar": {
     "driverStandings": "nascar-driver-standings",
+    "finalDriverStandings": "nascar-final-driver-standings",
     "lapAverages": "nascar-lap-averages",
     "lapNotes": "nascar-lap-notes",
     "lapTimes": "nascar-lap-times",
@@ -220272,6 +221753,9 @@ export const groups = {
     "suggest": "nfhs-suggest"
   },
   "nhl": {
+    "clubSchedule": "nhl-club-schedule",
+    "clubStats": "nhl-club-stats",
+    "clubStatsSeasons": "nhl-club-stats-seasons",
     "countries": "nhl-countries",
     "draftPicks": "nhl-draft-picks",
     "draftRankings": "nhl-draft-rankings",
@@ -220283,17 +221767,21 @@ export const groups = {
     "gamecenterPlayByPlay": "nhl-gamecenter-play-by-play",
     "gamecenterRightRail": "nhl-gamecenter-right-rail",
     "gamecenterShifts": "nhl-gamecenter-shifts",
+    "gamecenterStory": "nhl-gamecenter-story",
     "leadersGoalies": "nhl-leaders-goalies",
     "leadersSkaters": "nhl-leaders-skaters",
     "player": "nhl-player",
     "playerGameLog": "nhl-player-game-log",
+    "playersSearch": "nhl-players-search",
     "playoffBracket": "nhl-playoff-bracket",
+    "prospects": "nhl-prospects",
     "roster": "nhl-roster",
     "rosterSeasons": "nhl-roster-seasons",
     "schedule": "nhl-schedule",
     "scores": "nhl-scores",
     "seasons": "nhl-seasons",
     "standings": "nhl-standings",
+    "standingsSeasons": "nhl-standings-seasons",
     "stats": "nhl-stats",
     "statsConfig": "nhl-stats-config",
     "teams": "nhl-teams"
@@ -220618,23 +222106,29 @@ export const groups = {
     "pgatourCupOptions": "pgatour-cup-options",
     "pgatourCupStandings": "pgatour-cup-standings",
     "pgatourCups": "pgatour-cups",
+    "pgatourHoleByHole": "pgatour-hole-by-hole",
     "pgatourLeaderboard": "pgatour-leaderboard",
     "pgatourPlayer": "pgatour-player",
     "pgatourPlayerCareer": "pgatour-player-career",
     "pgatourPlayerResults": "pgatour-player-results",
     "pgatourPlayerStats": "pgatour-player-stats",
     "pgatourPlayers": "pgatour-players",
+    "pgatourPriorityRankings": "pgatour-priority-rankings",
+    "pgatourRecordStat": "pgatour-record-stat",
+    "pgatourRecords": "pgatour-records",
     "pgatourSchedule": "pgatour-schedule",
     "pgatourScheduleSeasons": "pgatour-schedule-seasons",
     "pgatourScorecard": "pgatour-scorecard",
     "pgatourScorecardStats": "pgatour-scorecard-stats",
     "pgatourShotDetails": "pgatour-shot-details",
+    "pgatourSignatureStandings": "pgatour-signature-standings",
     "pgatourStatDetail": "pgatour-stat-detail",
     "pgatourStatOptions": "pgatour-stat-options",
     "pgatourStats": "pgatour-stats",
     "pgatourTournamentBroadcast": "pgatour-tournament-broadcast",
     "pgatourTournamentCourseStats": "pgatour-tournament-course-stats",
     "pgatourTournamentField": "pgatour-tournament-field",
+    "pgatourTournamentLeaderboard": "pgatour-tournament-leaderboard",
     "pgatourTournamentLinks": "pgatour-tournament-links",
     "pgatourTournamentOverview": "pgatour-tournament-overview",
     "pgatourTournamentPastResults": "pgatour-tournament-past-results",
@@ -221755,6 +223249,7 @@ export const groups = {
     "speedrunCategoryDetail": "speedrun-category-detail",
     "speedrunCategoryRecords": "speedrun-category-records",
     "speedrunCategoryVariables": "speedrun-category-variables",
+    "speedrunDerivedGames": "speedrun-derived-games",
     "speedrunGameDetail": "speedrun-game-detail",
     "speedrunGameLeaderboard": "speedrun-game-leaderboard",
     "speedrunGameSummary": "speedrun-game-summary",
@@ -222857,7 +224352,9 @@ export const groups = {
     "coach": "wta-coach",
     "coaches": "wta-coaches",
     "countries": "wta-countries",
+    "matchPointByPoint": "wta-match-point-by-point",
     "matchStates": "wta-match-states",
+    "matchStats": "wta-match-stats",
     "player": "wta-player",
     "playerDetailed": "wta-player-detailed",
     "playerHeadToHead": "wta-player-head-to-head",
@@ -223167,7 +224664,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 5548;
+export const operationCount = 5572;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -224841,6 +226338,7 @@ export const OperationIds = Object.freeze({
   "France24France24Sections": "france24-sections",
   "FreeMalaysiaTodayFreemalaysiatodayNews": "freemalaysiatoday-news",
   "FreeMalaysiaTodayFreemalaysiatodaySections": "freemalaysiatoday-sections",
+  "FreshaLandingPages": "fresha-landing-pages",
   "FreshaLandingVenues": "fresha-landing-venues",
   "FreshaSearchCount": "fresha-search-count",
   "FreshaSearchVenues": "fresha-search-venues",
@@ -225281,6 +226779,7 @@ export const OperationIds = Object.freeze({
   "HltvCoach": "hltv-coach",
   "HltvEvent": "hltv-event",
   "HltvEvents": "hltv-events",
+  "HltvEventsArchive": "hltv-events-archive",
   "HltvMatch": "hltv-match",
   "HltvMatches": "hltv-matches",
   "HltvNews": "hltv-news",
@@ -225656,6 +227155,7 @@ export const OperationIds = Object.freeze({
   "LetterboxdSearch": "letterboxd-search",
   "LevelsFyiLevelsfyiCities": "levelsfyi-cities",
   "LevelsFyiLevelsfyiCommunities": "levelsfyi-communities",
+  "LevelsFyiLevelsfyiCommunityComments": "levelsfyi-community-comments",
   "LevelsFyiLevelsfyiCommunityFeed": "levelsfyi-community-feed",
   "LevelsFyiLevelsfyiCommunityThread": "levelsfyi-community-thread",
   "LevelsFyiLevelsfyiCompaniesByLevel": "levelsfyi-companies-by-level",
@@ -225668,6 +227168,7 @@ export const OperationIds = Object.freeze({
   "LevelsFyiLevelsfyiJobFamilies": "levelsfyi-job-families",
   "LevelsFyiLevelsfyiJobTitles": "levelsfyi-job-titles",
   "LevelsFyiLevelsfyiLocations": "levelsfyi-locations",
+  "LevelsFyiLevelsfyiNewsStories": "levelsfyi-news-stories",
   "LevelsFyiLevelsfyiSalaries": "levelsfyi-salaries",
   "LevelsFyiLevelsfyiSitemap": "levelsfyi-sitemap",
   "LevelsFyiLevelsfyiTopCompanies": "levelsfyi-top-companies",
@@ -225834,6 +227335,8 @@ export const OperationIds = Object.freeze({
   "LumaPlaceCalendars": "luma-place-calendars",
   "LumaPlaceEvents": "luma-place-events",
   "LumaPlaces": "luma-places",
+  "LumaUser": "luma-user",
+  "LumaUserEvents": "luma-user-events",
   "MacRumorsMacrumorsArticle": "macrumors-article",
   "MacRumorsMacrumorsAuthor": "macrumors-author",
   "MacRumorsMacrumorsHeadlines": "macrumors-headlines",
@@ -226120,6 +227623,7 @@ export const OperationIds = Object.freeze({
   "MotoGpMotogpStandings": "motogp-standings",
   "MotoGpMotogpStandingsFiles": "motogp-standings-files",
   "MotoGpMotogpStartingGrid": "motogp-starting-grid",
+  "MotoGpMotogpTeam": "motogp-team",
   "MotoGpMotogpTeams": "motogp-teams",
   "MotoGpMotogpWorldStandings": "motogp-world-standings",
   "MtggoldfishArchetype": "mtggoldfish-archetype",
@@ -226141,6 +227645,7 @@ export const OperationIds = Object.freeze({
   "MtggoldfishTournament": "mtggoldfish-tournament",
   "MtggoldfishTournaments": "mtggoldfish-tournaments",
   "NascarDriverStandings": "nascar-driver-standings",
+  "NascarFinalDriverStandings": "nascar-final-driver-standings",
   "NascarLapAverages": "nascar-lap-averages",
   "NascarLapNotes": "nascar-lap-notes",
   "NascarLapTimes": "nascar-lap-times",
@@ -226334,6 +227839,9 @@ export const OperationIds = Object.freeze({
   "NfhsSports": "nfhs-sports",
   "NfhsStates": "nfhs-states",
   "NfhsSuggest": "nfhs-suggest",
+  "NhlClubSchedule": "nhl-club-schedule",
+  "NhlClubStats": "nhl-club-stats",
+  "NhlClubStatsSeasons": "nhl-club-stats-seasons",
   "NhlCountries": "nhl-countries",
   "NhlDraftPicks": "nhl-draft-picks",
   "NhlDraftRankings": "nhl-draft-rankings",
@@ -226345,17 +227853,21 @@ export const OperationIds = Object.freeze({
   "NhlGamecenterPlayByPlay": "nhl-gamecenter-play-by-play",
   "NhlGamecenterRightRail": "nhl-gamecenter-right-rail",
   "NhlGamecenterShifts": "nhl-gamecenter-shifts",
+  "NhlGamecenterStory": "nhl-gamecenter-story",
   "NhlLeadersGoalies": "nhl-leaders-goalies",
   "NhlLeadersSkaters": "nhl-leaders-skaters",
   "NhlPlayer": "nhl-player",
   "NhlPlayerGameLog": "nhl-player-game-log",
+  "NhlPlayersSearch": "nhl-players-search",
   "NhlPlayoffBracket": "nhl-playoff-bracket",
+  "NhlProspects": "nhl-prospects",
   "NhlRoster": "nhl-roster",
   "NhlRosterSeasons": "nhl-roster-seasons",
   "NhlSchedule": "nhl-schedule",
   "NhlScores": "nhl-scores",
   "NhlSeasons": "nhl-seasons",
   "NhlStandings": "nhl-standings",
+  "NhlStandingsSeasons": "nhl-standings-seasons",
   "NhlStats": "nhl-stats",
   "NhlStatsConfig": "nhl-stats-config",
   "NhlTeams": "nhl-teams",
@@ -226624,23 +228136,29 @@ export const OperationIds = Object.freeze({
   "PgaTourPgatourCupOptions": "pgatour-cup-options",
   "PgaTourPgatourCupStandings": "pgatour-cup-standings",
   "PgaTourPgatourCups": "pgatour-cups",
+  "PgaTourPgatourHoleByHole": "pgatour-hole-by-hole",
   "PgaTourPgatourLeaderboard": "pgatour-leaderboard",
   "PgaTourPgatourPlayer": "pgatour-player",
   "PgaTourPgatourPlayerCareer": "pgatour-player-career",
   "PgaTourPgatourPlayerResults": "pgatour-player-results",
   "PgaTourPgatourPlayerStats": "pgatour-player-stats",
   "PgaTourPgatourPlayers": "pgatour-players",
+  "PgaTourPgatourPriorityRankings": "pgatour-priority-rankings",
+  "PgaTourPgatourRecordStat": "pgatour-record-stat",
+  "PgaTourPgatourRecords": "pgatour-records",
   "PgaTourPgatourSchedule": "pgatour-schedule",
   "PgaTourPgatourScheduleSeasons": "pgatour-schedule-seasons",
   "PgaTourPgatourScorecard": "pgatour-scorecard",
   "PgaTourPgatourScorecardStats": "pgatour-scorecard-stats",
   "PgaTourPgatourShotDetails": "pgatour-shot-details",
+  "PgaTourPgatourSignatureStandings": "pgatour-signature-standings",
   "PgaTourPgatourStatDetail": "pgatour-stat-detail",
   "PgaTourPgatourStatOptions": "pgatour-stat-options",
   "PgaTourPgatourStats": "pgatour-stats",
   "PgaTourPgatourTournamentBroadcast": "pgatour-tournament-broadcast",
   "PgaTourPgatourTournamentCourseStats": "pgatour-tournament-course-stats",
   "PgaTourPgatourTournamentField": "pgatour-tournament-field",
+  "PgaTourPgatourTournamentLeaderboard": "pgatour-tournament-leaderboard",
   "PgaTourPgatourTournamentLinks": "pgatour-tournament-links",
   "PgaTourPgatourTournamentOverview": "pgatour-tournament-overview",
   "PgaTourPgatourTournamentPastResults": "pgatour-tournament-past-results",
@@ -227591,6 +229109,7 @@ export const OperationIds = Object.freeze({
   "SpeedrunComSpeedrunCategoryDetail": "speedrun-category-detail",
   "SpeedrunComSpeedrunCategoryRecords": "speedrun-category-records",
   "SpeedrunComSpeedrunCategoryVariables": "speedrun-category-variables",
+  "SpeedrunComSpeedrunDerivedGames": "speedrun-derived-games",
   "SpeedrunComSpeedrunGameDetail": "speedrun-game-detail",
   "SpeedrunComSpeedrunGameLeaderboard": "speedrun-game-leaderboard",
   "SpeedrunComSpeedrunGameSummary": "speedrun-game-summary",
@@ -228467,7 +229986,9 @@ export const OperationIds = Object.freeze({
   "WtaCoach": "wta-coach",
   "WtaCoaches": "wta-coaches",
   "WtaCountries": "wta-countries",
+  "WtaMatchPointByPoint": "wta-match-point-by-point",
   "WtaMatchStates": "wta-match-states",
+  "WtaMatchStats": "wta-match-stats",
   "WtaPlayer": "wta-player",
   "WtaPlayerDetailed": "wta-player-detailed",
   "WtaPlayerHeadToHead": "wta-player-head-to-head",

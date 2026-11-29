@@ -10364,6 +10364,7 @@ export interface ModelBooksyBusinessDetail {
   "booking_mode"?: string;
   "booking_policy"?: string;
   "categories"?: Array<ModelBooksyBusinessCategory>;
+  "contact_name"?: string;
   "credit_cards"?: string;
   "description"?: string;
   "facebook_link"?: string;
@@ -10393,6 +10394,8 @@ export interface ModelBooksyBusinessDetail {
   "score"?: number;
   "service_categories"?: Array<ModelBooksyServiceCategory>;
   "slug"?: string;
+  "staff"?: Record<string, unknown>;
+  "staffers"?: Record<string, unknown>;
   "subdomain"?: string;
   "thumbnail_photo"?: string;
   "top_services"?: Array<ModelBooksyBusinessService>;
@@ -10479,6 +10482,7 @@ export interface ModelBooksyBusinessSummary {
   "accept_booksy_gift_cards"?: boolean;
   "accept_booksy_pay"?: boolean;
   "best_of_booksy_badge"?: string;
+  "contact_name"?: string;
   "cover_image"?: string;
   "distance"?: number;
   "has_online_services"?: boolean;
@@ -10496,6 +10500,8 @@ export interface ModelBooksyBusinessSummary {
   "reviews_rank"?: number;
   "reviews_stars"?: number;
   "score"?: number;
+  "staff"?: Record<string, unknown>;
+  "staffers"?: Record<string, unknown>;
 }
 
 export interface ModelBooksyBusinessesResponse {
@@ -34504,6 +34510,7 @@ export interface ModelFeverCity {
   "is_top_city"?: boolean;
   "language"?: string;
   "latitude"?: number;
+  "location_id"?: Record<string, unknown>;
   "longitude"?: number;
   "region_abbreviation"?: string;
   "slug"?: string;
@@ -34544,6 +34551,8 @@ export interface ModelFeverFilterValue {
   "category_url"?: string;
   "disallow_indexing"?: boolean;
   "id"?: string;
+  "photo"?: string;
+  "related_filter"?: Record<string, unknown>;
   "slug"?: string;
   "title"?: string;
 }
@@ -34603,26 +34612,51 @@ export interface ModelFeverPlanPlacesResponse {
 }
 
 export interface ModelFeverPlanResponse {
+  "available_locales"?: Array<string>;
+  "base_locale"?: string;
+  "cancellation_policy"?: Record<string, unknown>;
   "categories"?: Array<string>;
+  "category"?: string;
+  "city_available_locales"?: Array<string>;
   "city_code"?: string;
+  "city_country_iso_code"?: string;
   "city_slug"?: string;
+  "city_slug_lang"?: string;
+  "city_standard_id"?: number;
+  "custom_labels"?: Record<string, unknown>;
   "description"?: string;
+  "exchange_policy"?: Record<string, unknown>;
   "first_active_session_date"?: string;
   "first_session_date"?: string;
   "gallery"?: Array<string>;
+  "gallery_layout"?: string;
   "has_multiple_sessions"?: boolean;
+  "has_seasons"?: boolean;
   "id"?: number;
+  "immersive"?: Record<string, unknown>;
+  "immersive_url"?: string;
   "is_timeless"?: boolean;
+  "is_urgent"?: boolean;
   "last_active_session_date"?: string;
   "last_session_date"?: string;
+  "link_out_info"?: Record<string, unknown>;
+  "logo_url"?: string;
+  "media_gallery"?: Record<string, unknown>;
+  "meta"?: Record<string, unknown>;
   "name"?: string;
   "places"?: Array<ModelFeverVenue>;
+  "plan_metadata"?: Record<string, unknown>;
+  "presentation_settings"?: Record<string, unknown>;
   "price"?: ModelFeverPriceInfo;
   "rating"?: number;
   "rating_count"?: number;
+  "season_pass_plan_id"?: number;
+  "taxonomy_term_ids"?: Array<number>;
+  "timeless_validity_message"?: string;
   "translation_languages"?: Array<string>;
   "type"?: string;
   "url"?: string;
+  "youtube_id"?: string;
 }
 
 export interface ModelFeverPlanSimilarResponse {
@@ -34652,7 +34686,10 @@ export interface ModelFeverPlansResponse {
 export interface ModelFeverPriceInfo {
   "amount"?: number;
   "currency"?: string;
+  "hidden"?: boolean;
   "max_amount"?: number;
+  "strikethrough_amount"?: number;
+  "strikethrough_discount"?: number;
   "type"?: string;
 }
 
@@ -34698,9 +34735,16 @@ export interface ModelFeverTopCitiesResponse {
 
 export interface ModelFeverVenue {
   "address"?: string;
+  "displayed_venue_id"?: number;
+  "has_place_page"?: boolean;
+  "id"?: number;
+  "is_hidden"?: boolean;
   "latitude"?: number;
+  "locale"?: string;
   "longitude"?: number;
+  "metro_stations"?: Record<string, unknown>;
   "name"?: string;
+  "signed_map_url"?: string;
   "slug"?: string;
 }
 
@@ -39097,6 +39141,54 @@ export interface ModelFreemalaysiatodaySectionsResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelFreshaLandingBreadcrumb {
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelFreshaLandingLink {
+  "business_type"?: string;
+  "city"?: string;
+  "country"?: string;
+  "district"?: string;
+  "treatment_type"?: string;
+  "url"?: string;
+}
+
+export interface ModelFreshaLandingPage {
+  "business_type"?: string;
+  "city"?: string;
+  "country"?: string;
+  "last_modified"?: string;
+  "treatment_type"?: string;
+  "url"?: string;
+}
+
+export interface ModelFreshaLandingPagesResponse {
+  "count"?: number;
+  "country"?: string;
+  "kind"?: string;
+  "limit"?: number;
+  "offset"?: number;
+  "pages"?: Array<ModelFreshaLandingPage>;
+  "sitemaps"?: Array<string>;
+  "total"?: number;
+}
+
+export interface ModelFreshaLandingProfessional {
+  "image_url"?: string;
+  "job_title"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelFreshaLandingReview {
+  "author_name"?: string;
+  "body"?: string;
+  "date_published"?: string;
+  "rating"?: number;
+}
+
 export interface ModelFreshaLandingVenue {
   "business_types"?: Array<string>;
   "city"?: string;
@@ -39109,16 +39201,26 @@ export interface ModelFreshaLandingVenue {
   "price_range"?: string;
   "rating"?: number;
   "region"?: string;
+  "reviews"?: Array<ModelFreshaLandingReview>;
   "reviews_count"?: number;
+  "same_as"?: Array<string>;
   "street"?: string;
   "url"?: string;
 }
 
 export interface ModelFreshaLandingVenuesResponse {
+  "breadcrumbs"?: Array<ModelFreshaLandingBreadcrumb>;
   "business_type"?: string;
   "city"?: string;
   "count"?: number;
+  "country"?: string;
+  "date_modified"?: string;
   "declared_count"?: number;
+  "declared_professionals"?: number;
+  "district"?: string;
+  "headline"?: string;
+  "professionals"?: Array<ModelFreshaLandingProfessional>;
+  "related_pages"?: Array<ModelFreshaLandingLink>;
   "treatment_type"?: string;
   "url"?: string;
   "venues"?: Array<ModelFreshaLandingVenue>;
@@ -39413,6 +39515,12 @@ export interface ModelFreshaWorkingHoursStatus {
   "details"?: string;
   "name"?: string;
   "state"?: string;
+}
+
+export interface ModelFreshaLandingPagesResponseDoc {
+  "code"?: number;
+  "data"?: ModelFreshaLandingPagesResponse;
+  "msg"?: string;
 }
 
 export interface ModelFreshaLandingVenuesResponseDoc {
@@ -47405,10 +47513,14 @@ export interface ModelHltvEvent {
   "end_date"?: string;
   "id"?: number;
   "location"?: string;
+  "logo_url"?: string;
+  "month"?: string;
   "name"?: string;
+  "place"?: string;
   "prize_pool"?: string;
   "start_date"?: string;
   "status"?: string;
+  "team_count"?: number;
   "teams"?: Array<ModelHltvTeamRef>;
   "type"?: string;
   "url"?: string;
@@ -47446,6 +47558,15 @@ export interface ModelHltvEventTeam {
   "name"?: string;
   "vrs_rank"?: string;
   "world_rank"?: string;
+}
+
+export interface ModelHltvEventsArchiveResponse {
+  "count"?: number;
+  "events"?: Array<ModelHltvEvent>;
+  "next_offset"?: number;
+  "offset"?: number;
+  "per_page"?: number;
+  "total"?: number;
 }
 
 export interface ModelHltvEventsResponse {
@@ -47754,15 +47875,20 @@ export interface ModelHltvResult {
 }
 
 export interface ModelHltvResultsResponse {
+  "best_of"?: number;
   "map"?: string;
   "maps"?: Array<string>;
   "next_offset"?: number;
   "offset"?: number;
+  "opponent"?: number;
   "per_page"?: number;
+  "player"?: number;
+  "playoff_match_type"?: string;
   "results"?: Array<ModelHltvResult>;
   "stars"?: number;
   "team"?: number;
   "total"?: number;
+  "valve_ranked"?: string;
 }
 
 export interface ModelHltvRosterMember {
@@ -47923,6 +48049,12 @@ export interface ModelHltvCoachResponseDoc {
 export interface ModelHltvEventResponseDoc {
   "code"?: number;
   "data"?: ModelHltvEventResponse;
+  "msg"?: string;
+}
+
+export interface ModelHltvEventsArchiveResponseDoc {
+  "code"?: number;
+  "data"?: ModelHltvEventsArchiveResponse;
   "msg"?: string;
 }
 
@@ -55260,15 +55392,30 @@ export interface ModelLevelsfyiCommunityComment {
   "by_mentor"?: boolean;
   "can_edit"?: boolean;
   "comments"?: Array<ModelLevelsfyiCommunityComment>;
+  "complaint"?: boolean;
+  "complaints"?: Record<string, unknown>;
   "created_at"?: string;
   "edited_at"?: string;
   "id"?: number;
   "identity"?: ModelLevelsfyiCommunityIdentity;
   "is_author"?: boolean;
   "is_deleted"?: boolean;
+  "is_my"?: boolean;
   "parent_comment_id"?: number;
+  "reaction"?: Record<string, unknown>;
   "reactions"?: number;
+  "reactions_items"?: Record<string, unknown>;
   "replies_count"?: number;
+  "user_id"?: number;
+}
+
+export interface ModelLevelsfyiCommunityCommentsResponse {
+  "comments"?: Array<ModelLevelsfyiCommunityComment>;
+  "comments_count"?: number;
+  "count"?: number;
+  "limit"?: number;
+  "order"?: "DESC" | "ASC";
+  "thread_id"?: number;
 }
 
 export interface ModelLevelsfyiCommunityFeedResponse {
@@ -55277,6 +55424,7 @@ export interface ModelLevelsfyiCommunityFeedResponse {
   "page"?: number;
   "page_count"?: number;
   "search"?: string;
+  "skip_thread_ids"?: Array<number>;
   "threads"?: Array<ModelLevelsfyiCommunityThread>;
   "total"?: number;
   "type"?: string;
@@ -55285,6 +55433,7 @@ export interface ModelLevelsfyiCommunityFeedResponse {
 export interface ModelLevelsfyiCommunityIdentity {
   "company"?: string;
   "company_icon_url"?: string;
+  "is_verified"?: boolean;
   "job_family"?: string;
   "major"?: string;
   "name"?: string;
@@ -55519,6 +55668,34 @@ export interface ModelLevelsfyiLocationsResponse {
   "locations"?: Array<ModelLevelsfyiLocation>;
 }
 
+export interface ModelLevelsfyiNewsStoriesResponse {
+  "count"?: number;
+  "limit"?: number;
+  "offset"?: number;
+  "page"?: number;
+  "page_count"?: number;
+  "stories"?: Array<ModelLevelsfyiNewsStory>;
+  "total"?: number;
+}
+
+export interface ModelLevelsfyiNewsStory {
+  "alias"?: string;
+  "comments_and_replies_count"?: number;
+  "created_at"?: string;
+  "description"?: string;
+  "hash"?: string;
+  "id"?: number;
+  "image_url"?: string;
+  "link_preview"?: Record<string, unknown>;
+  "post_url"?: string;
+  "posted_at"?: string;
+  "reactions"?: Record<string, unknown>;
+  "reactions_total"?: number;
+  "thread"?: Record<string, unknown>;
+  "thread_id"?: number;
+  "title"?: string;
+}
+
 export interface ModelLevelsfyiRelatedCompany {
   "icon"?: string;
   "name"?: string;
@@ -55614,6 +55791,12 @@ export interface ModelLevelsfyiCommunitiesResponseDoc {
   "msg"?: unknown;
 }
 
+export interface ModelLevelsfyiCommunityCommentsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCommunityCommentsResponse;
+  "msg"?: unknown;
+}
+
 export interface ModelLevelsfyiCommunityFeedResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCommunityFeedResponse;
@@ -55683,6 +55866,12 @@ export interface ModelLevelsfyiJobTitlesResponseDoc {
 export interface ModelLevelsfyiLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiLocationsResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiNewsStoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiNewsStoriesResponse;
   "msg"?: unknown;
 }
 
@@ -57596,12 +57785,17 @@ export interface ModelLululemonStoresResponseDoc {
 }
 
 export interface ModelLumaCalendarDetailResponse {
-  "calendar"?: ModelLumaCalendarSummary;
+  "avatar_palette"?: Record<string, unknown>;
+  "calendar"?: ModelLumaPublicCalendar;
+  "categories"?: Record<string, unknown>;
+  "cover_image"?: Record<string, unknown>;
   "event_start_ats"?: Array<string>;
   "featured_items"?: Array<ModelLumaEventEntry>;
+  "follower_count"?: number;
   "has_upcoming_events"?: boolean;
   "tags"?: Array<ModelLumaCalendarTag>;
   "upcoming"?: ModelLumaPlaceEventsResponse;
+  "upcoming_event_count"?: number;
 }
 
 export interface ModelLumaCalendarLocation {
@@ -57610,18 +57804,6 @@ export interface ModelLumaCalendarLocation {
   "country_code"?: string;
   "place_id"?: string;
   "region"?: string;
-  "timezone"?: string;
-}
-
-export interface ModelLumaCalendarSummary {
-  "api_id"?: string;
-  "avatar_url"?: string;
-  "cover_image_url"?: string;
-  "description_short"?: string;
-  "is_verified"?: boolean;
-  "name"?: string;
-  "slug"?: string;
-  "social_image_url"?: string;
   "timezone"?: string;
 }
 
@@ -57640,6 +57822,7 @@ export interface ModelLumaCategoriesResponse {
 
 export interface ModelLumaCategory {
   "api_id"?: string;
+  "created_at"?: string;
   "description"?: string;
   "event_count"?: number;
   "hero_image_desktop_url"?: string;
@@ -57650,28 +57833,40 @@ export interface ModelLumaCategory {
   "simple_icon_url"?: string;
   "slug"?: string;
   "social_image_url"?: string;
+  "subscriber_count"?: number;
   "tint_color"?: string;
 }
 
 export interface ModelLumaCategoryDetailResponse {
   "category"?: ModelLumaCategory;
-  "featured_calendars"?: Array<ModelLumaCalendarSummary>;
+  "featured_calendars"?: Array<ModelLumaDiscoverCalendar>;
   "num_upcoming_events"?: number;
-  "timeline_calendars"?: Array<ModelLumaCalendarSummary>;
+  "subscriber_count"?: number;
+  "timeline_calendars"?: Array<ModelLumaDiscoverCalendar>;
 }
 
 export interface ModelLumaCategoryEntry {
   "api_id"?: string;
   "category"?: ModelLumaCategory;
+  "created_at"?: string;
   "event_count"?: number;
   "num_upcoming_events"?: number;
+  "subscriber_count"?: number;
+}
+
+export interface ModelLumaCoordinate {
+  "latitude"?: number;
+  "longitude"?: number;
 }
 
 export interface ModelLumaDiscoverCalendar {
+  "api_id"?: string;
   "calendar"?: ModelLumaPublicCalendar;
   "end_date"?: string;
+  "event_count"?: number;
   "follower_count"?: number;
   "start_date"?: string;
+  "subscriber_count"?: number;
   "upcoming_event_count"?: number;
 }
 
@@ -57701,29 +57896,65 @@ export interface ModelLumaDiscoverResponse {
 }
 
 export interface ModelLumaEventDetailResponse {
+  "accepts_usdc_for_usd"?: boolean;
   "api_id"?: string;
-  "calendar"?: ModelLumaCalendarSummary;
+  "calendar"?: ModelLumaPublicCalendar;
+  "can_register_for_multiple_tickets"?: boolean;
   "categories"?: Array<ModelLumaCategory>;
+  "collaborating_calendars"?: Array<ModelLumaPublicCalendar>;
+  "contact_host_via_chat"?: boolean;
+  "cover_image"?: Record<string, unknown>;
+  "cover_video"?: Record<string, unknown>;
   "description"?: string;
+  "eth_address_requirement"?: string;
   "event"?: ModelLumaPublicEvent;
+  "faqs"?: Record<string, unknown>;
+  "featured_city"?: ModelLumaFeaturedCity;
+  "featured_guests"?: Array<ModelLumaPublicHost>;
+  "featured_infos"?: Record<string, unknown>;
+  "font_title"?: string;
   "guest_count"?: number;
+  "has_available_ticket_types"?: boolean;
+  "has_multiple_ticket_types"?: boolean;
   "hosts"?: Array<ModelLumaPublicHost>;
+  "locale"?: string;
   "name"?: string;
+  "name_requirement"?: string;
+  "payment_methods"?: Record<string, unknown>;
+  "phone_number_requirement"?: string;
+  "refund_policy"?: string;
   "registration_availability"?: string;
+  "registration_questions"?: Record<string, unknown>;
+  "sessions"?: Record<string, unknown>;
+  "show_unlock_code_option"?: boolean;
+  "social_image"?: Record<string, unknown>;
+  "social_video"?: Record<string, unknown>;
+  "solana_address_requirement"?: string;
+  "sold_out"?: boolean;
+  "theme_meta"?: Record<string, unknown>;
+  "ticket_count"?: number;
   "ticket_info"?: ModelLumaTicketInfo;
+  "ticket_times"?: Record<string, unknown>;
+  "ticket_transfer_enabled"?: boolean;
   "ticket_types"?: Array<ModelLumaTicketType>;
+  "tint_color"?: string;
   "waitlist_active"?: boolean;
 }
 
 export interface ModelLumaEventEntry {
   "api_id"?: string;
-  "calendar"?: ModelLumaCalendarSummary;
+  "calendar"?: ModelLumaPublicCalendar;
+  "cover_image"?: Record<string, unknown>;
   "event"?: ModelLumaPublicEvent;
   "featured_city"?: ModelLumaFeaturedCity;
+  "featured_guests"?: Array<ModelLumaPublicHost>;
   "guest_count"?: number;
   "hosts"?: Array<ModelLumaPublicHost>;
+  "platform"?: string;
   "registration_availability"?: string;
   "start_at"?: string;
+  "status"?: string;
+  "submitted_by_user_api_id"?: string;
   "tags"?: Array<ModelLumaCalendarTag>;
   "ticket_count"?: number;
   "ticket_info"?: ModelLumaTicketInfo;
@@ -57760,7 +57991,7 @@ export interface ModelLumaPlace {
 }
 
 export interface ModelLumaPlaceCalendarsResponse {
-  "calendars"?: Array<ModelLumaCalendarSummary>;
+  "calendars"?: Array<ModelLumaPublicCalendar>;
 }
 
 export interface ModelLumaPlaceEntry {
@@ -57815,36 +58046,65 @@ export interface ModelLumaPublicCalendar {
 
 export interface ModelLumaPublicEvent {
   "api_id"?: string;
+  "calendar_api_id"?: string;
+  "coordinate"?: ModelLumaCoordinate;
   "cover_url"?: string;
   "end_at"?: string;
   "event_type"?: string;
   "geo_address_info"?: ModelLumaPublicLocation;
   "geo_address_visibility"?: string;
+  "hide_rsvp"?: boolean;
   "location_type"?: string;
   "name"?: string;
+  "one_to_one"?: boolean;
+  "recurrence_id"?: string;
+  "show_guest_list"?: boolean;
   "social_image_url"?: string;
   "start_at"?: string;
   "timezone"?: string;
   "url"?: string;
+  "user_api_id"?: string;
   "visibility"?: string;
   "waitlist_enabled"?: boolean;
   "waitlist_status"?: string;
 }
 
 export interface ModelLumaPublicHost {
+  "api_id"?: string;
   "avatar_url"?: string;
+  "bio_short"?: string;
+  "first_name"?: string;
+  "instagram_handle"?: string;
   "is_verified"?: boolean;
+  "last_name"?: string;
+  "linkedin_handle"?: string;
   "name"?: string;
+  "tiktok_handle"?: string;
+  "timezone"?: string;
+  "twitter_handle"?: string;
+  "username"?: string;
+  "website"?: string;
+  "youtube_handle"?: string;
 }
 
 export interface ModelLumaPublicLocation {
+  "address"?: string;
+  "apple_maps_place_id"?: string;
   "city"?: string;
   "city_state"?: string;
   "country"?: string;
   "country_code"?: string;
+  "description"?: string;
+  "full_address"?: string;
+  "localized"?: Record<string, unknown>;
+  "mode"?: string;
+  "place_coordinate"?: ModelLumaCoordinate;
+  "place_id"?: string;
   "region"?: string;
   "region_short"?: string;
+  "short_address"?: string;
   "sublocality"?: string;
+  "type"?: string;
 }
 
 export interface ModelLumaTicketInfo {
@@ -57861,21 +58121,54 @@ export interface ModelLumaTicketPrice {
   "cents"?: number;
   "currency"?: string;
   "is_flexible"?: boolean;
+  "min_cents"?: number;
 }
 
 export interface ModelLumaTicketType {
+  "api_id"?: string;
   "cents"?: number;
   "currency"?: string;
   "description"?: string;
+  "end_at"?: string;
+  "ethereum_token_requirements"?: Record<string, unknown>;
+  "event_api_id"?: string;
   "is_disabled"?: boolean;
+  "is_flexible"?: boolean;
   "is_hidden"?: boolean;
   "max_capacity"?: number;
+  "max_per_guest"?: number;
+  "membership_restriction"?: Record<string, unknown>;
+  "min_cents"?: number;
   "name"?: string;
+  "num_guests"?: number;
+  "num_tickets_registered"?: number;
+  "position"?: string;
   "require_approval"?: boolean;
   "spots_remaining"?: number;
+  "start_at"?: string;
+  "time_window_name_format"?: string;
+  "timezone"?: string;
+  "tint_color"?: string;
   "type"?: string;
   "valid_end_at"?: string;
   "valid_start_at"?: string;
+}
+
+export interface ModelLumaUserEventsResponse {
+  "entries"?: Array<ModelLumaEventEntry>;
+  "has_more"?: boolean;
+  "next_cursor"?: string;
+  "period"?: "future" | "past";
+  "user_api_id"?: string;
+}
+
+export interface ModelLumaUserResponse {
+  "block_robots"?: boolean;
+  "event_attended_count"?: number;
+  "event_hosted_count"?: number;
+  "joined_at"?: string;
+  "profile_url"?: string;
+  "user"?: ModelLumaPublicHost;
 }
 
 export interface ModelMacrumorsAuthorArticle {
@@ -63213,7 +63506,12 @@ export interface ModelNbaEnumsData {
   "all_time_leaders_per_modes"?: Array<string>;
   "blocked"?: Array<string>;
   "clutch_times"?: Array<string>;
+  "dashboard_filters"?: Record<string, Array<string>>;
+  "dashboard_league_ids"?: Array<string>;
+  "dashboard_per_modes"?: Array<string>;
+  "dashboard_season_types"?: Array<string>;
   "defense_categories"?: Array<string>;
+  "distance_ranges"?: Array<string>;
   "game_date_format"?: string;
   "game_finder_conferences"?: Array<string>;
   "game_finder_divisions"?: Array<string>;
@@ -63221,6 +63519,12 @@ export interface ModelNbaEnumsData {
   "game_finder_player_or_team"?: Array<string>;
   "game_finder_season_types"?: Array<string>;
   "game_finder_threshold_stats"?: Array<string>;
+  "group_quantities"?: Array<string>;
+  "homepage_game_scopes"?: Array<string>;
+  "homepage_player_or_teams"?: Array<string>;
+  "homepage_player_scopes"?: Array<string>;
+  "homepage_stat_categories"?: Array<string>;
+  "homepage_v2_player_or_teams"?: Array<string>;
   "league_ids"?: Array<string>;
   "league_leaders_active_flags"?: Array<string>;
   "league_leaders_per_modes"?: Array<string>;
@@ -63230,11 +63534,20 @@ export interface ModelNbaEnumsData {
   "measure_types"?: Array<string>;
   "notes"?: Array<string>;
   "per_modes"?: Array<string>;
+  "player_stats_measure_types"?: Array<string>;
+  "point_diff_max"?: number;
+  "pt_measure_types"?: Array<string>;
+  "pt_player_or_teams"?: Array<string>;
   "scopes"?: Array<string>;
   "season_format"?: string;
   "season_types"?: Array<string>;
+  "shot_chart_context_measures"?: Array<string>;
   "stat_categories"?: Array<string>;
   "stat_types"?: Array<string>;
+  "synergy_play_types"?: Array<string>;
+  "synergy_player_or_teams"?: Array<string>;
+  "synergy_type_groupings"?: Array<string>;
+  "team_stats_measure_types"?: Array<string>;
   "verified_on"?: string;
 }
 
@@ -64643,6 +64956,12 @@ export type ModelNhlObjectResponse = Record<string, unknown>;
 export type ModelNhlScheduleResponse = Record<string, unknown>;
 
 export type ModelNhlStandingsResponse = Record<string, unknown>;
+
+export interface ModelNhlArrayResponseDoc {
+  "code"?: number;
+  "data"?: Array<Record<string, unknown>>;
+  "msg"?: string;
+}
 
 export interface ModelNhlGamecenterResponseDoc {
   "code"?: number;
@@ -115974,6 +116293,10 @@ export interface BooksyBusinessesParams {
   "gender"?: "M" | "F" | "R";
   "open_now"?: boolean;
   "has_special_offers"?: boolean;
+  "has_online_services"?: boolean;
+  "accept_booksy_pay"?: boolean;
+  "accept_booksy_gift_cards"?: boolean;
+  "has_traveling_services"?: boolean;
   "business_ids"?: string;
 }
 
@@ -125016,11 +125339,24 @@ export type FreeMalaysiaTodayFreemalaysiatodaySectionsResponse = CrawloraRespons
 export interface FreeMalaysiaTodayFreemalaysiatodaySectionsParams {
 }
 
-export type FreshaLandingVenuesResponse = CrawloraResponse<ModelFreshaLandingVenuesResponseDoc>;
-export interface FreshaLandingVenuesParams {
-  "city": string;
+export type FreshaLandingPagesResponse = CrawloraResponse<ModelFreshaLandingPagesResponseDoc>;
+export interface FreshaLandingPagesParams {
+  "kind": "city" | "business_type_city" | "treatment_type_city" | "business_type_country" | "global_business_type" | "global_treatment_type";
+  "country"?: string;
+  "city"?: string;
   "business_type"?: string;
   "treatment_type"?: string;
+  "limit"?: number;
+  "offset"?: number;
+}
+
+export type FreshaLandingVenuesResponse = CrawloraResponse<ModelFreshaLandingVenuesResponseDoc>;
+export interface FreshaLandingVenuesParams {
+  "city"?: string;
+  "business_type"?: string;
+  "treatment_type"?: string;
+  "district"?: string;
+  "country"?: string;
 }
 
 export type FreshaSearchCountResponse = CrawloraResponse<ModelFreshaSearchCountResponseDoc>;
@@ -128053,6 +128389,22 @@ export type HltvEventsResponse = CrawloraResponse<ModelHltvEventsResponseDoc>;
 export interface HltvEventsParams {
 }
 
+export type HltvEventsArchiveResponse = CrawloraResponse<ModelHltvEventsArchiveResponseDoc>;
+export interface HltvEventsArchiveParams {
+  "start_date"?: string;
+  "end_date"?: string;
+  "event_type"?: Array<"MAJOR" | "INTLLAN" | "REGIONALLAN" | "LOCALLAN" | "ONLINE" | "OTHER">;
+  "game_type"?: "CS16";
+  "valve_ranked"?: "RANKED" | "UNRANKED";
+  "prize_min"?: number;
+  "prize_max"?: number;
+  "team"?: Array<number>;
+  "require_all_teams"?: boolean;
+  "player"?: Array<number>;
+  "require_all_players"?: boolean;
+  "offset"?: number;
+}
+
 export type HltvMatchResponse = CrawloraResponse<ModelHltvMatchResponseDoc>;
 export interface HltvMatchParams {
   "id": number;
@@ -128090,6 +128442,11 @@ export interface HltvResultsParams {
   "offset"?: number;
   "event"?: number;
   "team"?: number;
+  "player"?: number;
+  "opponent"?: number;
+  "best_of"?: "1" | "3" | "5";
+  "playoff_match_type"?: "GRAND_FINAL" | "PLAYOFFS" | "PRE_PLAYOFF";
+  "valve_ranked"?: "RANKED" | "UNRANKED";
   "map"?: string;
   "stars"?: "1" | "2" | "3" | "4" | "5";
 }
@@ -130504,12 +130861,20 @@ export type LevelsFyiLevelsfyiCommunitiesResponse = CrawloraResponse<ModelLevels
 export interface LevelsFyiLevelsfyiCommunitiesParams {
 }
 
+export type LevelsFyiLevelsfyiCommunityCommentsResponse = CrawloraResponse<ModelLevelsfyiCommunityCommentsResponseDoc>;
+export interface LevelsFyiLevelsfyiCommunityCommentsParams {
+  "thread_id": number;
+  "order"?: "DESC" | "ASC";
+  "limit"?: number;
+}
+
 export type LevelsFyiLevelsfyiCommunityFeedResponse = CrawloraResponse<ModelLevelsfyiCommunityFeedResponseDoc>;
 export interface LevelsFyiLevelsfyiCommunityFeedParams {
-  "type": "trending" | "new";
+  "type": "trending" | "new" | "relevance" | "topOfLastMonth";
   "community_id"?: number;
   "search"?: string;
   "limit"?: number;
+  "skip_thread_ids"?: Array<number>;
 }
 
 export type LevelsFyiLevelsfyiCommunityThreadResponse = CrawloraResponse<ModelLevelsfyiCommunityThreadResponseDoc>;
@@ -130562,6 +130927,12 @@ export interface LevelsFyiLevelsfyiJobTitlesParams {
 export type LevelsFyiLevelsfyiLocationsResponse = CrawloraResponse<ModelLevelsfyiLocationsResponseDoc>;
 export interface LevelsFyiLevelsfyiLocationsParams {
   "slugs": string;
+}
+
+export type LevelsFyiLevelsfyiNewsStoriesResponse = CrawloraResponse<ModelLevelsfyiNewsStoriesResponseDoc>;
+export interface LevelsFyiLevelsfyiNewsStoriesParams {
+  "limit"?: number;
+  "offset"?: number;
 }
 
 export type LevelsFyiLevelsfyiSalariesResponse = CrawloraResponse<ModelLevelsfyiSalarySearchResponseDoc>;
@@ -131780,6 +132151,19 @@ export type LumaPlacesResponse = CrawloraResponse<ModelLumaPlacesResponse>;
 export interface LumaPlacesParams {
   "latitude"?: number;
   "longitude"?: number;
+}
+
+export type LumaUserResponse = CrawloraResponse<ModelLumaUserResponse>;
+export interface LumaUserParams {
+  "user": string;
+}
+
+export type LumaUserEventsResponse = CrawloraResponse<ModelLumaUserEventsResponse>;
+export interface LumaUserEventsParams {
+  "user": string;
+  "period"?: "future" | "past";
+  "pagination_limit"?: number;
+  "pagination_cursor"?: string;
 }
 
 export type MacRumorsMacrumorsArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -133958,9 +134342,14 @@ export interface MotoGpMotogpTeamsParams {
   "category_uuid": string;
 }
 
+export type MotoGpMotogpTeamResponse = CrawloraResponse<ModelMotogpObjectResponseDoc>;
+export interface MotoGpMotogpTeamParams {
+  "id": string;
+}
+
 export type MotoGpMotogpWorldStandingsResponse = CrawloraResponse<ModelMotogpWorldStandingsResponseDoc>;
 export interface MotoGpMotogpWorldStandingsParams {
-  "type": "team" | "constructor";
+  "type": "team" | "constructor" | "rider";
   "season_uuid": string;
   "category_uuid": string;
 }
@@ -134159,6 +134548,12 @@ export interface NascarSeriesParams {
 
 export type NascarDriverStandingsResponse = CrawloraResponse<ModelNascarResponseDoc>;
 export interface NascarDriverStandingsParams {
+  "series": number;
+}
+
+export type NascarFinalDriverStandingsResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarFinalDriverStandingsParams {
+  "season": number;
   "series": number;
 }
 
@@ -134488,10 +134883,10 @@ export interface NbaGamesParams {
 export type NbaHomepageLeadersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaHomepageLeadersParams {
   "league_id"?: "00";
-  "stat_category"?: "Points" | "Rebounds";
-  "player_or_team"?: "Team";
-  "player_scope"?: string;
-  "game_scope"?: "Season";
+  "stat_category"?: "Points" | "Rebounds" | "Assists" | "Defense" | "Clutch" | "Efficiency" | "Fast Break" | "Scoring Breakdown";
+  "player_or_team"?: "Team" | "Player";
+  "player_scope"?: "All Players" | "Rookies";
+  "game_scope"?: "Season" | "Last 10" | "Yesterday";
 }
 
 export type NbaHomepageV2Response = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134499,10 +134894,10 @@ export interface NbaHomepageV2Params {
   "league_id"?: "00";
   "season"?: string;
   "season_type"?: "Regular Season";
-  "game_scope"?: "Season";
-  "player_scope"?: string;
-  "player_or_team"?: "Player";
-  "stat_type"?: "Traditional";
+  "game_scope"?: "Season" | "Last 10" | "Yesterday";
+  "player_scope"?: "All Players" | "Rookies";
+  "player_or_team"?: "Player" | "Team";
+  "stat_type"?: "Traditional" | "Advanced" | "Tracking";
 }
 
 export type NbaHustlePlayerResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134565,7 +134960,7 @@ export interface NbaLineupsParams {
   "season_type"?: "Regular Season";
   "measure_type"?: "Base";
   "per_mode"?: "PerGame";
-  "group_quantity"?: "5";
+  "group_quantity"?: "2" | "3" | "4" | "5";
 }
 
 export type NbaNewsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaNewsResponse }>;
@@ -134614,9 +135009,9 @@ export interface NbaPlayerClutchParams {
   "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
   "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
   "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "clutch_time"?: "Last 5 Minutes";
-  "ahead_behind"?: "Ahead or Behind";
-  "point_diff"?: "5";
+  "clutch_time"?: "Last 5 Minutes" | "Last 4 Minutes" | "Last 3 Minutes" | "Last 2 Minutes" | "Last 1 Minute" | "Last 30 Seconds" | "Last 10 Seconds";
+  "ahead_behind"?: "Ahead or Behind" | "Behind or Tied" | "Ahead or Tied";
+  "point_diff"?: number;
 }
 
 export type NbaPlayerCompareResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134727,11 +135122,36 @@ export interface NbaPlayerPtShotParams {
 
 export type NbaPlayerStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaPlayerStatsParams {
-  "league_id"?: "00";
+  "league_id"?: "00" | "20" | "10";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star" | "PlayIn" | "IST";
+  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Usage";
+  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per40" | "PerMinute" | "Per100Possessions" | "Per100Plays" | "MinutesPer" | "PerPossession";
+  "location"?: "Home" | "Road";
+  "outcome"?: "W" | "L";
+  "season_segment"?: "Pre All-Star" | "Post All-Star";
+  "game_segment"?: "First Half" | "Second Half" | "Overtime";
+  "last_n_games"?: number;
+  "month"?: number;
+  "period"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "conference"?: "East" | "West";
+  "vs_conference"?: "East" | "West";
+  "division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "vs_division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "team_id"?: number;
+  "opponent_team_id"?: number;
+  "player_position"?: "G" | "F" | "C";
+  "starter_bench"?: "Starters" | "Bench";
+  "player_experience"?: "Rookie" | "Sophomore" | "Veteran";
+  "plus_minus"?: "Y" | "N";
+  "pace_adjust"?: "Y" | "N";
+  "shot_clock_range"?: "24-22" | "22-18 Very Early" | "18-15 Early" | "15-7 Average" | "7-4 Late" | "4-0 Very Late" | "ShotClock Off";
+  "college"?: string;
+  "country"?: string;
+  "draft_year"?: string;
+  "draft_pick"?: "1st Round" | "2nd Round" | "1st Pick" | "Lottery Pick" | "Undrafted";
 }
 
 export type NbaPlayerStreakFinderResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134769,7 +135189,7 @@ export interface NbaPtDefendParams {
   "season"?: string;
   "season_type"?: "Regular Season";
   "per_mode"?: "PerGame";
-  "defense_category"?: "Overall" | "3 Pointers";
+  "defense_category"?: "Overall" | "3 Pointers" | "2 Pointers" | "Less Than 6Ft" | "Less Than 10Ft" | "Greater Than 15Ft";
 }
 
 export type NbaPtStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134778,7 +135198,8 @@ export interface NbaPtStatsParams {
   "season"?: string;
   "season_type"?: "Regular Season";
   "per_mode"?: "PerGame";
-  "pt_measure_type"?: "SpeedDistance";
+  "pt_measure_type"?: "SpeedDistance" | "Drives" | "Defense" | "CatchShoot" | "Passing" | "Possessions" | "PullUpShot" | "Rebounding" | "Efficiency" | "ElbowTouch" | "PostTouch" | "PaintTouch";
+  "player_or_team"?: "Player" | "Team";
 }
 
 export type NbaScoreboardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaScoreboardResponse }>;
@@ -134795,7 +135216,7 @@ export interface NbaShotChartParams {
   "league_id"?: "00";
   "season"?: string;
   "season_type"?: "Regular Season";
-  "context_measure"?: "FGA" | "FG_PCT";
+  "context_measure"?: "FGA" | "FGM" | "FG3A" | "FG3M" | "FG_PCT" | "FG3_PCT" | "EFG_PCT" | "TS_PCT" | "PTS" | "PTS_FB" | "PTS_OFF_TOV" | "PTS_2ND_CHANCE";
 }
 
 export type NbaStandingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134810,10 +135231,10 @@ export interface NbaSynergyPlayTypesParams {
   "league_id"?: "00";
   "season_year"?: string;
   "season_type"?: "Regular Season";
-  "play_type"?: "Isolation";
+  "play_type"?: "Cut" | "Handoff" | "Isolation" | "Misc" | "OffScreen" | "Postup" | "PRBallHandler" | "PRRollMan" | "Spotup" | "Transition";
   "per_mode"?: "PerGame";
-  "player_or_team"?: "T";
-  "type_grouping"?: "offensive";
+  "player_or_team"?: "T" | "P";
+  "type_grouping"?: "offensive" | "defensive";
 }
 
 export type NbaTeamDashByClutchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134937,26 +135358,47 @@ export interface NbaTeamShotLocationsParams {
   "season_type"?: "Regular Season";
   "measure_type"?: "Base";
   "per_mode"?: "PerGame";
-  "distance_range"?: string;
+  "distance_range"?: "By Zone" | "5ft Range" | "8ft Range";
 }
 
 export type NbaTeamStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaTeamStatsParams {
-  "league_id"?: "00";
+  "league_id"?: "00" | "20" | "10";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star" | "PlayIn" | "IST";
+  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent" | "Four Factors";
+  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per40" | "PerMinute" | "Per100Possessions" | "Per100Plays" | "MinutesPer" | "PerPossession";
+  "location"?: "Home" | "Road";
+  "outcome"?: "W" | "L";
+  "season_segment"?: "Pre All-Star" | "Post All-Star";
+  "game_segment"?: "First Half" | "Second Half" | "Overtime";
+  "last_n_games"?: number;
+  "month"?: number;
+  "period"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "conference"?: "East" | "West";
+  "vs_conference"?: "East" | "West";
+  "division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "vs_division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "team_id"?: number;
+  "opponent_team_id"?: number;
+  "player_position"?: "G" | "F" | "C";
+  "starter_bench"?: "Starters" | "Bench";
+  "player_experience"?: "Rookie" | "Sophomore" | "Veteran";
+  "plus_minus"?: "Y" | "N";
+  "pace_adjust"?: "Y" | "N";
+  "shot_clock_range"?: "24-22" | "22-18 Very Early" | "18-15 Early" | "15-7 Average" | "7-4 Late" | "4-0 Very Late" | "ShotClock Off";
 }
 
 export type NbaTeamStatsLeadersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaTeamStatsLeadersParams {
-  "stat_category": "PTS" | "REB" | "AST" | "BLK" | "STL" | "TOV";
+  "stat_category": "PTS" | "FGM" | "FGA" | "FG_PCT" | "FG3M" | "FG3A" | "FG3_PCT" | "FTM" | "FTA" | "FT_PCT" | "OREB" | "DREB" | "REB" | "AST" | "STL" | "BLK" | "TOV" | "PF" | "EFF" | "AST_TOV" | "STL_TOV" | "MIN";
   "league_id"?: "00";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
-  "scope"?: "S";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "PlayIn";
+  "per_mode"?: "PerGame" | "Totals" | "Per48";
+  "scope"?: "S" | "Rookies" | "RS";
 }
 
 export type NbaTeamYearsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -135370,6 +135812,26 @@ export interface NfhsSuggestParams {
   "size"?: number;
 }
 
+export type NhlClubScheduleResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlClubScheduleParams {
+  "team": string;
+  "season"?: string;
+  "month"?: string;
+  "week"?: string;
+}
+
+export type NhlClubStatsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlClubStatsParams {
+  "team": string;
+  "season"?: string;
+  "game_type"?: "2" | "3";
+}
+
+export type NhlClubStatsSeasonsResponse = CrawloraResponse<ModelNhlArrayResponseDoc>;
+export interface NhlClubStatsSeasonsParams {
+  "team": string;
+}
+
 export type NhlCountriesResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
 export interface NhlCountriesParams {
 }
@@ -135391,6 +135853,7 @@ export interface NhlEdgeGoalieParams {
   "player_id": string;
   "season"?: string;
   "game_type"?: "2" | "3";
+  "section"?: "detail" | "comparison" | "5v5" | "shot-location" | "save-percentage";
 }
 
 export type NhlEdgeSkaterResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
@@ -135398,6 +135861,7 @@ export interface NhlEdgeSkaterParams {
   "player_id": string;
   "season"?: string;
   "game_type"?: "2" | "3";
+  "section"?: "detail" | "comparison" | "shot-speed" | "skating-speed" | "skating-distance" | "zone-time" | "shot-location";
 }
 
 export type NhlEdgeTeamResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
@@ -135405,6 +135869,7 @@ export interface NhlEdgeTeamParams {
   "team_id": string;
   "season"?: string;
   "game_type"?: "2" | "3";
+  "section"?: "detail" | "comparison" | "zone-time" | "shot-speed" | "skating-speed" | "skating-distance" | "shot-location";
 }
 
 export type NhlGamecenterBoxscoreResponse = CrawloraResponse<ModelNhlGamecenterResponseDoc>;
@@ -135429,6 +135894,11 @@ export interface NhlGamecenterRightRailParams {
 
 export type NhlGamecenterShiftsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
 export interface NhlGamecenterShiftsParams {
+  "game_id": string;
+}
+
+export type NhlGamecenterStoryResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlGamecenterStoryParams {
   "game_id": string;
 }
 
@@ -135460,9 +135930,21 @@ export interface NhlPlayerGameLogParams {
   "game_type"?: "2" | "3";
 }
 
+export type NhlPlayersSearchResponse = CrawloraResponse<ModelNhlArrayResponseDoc>;
+export interface NhlPlayersSearchParams {
+  "q": string;
+  "limit"?: number;
+  "active"?: "true" | "false";
+}
+
 export type NhlPlayoffBracketResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
 export interface NhlPlayoffBracketParams {
   "year": string;
+}
+
+export type NhlProspectsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlProspectsParams {
+  "team": string;
 }
 
 export type NhlRosterResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
@@ -135493,6 +135975,10 @@ export interface NhlSeasonsParams {
 export type NhlStandingsResponse = CrawloraResponse<ModelNhlStandingsResponseDoc>;
 export interface NhlStandingsParams {
   "date"?: string;
+}
+
+export type NhlStandingsSeasonsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlStandingsSeasonsParams {
 }
 
 export type NhlStatsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
@@ -137334,6 +137820,12 @@ export interface PgaTourPgatourCupOptionsParams {
   "year"?: number;
 }
 
+export type PgaTourPgatourHoleByHoleResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourHoleByHoleParams {
+  "tournament_id": string;
+  "round"?: number;
+}
+
 export type PgaTourPgatourLeaderboardResponse = CrawloraResponse<ModelPgatourResponseDoc>;
 export interface PgaTourPgatourLeaderboardParams {
   "tour"?: "R" | "S" | "H" | "Y";
@@ -137371,6 +137863,21 @@ export interface PgaTourPgatourPlayerStatsParams {
   "season"?: string;
 }
 
+export type PgaTourPgatourPriorityRankingsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourPriorityRankingsParams {
+  "tour"?: "R" | "S" | "H" | "Y";
+  "year"?: number;
+}
+
+export type PgaTourPgatourRecordsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourRecordsParams {
+}
+
+export type PgaTourPgatourRecordStatResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourRecordStatParams {
+  "record_id": string;
+}
+
 export type PgaTourPgatourScheduleResponse = CrawloraResponse<ModelPgatourResponseDoc>;
 export interface PgaTourPgatourScheduleParams {
   "tour"?: "R" | "S" | "H" | "Y";
@@ -137401,6 +137908,10 @@ export interface PgaTourPgatourShotDetailsParams {
   "round": number;
 }
 
+export type PgaTourPgatourSignatureStandingsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourSignatureStandingsParams {
+}
+
 export type PgaTourPgatourStatsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
 export interface PgaTourPgatourStatsParams {
   "tour"?: "R" | "S" | "H" | "Y";
@@ -137420,6 +137931,11 @@ export interface PgaTourPgatourStatOptionsParams {
   "stat_id": string;
   "tour"?: "R" | "S" | "H" | "Y";
   "year"?: number;
+}
+
+export type PgaTourPgatourTournamentLeaderboardResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourTournamentLeaderboardParams {
+  "tournament_id": string;
 }
 
 export type PgaTourPgatourTournamentLinksResponse = CrawloraResponse<ModelPgatourTournamentLinksResponseDoc>;
@@ -143234,6 +143750,28 @@ export interface SpeedrunComSpeedrunCategoriesParams {
   "embed"?: Array<"game" | "variables">;
 }
 
+export type SpeedrunComSpeedrunDerivedGamesResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
+export interface SpeedrunComSpeedrunDerivedGamesParams {
+  "id": string;
+  "name"?: string;
+  "abbreviation"?: string;
+  "released"?: number;
+  "platform"?: string;
+  "region"?: string;
+  "gametype"?: string;
+  "genre"?: string;
+  "engine"?: string;
+  "developer"?: string;
+  "publisher"?: string;
+  "orderby"?: "name.int" | "name.jap" | "abbreviation" | "released" | "created" | "similarity";
+  "direction"?: "asc" | "desc";
+  "_bulk"?: boolean;
+  "romhack"?: boolean;
+  "embed"?: Array<"categories" | "levels" | "variables" | "platforms" | "regions" | "gametypes" | "genres" | "engines" | "developers" | "publishers">;
+  "max"?: number;
+  "offset"?: number;
+}
+
 export type SpeedrunComSpeedrunLevelsResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
 export interface SpeedrunComSpeedrunLevelsParams {
   "id": string;
@@ -148606,6 +149144,20 @@ export interface WtaTournamentMatchesParams {
   "states"?: string;
 }
 
+export type WtaMatchPointByPointResponse = CrawloraResponse<ModelWtaTournamentResourceResponseDoc>;
+export interface WtaMatchPointByPointParams {
+  "group_id": number;
+  "year": number;
+  "match_id": string;
+}
+
+export type WtaMatchStatsResponse = CrawloraResponse<ModelWtaTournamentResourceResponseDoc>;
+export interface WtaMatchStatsParams {
+  "group_id": number;
+  "year": number;
+  "match_id": string;
+}
+
 export type WtaTournamentOrderOfPlayResponse = CrawloraResponse<ModelWtaTournamentResourceResponseDoc>;
 export interface WtaTournamentOrderOfPlayParams {
   "group_id": number;
@@ -152231,7 +152783,8 @@ export interface FreeMalaysiaTodayService {
 }
 
 export interface FreshaService {
-  landingVenues<T = FreshaLandingVenuesResponse>(params: FreshaLandingVenuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  landingPages<T = FreshaLandingPagesResponse>(params: FreshaLandingPagesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  landingVenues<T = FreshaLandingVenuesResponse>(params?: FreshaLandingVenuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchCount<T = FreshaSearchCountResponse>(params?: FreshaSearchCountParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchVenues<T = FreshaSearchVenuesResponse>(params?: FreshaSearchVenuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   taxonomy<T = FreshaTaxonomyResponse>(params?: FreshaTaxonomyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -152798,6 +153351,7 @@ export interface HltvService {
   coach<T = HltvCoachResponse>(params: HltvCoachParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   event<T = HltvEventResponse>(params: HltvEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   events<T = HltvEventsResponse>(params?: HltvEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  eventsArchive<T = HltvEventsArchiveResponse>(params?: HltvEventsArchiveParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   match<T = HltvMatchResponse>(params: HltvMatchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   matches<T = HltvMatchesResponse>(params?: HltvMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   news<T = HltvNewsResponse>(params?: HltvNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153349,6 +153903,7 @@ export interface LetterboxdService {
 export interface LevelsFyiService {
   levelsfyiCities<T = LevelsFyiLevelsfyiCitiesResponse>(params: LevelsFyiLevelsfyiCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiCommunities<T = LevelsFyiLevelsfyiCommunitiesResponse>(params?: LevelsFyiLevelsfyiCommunitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCommunityComments<T = LevelsFyiLevelsfyiCommunityCommentsResponse>(params: LevelsFyiLevelsfyiCommunityCommentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiCommunityFeed<T = LevelsFyiLevelsfyiCommunityFeedResponse>(params: LevelsFyiLevelsfyiCommunityFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiCommunityThread<T = LevelsFyiLevelsfyiCommunityThreadResponse>(params: LevelsFyiLevelsfyiCommunityThreadParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiCompaniesByLevel<T = LevelsFyiLevelsfyiCompaniesByLevelResponse>(params?: LevelsFyiLevelsfyiCompaniesByLevelParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153361,6 +153916,7 @@ export interface LevelsFyiService {
   levelsfyiJobFamilies<T = LevelsFyiLevelsfyiJobFamiliesResponse>(params?: LevelsFyiLevelsfyiJobFamiliesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiJobTitles<T = LevelsFyiLevelsfyiJobTitlesResponse>(params?: LevelsFyiLevelsfyiJobTitlesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiLocations<T = LevelsFyiLevelsfyiLocationsResponse>(params: LevelsFyiLevelsfyiLocationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiNewsStories<T = LevelsFyiLevelsfyiNewsStoriesResponse>(params?: LevelsFyiLevelsfyiNewsStoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiSalaries<T = LevelsFyiLevelsfyiSalariesResponse>(params: LevelsFyiLevelsfyiSalariesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiSitemap<T = LevelsFyiLevelsfyiSitemapResponse>(params?: LevelsFyiLevelsfyiSitemapParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiTopCompanies<T = LevelsFyiLevelsfyiTopCompaniesResponse>(params: LevelsFyiLevelsfyiTopCompaniesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153561,6 +154117,8 @@ export interface LumaService {
   placeCalendars<T = LumaPlaceCalendarsResponse>(params: LumaPlaceCalendarsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   placeEvents<T = LumaPlaceEventsResponse>(params: LumaPlaceEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   places<T = LumaPlacesResponse>(params?: LumaPlacesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  user<T = LumaUserResponse>(params: LumaUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userEvents<T = LumaUserEventsResponse>(params: LumaUserEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface MacRumorsService {
@@ -153924,6 +154482,7 @@ export interface MotoGpService {
   motogpStandingsFiles<T = MotoGpMotogpStandingsFilesResponse>(params: MotoGpMotogpStandingsFilesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpStartingGrid<T = MotoGpMotogpStartingGridResponse>(params: MotoGpMotogpStartingGridParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpTeams<T = MotoGpMotogpTeamsResponse>(params: MotoGpMotogpTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  motogpTeam<T = MotoGpMotogpTeamResponse>(params: MotoGpMotogpTeamParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpWorldStandings<T = MotoGpMotogpWorldStandingsResponse>(params: MotoGpMotogpWorldStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -153962,6 +154521,7 @@ export interface NascarService {
   schedule<T = NascarScheduleResponse>(params: NascarScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   series<T = NascarSeriesResponse>(params?: NascarSeriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   driverStandings<T = NascarDriverStandingsResponse>(params: NascarDriverStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  finalDriverStandings<T = NascarFinalDriverStandingsResponse>(params: NascarFinalDriverStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   manufacturerStandings<T = NascarManufacturerStandingsResponse>(params: NascarManufacturerStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   ownerStandings<T = NascarOwnerStandingsResponse>(params: NascarOwnerStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tracks<T = NascarTracksResponse>(params?: NascarTracksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154178,6 +154738,9 @@ export interface NfhsService {
 }
 
 export interface NhlService {
+  clubSchedule<T = NhlClubScheduleResponse>(params: NhlClubScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  clubStats<T = NhlClubStatsResponse>(params: NhlClubStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  clubStatsSeasons<T = NhlClubStatsSeasonsResponse>(params: NhlClubStatsSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   countries<T = NhlCountriesResponse>(params?: NhlCountriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   draftPicks<T = NhlDraftPicksResponse>(params?: NhlDraftPicksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   draftRankings<T = NhlDraftRankingsResponse>(params?: NhlDraftRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154189,17 +154752,21 @@ export interface NhlService {
   gamecenterPlayByPlay<T = NhlGamecenterPlayByPlayResponse>(params: NhlGamecenterPlayByPlayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gamecenterRightRail<T = NhlGamecenterRightRailResponse>(params: NhlGamecenterRightRailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gamecenterShifts<T = NhlGamecenterShiftsResponse>(params: NhlGamecenterShiftsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gamecenterStory<T = NhlGamecenterStoryResponse>(params: NhlGamecenterStoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   leadersGoalies<T = NhlLeadersGoaliesResponse>(params?: NhlLeadersGoaliesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   leadersSkaters<T = NhlLeadersSkatersResponse>(params?: NhlLeadersSkatersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   player<T = NhlPlayerResponse>(params: NhlPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   playerGameLog<T = NhlPlayerGameLogResponse>(params: NhlPlayerGameLogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playersSearch<T = NhlPlayersSearchResponse>(params: NhlPlayersSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   playoffBracket<T = NhlPlayoffBracketResponse>(params: NhlPlayoffBracketParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  prospects<T = NhlProspectsResponse>(params: NhlProspectsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   roster<T = NhlRosterResponse>(params: NhlRosterParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   rosterSeasons<T = NhlRosterSeasonsResponse>(params: NhlRosterSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   schedule<T = NhlScheduleResponse>(params?: NhlScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   scores<T = NhlScoresResponse>(params?: NhlScoresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   seasons<T = NhlSeasonsResponse>(params?: NhlSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   standings<T = NhlStandingsResponse>(params?: NhlStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  standingsSeasons<T = NhlStandingsSeasonsResponse>(params?: NhlStandingsSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   stats<T = NhlStatsResponse>(params: NhlStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   statsConfig<T = NhlStatsConfigResponse>(params?: NhlStatsConfigParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   teams<T = NhlTeamsResponse>(params?: NhlTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154584,20 +155151,26 @@ export interface PgaTourService {
   pgatourCups<T = PgaTourPgatourCupsResponse>(params?: PgaTourPgatourCupsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourCupStandings<T = PgaTourPgatourCupStandingsResponse>(params: PgaTourPgatourCupStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourCupOptions<T = PgaTourPgatourCupOptionsResponse>(params: PgaTourPgatourCupOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourHoleByHole<T = PgaTourPgatourHoleByHoleResponse>(params: PgaTourPgatourHoleByHoleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourLeaderboard<T = PgaTourPgatourLeaderboardResponse>(params?: PgaTourPgatourLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayers<T = PgaTourPgatourPlayersResponse>(params?: PgaTourPgatourPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayer<T = PgaTourPgatourPlayerResponse>(params: PgaTourPgatourPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayerCareer<T = PgaTourPgatourPlayerCareerResponse>(params: PgaTourPgatourPlayerCareerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayerResults<T = PgaTourPgatourPlayerResultsResponse>(params: PgaTourPgatourPlayerResultsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayerStats<T = PgaTourPgatourPlayerStatsResponse>(params: PgaTourPgatourPlayerStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourPriorityRankings<T = PgaTourPgatourPriorityRankingsResponse>(params?: PgaTourPgatourPriorityRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourRecords<T = PgaTourPgatourRecordsResponse>(params?: PgaTourPgatourRecordsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourRecordStat<T = PgaTourPgatourRecordStatResponse>(params: PgaTourPgatourRecordStatParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourSchedule<T = PgaTourPgatourScheduleResponse>(params?: PgaTourPgatourScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourScheduleSeasons<T = PgaTourPgatourScheduleSeasonsResponse>(params?: PgaTourPgatourScheduleSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourScorecard<T = PgaTourPgatourScorecardResponse>(params: PgaTourPgatourScorecardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourScorecardStats<T = PgaTourPgatourScorecardStatsResponse>(params: PgaTourPgatourScorecardStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourShotDetails<T = PgaTourPgatourShotDetailsResponse>(params: PgaTourPgatourShotDetailsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourSignatureStandings<T = PgaTourPgatourSignatureStandingsResponse>(params?: PgaTourPgatourSignatureStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStats<T = PgaTourPgatourStatsResponse>(params?: PgaTourPgatourStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStatDetail<T = PgaTourPgatourStatDetailResponse>(params: PgaTourPgatourStatDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStatOptions<T = PgaTourPgatourStatOptionsResponse>(params: PgaTourPgatourStatOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourTournamentLeaderboard<T = PgaTourPgatourTournamentLeaderboardResponse>(params: PgaTourPgatourTournamentLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourTournamentLinks<T = PgaTourPgatourTournamentLinksResponse>(params?: PgaTourPgatourTournamentLinksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourTournamentBroadcast<T = PgaTourPgatourTournamentBroadcastResponse>(params: PgaTourPgatourTournamentBroadcastParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourTournamentCourseStats<T = PgaTourPgatourTournamentCourseStatsResponse>(params: PgaTourPgatourTournamentCourseStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -155797,6 +156370,7 @@ export interface SpeedrunComService {
   speedrunGames<T = SpeedrunComSpeedrunGamesResponse>(params?: SpeedrunComSpeedrunGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunGameDetail<T = SpeedrunComSpeedrunGameDetailResponse>(params: SpeedrunComSpeedrunGameDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunCategories<T = SpeedrunComSpeedrunCategoriesResponse>(params: SpeedrunComSpeedrunCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  speedrunDerivedGames<T = SpeedrunComSpeedrunDerivedGamesResponse>(params: SpeedrunComSpeedrunDerivedGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunLevels<T = SpeedrunComSpeedrunLevelsResponse>(params: SpeedrunComSpeedrunLevelsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunRecords<T = SpeedrunComSpeedrunRecordsResponse>(params: SpeedrunComSpeedrunRecordsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunGameSummary<T = SpeedrunComSpeedrunGameSummaryResponse>(params: SpeedrunComSpeedrunGameSummaryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -156959,6 +157533,8 @@ export interface WtaService {
   tournament<T = WtaTournamentResponse>(params: WtaTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentDraws<T = WtaTournamentDrawsResponse>(params: WtaTournamentDrawsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentMatches<T = WtaTournamentMatchesResponse>(params: WtaTournamentMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  matchPointByPoint<T = WtaMatchPointByPointResponse>(params: WtaMatchPointByPointParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  matchStats<T = WtaMatchStatsResponse>(params: WtaMatchStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentOrderOfPlay<T = WtaTournamentOrderOfPlayResponse>(params: WtaTournamentOrderOfPlayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentPlayers<T = WtaTournamentPlayersResponse>(params: WtaTournamentPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentStandings<T = WtaTournamentStandingsResponse>(params: WtaTournamentStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -159563,6 +160139,7 @@ export interface OperationParamsMap {
   "france24-sections": France24France24SectionsParams;
   "freemalaysiatoday-news": FreeMalaysiaTodayFreemalaysiatodayNewsParams;
   "freemalaysiatoday-sections": FreeMalaysiaTodayFreemalaysiatodaySectionsParams;
+  "fresha-landing-pages": FreshaLandingPagesParams;
   "fresha-landing-venues": FreshaLandingVenuesParams;
   "fresha-search-count": FreshaSearchCountParams;
   "fresha-search-venues": FreshaSearchVenuesParams;
@@ -160001,6 +160578,7 @@ export interface OperationParamsMap {
   "hltv-coach": HltvCoachParams;
   "hltv-event": HltvEventParams;
   "hltv-events": HltvEventsParams;
+  "hltv-events-archive": HltvEventsArchiveParams;
   "hltv-match": HltvMatchParams;
   "hltv-matches": HltvMatchesParams;
   "hltv-news": HltvNewsParams;
@@ -160402,6 +160980,7 @@ export interface OperationParamsMap {
   "letterboxd-search": LetterboxdSearchParams;
   "levelsfyi-cities": LevelsFyiLevelsfyiCitiesParams;
   "levelsfyi-communities": LevelsFyiLevelsfyiCommunitiesParams;
+  "levelsfyi-community-comments": LevelsFyiLevelsfyiCommunityCommentsParams;
   "levelsfyi-community-feed": LevelsFyiLevelsfyiCommunityFeedParams;
   "levelsfyi-community-thread": LevelsFyiLevelsfyiCommunityThreadParams;
   "levelsfyi-companies-by-level": LevelsFyiLevelsfyiCompaniesByLevelParams;
@@ -160414,6 +160993,7 @@ export interface OperationParamsMap {
   "levelsfyi-job-families": LevelsFyiLevelsfyiJobFamiliesParams;
   "levelsfyi-job-titles": LevelsFyiLevelsfyiJobTitlesParams;
   "levelsfyi-locations": LevelsFyiLevelsfyiLocationsParams;
+  "levelsfyi-news-stories": LevelsFyiLevelsfyiNewsStoriesParams;
   "levelsfyi-salaries": LevelsFyiLevelsfyiSalariesParams;
   "levelsfyi-sitemap": LevelsFyiLevelsfyiSitemapParams;
   "levelsfyi-top-companies": LevelsFyiLevelsfyiTopCompaniesParams;
@@ -160581,6 +161161,8 @@ export interface OperationParamsMap {
   "luma-place-calendars": LumaPlaceCalendarsParams;
   "luma-place-events": LumaPlaceEventsParams;
   "luma-places": LumaPlacesParams;
+  "luma-user": LumaUserParams;
+  "luma-user-events": LumaUserEventsParams;
   "macrumors-article": MacRumorsMacrumorsArticleParams;
   "macrumors-author": MacRumorsMacrumorsAuthorParams;
   "macrumors-headlines": MacRumorsMacrumorsHeadlinesParams;
@@ -160860,6 +161442,7 @@ export interface OperationParamsMap {
   "motogp-standings-files": MotoGpMotogpStandingsFilesParams;
   "motogp-starting-grid": MotoGpMotogpStartingGridParams;
   "motogp-teams": MotoGpMotogpTeamsParams;
+  "motogp-team": MotoGpMotogpTeamParams;
   "motogp-world-standings": MotoGpMotogpWorldStandingsParams;
   "mtggoldfish-archetype": MtggoldfishArchetypeParams;
   "mtggoldfish-autocomplete": MtggoldfishAutocompleteParams;
@@ -160892,6 +161475,7 @@ export interface OperationParamsMap {
   "nascar-schedule": NascarScheduleParams;
   "nascar-series": NascarSeriesParams;
   "nascar-driver-standings": NascarDriverStandingsParams;
+  "nascar-final-driver-standings": NascarFinalDriverStandingsParams;
   "nascar-manufacturer-standings": NascarManufacturerStandingsParams;
   "nascar-owner-standings": NascarOwnerStandingsParams;
   "nascar-tracks": NascarTracksParams;
@@ -161063,6 +161647,9 @@ export interface OperationParamsMap {
   "nfhs-sports": NfhsSportsParams;
   "nfhs-states": NfhsStatesParams;
   "nfhs-suggest": NfhsSuggestParams;
+  "nhl-club-schedule": NhlClubScheduleParams;
+  "nhl-club-stats": NhlClubStatsParams;
+  "nhl-club-stats-seasons": NhlClubStatsSeasonsParams;
   "nhl-countries": NhlCountriesParams;
   "nhl-draft-picks": NhlDraftPicksParams;
   "nhl-draft-rankings": NhlDraftRankingsParams;
@@ -161074,17 +161661,21 @@ export interface OperationParamsMap {
   "nhl-gamecenter-play-by-play": NhlGamecenterPlayByPlayParams;
   "nhl-gamecenter-right-rail": NhlGamecenterRightRailParams;
   "nhl-gamecenter-shifts": NhlGamecenterShiftsParams;
+  "nhl-gamecenter-story": NhlGamecenterStoryParams;
   "nhl-leaders-goalies": NhlLeadersGoaliesParams;
   "nhl-leaders-skaters": NhlLeadersSkatersParams;
   "nhl-player": NhlPlayerParams;
   "nhl-player-game-log": NhlPlayerGameLogParams;
+  "nhl-players-search": NhlPlayersSearchParams;
   "nhl-playoff-bracket": NhlPlayoffBracketParams;
+  "nhl-prospects": NhlProspectsParams;
   "nhl-roster": NhlRosterParams;
   "nhl-roster-seasons": NhlRosterSeasonsParams;
   "nhl-schedule": NhlScheduleParams;
   "nhl-scores": NhlScoresParams;
   "nhl-seasons": NhlSeasonsParams;
   "nhl-standings": NhlStandingsParams;
+  "nhl-standings-seasons": NhlStandingsSeasonsParams;
   "nhl-stats": NhlStatsParams;
   "nhl-stats-config": NhlStatsConfigParams;
   "nhl-teams": NhlTeamsParams;
@@ -161373,20 +161964,26 @@ export interface OperationParamsMap {
   "pgatour-cups": PgaTourPgatourCupsParams;
   "pgatour-cup-standings": PgaTourPgatourCupStandingsParams;
   "pgatour-cup-options": PgaTourPgatourCupOptionsParams;
+  "pgatour-hole-by-hole": PgaTourPgatourHoleByHoleParams;
   "pgatour-leaderboard": PgaTourPgatourLeaderboardParams;
   "pgatour-players": PgaTourPgatourPlayersParams;
   "pgatour-player": PgaTourPgatourPlayerParams;
   "pgatour-player-career": PgaTourPgatourPlayerCareerParams;
   "pgatour-player-results": PgaTourPgatourPlayerResultsParams;
   "pgatour-player-stats": PgaTourPgatourPlayerStatsParams;
+  "pgatour-priority-rankings": PgaTourPgatourPriorityRankingsParams;
+  "pgatour-records": PgaTourPgatourRecordsParams;
+  "pgatour-record-stat": PgaTourPgatourRecordStatParams;
   "pgatour-schedule": PgaTourPgatourScheduleParams;
   "pgatour-schedule-seasons": PgaTourPgatourScheduleSeasonsParams;
   "pgatour-scorecard": PgaTourPgatourScorecardParams;
   "pgatour-scorecard-stats": PgaTourPgatourScorecardStatsParams;
   "pgatour-shot-details": PgaTourPgatourShotDetailsParams;
+  "pgatour-signature-standings": PgaTourPgatourSignatureStandingsParams;
   "pgatour-stats": PgaTourPgatourStatsParams;
   "pgatour-stat-detail": PgaTourPgatourStatDetailParams;
   "pgatour-stat-options": PgaTourPgatourStatOptionsParams;
+  "pgatour-tournament-leaderboard": PgaTourPgatourTournamentLeaderboardParams;
   "pgatour-tournament-links": PgaTourPgatourTournamentLinksParams;
   "pgatour-tournament-broadcast": PgaTourPgatourTournamentBroadcastParams;
   "pgatour-tournament-course-stats": PgaTourPgatourTournamentCourseStatsParams;
@@ -162319,6 +162916,7 @@ export interface OperationParamsMap {
   "speedrun-games": SpeedrunComSpeedrunGamesParams;
   "speedrun-game-detail": SpeedrunComSpeedrunGameDetailParams;
   "speedrun-categories": SpeedrunComSpeedrunCategoriesParams;
+  "speedrun-derived-games": SpeedrunComSpeedrunDerivedGamesParams;
   "speedrun-levels": SpeedrunComSpeedrunLevelsParams;
   "speedrun-records": SpeedrunComSpeedrunRecordsParams;
   "speedrun-game-summary": SpeedrunComSpeedrunGameSummaryParams;
@@ -163175,6 +163773,8 @@ export interface OperationParamsMap {
   "wta-tournament": WtaTournamentParams;
   "wta-tournament-draws": WtaTournamentDrawsParams;
   "wta-tournament-matches": WtaTournamentMatchesParams;
+  "wta-match-point-by-point": WtaMatchPointByPointParams;
+  "wta-match-stats": WtaMatchStatsParams;
   "wta-tournament-order-of-play": WtaTournamentOrderOfPlayParams;
   "wta-tournament-players": WtaTournamentPlayersParams;
   "wta-tournament-standings": WtaTournamentStandingsParams;
@@ -165114,6 +165714,7 @@ export interface OperationResponseMap {
   "france24-sections": France24France24SectionsResponse;
   "freemalaysiatoday-news": FreeMalaysiaTodayFreemalaysiatodayNewsResponse;
   "freemalaysiatoday-sections": FreeMalaysiaTodayFreemalaysiatodaySectionsResponse;
+  "fresha-landing-pages": FreshaLandingPagesResponse;
   "fresha-landing-venues": FreshaLandingVenuesResponse;
   "fresha-search-count": FreshaSearchCountResponse;
   "fresha-search-venues": FreshaSearchVenuesResponse;
@@ -165552,6 +166153,7 @@ export interface OperationResponseMap {
   "hltv-coach": HltvCoachResponse;
   "hltv-event": HltvEventResponse;
   "hltv-events": HltvEventsResponse;
+  "hltv-events-archive": HltvEventsArchiveResponse;
   "hltv-match": HltvMatchResponse;
   "hltv-matches": HltvMatchesResponse;
   "hltv-news": HltvNewsResponse;
@@ -165953,6 +166555,7 @@ export interface OperationResponseMap {
   "letterboxd-search": LetterboxdSearchResponse;
   "levelsfyi-cities": LevelsFyiLevelsfyiCitiesResponse;
   "levelsfyi-communities": LevelsFyiLevelsfyiCommunitiesResponse;
+  "levelsfyi-community-comments": LevelsFyiLevelsfyiCommunityCommentsResponse;
   "levelsfyi-community-feed": LevelsFyiLevelsfyiCommunityFeedResponse;
   "levelsfyi-community-thread": LevelsFyiLevelsfyiCommunityThreadResponse;
   "levelsfyi-companies-by-level": LevelsFyiLevelsfyiCompaniesByLevelResponse;
@@ -165965,6 +166568,7 @@ export interface OperationResponseMap {
   "levelsfyi-job-families": LevelsFyiLevelsfyiJobFamiliesResponse;
   "levelsfyi-job-titles": LevelsFyiLevelsfyiJobTitlesResponse;
   "levelsfyi-locations": LevelsFyiLevelsfyiLocationsResponse;
+  "levelsfyi-news-stories": LevelsFyiLevelsfyiNewsStoriesResponse;
   "levelsfyi-salaries": LevelsFyiLevelsfyiSalariesResponse;
   "levelsfyi-sitemap": LevelsFyiLevelsfyiSitemapResponse;
   "levelsfyi-top-companies": LevelsFyiLevelsfyiTopCompaniesResponse;
@@ -166132,6 +166736,8 @@ export interface OperationResponseMap {
   "luma-place-calendars": LumaPlaceCalendarsResponse;
   "luma-place-events": LumaPlaceEventsResponse;
   "luma-places": LumaPlacesResponse;
+  "luma-user": LumaUserResponse;
+  "luma-user-events": LumaUserEventsResponse;
   "macrumors-article": MacRumorsMacrumorsArticleResponse;
   "macrumors-author": MacRumorsMacrumorsAuthorResponse;
   "macrumors-headlines": MacRumorsMacrumorsHeadlinesResponse;
@@ -166411,6 +167017,7 @@ export interface OperationResponseMap {
   "motogp-standings-files": MotoGpMotogpStandingsFilesResponse;
   "motogp-starting-grid": MotoGpMotogpStartingGridResponse;
   "motogp-teams": MotoGpMotogpTeamsResponse;
+  "motogp-team": MotoGpMotogpTeamResponse;
   "motogp-world-standings": MotoGpMotogpWorldStandingsResponse;
   "mtggoldfish-archetype": MtggoldfishArchetypeResponse;
   "mtggoldfish-autocomplete": MtggoldfishAutocompleteResponse;
@@ -166443,6 +167050,7 @@ export interface OperationResponseMap {
   "nascar-schedule": NascarScheduleResponse;
   "nascar-series": NascarSeriesResponse;
   "nascar-driver-standings": NascarDriverStandingsResponse;
+  "nascar-final-driver-standings": NascarFinalDriverStandingsResponse;
   "nascar-manufacturer-standings": NascarManufacturerStandingsResponse;
   "nascar-owner-standings": NascarOwnerStandingsResponse;
   "nascar-tracks": NascarTracksResponse;
@@ -166614,6 +167222,9 @@ export interface OperationResponseMap {
   "nfhs-sports": NfhsSportsResponse;
   "nfhs-states": NfhsStatesResponse;
   "nfhs-suggest": NfhsSuggestResponse;
+  "nhl-club-schedule": NhlClubScheduleResponse;
+  "nhl-club-stats": NhlClubStatsResponse;
+  "nhl-club-stats-seasons": NhlClubStatsSeasonsResponse;
   "nhl-countries": NhlCountriesResponse;
   "nhl-draft-picks": NhlDraftPicksResponse;
   "nhl-draft-rankings": NhlDraftRankingsResponse;
@@ -166625,17 +167236,21 @@ export interface OperationResponseMap {
   "nhl-gamecenter-play-by-play": NhlGamecenterPlayByPlayResponse;
   "nhl-gamecenter-right-rail": NhlGamecenterRightRailResponse;
   "nhl-gamecenter-shifts": NhlGamecenterShiftsResponse;
+  "nhl-gamecenter-story": NhlGamecenterStoryResponse;
   "nhl-leaders-goalies": NhlLeadersGoaliesResponse;
   "nhl-leaders-skaters": NhlLeadersSkatersResponse;
   "nhl-player": NhlPlayerResponse;
   "nhl-player-game-log": NhlPlayerGameLogResponse;
+  "nhl-players-search": NhlPlayersSearchResponse;
   "nhl-playoff-bracket": NhlPlayoffBracketResponse;
+  "nhl-prospects": NhlProspectsResponse;
   "nhl-roster": NhlRosterResponse;
   "nhl-roster-seasons": NhlRosterSeasonsResponse;
   "nhl-schedule": NhlScheduleResponse;
   "nhl-scores": NhlScoresResponse;
   "nhl-seasons": NhlSeasonsResponse;
   "nhl-standings": NhlStandingsResponse;
+  "nhl-standings-seasons": NhlStandingsSeasonsResponse;
   "nhl-stats": NhlStatsResponse;
   "nhl-stats-config": NhlStatsConfigResponse;
   "nhl-teams": NhlTeamsResponse;
@@ -166924,20 +167539,26 @@ export interface OperationResponseMap {
   "pgatour-cups": PgaTourPgatourCupsResponse;
   "pgatour-cup-standings": PgaTourPgatourCupStandingsResponse;
   "pgatour-cup-options": PgaTourPgatourCupOptionsResponse;
+  "pgatour-hole-by-hole": PgaTourPgatourHoleByHoleResponse;
   "pgatour-leaderboard": PgaTourPgatourLeaderboardResponse;
   "pgatour-players": PgaTourPgatourPlayersResponse;
   "pgatour-player": PgaTourPgatourPlayerResponse;
   "pgatour-player-career": PgaTourPgatourPlayerCareerResponse;
   "pgatour-player-results": PgaTourPgatourPlayerResultsResponse;
   "pgatour-player-stats": PgaTourPgatourPlayerStatsResponse;
+  "pgatour-priority-rankings": PgaTourPgatourPriorityRankingsResponse;
+  "pgatour-records": PgaTourPgatourRecordsResponse;
+  "pgatour-record-stat": PgaTourPgatourRecordStatResponse;
   "pgatour-schedule": PgaTourPgatourScheduleResponse;
   "pgatour-schedule-seasons": PgaTourPgatourScheduleSeasonsResponse;
   "pgatour-scorecard": PgaTourPgatourScorecardResponse;
   "pgatour-scorecard-stats": PgaTourPgatourScorecardStatsResponse;
   "pgatour-shot-details": PgaTourPgatourShotDetailsResponse;
+  "pgatour-signature-standings": PgaTourPgatourSignatureStandingsResponse;
   "pgatour-stats": PgaTourPgatourStatsResponse;
   "pgatour-stat-detail": PgaTourPgatourStatDetailResponse;
   "pgatour-stat-options": PgaTourPgatourStatOptionsResponse;
+  "pgatour-tournament-leaderboard": PgaTourPgatourTournamentLeaderboardResponse;
   "pgatour-tournament-links": PgaTourPgatourTournamentLinksResponse;
   "pgatour-tournament-broadcast": PgaTourPgatourTournamentBroadcastResponse;
   "pgatour-tournament-course-stats": PgaTourPgatourTournamentCourseStatsResponse;
@@ -167870,6 +168491,7 @@ export interface OperationResponseMap {
   "speedrun-games": SpeedrunComSpeedrunGamesResponse;
   "speedrun-game-detail": SpeedrunComSpeedrunGameDetailResponse;
   "speedrun-categories": SpeedrunComSpeedrunCategoriesResponse;
+  "speedrun-derived-games": SpeedrunComSpeedrunDerivedGamesResponse;
   "speedrun-levels": SpeedrunComSpeedrunLevelsResponse;
   "speedrun-records": SpeedrunComSpeedrunRecordsResponse;
   "speedrun-game-summary": SpeedrunComSpeedrunGameSummaryResponse;
@@ -168726,6 +169348,8 @@ export interface OperationResponseMap {
   "wta-tournament": WtaTournamentResponse;
   "wta-tournament-draws": WtaTournamentDrawsResponse;
   "wta-tournament-matches": WtaTournamentMatchesResponse;
+  "wta-match-point-by-point": WtaMatchPointByPointResponse;
+  "wta-match-stats": WtaMatchStatsResponse;
   "wta-tournament-order-of-play": WtaTournamentOrderOfPlayResponse;
   "wta-tournament-players": WtaTournamentPlayersResponse;
   "wta-tournament-standings": WtaTournamentStandingsResponse;
@@ -170665,7 +171289,8 @@ export interface OperationRequiredParamsMap {
   "france24-sections": false;
   "freemalaysiatoday-news": false;
   "freemalaysiatoday-sections": false;
-  "fresha-landing-venues": true;
+  "fresha-landing-pages": true;
+  "fresha-landing-venues": false;
   "fresha-search-count": false;
   "fresha-search-venues": false;
   "fresha-taxonomy": false;
@@ -171103,6 +171728,7 @@ export interface OperationRequiredParamsMap {
   "hltv-coach": true;
   "hltv-event": true;
   "hltv-events": false;
+  "hltv-events-archive": false;
   "hltv-match": true;
   "hltv-matches": false;
   "hltv-news": false;
@@ -171504,6 +172130,7 @@ export interface OperationRequiredParamsMap {
   "letterboxd-search": true;
   "levelsfyi-cities": true;
   "levelsfyi-communities": false;
+  "levelsfyi-community-comments": true;
   "levelsfyi-community-feed": true;
   "levelsfyi-community-thread": true;
   "levelsfyi-companies-by-level": false;
@@ -171516,6 +172143,7 @@ export interface OperationRequiredParamsMap {
   "levelsfyi-job-families": false;
   "levelsfyi-job-titles": false;
   "levelsfyi-locations": true;
+  "levelsfyi-news-stories": false;
   "levelsfyi-salaries": true;
   "levelsfyi-sitemap": false;
   "levelsfyi-top-companies": true;
@@ -171683,6 +172311,8 @@ export interface OperationRequiredParamsMap {
   "luma-place-calendars": true;
   "luma-place-events": true;
   "luma-places": false;
+  "luma-user": true;
+  "luma-user-events": true;
   "macrumors-article": true;
   "macrumors-author": false;
   "macrumors-headlines": true;
@@ -171962,6 +172592,7 @@ export interface OperationRequiredParamsMap {
   "motogp-standings-files": true;
   "motogp-starting-grid": true;
   "motogp-teams": true;
+  "motogp-team": true;
   "motogp-world-standings": true;
   "mtggoldfish-archetype": true;
   "mtggoldfish-autocomplete": true;
@@ -171994,6 +172625,7 @@ export interface OperationRequiredParamsMap {
   "nascar-schedule": true;
   "nascar-series": false;
   "nascar-driver-standings": true;
+  "nascar-final-driver-standings": true;
   "nascar-manufacturer-standings": true;
   "nascar-owner-standings": true;
   "nascar-tracks": false;
@@ -172165,6 +172797,9 @@ export interface OperationRequiredParamsMap {
   "nfhs-sports": false;
   "nfhs-states": false;
   "nfhs-suggest": true;
+  "nhl-club-schedule": true;
+  "nhl-club-stats": true;
+  "nhl-club-stats-seasons": true;
   "nhl-countries": false;
   "nhl-draft-picks": false;
   "nhl-draft-rankings": false;
@@ -172176,17 +172811,21 @@ export interface OperationRequiredParamsMap {
   "nhl-gamecenter-play-by-play": true;
   "nhl-gamecenter-right-rail": true;
   "nhl-gamecenter-shifts": true;
+  "nhl-gamecenter-story": true;
   "nhl-leaders-goalies": false;
   "nhl-leaders-skaters": false;
   "nhl-player": true;
   "nhl-player-game-log": true;
+  "nhl-players-search": true;
   "nhl-playoff-bracket": true;
+  "nhl-prospects": true;
   "nhl-roster": true;
   "nhl-roster-seasons": true;
   "nhl-schedule": false;
   "nhl-scores": false;
   "nhl-seasons": false;
   "nhl-standings": false;
+  "nhl-standings-seasons": false;
   "nhl-stats": true;
   "nhl-stats-config": false;
   "nhl-teams": false;
@@ -172475,20 +173114,26 @@ export interface OperationRequiredParamsMap {
   "pgatour-cups": false;
   "pgatour-cup-standings": true;
   "pgatour-cup-options": true;
+  "pgatour-hole-by-hole": true;
   "pgatour-leaderboard": false;
   "pgatour-players": false;
   "pgatour-player": true;
   "pgatour-player-career": true;
   "pgatour-player-results": true;
   "pgatour-player-stats": true;
+  "pgatour-priority-rankings": false;
+  "pgatour-records": false;
+  "pgatour-record-stat": true;
   "pgatour-schedule": false;
   "pgatour-schedule-seasons": false;
   "pgatour-scorecard": true;
   "pgatour-scorecard-stats": true;
   "pgatour-shot-details": true;
+  "pgatour-signature-standings": false;
   "pgatour-stats": false;
   "pgatour-stat-detail": true;
   "pgatour-stat-options": true;
+  "pgatour-tournament-leaderboard": true;
   "pgatour-tournament-links": false;
   "pgatour-tournament-broadcast": true;
   "pgatour-tournament-course-stats": true;
@@ -173421,6 +174066,7 @@ export interface OperationRequiredParamsMap {
   "speedrun-games": false;
   "speedrun-game-detail": true;
   "speedrun-categories": true;
+  "speedrun-derived-games": true;
   "speedrun-levels": true;
   "speedrun-records": true;
   "speedrun-game-summary": true;
@@ -174277,6 +174923,8 @@ export interface OperationRequiredParamsMap {
   "wta-tournament": true;
   "wta-tournament-draws": true;
   "wta-tournament-matches": true;
+  "wta-match-point-by-point": true;
+  "wta-match-stats": true;
   "wta-tournament-order-of-play": true;
   "wta-tournament-players": true;
   "wta-tournament-standings": true;
@@ -176223,6 +176871,7 @@ export type OperationIdLiteral =
   | "france24-sections"
   | "freemalaysiatoday-news"
   | "freemalaysiatoday-sections"
+  | "fresha-landing-pages"
   | "fresha-landing-venues"
   | "fresha-search-count"
   | "fresha-search-venues"
@@ -176661,6 +177310,7 @@ export type OperationIdLiteral =
   | "hltv-coach"
   | "hltv-event"
   | "hltv-events"
+  | "hltv-events-archive"
   | "hltv-match"
   | "hltv-matches"
   | "hltv-news"
@@ -177062,6 +177712,7 @@ export type OperationIdLiteral =
   | "letterboxd-search"
   | "levelsfyi-cities"
   | "levelsfyi-communities"
+  | "levelsfyi-community-comments"
   | "levelsfyi-community-feed"
   | "levelsfyi-community-thread"
   | "levelsfyi-companies-by-level"
@@ -177074,6 +177725,7 @@ export type OperationIdLiteral =
   | "levelsfyi-job-families"
   | "levelsfyi-job-titles"
   | "levelsfyi-locations"
+  | "levelsfyi-news-stories"
   | "levelsfyi-salaries"
   | "levelsfyi-sitemap"
   | "levelsfyi-top-companies"
@@ -177241,6 +177893,8 @@ export type OperationIdLiteral =
   | "luma-place-calendars"
   | "luma-place-events"
   | "luma-places"
+  | "luma-user"
+  | "luma-user-events"
   | "macrumors-article"
   | "macrumors-author"
   | "macrumors-headlines"
@@ -177520,6 +178174,7 @@ export type OperationIdLiteral =
   | "motogp-standings-files"
   | "motogp-starting-grid"
   | "motogp-teams"
+  | "motogp-team"
   | "motogp-world-standings"
   | "mtggoldfish-archetype"
   | "mtggoldfish-autocomplete"
@@ -177552,6 +178207,7 @@ export type OperationIdLiteral =
   | "nascar-schedule"
   | "nascar-series"
   | "nascar-driver-standings"
+  | "nascar-final-driver-standings"
   | "nascar-manufacturer-standings"
   | "nascar-owner-standings"
   | "nascar-tracks"
@@ -177723,6 +178379,9 @@ export type OperationIdLiteral =
   | "nfhs-sports"
   | "nfhs-states"
   | "nfhs-suggest"
+  | "nhl-club-schedule"
+  | "nhl-club-stats"
+  | "nhl-club-stats-seasons"
   | "nhl-countries"
   | "nhl-draft-picks"
   | "nhl-draft-rankings"
@@ -177734,17 +178393,21 @@ export type OperationIdLiteral =
   | "nhl-gamecenter-play-by-play"
   | "nhl-gamecenter-right-rail"
   | "nhl-gamecenter-shifts"
+  | "nhl-gamecenter-story"
   | "nhl-leaders-goalies"
   | "nhl-leaders-skaters"
   | "nhl-player"
   | "nhl-player-game-log"
+  | "nhl-players-search"
   | "nhl-playoff-bracket"
+  | "nhl-prospects"
   | "nhl-roster"
   | "nhl-roster-seasons"
   | "nhl-schedule"
   | "nhl-scores"
   | "nhl-seasons"
   | "nhl-standings"
+  | "nhl-standings-seasons"
   | "nhl-stats"
   | "nhl-stats-config"
   | "nhl-teams"
@@ -178033,20 +178696,26 @@ export type OperationIdLiteral =
   | "pgatour-cups"
   | "pgatour-cup-standings"
   | "pgatour-cup-options"
+  | "pgatour-hole-by-hole"
   | "pgatour-leaderboard"
   | "pgatour-players"
   | "pgatour-player"
   | "pgatour-player-career"
   | "pgatour-player-results"
   | "pgatour-player-stats"
+  | "pgatour-priority-rankings"
+  | "pgatour-records"
+  | "pgatour-record-stat"
   | "pgatour-schedule"
   | "pgatour-schedule-seasons"
   | "pgatour-scorecard"
   | "pgatour-scorecard-stats"
   | "pgatour-shot-details"
+  | "pgatour-signature-standings"
   | "pgatour-stats"
   | "pgatour-stat-detail"
   | "pgatour-stat-options"
+  | "pgatour-tournament-leaderboard"
   | "pgatour-tournament-links"
   | "pgatour-tournament-broadcast"
   | "pgatour-tournament-course-stats"
@@ -178979,6 +179648,7 @@ export type OperationIdLiteral =
   | "speedrun-games"
   | "speedrun-game-detail"
   | "speedrun-categories"
+  | "speedrun-derived-games"
   | "speedrun-levels"
   | "speedrun-records"
   | "speedrun-game-summary"
@@ -179835,6 +180505,8 @@ export type OperationIdLiteral =
   | "wta-tournament"
   | "wta-tournament-draws"
   | "wta-tournament-matches"
+  | "wta-match-point-by-point"
+  | "wta-match-stats"
   | "wta-tournament-order-of-play"
   | "wta-tournament-players"
   | "wta-tournament-standings"
@@ -181739,6 +182411,7 @@ export declare const OperationIds: Readonly<{
   France24France24Sections: "france24-sections";
   FreeMalaysiaTodayFreemalaysiatodayNews: "freemalaysiatoday-news";
   FreeMalaysiaTodayFreemalaysiatodaySections: "freemalaysiatoday-sections";
+  FreshaLandingPages: "fresha-landing-pages";
   FreshaLandingVenues: "fresha-landing-venues";
   FreshaSearchCount: "fresha-search-count";
   FreshaSearchVenues: "fresha-search-venues";
@@ -182179,6 +182852,7 @@ export declare const OperationIds: Readonly<{
   HltvCoach: "hltv-coach";
   HltvEvent: "hltv-event";
   HltvEvents: "hltv-events";
+  HltvEventsArchive: "hltv-events-archive";
   HltvMatch: "hltv-match";
   HltvMatches: "hltv-matches";
   HltvNews: "hltv-news";
@@ -182554,6 +183228,7 @@ export declare const OperationIds: Readonly<{
   LetterboxdSearch: "letterboxd-search";
   LevelsFyiLevelsfyiCities: "levelsfyi-cities";
   LevelsFyiLevelsfyiCommunities: "levelsfyi-communities";
+  LevelsFyiLevelsfyiCommunityComments: "levelsfyi-community-comments";
   LevelsFyiLevelsfyiCommunityFeed: "levelsfyi-community-feed";
   LevelsFyiLevelsfyiCommunityThread: "levelsfyi-community-thread";
   LevelsFyiLevelsfyiCompaniesByLevel: "levelsfyi-companies-by-level";
@@ -182566,6 +183241,7 @@ export declare const OperationIds: Readonly<{
   LevelsFyiLevelsfyiJobFamilies: "levelsfyi-job-families";
   LevelsFyiLevelsfyiJobTitles: "levelsfyi-job-titles";
   LevelsFyiLevelsfyiLocations: "levelsfyi-locations";
+  LevelsFyiLevelsfyiNewsStories: "levelsfyi-news-stories";
   LevelsFyiLevelsfyiSalaries: "levelsfyi-salaries";
   LevelsFyiLevelsfyiSitemap: "levelsfyi-sitemap";
   LevelsFyiLevelsfyiTopCompanies: "levelsfyi-top-companies";
@@ -182732,6 +183408,8 @@ export declare const OperationIds: Readonly<{
   LumaPlaceCalendars: "luma-place-calendars";
   LumaPlaceEvents: "luma-place-events";
   LumaPlaces: "luma-places";
+  LumaUser: "luma-user";
+  LumaUserEvents: "luma-user-events";
   MacRumorsMacrumorsArticle: "macrumors-article";
   MacRumorsMacrumorsAuthor: "macrumors-author";
   MacRumorsMacrumorsHeadlines: "macrumors-headlines";
@@ -183018,6 +183696,7 @@ export declare const OperationIds: Readonly<{
   MotoGpMotogpStandings: "motogp-standings";
   MotoGpMotogpStandingsFiles: "motogp-standings-files";
   MotoGpMotogpStartingGrid: "motogp-starting-grid";
+  MotoGpMotogpTeam: "motogp-team";
   MotoGpMotogpTeams: "motogp-teams";
   MotoGpMotogpWorldStandings: "motogp-world-standings";
   MtggoldfishArchetype: "mtggoldfish-archetype";
@@ -183039,6 +183718,7 @@ export declare const OperationIds: Readonly<{
   MtggoldfishTournament: "mtggoldfish-tournament";
   MtggoldfishTournaments: "mtggoldfish-tournaments";
   NascarDriverStandings: "nascar-driver-standings";
+  NascarFinalDriverStandings: "nascar-final-driver-standings";
   NascarLapAverages: "nascar-lap-averages";
   NascarLapNotes: "nascar-lap-notes";
   NascarLapTimes: "nascar-lap-times";
@@ -183232,6 +183912,9 @@ export declare const OperationIds: Readonly<{
   NfhsSports: "nfhs-sports";
   NfhsStates: "nfhs-states";
   NfhsSuggest: "nfhs-suggest";
+  NhlClubSchedule: "nhl-club-schedule";
+  NhlClubStats: "nhl-club-stats";
+  NhlClubStatsSeasons: "nhl-club-stats-seasons";
   NhlCountries: "nhl-countries";
   NhlDraftPicks: "nhl-draft-picks";
   NhlDraftRankings: "nhl-draft-rankings";
@@ -183243,17 +183926,21 @@ export declare const OperationIds: Readonly<{
   NhlGamecenterPlayByPlay: "nhl-gamecenter-play-by-play";
   NhlGamecenterRightRail: "nhl-gamecenter-right-rail";
   NhlGamecenterShifts: "nhl-gamecenter-shifts";
+  NhlGamecenterStory: "nhl-gamecenter-story";
   NhlLeadersGoalies: "nhl-leaders-goalies";
   NhlLeadersSkaters: "nhl-leaders-skaters";
   NhlPlayer: "nhl-player";
   NhlPlayerGameLog: "nhl-player-game-log";
+  NhlPlayersSearch: "nhl-players-search";
   NhlPlayoffBracket: "nhl-playoff-bracket";
+  NhlProspects: "nhl-prospects";
   NhlRoster: "nhl-roster";
   NhlRosterSeasons: "nhl-roster-seasons";
   NhlSchedule: "nhl-schedule";
   NhlScores: "nhl-scores";
   NhlSeasons: "nhl-seasons";
   NhlStandings: "nhl-standings";
+  NhlStandingsSeasons: "nhl-standings-seasons";
   NhlStats: "nhl-stats";
   NhlStatsConfig: "nhl-stats-config";
   NhlTeams: "nhl-teams";
@@ -183522,23 +184209,29 @@ export declare const OperationIds: Readonly<{
   PgaTourPgatourCupOptions: "pgatour-cup-options";
   PgaTourPgatourCupStandings: "pgatour-cup-standings";
   PgaTourPgatourCups: "pgatour-cups";
+  PgaTourPgatourHoleByHole: "pgatour-hole-by-hole";
   PgaTourPgatourLeaderboard: "pgatour-leaderboard";
   PgaTourPgatourPlayer: "pgatour-player";
   PgaTourPgatourPlayerCareer: "pgatour-player-career";
   PgaTourPgatourPlayerResults: "pgatour-player-results";
   PgaTourPgatourPlayerStats: "pgatour-player-stats";
   PgaTourPgatourPlayers: "pgatour-players";
+  PgaTourPgatourPriorityRankings: "pgatour-priority-rankings";
+  PgaTourPgatourRecordStat: "pgatour-record-stat";
+  PgaTourPgatourRecords: "pgatour-records";
   PgaTourPgatourSchedule: "pgatour-schedule";
   PgaTourPgatourScheduleSeasons: "pgatour-schedule-seasons";
   PgaTourPgatourScorecard: "pgatour-scorecard";
   PgaTourPgatourScorecardStats: "pgatour-scorecard-stats";
   PgaTourPgatourShotDetails: "pgatour-shot-details";
+  PgaTourPgatourSignatureStandings: "pgatour-signature-standings";
   PgaTourPgatourStatDetail: "pgatour-stat-detail";
   PgaTourPgatourStatOptions: "pgatour-stat-options";
   PgaTourPgatourStats: "pgatour-stats";
   PgaTourPgatourTournamentBroadcast: "pgatour-tournament-broadcast";
   PgaTourPgatourTournamentCourseStats: "pgatour-tournament-course-stats";
   PgaTourPgatourTournamentField: "pgatour-tournament-field";
+  PgaTourPgatourTournamentLeaderboard: "pgatour-tournament-leaderboard";
   PgaTourPgatourTournamentLinks: "pgatour-tournament-links";
   PgaTourPgatourTournamentOverview: "pgatour-tournament-overview";
   PgaTourPgatourTournamentPastResults: "pgatour-tournament-past-results";
@@ -184489,6 +185182,7 @@ export declare const OperationIds: Readonly<{
   SpeedrunComSpeedrunCategoryDetail: "speedrun-category-detail";
   SpeedrunComSpeedrunCategoryRecords: "speedrun-category-records";
   SpeedrunComSpeedrunCategoryVariables: "speedrun-category-variables";
+  SpeedrunComSpeedrunDerivedGames: "speedrun-derived-games";
   SpeedrunComSpeedrunGameDetail: "speedrun-game-detail";
   SpeedrunComSpeedrunGameLeaderboard: "speedrun-game-leaderboard";
   SpeedrunComSpeedrunGameSummary: "speedrun-game-summary";
@@ -185365,7 +186059,9 @@ export declare const OperationIds: Readonly<{
   WtaCoach: "wta-coach";
   WtaCoaches: "wta-coaches";
   WtaCountries: "wta-countries";
+  WtaMatchPointByPoint: "wta-match-point-by-point";
   WtaMatchStates: "wta-match-states";
+  WtaMatchStats: "wta-match-stats";
   WtaPlayer: "wta-player";
   WtaPlayerDetailed: "wta-player-detailed";
   WtaPlayerHeadToHead: "wta-player-head-to-head";
