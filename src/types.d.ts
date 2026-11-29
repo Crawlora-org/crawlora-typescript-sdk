@@ -1330,9 +1330,45 @@ export interface ModelAljazeeraTopicResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelAllrecipesAuthorResponse {
+  "bio"?: Array<string>;
+  "content"?: Array<ModelAllrecipesTaxonomyContent>;
+  "description"?: string;
+  "image_alt"?: string;
+  "image_credit"?: string;
+  "image_url"?: string;
+  "job_title"?: string;
+  "name"?: string;
+  "same_as"?: Array<string>;
+  "source_url"?: string;
+  "url"?: string;
+}
+
 export interface ModelAllrecipesCategoryIndexResponse {
   "categories"?: Array<ModelAllrecipesTaxonomyLink>;
   "source_url"?: string;
+}
+
+export interface ModelAllrecipesRecipeCallout {
+  "heading"?: string;
+  "text"?: string;
+}
+
+export interface ModelAllrecipesRecipeDetail {
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelAllrecipesRecipeIngredient {
+  "name"?: string;
+  "nutritionix_id"?: string;
+  "quantity"?: string;
+  "unit"?: string;
+}
+
+export interface ModelAllrecipesRecipeLink {
+  "name"?: string;
+  "url"?: string;
 }
 
 export interface ModelAllrecipesRecipeNutrition {
@@ -1348,32 +1384,104 @@ export interface ModelAllrecipesRecipeNutrition {
   "unsaturated_fat_content"?: string;
 }
 
+export interface ModelAllrecipesRecipeNutritionLabel {
+  "calories"?: string;
+  "rows"?: Array<ModelAllrecipesRecipeNutritionRow>;
+  "servings_per_recipe"?: string;
+}
+
+export interface ModelAllrecipesRecipeNutritionRow {
+  "amount"?: string;
+  "daily_value"?: string;
+  "name"?: string;
+}
+
+export interface ModelAllrecipesRecipePerson {
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesRecipePhoto {
+  "alt"?: string;
+  "credit"?: string;
+  "height"?: number;
+  "image_url"?: string;
+  "width"?: number;
+}
+
 export interface ModelAllrecipesRecipeRating {
   "average"?: number;
   "count"?: number;
 }
 
+export interface ModelAllrecipesRecipeRelated {
+  "description"?: string;
+  "doc_id"?: number;
+  "image_alt"?: string;
+  "image_url"?: string;
+  "rating"?: number;
+  "ratings_count"?: number;
+  "recipe_url"?: string;
+  "section"?: string;
+  "time"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
 export interface ModelAllrecipesRecipeResponse {
   "author"?: string;
   "author_url"?: string;
+  "authors"?: Array<ModelAllrecipesRecipePerson>;
+  "breadcrumbs"?: Array<ModelAllrecipesRecipeLink>;
+  "callouts"?: Array<ModelAllrecipesRecipeCallout>;
   "category"?: Array<string>;
   "cook_time_minutes"?: number;
   "cuisine"?: Array<string>;
   "description"?: string;
+  "details"?: Array<ModelAllrecipesRecipeDetail>;
+  "doc_id"?: number;
+  "image_credit"?: string;
+  "image_height"?: number;
   "image_url"?: string;
+  "image_width"?: number;
+  "ingredient_items"?: Array<ModelAllrecipesRecipeIngredient>;
   "ingredients"?: Array<string>;
   "instructions"?: Array<string>;
+  "intro"?: Array<ModelAllrecipesRecipeSection>;
+  "keywords"?: Array<string>;
   "nutrition"?: ModelAllrecipesRecipeNutrition;
+  "nutrition_label"?: ModelAllrecipesRecipeNutritionLabel;
+  "photo_count"?: number;
+  "photos"?: Array<ModelAllrecipesRecipePhoto>;
   "prep_time_minutes"?: number;
   "published_at"?: string;
+  "publisher"?: ModelAllrecipesRecipePerson;
   "rating"?: ModelAllrecipesRecipeRating;
+  "related"?: Array<ModelAllrecipesRecipeRelated>;
+  "review_count"?: number;
+  "reviewed_by"?: Array<ModelAllrecipesRecipePerson>;
+  "reviews"?: Array<ModelAllrecipesRecipeSampleReview>;
   "servings"?: string;
   "steps"?: Array<ModelAllrecipesRecipeStep>;
+  "subheading"?: string;
   "title"?: string;
   "total_time_minutes"?: number;
   "updated_at"?: string;
   "url"?: string;
   "video"?: ModelAllrecipesRecipeVideo;
+  "yield"?: Array<string>;
+}
+
+export interface ModelAllrecipesRecipeSampleReview {
+  "author"?: string;
+  "body"?: string;
+  "published_at"?: string;
+  "rating"?: number;
+}
+
+export interface ModelAllrecipesRecipeSection {
+  "heading"?: string;
+  "paragraphs"?: Array<string>;
 }
 
 export interface ModelAllrecipesRecipeStep {
@@ -1382,28 +1490,90 @@ export interface ModelAllrecipesRecipeStep {
 }
 
 export interface ModelAllrecipesRecipeVideo {
+  "description"?: string;
   "duration_seconds"?: number;
+  "name"?: string;
   "thumbnail_url"?: string;
+  "uploaded_at"?: string;
+  "url"?: string;
+}
+
+export interface ModelAllrecipesReview {
+  "author"?: string;
+  "badges"?: Array<Record<string, unknown>>;
+  "chips"?: Array<string>;
+  "created_at"?: string;
+  "created_ms"?: number;
+  "edited_at"?: string;
+  "helpful_count"?: number;
+  "html"?: string;
+  "id"?: string;
+  "photos"?: Array<ModelAllrecipesReviewPhoto>;
+  "profile_url"?: string;
+  "rating"?: number;
+  "reply_count"?: number;
+  "text"?: string;
+  "user_id_suffix"?: string;
+}
+
+export interface ModelAllrecipesReviewPhoto {
+  "height"?: number;
+  "mime_type"?: string;
+  "url"?: string;
+  "width"?: number;
+}
+
+export interface ModelAllrecipesReviewsResponse {
+  "doc_id"?: number;
+  "limit"?: number;
+  "next_cursor"?: string;
+  "recipe_url"?: string;
+  "reviews"?: Array<ModelAllrecipesReview>;
+  "sort"?: string;
+  "source_url"?: string;
+  "stars"?: Array<number>;
+  "total"?: number;
+  "with_photo"?: boolean;
+}
+
+export interface ModelAllrecipesSearchArticle {
+  "doc_id"?: number;
+  "image_alt"?: string;
+  "image_url"?: string;
+  "tag"?: string;
+  "title"?: string;
   "url"?: string;
 }
 
 export interface ModelAllrecipesSearchResponse {
+  "articles"?: Array<ModelAllrecipesSearchArticle>;
+  "next_offset"?: number;
+  "offset"?: number;
   "query"?: string;
   "results"?: Array<ModelAllrecipesSearchResult>;
   "source_url"?: string;
 }
 
 export interface ModelAllrecipesSearchResult {
+  "doc_id"?: number;
   "id"?: string;
+  "image_alt"?: string;
   "image_url"?: string;
+  "rating"?: number;
   "ratings_count"?: number;
+  "tag"?: string;
   "title"?: string;
   "url"?: string;
 }
 
 export interface ModelAllrecipesTaxonomyContent {
+  "doc_id"?: number;
+  "image_alt"?: string;
   "image_url"?: string;
+  "rating"?: number;
+  "ratings_count"?: number;
   "recipe_url"?: string;
+  "tag"?: string;
   "title"?: string;
   "url"?: string;
 }
@@ -1424,6 +1594,12 @@ export interface ModelAllrecipesTaxonomyResponse {
   "url"?: string;
 }
 
+export interface ModelAllrecipesAuthorResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesAuthorResponse;
+  "msg"?: string;
+}
+
 export interface ModelAllrecipesCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelAllrecipesCategoryIndexResponse;
@@ -1439,6 +1615,12 @@ export interface ModelAllrecipesCuisinesResponseDoc {
 export interface ModelAllrecipesRecipeResponseDoc {
   "code"?: number;
   "data"?: ModelAllrecipesRecipeResponse;
+  "msg"?: string;
+}
+
+export interface ModelAllrecipesReviewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelAllrecipesReviewsResponse;
   "msg"?: string;
 }
 
@@ -10364,6 +10546,7 @@ export interface ModelBooksyBusinessDetail {
   "booking_mode"?: string;
   "booking_policy"?: string;
   "categories"?: Array<ModelBooksyBusinessCategory>;
+  "contact_name"?: string;
   "credit_cards"?: string;
   "description"?: string;
   "facebook_link"?: string;
@@ -10393,6 +10576,8 @@ export interface ModelBooksyBusinessDetail {
   "score"?: number;
   "service_categories"?: Array<ModelBooksyServiceCategory>;
   "slug"?: string;
+  "staff"?: Record<string, unknown>;
+  "staffers"?: Record<string, unknown>;
   "subdomain"?: string;
   "thumbnail_photo"?: string;
   "top_services"?: Array<ModelBooksyBusinessService>;
@@ -10479,6 +10664,7 @@ export interface ModelBooksyBusinessSummary {
   "accept_booksy_gift_cards"?: boolean;
   "accept_booksy_pay"?: boolean;
   "best_of_booksy_badge"?: string;
+  "contact_name"?: string;
   "cover_image"?: string;
   "distance"?: number;
   "has_online_services"?: boolean;
@@ -10496,6 +10682,8 @@ export interface ModelBooksyBusinessSummary {
   "reviews_rank"?: number;
   "reviews_stars"?: number;
   "score"?: number;
+  "staff"?: Record<string, unknown>;
+  "staffers"?: Record<string, unknown>;
 }
 
 export interface ModelBooksyBusinessesResponse {
@@ -24192,6 +24380,7 @@ export interface ModelDiscordApp {
   "is_discoverable"?: boolean;
   "is_monetized"?: boolean;
   "is_verified"?: boolean;
+  "linked_games"?: Array<Record<string, unknown>>;
   "max_participants"?: number;
   "name"?: string;
   "primary_sku"?: Record<string, unknown>;
@@ -24251,6 +24440,40 @@ export interface ModelDiscordAppCategory {
 export interface ModelDiscordAppCategoryCount {
   "category_id"?: number;
   "count"?: number;
+}
+
+export interface ModelDiscordAppCollection {
+  "active_state"?: number;
+  "description"?: string;
+  "extra_fields"?: Record<string, unknown>;
+  "flags"?: number;
+  "id"?: string;
+  "items"?: Array<ModelDiscordAppCollectionItem>;
+  "platforms"?: number;
+  "position"?: number;
+  "surface"?: number;
+  "surface_name"?: string;
+  "title"?: string;
+  "type"?: number;
+}
+
+export interface ModelDiscordAppCollectionItem {
+  "application"?: ModelDiscordApp;
+  "extra_fields"?: Record<string, unknown>;
+  "flags"?: number;
+  "id"?: string;
+  "image_hash"?: string;
+  "position"?: number;
+  "type"?: number;
+}
+
+export interface ModelDiscordAppCollectionsResponse {
+  "collections"?: Array<ModelDiscordAppCollection>;
+  "locale"?: string;
+  "platform"?: number;
+  "surface"?: number;
+  "surface_name"?: string;
+  "total"?: number;
 }
 
 export interface ModelDiscordAppDirectoryCategory {
@@ -24337,26 +24560,44 @@ export interface ModelDiscordAppsResponse {
 }
 
 export interface ModelDiscordChannel {
+  "extra_fields"?: Record<string, unknown>;
   "id"?: string;
   "name"?: string;
   "type"?: number;
   "type_name"?: string;
 }
 
+export interface ModelDiscordDirectoryCategoryCount {
+  "id"?: number;
+  "name"?: string;
+  "server_count"?: number;
+}
+
 export interface ModelDiscordDirectoryServer {
+  "banner"?: string;
+  "banner_url"?: string;
   "description"?: string;
+  "discovery_splash"?: string;
+  "extra_fields"?: Record<string, unknown>;
+  "features"?: Array<string>;
   "guild_id"?: string;
   "icon_url"?: string;
+  "is_partnered"?: boolean;
+  "is_verified"?: boolean;
   "member_count"?: number;
   "name"?: string;
   "online_count"?: number;
   "position"?: number;
+  "preferred_locale"?: string;
+  "splash_url"?: string;
   "url"?: string;
 }
 
 export interface ModelDiscordGuild {
   "banner_url"?: string;
   "description"?: string;
+  "discovery_splash_url"?: string;
+  "extra_fields"?: Record<string, unknown>;
   "features"?: Array<string>;
   "icon_url"?: string;
   "id"?: string;
@@ -24379,8 +24620,12 @@ export interface ModelDiscordInvite {
   "channel"?: ModelDiscordChannel;
   "code"?: string;
   "expires_at"?: string;
+  "extra_fields"?: Record<string, unknown>;
   "flags"?: number;
   "guild"?: ModelDiscordGuild;
+  "guild_id"?: string;
+  "id"?: string;
+  "profile"?: Record<string, unknown>;
   "type"?: number;
   "type_name"?: string;
   "url"?: string;
@@ -24392,32 +24637,50 @@ export interface ModelDiscordInviteResponse {
 
 export interface ModelDiscordReasonToJoin {
   "emoji"?: string;
+  "emoji_id"?: string;
   "reason"?: string;
 }
 
 export interface ModelDiscordServer {
   "about"?: string;
+  "announcement_channels"?: Array<Record<string, unknown>>;
   "approximate_member_count"?: number;
   "approximate_presence_count"?: number;
+  "auto_published"?: boolean;
+  "auto_removed"?: boolean;
   "banner_url"?: string;
+  "categories"?: Array<ModelDiscordServerCategory>;
   "category_ids"?: Array<number>;
+  "content_type"?: string;
   "created_at"?: string;
   "description"?: string;
   "discovery_splash_url"?: string;
+  "extra_fields"?: Record<string, unknown>;
   "features"?: Array<string>;
   "icon_url"?: string;
   "id"?: string;
+  "is_published"?: boolean;
   "keywords"?: Array<string>;
   "name"?: string;
+  "nsfw_properties"?: Record<string, unknown>;
+  "page_type"?: string;
+  "parent_id"?: string;
   "preferred_locale"?: string;
   "premium_subscription_count"?: number;
   "primary_category_id"?: number;
   "primary_category_name"?: string;
   "reasons_to_join"?: Array<ModelDiscordReasonToJoin>;
+  "seo"?: Record<string, unknown>;
   "social_links"?: Array<string>;
   "splash_url"?: string;
   "url"?: string;
   "vanity_url_code"?: string;
+}
+
+export interface ModelDiscordServerCategory {
+  "id"?: number;
+  "name"?: string;
+  "primary"?: boolean;
 }
 
 export interface ModelDiscordServerResponse {
@@ -24426,11 +24689,60 @@ export interface ModelDiscordServerResponse {
 
 export interface ModelDiscordServersResponse {
   "category"?: string;
+  "category_counts"?: Array<ModelDiscordDirectoryCategoryCount>;
   "next_offset"?: number;
   "offset"?: number;
   "query"?: string;
   "servers"?: Array<ModelDiscordDirectoryServer>;
   "total"?: number;
+}
+
+export interface ModelDiscordTemplate {
+  "code"?: string;
+  "created_at"?: string;
+  "creator"?: Record<string, unknown>;
+  "creator_id"?: string;
+  "description"?: string;
+  "extra_fields"?: Record<string, unknown>;
+  "is_dirty"?: boolean;
+  "name"?: string;
+  "serialized_source_guild"?: Record<string, unknown>;
+  "source_guild_id"?: string;
+  "updated_at"?: string;
+  "url"?: string;
+  "usage_count"?: number;
+}
+
+export interface ModelDiscordTemplateResponse {
+  "template"?: ModelDiscordTemplate;
+}
+
+export interface ModelDiscordWidgetChannel {
+  "extra_fields"?: Record<string, unknown>;
+  "id"?: string;
+  "name"?: string;
+  "position"?: number;
+}
+
+export interface ModelDiscordWidgetMember {
+  "activity"?: Record<string, unknown>;
+  "avatar"?: string;
+  "avatar_url"?: string;
+  "discriminator"?: string;
+  "extra_fields"?: Record<string, unknown>;
+  "id"?: string;
+  "status"?: string;
+  "username"?: string;
+}
+
+export interface ModelDiscordWidgetResponse {
+  "channels"?: Array<ModelDiscordWidgetChannel>;
+  "extra_fields"?: Record<string, unknown>;
+  "id"?: string;
+  "instant_invite"?: string;
+  "members"?: Array<ModelDiscordWidgetMember>;
+  "name"?: string;
+  "presence_count"?: number;
 }
 
 export interface ModelDollartreeBlogArticleResponse {
@@ -34504,6 +34816,7 @@ export interface ModelFeverCity {
   "is_top_city"?: boolean;
   "language"?: string;
   "latitude"?: number;
+  "location_id"?: Record<string, unknown>;
   "longitude"?: number;
   "region_abbreviation"?: string;
   "slug"?: string;
@@ -34544,6 +34857,8 @@ export interface ModelFeverFilterValue {
   "category_url"?: string;
   "disallow_indexing"?: boolean;
   "id"?: string;
+  "photo"?: string;
+  "related_filter"?: Record<string, unknown>;
   "slug"?: string;
   "title"?: string;
 }
@@ -34603,26 +34918,51 @@ export interface ModelFeverPlanPlacesResponse {
 }
 
 export interface ModelFeverPlanResponse {
+  "available_locales"?: Array<string>;
+  "base_locale"?: string;
+  "cancellation_policy"?: Record<string, unknown>;
   "categories"?: Array<string>;
+  "category"?: string;
+  "city_available_locales"?: Array<string>;
   "city_code"?: string;
+  "city_country_iso_code"?: string;
   "city_slug"?: string;
+  "city_slug_lang"?: string;
+  "city_standard_id"?: number;
+  "custom_labels"?: Record<string, unknown>;
   "description"?: string;
+  "exchange_policy"?: Record<string, unknown>;
   "first_active_session_date"?: string;
   "first_session_date"?: string;
   "gallery"?: Array<string>;
+  "gallery_layout"?: string;
   "has_multiple_sessions"?: boolean;
+  "has_seasons"?: boolean;
   "id"?: number;
+  "immersive"?: Record<string, unknown>;
+  "immersive_url"?: string;
   "is_timeless"?: boolean;
+  "is_urgent"?: boolean;
   "last_active_session_date"?: string;
   "last_session_date"?: string;
+  "link_out_info"?: Record<string, unknown>;
+  "logo_url"?: string;
+  "media_gallery"?: Record<string, unknown>;
+  "meta"?: Record<string, unknown>;
   "name"?: string;
   "places"?: Array<ModelFeverVenue>;
+  "plan_metadata"?: Record<string, unknown>;
+  "presentation_settings"?: Record<string, unknown>;
   "price"?: ModelFeverPriceInfo;
   "rating"?: number;
   "rating_count"?: number;
+  "season_pass_plan_id"?: number;
+  "taxonomy_term_ids"?: Array<number>;
+  "timeless_validity_message"?: string;
   "translation_languages"?: Array<string>;
   "type"?: string;
   "url"?: string;
+  "youtube_id"?: string;
 }
 
 export interface ModelFeverPlanSimilarResponse {
@@ -34652,7 +34992,10 @@ export interface ModelFeverPlansResponse {
 export interface ModelFeverPriceInfo {
   "amount"?: number;
   "currency"?: string;
+  "hidden"?: boolean;
   "max_amount"?: number;
+  "strikethrough_amount"?: number;
+  "strikethrough_discount"?: number;
   "type"?: string;
 }
 
@@ -34698,9 +35041,16 @@ export interface ModelFeverTopCitiesResponse {
 
 export interface ModelFeverVenue {
   "address"?: string;
+  "displayed_venue_id"?: number;
+  "has_place_page"?: boolean;
+  "id"?: number;
+  "is_hidden"?: boolean;
   "latitude"?: number;
+  "locale"?: string;
   "longitude"?: number;
+  "metro_stations"?: Record<string, unknown>;
   "name"?: string;
+  "signed_map_url"?: string;
   "slug"?: string;
 }
 
@@ -39097,6 +39447,54 @@ export interface ModelFreemalaysiatodaySectionsResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelFreshaLandingBreadcrumb {
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelFreshaLandingLink {
+  "business_type"?: string;
+  "city"?: string;
+  "country"?: string;
+  "district"?: string;
+  "treatment_type"?: string;
+  "url"?: string;
+}
+
+export interface ModelFreshaLandingPage {
+  "business_type"?: string;
+  "city"?: string;
+  "country"?: string;
+  "last_modified"?: string;
+  "treatment_type"?: string;
+  "url"?: string;
+}
+
+export interface ModelFreshaLandingPagesResponse {
+  "count"?: number;
+  "country"?: string;
+  "kind"?: string;
+  "limit"?: number;
+  "offset"?: number;
+  "pages"?: Array<ModelFreshaLandingPage>;
+  "sitemaps"?: Array<string>;
+  "total"?: number;
+}
+
+export interface ModelFreshaLandingProfessional {
+  "image_url"?: string;
+  "job_title"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelFreshaLandingReview {
+  "author_name"?: string;
+  "body"?: string;
+  "date_published"?: string;
+  "rating"?: number;
+}
+
 export interface ModelFreshaLandingVenue {
   "business_types"?: Array<string>;
   "city"?: string;
@@ -39109,16 +39507,26 @@ export interface ModelFreshaLandingVenue {
   "price_range"?: string;
   "rating"?: number;
   "region"?: string;
+  "reviews"?: Array<ModelFreshaLandingReview>;
   "reviews_count"?: number;
+  "same_as"?: Array<string>;
   "street"?: string;
   "url"?: string;
 }
 
 export interface ModelFreshaLandingVenuesResponse {
+  "breadcrumbs"?: Array<ModelFreshaLandingBreadcrumb>;
   "business_type"?: string;
   "city"?: string;
   "count"?: number;
+  "country"?: string;
+  "date_modified"?: string;
   "declared_count"?: number;
+  "declared_professionals"?: number;
+  "district"?: string;
+  "headline"?: string;
+  "professionals"?: Array<ModelFreshaLandingProfessional>;
+  "related_pages"?: Array<ModelFreshaLandingLink>;
   "treatment_type"?: string;
   "url"?: string;
   "venues"?: Array<ModelFreshaLandingVenue>;
@@ -39413,6 +39821,12 @@ export interface ModelFreshaWorkingHoursStatus {
   "details"?: string;
   "name"?: string;
   "state"?: string;
+}
+
+export interface ModelFreshaLandingPagesResponseDoc {
+  "code"?: number;
+  "data"?: ModelFreshaLandingPagesResponse;
+  "msg"?: string;
 }
 
 export interface ModelFreshaLandingVenuesResponseDoc {
@@ -46500,6 +46914,8 @@ export interface ModelHealthgradesSuggestionsResponseDoc {
 }
 
 export interface ModelHearthstoneCardFiltersResponse {
+  "card_api_settings"?: Record<string, unknown>;
+  "config_values"?: Record<string, unknown>;
   "filters"?: Record<string, unknown>;
   "query_options"?: Record<string, Array<string>>;
   "sort_groups"?: Array<string>;
@@ -47405,10 +47821,14 @@ export interface ModelHltvEvent {
   "end_date"?: string;
   "id"?: number;
   "location"?: string;
+  "logo_url"?: string;
+  "month"?: string;
   "name"?: string;
+  "place"?: string;
   "prize_pool"?: string;
   "start_date"?: string;
   "status"?: string;
+  "team_count"?: number;
   "teams"?: Array<ModelHltvTeamRef>;
   "type"?: string;
   "url"?: string;
@@ -47446,6 +47866,15 @@ export interface ModelHltvEventTeam {
   "name"?: string;
   "vrs_rank"?: string;
   "world_rank"?: string;
+}
+
+export interface ModelHltvEventsArchiveResponse {
+  "count"?: number;
+  "events"?: Array<ModelHltvEvent>;
+  "next_offset"?: number;
+  "offset"?: number;
+  "per_page"?: number;
+  "total"?: number;
 }
 
 export interface ModelHltvEventsResponse {
@@ -47754,15 +48183,20 @@ export interface ModelHltvResult {
 }
 
 export interface ModelHltvResultsResponse {
+  "best_of"?: number;
   "map"?: string;
   "maps"?: Array<string>;
   "next_offset"?: number;
   "offset"?: number;
+  "opponent"?: number;
   "per_page"?: number;
+  "player"?: number;
+  "playoff_match_type"?: string;
   "results"?: Array<ModelHltvResult>;
   "stars"?: number;
   "team"?: number;
   "total"?: number;
+  "valve_ranked"?: string;
 }
 
 export interface ModelHltvRosterMember {
@@ -47923,6 +48357,12 @@ export interface ModelHltvCoachResponseDoc {
 export interface ModelHltvEventResponseDoc {
   "code"?: number;
   "data"?: ModelHltvEventResponse;
+  "msg"?: string;
+}
+
+export interface ModelHltvEventsArchiveResponseDoc {
+  "code"?: number;
+  "data"?: ModelHltvEventsArchiveResponse;
   "msg"?: string;
 }
 
@@ -55260,15 +55700,30 @@ export interface ModelLevelsfyiCommunityComment {
   "by_mentor"?: boolean;
   "can_edit"?: boolean;
   "comments"?: Array<ModelLevelsfyiCommunityComment>;
+  "complaint"?: boolean;
+  "complaints"?: Record<string, unknown>;
   "created_at"?: string;
   "edited_at"?: string;
   "id"?: number;
   "identity"?: ModelLevelsfyiCommunityIdentity;
   "is_author"?: boolean;
   "is_deleted"?: boolean;
+  "is_my"?: boolean;
   "parent_comment_id"?: number;
+  "reaction"?: Record<string, unknown>;
   "reactions"?: number;
+  "reactions_items"?: Record<string, unknown>;
   "replies_count"?: number;
+  "user_id"?: number;
+}
+
+export interface ModelLevelsfyiCommunityCommentsResponse {
+  "comments"?: Array<ModelLevelsfyiCommunityComment>;
+  "comments_count"?: number;
+  "count"?: number;
+  "limit"?: number;
+  "order"?: "DESC" | "ASC";
+  "thread_id"?: number;
 }
 
 export interface ModelLevelsfyiCommunityFeedResponse {
@@ -55277,6 +55732,7 @@ export interface ModelLevelsfyiCommunityFeedResponse {
   "page"?: number;
   "page_count"?: number;
   "search"?: string;
+  "skip_thread_ids"?: Array<number>;
   "threads"?: Array<ModelLevelsfyiCommunityThread>;
   "total"?: number;
   "type"?: string;
@@ -55285,6 +55741,7 @@ export interface ModelLevelsfyiCommunityFeedResponse {
 export interface ModelLevelsfyiCommunityIdentity {
   "company"?: string;
   "company_icon_url"?: string;
+  "is_verified"?: boolean;
   "job_family"?: string;
   "major"?: string;
   "name"?: string;
@@ -55519,6 +55976,34 @@ export interface ModelLevelsfyiLocationsResponse {
   "locations"?: Array<ModelLevelsfyiLocation>;
 }
 
+export interface ModelLevelsfyiNewsStoriesResponse {
+  "count"?: number;
+  "limit"?: number;
+  "offset"?: number;
+  "page"?: number;
+  "page_count"?: number;
+  "stories"?: Array<ModelLevelsfyiNewsStory>;
+  "total"?: number;
+}
+
+export interface ModelLevelsfyiNewsStory {
+  "alias"?: string;
+  "comments_and_replies_count"?: number;
+  "created_at"?: string;
+  "description"?: string;
+  "hash"?: string;
+  "id"?: number;
+  "image_url"?: string;
+  "link_preview"?: Record<string, unknown>;
+  "post_url"?: string;
+  "posted_at"?: string;
+  "reactions"?: Record<string, unknown>;
+  "reactions_total"?: number;
+  "thread"?: Record<string, unknown>;
+  "thread_id"?: number;
+  "title"?: string;
+}
+
 export interface ModelLevelsfyiRelatedCompany {
   "icon"?: string;
   "name"?: string;
@@ -55614,6 +56099,12 @@ export interface ModelLevelsfyiCommunitiesResponseDoc {
   "msg"?: unknown;
 }
 
+export interface ModelLevelsfyiCommunityCommentsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiCommunityCommentsResponse;
+  "msg"?: unknown;
+}
+
 export interface ModelLevelsfyiCommunityFeedResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCommunityFeedResponse;
@@ -55683,6 +56174,12 @@ export interface ModelLevelsfyiJobTitlesResponseDoc {
 export interface ModelLevelsfyiLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiLocationsResponse;
+  "msg"?: unknown;
+}
+
+export interface ModelLevelsfyiNewsStoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelLevelsfyiNewsStoriesResponse;
   "msg"?: unknown;
 }
 
@@ -55769,6 +56266,31 @@ export interface ModelLimitlessArchetypeShare {
   "variant_id"?: string;
 }
 
+export interface ModelLimitlessAverageCard {
+  "avg_count"?: number;
+  "id"?: string;
+  "lang"?: string;
+  "name"?: string;
+  "number"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "set"?: string;
+  "set_name"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessAverageCardSection {
+  "avg_count"?: number;
+  "cards"?: Array<ModelLimitlessAverageCard>;
+  "name"?: string;
+}
+
+export interface ModelLimitlessAverageChoice {
+  "decklists"?: number;
+  "label"?: string;
+  "value"?: string;
+}
+
 export interface ModelLimitlessCardAbility {
   "effect"?: string;
   "name"?: string;
@@ -55779,6 +56301,59 @@ export interface ModelLimitlessCardAttack {
   "damage"?: string;
   "effect"?: string;
   "name"?: string;
+}
+
+export interface ModelLimitlessCardDecklistRef {
+  "decklist_id"?: string;
+  "decklist_url"?: string;
+  "icons"?: Array<string>;
+  "placing"?: number;
+  "title"?: string;
+  "tournament"?: ModelLimitlessTournamentRef;
+}
+
+export interface ModelLimitlessCardFormatGroup {
+  "formats"?: Array<ModelLimitlessCardLegality>;
+  "name"?: string;
+}
+
+export interface ModelLimitlessCardLegality {
+  "format"?: string;
+  "legal"?: boolean;
+  "name"?: string;
+  "status"?: string;
+}
+
+export interface ModelLimitlessCardPageResponse {
+  "artist"?: string;
+  "city_league_decklists_total"?: number;
+  "city_league_decklists_url"?: string;
+  "decklists"?: Array<ModelLimitlessCardDecklistRef>;
+  "decklists_total"?: number;
+  "decklists_url"?: string;
+  "fetched_at"?: string;
+  "format_groups"?: Array<ModelLimitlessCardFormatGroup>;
+  "legality"?: Array<ModelLimitlessCardLegality>;
+  "name"?: string;
+  "number"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "prints"?: Array<ModelLimitlessCardPrint>;
+  "regulation_mark"?: string;
+  "set"?: string;
+  "source"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessCardPrint {
+  "current"?: boolean;
+  "number"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "region"?: string;
+  "set"?: string;
+  "set_name"?: string;
+  "url"?: string;
 }
 
 export interface ModelLimitlessCardResponse {
@@ -55846,6 +56421,28 @@ export interface ModelLimitlessCoreCard {
   "set"?: string;
   "share_pct"?: number;
   "url"?: string;
+}
+
+export interface ModelLimitlessDeckCardsResponse {
+  "decklist_count"?: number;
+  "fetched_at"?: string;
+  "format"?: string;
+  "format_name"?: string;
+  "formats"?: Array<ModelLimitlessAverageChoice>;
+  "id"?: number;
+  "label"?: string;
+  "lang"?: string;
+  "mode"?: string;
+  "name"?: string;
+  "note"?: string;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "sections"?: Array<ModelLimitlessAverageCardSection>;
+  "total_money_usd"?: number;
+  "total_points"?: number;
+  "url"?: string;
+  "variant"?: string;
+  "variants"?: Array<ModelLimitlessDeckVariant>;
 }
 
 export interface ModelLimitlessDeckPlayer {
@@ -56190,6 +56787,28 @@ export interface ModelLimitlessOnlineOrganizer {
   "name"?: string;
 }
 
+export interface ModelLimitlessOnlineOrganizerRef {
+  "id"?: number;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessOnlineOrganizerResponse {
+  "completed"?: Array<ModelLimitlessOnlineScheduleRow>;
+  "description"?: string;
+  "description_html"?: string;
+  "fetched_at"?: string;
+  "id"?: number;
+  "in_progress"?: Array<ModelLimitlessOnlineScheduleRow>;
+  "links"?: Array<string>;
+  "logo_url"?: string;
+  "name"?: string;
+  "series"?: Array<ModelLimitlessOnlineSeries>;
+  "socials"?: Array<ModelLimitlessOnlineSocialLink>;
+  "upcoming"?: Array<ModelLimitlessOnlineScheduleRow>;
+  "url"?: string;
+}
+
 export interface ModelLimitlessOnlinePairing {
   "bans"?: Record<string, unknown>;
   "games"?: Record<string, unknown>;
@@ -56217,10 +56836,63 @@ export interface ModelLimitlessOnlinePhase {
   "type"?: string;
 }
 
+export interface ModelLimitlessOnlinePlatformRef {
+  "code"?: string;
+  "name"?: string;
+}
+
 export interface ModelLimitlessOnlineRecord {
   "losses"?: number;
   "ties"?: number;
   "wins"?: number;
+}
+
+export interface ModelLimitlessOnlineScheduleResponse {
+  "fetched_at"?: string;
+  "format"?: string;
+  "game"?: string;
+  "page"?: number;
+  "per_page"?: number;
+  "platform"?: string;
+  "status"?: string;
+  "time"?: string;
+  "total_pages"?: number;
+  "tournaments"?: Array<ModelLimitlessOnlineScheduleRow>;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessOnlineScheduleRow {
+  "attributes"?: Record<string, string>;
+  "capacity"?: number;
+  "date"?: string;
+  "format"?: string;
+  "game"?: string;
+  "id"?: string;
+  "in_person"?: boolean;
+  "name"?: string;
+  "organizer"?: ModelLimitlessOnlineOrganizerRef;
+  "platform"?: ModelLimitlessOnlinePlatformRef;
+  "players"?: number;
+  "register_url"?: string;
+  "registration_open"?: boolean;
+  "registrations"?: string;
+  "tags"?: Array<string>;
+  "url"?: string;
+  "winner"?: ModelLimitlessOnlineWinnerRef;
+}
+
+export interface ModelLimitlessOnlineSeries {
+  "name"?: string;
+  "slug"?: string;
+  "status"?: string;
+  "tournaments"?: string;
+  "url"?: string;
+}
+
+export interface ModelLimitlessOnlineSocialLink {
+  "kind"?: string;
+  "url"?: string;
 }
 
 export interface ModelLimitlessOnlineStanding {
@@ -56283,6 +56955,12 @@ export interface ModelLimitlessOnlineTournamentsResponse {
   "organizer_id"?: number;
   "page"?: number;
   "tournaments"?: Array<ModelLimitlessOnlineTournamentSummary>;
+}
+
+export interface ModelLimitlessOnlineWinnerRef {
+  "country"?: string;
+  "name"?: string;
+  "username"?: string;
 }
 
 export interface ModelLimitlessPlayerRanking {
@@ -56435,6 +57113,31 @@ export interface ModelLimitlessTopCutStats {
   "total"?: number;
 }
 
+export interface ModelLimitlessTournamentCardsResponse {
+  "country"?: string;
+  "country_name"?: string;
+  "date"?: string;
+  "deck"?: string;
+  "deck_name"?: string;
+  "decklist_count"?: number;
+  "decks"?: Array<ModelLimitlessAverageChoice>;
+  "division"?: string;
+  "divisions"?: Array<string>;
+  "fetched_at"?: string;
+  "format"?: ModelLimitlessFormat;
+  "id"?: number;
+  "label"?: string;
+  "lang"?: string;
+  "mode"?: string;
+  "name"?: string;
+  "note"?: string;
+  "players"?: number;
+  "price_eur"?: number;
+  "price_usd"?: number;
+  "sections"?: Array<ModelLimitlessAverageCardSection>;
+  "url"?: string;
+}
+
 export interface ModelLimitlessTournamentDeckStat {
   "count"?: number;
   "icons"?: Array<string>;
@@ -56520,6 +57223,12 @@ export interface ModelLimitlessTournamentsResponse {
   "tournaments"?: Array<ModelLimitlessTournamentSummary>;
 }
 
+export interface ModelLimitlessCardPageResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessCardPageResponse;
+  "msg"?: string;
+}
+
 export interface ModelLimitlessCardResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessCardResponse;
@@ -56529,6 +57238,12 @@ export interface ModelLimitlessCardResponseDoc {
 export interface ModelLimitlessCardsResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessCardsResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessDeckCardsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessDeckCardsResponse;
   "msg"?: string;
 }
 
@@ -56598,9 +57313,21 @@ export interface ModelLimitlessOnlineMetagameResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelLimitlessOnlineOrganizerResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessOnlineOrganizerResponse;
+  "msg"?: string;
+}
+
 export interface ModelLimitlessOnlinePairingsResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessOnlinePairingsResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessOnlineScheduleResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessOnlineScheduleResponse;
   "msg"?: string;
 }
 
@@ -56643,6 +57370,12 @@ export interface ModelLimitlessPocketCardResponseDoc {
 export interface ModelLimitlessPocketCardsResponseDoc {
   "code"?: number;
   "data"?: ModelLimitlessPocketCardsResponse;
+  "msg"?: string;
+}
+
+export interface ModelLimitlessTournamentCardsResponseDoc {
+  "code"?: number;
+  "data"?: ModelLimitlessTournamentCardsResponse;
   "msg"?: string;
 }
 
@@ -57596,12 +58329,17 @@ export interface ModelLululemonStoresResponseDoc {
 }
 
 export interface ModelLumaCalendarDetailResponse {
-  "calendar"?: ModelLumaCalendarSummary;
+  "avatar_palette"?: Record<string, unknown>;
+  "calendar"?: ModelLumaPublicCalendar;
+  "categories"?: Record<string, unknown>;
+  "cover_image"?: Record<string, unknown>;
   "event_start_ats"?: Array<string>;
   "featured_items"?: Array<ModelLumaEventEntry>;
+  "follower_count"?: number;
   "has_upcoming_events"?: boolean;
   "tags"?: Array<ModelLumaCalendarTag>;
   "upcoming"?: ModelLumaPlaceEventsResponse;
+  "upcoming_event_count"?: number;
 }
 
 export interface ModelLumaCalendarLocation {
@@ -57610,18 +58348,6 @@ export interface ModelLumaCalendarLocation {
   "country_code"?: string;
   "place_id"?: string;
   "region"?: string;
-  "timezone"?: string;
-}
-
-export interface ModelLumaCalendarSummary {
-  "api_id"?: string;
-  "avatar_url"?: string;
-  "cover_image_url"?: string;
-  "description_short"?: string;
-  "is_verified"?: boolean;
-  "name"?: string;
-  "slug"?: string;
-  "social_image_url"?: string;
   "timezone"?: string;
 }
 
@@ -57640,6 +58366,7 @@ export interface ModelLumaCategoriesResponse {
 
 export interface ModelLumaCategory {
   "api_id"?: string;
+  "created_at"?: string;
   "description"?: string;
   "event_count"?: number;
   "hero_image_desktop_url"?: string;
@@ -57650,28 +58377,40 @@ export interface ModelLumaCategory {
   "simple_icon_url"?: string;
   "slug"?: string;
   "social_image_url"?: string;
+  "subscriber_count"?: number;
   "tint_color"?: string;
 }
 
 export interface ModelLumaCategoryDetailResponse {
   "category"?: ModelLumaCategory;
-  "featured_calendars"?: Array<ModelLumaCalendarSummary>;
+  "featured_calendars"?: Array<ModelLumaDiscoverCalendar>;
   "num_upcoming_events"?: number;
-  "timeline_calendars"?: Array<ModelLumaCalendarSummary>;
+  "subscriber_count"?: number;
+  "timeline_calendars"?: Array<ModelLumaDiscoverCalendar>;
 }
 
 export interface ModelLumaCategoryEntry {
   "api_id"?: string;
   "category"?: ModelLumaCategory;
+  "created_at"?: string;
   "event_count"?: number;
   "num_upcoming_events"?: number;
+  "subscriber_count"?: number;
+}
+
+export interface ModelLumaCoordinate {
+  "latitude"?: number;
+  "longitude"?: number;
 }
 
 export interface ModelLumaDiscoverCalendar {
+  "api_id"?: string;
   "calendar"?: ModelLumaPublicCalendar;
   "end_date"?: string;
+  "event_count"?: number;
   "follower_count"?: number;
   "start_date"?: string;
+  "subscriber_count"?: number;
   "upcoming_event_count"?: number;
 }
 
@@ -57701,29 +58440,65 @@ export interface ModelLumaDiscoverResponse {
 }
 
 export interface ModelLumaEventDetailResponse {
+  "accepts_usdc_for_usd"?: boolean;
   "api_id"?: string;
-  "calendar"?: ModelLumaCalendarSummary;
+  "calendar"?: ModelLumaPublicCalendar;
+  "can_register_for_multiple_tickets"?: boolean;
   "categories"?: Array<ModelLumaCategory>;
+  "collaborating_calendars"?: Array<ModelLumaPublicCalendar>;
+  "contact_host_via_chat"?: boolean;
+  "cover_image"?: Record<string, unknown>;
+  "cover_video"?: Record<string, unknown>;
   "description"?: string;
+  "eth_address_requirement"?: string;
   "event"?: ModelLumaPublicEvent;
+  "faqs"?: Record<string, unknown>;
+  "featured_city"?: ModelLumaFeaturedCity;
+  "featured_guests"?: Array<ModelLumaPublicHost>;
+  "featured_infos"?: Record<string, unknown>;
+  "font_title"?: string;
   "guest_count"?: number;
+  "has_available_ticket_types"?: boolean;
+  "has_multiple_ticket_types"?: boolean;
   "hosts"?: Array<ModelLumaPublicHost>;
+  "locale"?: string;
   "name"?: string;
+  "name_requirement"?: string;
+  "payment_methods"?: Record<string, unknown>;
+  "phone_number_requirement"?: string;
+  "refund_policy"?: string;
   "registration_availability"?: string;
+  "registration_questions"?: Record<string, unknown>;
+  "sessions"?: Record<string, unknown>;
+  "show_unlock_code_option"?: boolean;
+  "social_image"?: Record<string, unknown>;
+  "social_video"?: Record<string, unknown>;
+  "solana_address_requirement"?: string;
+  "sold_out"?: boolean;
+  "theme_meta"?: Record<string, unknown>;
+  "ticket_count"?: number;
   "ticket_info"?: ModelLumaTicketInfo;
+  "ticket_times"?: Record<string, unknown>;
+  "ticket_transfer_enabled"?: boolean;
   "ticket_types"?: Array<ModelLumaTicketType>;
+  "tint_color"?: string;
   "waitlist_active"?: boolean;
 }
 
 export interface ModelLumaEventEntry {
   "api_id"?: string;
-  "calendar"?: ModelLumaCalendarSummary;
+  "calendar"?: ModelLumaPublicCalendar;
+  "cover_image"?: Record<string, unknown>;
   "event"?: ModelLumaPublicEvent;
   "featured_city"?: ModelLumaFeaturedCity;
+  "featured_guests"?: Array<ModelLumaPublicHost>;
   "guest_count"?: number;
   "hosts"?: Array<ModelLumaPublicHost>;
+  "platform"?: string;
   "registration_availability"?: string;
   "start_at"?: string;
+  "status"?: string;
+  "submitted_by_user_api_id"?: string;
   "tags"?: Array<ModelLumaCalendarTag>;
   "ticket_count"?: number;
   "ticket_info"?: ModelLumaTicketInfo;
@@ -57760,7 +58535,7 @@ export interface ModelLumaPlace {
 }
 
 export interface ModelLumaPlaceCalendarsResponse {
-  "calendars"?: Array<ModelLumaCalendarSummary>;
+  "calendars"?: Array<ModelLumaPublicCalendar>;
 }
 
 export interface ModelLumaPlaceEntry {
@@ -57815,36 +58590,65 @@ export interface ModelLumaPublicCalendar {
 
 export interface ModelLumaPublicEvent {
   "api_id"?: string;
+  "calendar_api_id"?: string;
+  "coordinate"?: ModelLumaCoordinate;
   "cover_url"?: string;
   "end_at"?: string;
   "event_type"?: string;
   "geo_address_info"?: ModelLumaPublicLocation;
   "geo_address_visibility"?: string;
+  "hide_rsvp"?: boolean;
   "location_type"?: string;
   "name"?: string;
+  "one_to_one"?: boolean;
+  "recurrence_id"?: string;
+  "show_guest_list"?: boolean;
   "social_image_url"?: string;
   "start_at"?: string;
   "timezone"?: string;
   "url"?: string;
+  "user_api_id"?: string;
   "visibility"?: string;
   "waitlist_enabled"?: boolean;
   "waitlist_status"?: string;
 }
 
 export interface ModelLumaPublicHost {
+  "api_id"?: string;
   "avatar_url"?: string;
+  "bio_short"?: string;
+  "first_name"?: string;
+  "instagram_handle"?: string;
   "is_verified"?: boolean;
+  "last_name"?: string;
+  "linkedin_handle"?: string;
   "name"?: string;
+  "tiktok_handle"?: string;
+  "timezone"?: string;
+  "twitter_handle"?: string;
+  "username"?: string;
+  "website"?: string;
+  "youtube_handle"?: string;
 }
 
 export interface ModelLumaPublicLocation {
+  "address"?: string;
+  "apple_maps_place_id"?: string;
   "city"?: string;
   "city_state"?: string;
   "country"?: string;
   "country_code"?: string;
+  "description"?: string;
+  "full_address"?: string;
+  "localized"?: Record<string, unknown>;
+  "mode"?: string;
+  "place_coordinate"?: ModelLumaCoordinate;
+  "place_id"?: string;
   "region"?: string;
   "region_short"?: string;
+  "short_address"?: string;
   "sublocality"?: string;
+  "type"?: string;
 }
 
 export interface ModelLumaTicketInfo {
@@ -57861,21 +58665,54 @@ export interface ModelLumaTicketPrice {
   "cents"?: number;
   "currency"?: string;
   "is_flexible"?: boolean;
+  "min_cents"?: number;
 }
 
 export interface ModelLumaTicketType {
+  "api_id"?: string;
   "cents"?: number;
   "currency"?: string;
   "description"?: string;
+  "end_at"?: string;
+  "ethereum_token_requirements"?: Record<string, unknown>;
+  "event_api_id"?: string;
   "is_disabled"?: boolean;
+  "is_flexible"?: boolean;
   "is_hidden"?: boolean;
   "max_capacity"?: number;
+  "max_per_guest"?: number;
+  "membership_restriction"?: Record<string, unknown>;
+  "min_cents"?: number;
   "name"?: string;
+  "num_guests"?: number;
+  "num_tickets_registered"?: number;
+  "position"?: string;
   "require_approval"?: boolean;
   "spots_remaining"?: number;
+  "start_at"?: string;
+  "time_window_name_format"?: string;
+  "timezone"?: string;
+  "tint_color"?: string;
   "type"?: string;
   "valid_end_at"?: string;
   "valid_start_at"?: string;
+}
+
+export interface ModelLumaUserEventsResponse {
+  "entries"?: Array<ModelLumaEventEntry>;
+  "has_more"?: boolean;
+  "next_cursor"?: string;
+  "period"?: "future" | "past";
+  "user_api_id"?: string;
+}
+
+export interface ModelLumaUserResponse {
+  "block_robots"?: boolean;
+  "event_attended_count"?: number;
+  "event_hosted_count"?: number;
+  "joined_at"?: string;
+  "profile_url"?: string;
+  "user"?: ModelLumaPublicHost;
 }
 
 export interface ModelMacrumorsAuthorArticle {
@@ -63213,7 +64050,12 @@ export interface ModelNbaEnumsData {
   "all_time_leaders_per_modes"?: Array<string>;
   "blocked"?: Array<string>;
   "clutch_times"?: Array<string>;
+  "dashboard_filters"?: Record<string, Array<string>>;
+  "dashboard_league_ids"?: Array<string>;
+  "dashboard_per_modes"?: Array<string>;
+  "dashboard_season_types"?: Array<string>;
   "defense_categories"?: Array<string>;
+  "distance_ranges"?: Array<string>;
   "game_date_format"?: string;
   "game_finder_conferences"?: Array<string>;
   "game_finder_divisions"?: Array<string>;
@@ -63221,6 +64063,12 @@ export interface ModelNbaEnumsData {
   "game_finder_player_or_team"?: Array<string>;
   "game_finder_season_types"?: Array<string>;
   "game_finder_threshold_stats"?: Array<string>;
+  "group_quantities"?: Array<string>;
+  "homepage_game_scopes"?: Array<string>;
+  "homepage_player_or_teams"?: Array<string>;
+  "homepage_player_scopes"?: Array<string>;
+  "homepage_stat_categories"?: Array<string>;
+  "homepage_v2_player_or_teams"?: Array<string>;
   "league_ids"?: Array<string>;
   "league_leaders_active_flags"?: Array<string>;
   "league_leaders_per_modes"?: Array<string>;
@@ -63230,11 +64078,20 @@ export interface ModelNbaEnumsData {
   "measure_types"?: Array<string>;
   "notes"?: Array<string>;
   "per_modes"?: Array<string>;
+  "player_stats_measure_types"?: Array<string>;
+  "point_diff_max"?: number;
+  "pt_measure_types"?: Array<string>;
+  "pt_player_or_teams"?: Array<string>;
   "scopes"?: Array<string>;
   "season_format"?: string;
   "season_types"?: Array<string>;
+  "shot_chart_context_measures"?: Array<string>;
   "stat_categories"?: Array<string>;
   "stat_types"?: Array<string>;
+  "synergy_play_types"?: Array<string>;
+  "synergy_player_or_teams"?: Array<string>;
+  "synergy_type_groupings"?: Array<string>;
+  "team_stats_measure_types"?: Array<string>;
   "verified_on"?: string;
 }
 
@@ -64643,6 +65500,12 @@ export type ModelNhlObjectResponse = Record<string, unknown>;
 export type ModelNhlScheduleResponse = Record<string, unknown>;
 
 export type ModelNhlStandingsResponse = Record<string, unknown>;
+
+export interface ModelNhlArrayResponseDoc {
+  "code"?: number;
+  "data"?: Array<Record<string, unknown>>;
+  "msg"?: string;
+}
 
 export interface ModelNhlGamecenterResponseDoc {
   "code"?: number;
@@ -93058,6 +93921,10 @@ export interface ModelSpotheroDistance {
   "walking_meters"?: number;
 }
 
+export interface ModelSpotheroEventDetailsResponse {
+  "event"?: Record<string, unknown>;
+}
+
 export interface ModelSpotheroEventResponse {
   "event"?: Record<string, unknown>;
 }
@@ -93079,6 +93946,14 @@ export interface ModelSpotheroEventsSearchResponse {
   "events"?: Array<Record<string, unknown>>;
 }
 
+export interface ModelSpotheroFacilitiesLookupResponse {
+  "count"?: number;
+  "facilities"?: Array<Record<string, unknown>>;
+  "has_next"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export interface ModelSpotheroFacility {
   "common"?: ModelSpotheroFacilityCommon;
 }
@@ -93092,6 +93967,10 @@ export interface ModelSpotheroFacilityCommon {
   "title"?: string;
 }
 
+export interface ModelSpotheroFacilityDetailsResponse {
+  "details"?: Record<string, unknown>;
+}
+
 export interface ModelSpotheroFacilityRatesResponse {
   "result"?: Record<string, unknown>;
   "tracking"?: Record<string, unknown>;
@@ -93099,6 +93978,31 @@ export interface ModelSpotheroFacilityRatesResponse {
 
 export interface ModelSpotheroFacilityResponse {
   "facility"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroFacilityReviewsResponse {
+  "count"?: number;
+  "facility_id"?: number;
+  "has_next"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+  "reviews"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelSpotheroPerformerResponse {
+  "performer"?: Record<string, unknown>;
+}
+
+export interface ModelSpotheroPerformersResponse {
+  "count"?: number;
+  "has_next"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+  "performers"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelSpotheroPerformersSearchResponse {
+  "performers"?: Array<Record<string, unknown>>;
 }
 
 export interface ModelSpotheroRating {
@@ -106216,7 +107120,9 @@ export interface ModelWebtoonComment {
   "is_recent_top"?: boolean;
   "is_top"?: boolean;
   "like_count"?: number;
+  "page_id"?: string;
   "page_owner_reply_count"?: number;
+  "page_url"?: string;
   "parent_id"?: string;
   "reply_count"?: number;
   "root_id"?: string;
@@ -106230,7 +107136,10 @@ export interface ModelWebtoonComment {
 export interface ModelWebtoonCommentAuthor {
   "badges"?: Array<Record<string, unknown>>;
   "cuid"?: string;
+  "enc_user_id"?: string;
+  "home_page_id"?: string;
   "home_page_status"?: string;
+  "home_page_url"?: string;
   "id"?: string;
   "is_creator"?: boolean;
   "is_page_owner"?: boolean;
@@ -106416,6 +107325,17 @@ export interface ModelWebtoonRankingsResponse {
   "titles"?: Array<ModelWebtoonTitle>;
 }
 
+export interface ModelWebtoonRelatedSeries {
+  "authors"?: Array<string>;
+  "genre"?: string;
+  "is_adult"?: boolean;
+  "thumbnail"?: string;
+  "title"?: string;
+  "title_no"?: number;
+  "url"?: string;
+  "view_count"?: string;
+}
+
 export interface ModelWebtoonSearchResponse {
   "has_next_page"?: boolean;
   "keyword"?: string;
@@ -106431,6 +107351,15 @@ export interface ModelWebtoonSearchSection {
   "total"?: number;
 }
 
+export interface ModelWebtoonSearchSuggestResponse {
+  "authors"?: Array<ModelWebtoonSuggestAuthor>;
+  "display"?: number;
+  "keyword"?: string;
+  "language"?: string;
+  "start"?: number;
+  "titles"?: Array<ModelWebtoonSuggestTitle>;
+}
+
 export interface ModelWebtoonSearchTitle {
   "authors"?: Array<string>;
   "genre"?: string;
@@ -106444,31 +107373,65 @@ export interface ModelWebtoonSearchTitle {
   "webtoon_type"?: string;
 }
 
+export interface ModelWebtoonSeriesCredit {
+  "description"?: string;
+  "links"?: Array<string>;
+  "name"?: string;
+  "role"?: string;
+}
+
 export interface ModelWebtoonSeriesResponse {
   "authors"?: Array<string>;
   "creators"?: Array<ModelWebtoonCreator>;
+  "credits"?: Array<ModelWebtoonSeriesCredit>;
+  "episode_count"?: number;
   "episodes"?: Array<ModelWebtoonEpisode>;
+  "first_episode_url"?: string;
   "genre"?: string;
   "has_next_page"?: boolean;
   "is_up"?: boolean;
+  "keywords"?: Array<string>;
   "language"?: string;
+  "other_works"?: Array<ModelWebtoonRelatedSeries>;
   "page"?: number;
+  "paywall_note"?: string;
   "per_page"?: number;
   "rss_url"?: string;
+  "similar"?: Array<ModelWebtoonRelatedSeries>;
+  "sort"?: string;
+  "square_thumbnail"?: string;
   "subscribe_count"?: string;
   "summary"?: string;
   "thumbnail"?: string;
   "title"?: string;
   "title_no"?: number;
+  "total_pages"?: number;
   "type"?: string;
   "update_day"?: string;
   "url"?: string;
   "view_count"?: string;
 }
 
+export interface ModelWebtoonSuggestAuthor {
+  "name"?: string;
+  "titles"?: Array<string>;
+}
+
+export interface ModelWebtoonSuggestTitle {
+  "authors"?: Array<string>;
+  "badges"?: Array<string>;
+  "genre"?: string;
+  "is_adult"?: boolean;
+  "read_count"?: number;
+  "thumbnail"?: string;
+  "title"?: string;
+  "title_no"?: number;
+}
+
 export interface ModelWebtoonTitle {
   "authors"?: Array<string>;
   "genre"?: string;
+  "is_adult"?: boolean;
   "is_up"?: boolean;
   "rank"?: number;
   "thumbnail"?: string;
@@ -106476,6 +107439,7 @@ export interface ModelWebtoonTitle {
   "title_no"?: number;
   "url"?: string;
   "view_count"?: string;
+  "webtoon_type"?: string;
 }
 
 export interface ModelWebtoonCanvasResponseDoc {
@@ -106547,6 +107511,12 @@ export interface ModelWebtoonRankingsResponseDoc {
 export interface ModelWebtoonSearchResponseDoc {
   "code"?: number;
   "data"?: ModelWebtoonSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelWebtoonSearchSuggestResponseDoc {
+  "code"?: number;
+  "data"?: ModelWebtoonSearchSuggestResponse;
   "msg"?: string;
 }
 
@@ -113610,6 +114580,11 @@ export type AllbirdsStoreResponse = CrawloraResponse<ModelShopifybrandsStoreResp
 export interface AllbirdsStoreParams {
 }
 
+export type AllRecipesAllrecipesAuthorResponse = CrawloraResponse<ModelAllrecipesAuthorResponseDoc>;
+export interface AllRecipesAllrecipesAuthorParams {
+  "url": string;
+}
+
 export type AllRecipesAllrecipesCategoriesResponse = CrawloraResponse<ModelAllrecipesCategoriesResponseDoc>;
 export interface AllRecipesAllrecipesCategoriesParams {
 }
@@ -113623,9 +114598,21 @@ export interface AllRecipesAllrecipesRecipeParams {
   "url": string;
 }
 
+export type AllRecipesAllrecipesReviewsResponse = CrawloraResponse<ModelAllrecipesReviewsResponseDoc>;
+export interface AllRecipesAllrecipesReviewsParams {
+  "doc_id"?: number;
+  "url"?: string;
+  "sort"?: "newest" | "oldest" | "most_helpful" | "most_positive" | "least_positive";
+  "stars"?: string;
+  "with_photo"?: boolean;
+  "limit"?: number;
+  "cursor"?: string;
+}
+
 export type AllRecipesAllrecipesSearchResponse = CrawloraResponse<ModelAllrecipesSearchResponseDoc>;
 export interface AllRecipesAllrecipesSearchParams {
   "q": string;
+  "offset"?: number;
 }
 
 export type AllRecipesAllrecipesTaxonomyResponse = CrawloraResponse<ModelAllrecipesTaxonomyResponseDoc>;
@@ -115974,6 +116961,10 @@ export interface BooksyBusinessesParams {
   "gender"?: "M" | "F" | "R";
   "open_now"?: boolean;
   "has_special_offers"?: boolean;
+  "has_online_services"?: boolean;
+  "accept_booksy_pay"?: boolean;
+  "accept_booksy_gift_cards"?: boolean;
+  "has_traveling_services"?: boolean;
   "business_ids"?: string;
 }
 
@@ -121550,6 +122541,13 @@ export interface DiscordAppCategoriesParams {
   "locale"?: "id" | "da" | "de" | "en-GB" | "en-US" | "es-ES" | "es-419" | "fr" | "hr" | "it" | "lt" | "hu" | "nl" | "no" | "pl" | "pt-BR" | "ro" | "fi" | "sv-SE" | "vi" | "tr" | "cs" | "el" | "bg" | "ru" | "uk" | "hi" | "th" | "zh-CN" | "ja" | "zh-TW" | "ko";
 }
 
+export type DiscordAppCollectionsResponse = CrawloraResponse<ModelDiscordAppCollectionsResponse>;
+export interface DiscordAppCollectionsParams {
+  "surface"?: "1" | "2" | "3";
+  "platform"?: number;
+  "locale"?: "id" | "da" | "de" | "en-GB" | "en-US" | "es-ES" | "es-419" | "fr" | "hr" | "it" | "lt" | "hu" | "nl" | "no" | "pl" | "pt-BR" | "ro" | "fi" | "sv-SE" | "vi" | "tr" | "cs" | "el" | "bg" | "ru" | "uk" | "hi" | "th" | "zh-CN" | "ja" | "zh-TW" | "ko";
+}
+
 export type DiscordAppRpcResponse = CrawloraResponse<ModelDiscordAppRpcresponse>;
 export interface DiscordAppRpcParams {
   "app_id": string;
@@ -121589,6 +122587,16 @@ export interface DiscordServersParams {
   "category"?: "all" | "gaming" | "music" | "education" | "science_tech" | "entertainment";
   "query"?: string;
   "offset"?: number;
+}
+
+export type DiscordTemplateResponse = CrawloraResponse<ModelDiscordTemplateResponse>;
+export interface DiscordTemplateParams {
+  "code": string;
+}
+
+export type DiscordWidgetResponse = CrawloraResponse<ModelDiscordWidgetResponse>;
+export interface DiscordWidgetParams {
+  "guild_id": string;
 }
 
 export type DollarTreeDollartreeBlogArticleResponse = CrawloraResponse<ModelDollartreeBlogArticleResponseDoc>;
@@ -125016,11 +126024,24 @@ export type FreeMalaysiaTodayFreemalaysiatodaySectionsResponse = CrawloraRespons
 export interface FreeMalaysiaTodayFreemalaysiatodaySectionsParams {
 }
 
-export type FreshaLandingVenuesResponse = CrawloraResponse<ModelFreshaLandingVenuesResponseDoc>;
-export interface FreshaLandingVenuesParams {
-  "city": string;
+export type FreshaLandingPagesResponse = CrawloraResponse<ModelFreshaLandingPagesResponseDoc>;
+export interface FreshaLandingPagesParams {
+  "kind": "city" | "business_type_city" | "treatment_type_city" | "business_type_country" | "global_business_type" | "global_treatment_type";
+  "country"?: string;
+  "city"?: string;
   "business_type"?: string;
   "treatment_type"?: string;
+  "limit"?: number;
+  "offset"?: number;
+}
+
+export type FreshaLandingVenuesResponse = CrawloraResponse<ModelFreshaLandingVenuesResponseDoc>;
+export interface FreshaLandingVenuesParams {
+  "city"?: string;
+  "business_type"?: string;
+  "treatment_type"?: string;
+  "district"?: string;
+  "country"?: string;
 }
 
 export type FreshaSearchCountResponse = CrawloraResponse<ModelFreshaSearchCountResponseDoc>;
@@ -127645,6 +128666,7 @@ export interface HearthstoneCardParams {
 
 export type HearthstoneCardsResponse = CrawloraResponse<ModelHearthstoneCardsListResponseDoc>;
 export interface HearthstoneCardsParams {
+  "ids"?: Array<string>;
   "page"?: number;
   "pageSize"?: number;
   "locale"?: "de_DE" | "en_GB" | "en_US" | "es_ES" | "es_MX" | "fr_FR" | "it_IT" | "ja_JP" | "ko_KR" | "pl_PL" | "pt_BR" | "ru_RU" | "th_TH" | "zh_TW" | "zh_CN";
@@ -127652,34 +128674,24 @@ export interface HearthstoneCardsParams {
   "set"?: string;
   "sort"?: string;
   "order"?: "asc" | "desc";
-  "gameMode"?: string;
+  "gameMode"?: "arena" | "battlegrounds" | "duels" | "mercenaries";
   "collectible"?: Array<"0" | "1">;
   "textFilter"?: string;
-  "filterLocale"?: string;
-  "deckcode"?: string;
-  "cardSetId"?: Array<number>;
-  "spellSchoolId"?: Array<number>;
-  "rarityId"?: Array<number>;
-  "cardTypeId"?: Array<number>;
+  "filterLocale"?: "de-de" | "en-gb" | "en-us" | "es-es" | "es-mx" | "fr-fr" | "it-it" | "ja-jp" | "ko-kr" | "pl-pl" | "pt-br" | "ru-ru" | "th-th" | "zh-tw";
   "manaCost"?: Array<string>;
   "attack"?: Array<string>;
   "health"?: Array<string>;
-  "armor"?: Array<string>;
   "rarity"?: string;
   "type"?: Array<string>;
   "bgCardType"?: string;
   "keyword"?: string;
   "minionType"?: string;
-  "deckFormat"?: string;
   "tier"?: Array<"1" | "2" | "3" | "4" | "5" | "6" | "7">;
-  "mercenaryRole"?: string;
-  "mercenaryFaction"?: string;
-  "viewMode"?: "grid" | "table";
-  "cardBackCategory"?: string;
+  "mercenaryRole"?: "caster" | "fighter" | "tank";
+  "mercenaryFaction"?: "alliance" | "horde" | "empire" | "explorer" | "legion" | "pirate" | "scourge";
   "spellSchool"?: string;
-  "faction"?: string;
-  "bgGameMode"?: string;
-  "zilliaxMod"?: boolean;
+  "faction"?: "grimy_goons" | "jade_lotus" | "kabal" | "zerg" | "terran" | "protoss";
+  "bgGameMode"?: "solos" | "duos";
 }
 
 export type HearthstoneDeckResponse = CrawloraResponse<ModelHearthstoneDeckResponseDoc>;
@@ -128053,6 +129065,22 @@ export type HltvEventsResponse = CrawloraResponse<ModelHltvEventsResponseDoc>;
 export interface HltvEventsParams {
 }
 
+export type HltvEventsArchiveResponse = CrawloraResponse<ModelHltvEventsArchiveResponseDoc>;
+export interface HltvEventsArchiveParams {
+  "start_date"?: string;
+  "end_date"?: string;
+  "event_type"?: Array<"MAJOR" | "INTLLAN" | "REGIONALLAN" | "LOCALLAN" | "ONLINE" | "OTHER">;
+  "game_type"?: "CS16";
+  "valve_ranked"?: "RANKED" | "UNRANKED";
+  "prize_min"?: number;
+  "prize_max"?: number;
+  "team"?: Array<number>;
+  "require_all_teams"?: boolean;
+  "player"?: Array<number>;
+  "require_all_players"?: boolean;
+  "offset"?: number;
+}
+
 export type HltvMatchResponse = CrawloraResponse<ModelHltvMatchResponseDoc>;
 export interface HltvMatchParams {
   "id": number;
@@ -128090,6 +129118,11 @@ export interface HltvResultsParams {
   "offset"?: number;
   "event"?: number;
   "team"?: number;
+  "player"?: number;
+  "opponent"?: number;
+  "best_of"?: "1" | "3" | "5";
+  "playoff_match_type"?: "GRAND_FINAL" | "PLAYOFFS" | "PRE_PLAYOFF";
+  "valve_ranked"?: "RANKED" | "UNRANKED";
   "map"?: string;
   "stars"?: "1" | "2" | "3" | "4" | "5";
 }
@@ -130504,12 +131537,20 @@ export type LevelsFyiLevelsfyiCommunitiesResponse = CrawloraResponse<ModelLevels
 export interface LevelsFyiLevelsfyiCommunitiesParams {
 }
 
+export type LevelsFyiLevelsfyiCommunityCommentsResponse = CrawloraResponse<ModelLevelsfyiCommunityCommentsResponseDoc>;
+export interface LevelsFyiLevelsfyiCommunityCommentsParams {
+  "thread_id": number;
+  "order"?: "DESC" | "ASC";
+  "limit"?: number;
+}
+
 export type LevelsFyiLevelsfyiCommunityFeedResponse = CrawloraResponse<ModelLevelsfyiCommunityFeedResponseDoc>;
 export interface LevelsFyiLevelsfyiCommunityFeedParams {
-  "type": "trending" | "new";
+  "type": "trending" | "new" | "relevance" | "topOfLastMonth";
   "community_id"?: number;
   "search"?: string;
   "limit"?: number;
+  "skip_thread_ids"?: Array<number>;
 }
 
 export type LevelsFyiLevelsfyiCommunityThreadResponse = CrawloraResponse<ModelLevelsfyiCommunityThreadResponseDoc>;
@@ -130562,6 +131603,12 @@ export interface LevelsFyiLevelsfyiJobTitlesParams {
 export type LevelsFyiLevelsfyiLocationsResponse = CrawloraResponse<ModelLevelsfyiLocationsResponseDoc>;
 export interface LevelsFyiLevelsfyiLocationsParams {
   "slugs": string;
+}
+
+export type LevelsFyiLevelsfyiNewsStoriesResponse = CrawloraResponse<ModelLevelsfyiNewsStoriesResponseDoc>;
+export interface LevelsFyiLevelsfyiNewsStoriesParams {
+  "limit"?: number;
+  "offset"?: number;
 }
 
 export type LevelsFyiLevelsfyiSalariesResponse = CrawloraResponse<ModelLevelsfyiSalarySearchResponseDoc>;
@@ -131012,6 +132059,14 @@ export interface LimitlessTcgLimitlessCardParams {
   "lang"?: "en" | "de" | "fr" | "it" | "es" | "la" | "pt" | "jp" | "jp-en";
 }
 
+export type LimitlessTcgLimitlessCardPageResponse = CrawloraResponse<ModelLimitlessCardPageResponseDoc>;
+export interface LimitlessTcgLimitlessCardPageParams {
+  "set": string;
+  "number": string;
+  "source"?: "global" | "japan";
+  "all_formats"?: boolean;
+}
+
 export type LimitlessTcgLimitlessCardsResponse = CrawloraResponse<ModelLimitlessCardsResponseDoc>;
 export interface LimitlessTcgLimitlessCardsParams {
   "q": string;
@@ -131027,6 +132082,15 @@ export interface LimitlessTcgLimitlessDeckParams {
   "id": string;
   "variant"?: string;
   "format"?: string;
+}
+
+export type LimitlessTcgLimitlessDeckCardsResponse = CrawloraResponse<ModelLimitlessDeckCardsResponseDoc>;
+export interface LimitlessTcgLimitlessDeckCardsParams {
+  "id": string;
+  "variant"?: string;
+  "format"?: string;
+  "lang"?: "en" | "jp" | "de" | "fr" | "it" | "es" | "la" | "pt";
+  "mode"?: "regular" | "bling" | "cheapest" | "chaos";
 }
 
 export type LimitlessTcgLimitlessDecklistResponse = CrawloraResponse<ModelLimitlessDecklistResponseDoc>;
@@ -131103,9 +132167,26 @@ export interface LimitlessTcgLimitlessOnlineMetagameFiltersParams {
   "format"?: string;
 }
 
+export type LimitlessTcgLimitlessOnlineOrganizerResponse = CrawloraResponse<ModelLimitlessOnlineOrganizerResponseDoc>;
+export interface LimitlessTcgLimitlessOnlineOrganizerParams {
+  "id": number;
+}
+
 export type LimitlessTcgLimitlessOnlinePairingsResponse = CrawloraResponse<ModelLimitlessOnlinePairingsResponseDoc>;
 export interface LimitlessTcgLimitlessOnlinePairingsParams {
   "id": string;
+}
+
+export type LimitlessTcgLimitlessOnlineScheduleResponse = CrawloraResponse<ModelLimitlessOnlineScheduleResponseDoc>;
+export interface LimitlessTcgLimitlessOnlineScheduleParams {
+  "status"?: "upcoming" | "ongoing" | "completed";
+  "game"?: Array<"PTCG" | "VGC" | "OP" | "DCG" | "FW" | "DBS" | "BSS" | "GUNDAM" | "LORCANA" | "SWU" | "RB" | "POCKET" | "PGO" | "other">;
+  "format"?: string;
+  "platform"?: Array<"PTCGL" | "PTCGO" | "SIM" | "CAM" | "SWITCH" | "PB" | "TTS">;
+  "type"?: Array<"online" | "irl" | "3v3" | "featured" | "special" | "multideck">;
+  "time"?: string;
+  "page"?: number;
+  "per_page"?: "25" | "50" | "100";
 }
 
 export type LimitlessTcgLimitlessOnlineStandingsResponse = CrawloraResponse<ModelLimitlessOnlineStandingsResponseDoc>;
@@ -131173,6 +132254,15 @@ export interface LimitlessTcgLimitlessTournamentParams {
   "id": string;
   "source"?: "global" | "japan";
   "division"?: "masters" | "seniors" | "juniors";
+}
+
+export type LimitlessTcgLimitlessTournamentCardsResponse = CrawloraResponse<ModelLimitlessTournamentCardsResponseDoc>;
+export interface LimitlessTcgLimitlessTournamentCardsParams {
+  "id": string;
+  "division"?: "masters" | "seniors" | "juniors";
+  "deck"?: string;
+  "lang"?: "en" | "jp" | "de" | "fr" | "it" | "es" | "la" | "pt";
+  "mode"?: "regular" | "bling" | "cheapest" | "chaos";
 }
 
 export type LimitlessTcgLimitlessTournamentStatisticsResponse = CrawloraResponse<ModelLimitlessTournamentStatisticsResponseDoc>;
@@ -131780,6 +132870,19 @@ export type LumaPlacesResponse = CrawloraResponse<ModelLumaPlacesResponse>;
 export interface LumaPlacesParams {
   "latitude"?: number;
   "longitude"?: number;
+}
+
+export type LumaUserResponse = CrawloraResponse<ModelLumaUserResponse>;
+export interface LumaUserParams {
+  "user": string;
+}
+
+export type LumaUserEventsResponse = CrawloraResponse<ModelLumaUserEventsResponse>;
+export interface LumaUserEventsParams {
+  "user": string;
+  "period"?: "future" | "past";
+  "pagination_limit"?: number;
+  "pagination_cursor"?: string;
 }
 
 export type MacRumorsMacrumorsArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -133958,9 +135061,14 @@ export interface MotoGpMotogpTeamsParams {
   "category_uuid": string;
 }
 
+export type MotoGpMotogpTeamResponse = CrawloraResponse<ModelMotogpObjectResponseDoc>;
+export interface MotoGpMotogpTeamParams {
+  "id": string;
+}
+
 export type MotoGpMotogpWorldStandingsResponse = CrawloraResponse<ModelMotogpWorldStandingsResponseDoc>;
 export interface MotoGpMotogpWorldStandingsParams {
-  "type": "team" | "constructor";
+  "type": "team" | "constructor" | "rider";
   "season_uuid": string;
   "category_uuid": string;
 }
@@ -134159,6 +135267,12 @@ export interface NascarSeriesParams {
 
 export type NascarDriverStandingsResponse = CrawloraResponse<ModelNascarResponseDoc>;
 export interface NascarDriverStandingsParams {
+  "series": number;
+}
+
+export type NascarFinalDriverStandingsResponse = CrawloraResponse<ModelNascarResponseDoc>;
+export interface NascarFinalDriverStandingsParams {
+  "season": number;
   "series": number;
 }
 
@@ -134488,10 +135602,10 @@ export interface NbaGamesParams {
 export type NbaHomepageLeadersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaHomepageLeadersParams {
   "league_id"?: "00";
-  "stat_category"?: "Points" | "Rebounds";
-  "player_or_team"?: "Team";
-  "player_scope"?: string;
-  "game_scope"?: "Season";
+  "stat_category"?: "Points" | "Rebounds" | "Assists" | "Defense" | "Clutch" | "Efficiency" | "Fast Break" | "Scoring Breakdown";
+  "player_or_team"?: "Team" | "Player";
+  "player_scope"?: "All Players" | "Rookies";
+  "game_scope"?: "Season" | "Last 10" | "Yesterday";
 }
 
 export type NbaHomepageV2Response = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134499,10 +135613,10 @@ export interface NbaHomepageV2Params {
   "league_id"?: "00";
   "season"?: string;
   "season_type"?: "Regular Season";
-  "game_scope"?: "Season";
-  "player_scope"?: string;
-  "player_or_team"?: "Player";
-  "stat_type"?: "Traditional";
+  "game_scope"?: "Season" | "Last 10" | "Yesterday";
+  "player_scope"?: "All Players" | "Rookies";
+  "player_or_team"?: "Player" | "Team";
+  "stat_type"?: "Traditional" | "Advanced" | "Tracking";
 }
 
 export type NbaHustlePlayerResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134565,7 +135679,7 @@ export interface NbaLineupsParams {
   "season_type"?: "Regular Season";
   "measure_type"?: "Base";
   "per_mode"?: "PerGame";
-  "group_quantity"?: "5";
+  "group_quantity"?: "2" | "3" | "4" | "5";
 }
 
 export type NbaNewsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaNewsResponse }>;
@@ -134614,9 +135728,9 @@ export interface NbaPlayerClutchParams {
   "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
   "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
   "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "clutch_time"?: "Last 5 Minutes";
-  "ahead_behind"?: "Ahead or Behind";
-  "point_diff"?: "5";
+  "clutch_time"?: "Last 5 Minutes" | "Last 4 Minutes" | "Last 3 Minutes" | "Last 2 Minutes" | "Last 1 Minute" | "Last 30 Seconds" | "Last 10 Seconds";
+  "ahead_behind"?: "Ahead or Behind" | "Behind or Tied" | "Ahead or Tied";
+  "point_diff"?: number;
 }
 
 export type NbaPlayerCompareResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134727,11 +135841,36 @@ export interface NbaPlayerPtShotParams {
 
 export type NbaPlayerStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaPlayerStatsParams {
-  "league_id"?: "00";
+  "league_id"?: "00" | "20" | "10";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star" | "PlayIn" | "IST";
+  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Usage";
+  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per40" | "PerMinute" | "Per100Possessions" | "Per100Plays" | "MinutesPer" | "PerPossession";
+  "location"?: "Home" | "Road";
+  "outcome"?: "W" | "L";
+  "season_segment"?: "Pre All-Star" | "Post All-Star";
+  "game_segment"?: "First Half" | "Second Half" | "Overtime";
+  "last_n_games"?: number;
+  "month"?: number;
+  "period"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "conference"?: "East" | "West";
+  "vs_conference"?: "East" | "West";
+  "division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "vs_division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "team_id"?: number;
+  "opponent_team_id"?: number;
+  "player_position"?: "G" | "F" | "C";
+  "starter_bench"?: "Starters" | "Bench";
+  "player_experience"?: "Rookie" | "Sophomore" | "Veteran";
+  "plus_minus"?: "Y" | "N";
+  "pace_adjust"?: "Y" | "N";
+  "shot_clock_range"?: "24-22" | "22-18 Very Early" | "18-15 Early" | "15-7 Average" | "7-4 Late" | "4-0 Very Late" | "ShotClock Off";
+  "college"?: string;
+  "country"?: string;
+  "draft_year"?: string;
+  "draft_pick"?: "1st Round" | "2nd Round" | "1st Pick" | "Lottery Pick" | "Undrafted";
 }
 
 export type NbaPlayerStreakFinderResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134769,7 +135908,7 @@ export interface NbaPtDefendParams {
   "season"?: string;
   "season_type"?: "Regular Season";
   "per_mode"?: "PerGame";
-  "defense_category"?: "Overall" | "3 Pointers";
+  "defense_category"?: "Overall" | "3 Pointers" | "2 Pointers" | "Less Than 6Ft" | "Less Than 10Ft" | "Greater Than 15Ft";
 }
 
 export type NbaPtStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134778,7 +135917,8 @@ export interface NbaPtStatsParams {
   "season"?: string;
   "season_type"?: "Regular Season";
   "per_mode"?: "PerGame";
-  "pt_measure_type"?: "SpeedDistance";
+  "pt_measure_type"?: "SpeedDistance" | "Drives" | "Defense" | "CatchShoot" | "Passing" | "Possessions" | "PullUpShot" | "Rebounding" | "Efficiency" | "ElbowTouch" | "PostTouch" | "PaintTouch";
+  "player_or_team"?: "Player" | "Team";
 }
 
 export type NbaScoreboardResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaScoreboardResponse }>;
@@ -134795,7 +135935,7 @@ export interface NbaShotChartParams {
   "league_id"?: "00";
   "season"?: string;
   "season_type"?: "Regular Season";
-  "context_measure"?: "FGA" | "FG_PCT";
+  "context_measure"?: "FGA" | "FGM" | "FG3A" | "FG3M" | "FG_PCT" | "FG3_PCT" | "EFG_PCT" | "TS_PCT" | "PTS" | "PTS_FB" | "PTS_OFF_TOV" | "PTS_2ND_CHANCE";
 }
 
 export type NbaStandingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134810,10 +135950,10 @@ export interface NbaSynergyPlayTypesParams {
   "league_id"?: "00";
   "season_year"?: string;
   "season_type"?: "Regular Season";
-  "play_type"?: "Isolation";
+  "play_type"?: "Cut" | "Handoff" | "Isolation" | "Misc" | "OffScreen" | "Postup" | "PRBallHandler" | "PRRollMan" | "Spotup" | "Transition";
   "per_mode"?: "PerGame";
-  "player_or_team"?: "T";
-  "type_grouping"?: "offensive";
+  "player_or_team"?: "T" | "P";
+  "type_grouping"?: "offensive" | "defensive";
 }
 
 export type NbaTeamDashByClutchResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -134937,26 +136077,47 @@ export interface NbaTeamShotLocationsParams {
   "season_type"?: "Regular Season";
   "measure_type"?: "Base";
   "per_mode"?: "PerGame";
-  "distance_range"?: string;
+  "distance_range"?: "By Zone" | "5ft Range" | "8ft Range";
 }
 
 export type NbaTeamStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaTeamStatsParams {
-  "league_id"?: "00";
+  "league_id"?: "00" | "20" | "10";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star" | "PlayIn" | "IST";
+  "measure_type"?: "Base" | "Advanced" | "Misc" | "Scoring" | "Defense" | "Opponent" | "Four Factors";
+  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per40" | "PerMinute" | "Per100Possessions" | "Per100Plays" | "MinutesPer" | "PerPossession";
+  "location"?: "Home" | "Road";
+  "outcome"?: "W" | "L";
+  "season_segment"?: "Pre All-Star" | "Post All-Star";
+  "game_segment"?: "First Half" | "Second Half" | "Overtime";
+  "last_n_games"?: number;
+  "month"?: number;
+  "period"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "conference"?: "East" | "West";
+  "vs_conference"?: "East" | "West";
+  "division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "vs_division"?: "Atlantic" | "Central" | "Southeast" | "Northwest" | "Pacific" | "Southwest";
+  "team_id"?: number;
+  "opponent_team_id"?: number;
+  "player_position"?: "G" | "F" | "C";
+  "starter_bench"?: "Starters" | "Bench";
+  "player_experience"?: "Rookie" | "Sophomore" | "Veteran";
+  "plus_minus"?: "Y" | "N";
+  "pace_adjust"?: "Y" | "N";
+  "shot_clock_range"?: "24-22" | "22-18 Very Early" | "18-15 Early" | "15-7 Average" | "7-4 Late" | "4-0 Very Late" | "ShotClock Off";
 }
 
 export type NbaTeamStatsLeadersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
 export interface NbaTeamStatsLeadersParams {
-  "stat_category": "PTS" | "REB" | "AST" | "BLK" | "STL" | "TOV";
+  "stat_category": "PTS" | "FGM" | "FGA" | "FG_PCT" | "FG3M" | "FG3A" | "FG3_PCT" | "FTM" | "FTA" | "FT_PCT" | "OREB" | "DREB" | "REB" | "AST" | "STL" | "BLK" | "TOV" | "PF" | "EFF" | "AST_TOV" | "STL_TOV" | "MIN";
   "league_id"?: "00";
   "season"?: string;
-  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "All Star";
-  "per_mode"?: "PerGame" | "Totals" | "Per36" | "Per48" | "Per100Possessions" | "MinutesPer" | "PerPossession";
-  "scope"?: "S";
+  "season_type"?: "Regular Season" | "Playoffs" | "Pre Season" | "PlayIn";
+  "per_mode"?: "PerGame" | "Totals" | "Per48";
+  "scope"?: "S" | "Rookies" | "RS";
 }
 
 export type NbaTeamYearsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelNbaTablesResponse }>;
@@ -135370,6 +136531,26 @@ export interface NfhsSuggestParams {
   "size"?: number;
 }
 
+export type NhlClubScheduleResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlClubScheduleParams {
+  "team": string;
+  "season"?: string;
+  "month"?: string;
+  "week"?: string;
+}
+
+export type NhlClubStatsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlClubStatsParams {
+  "team": string;
+  "season"?: string;
+  "game_type"?: "2" | "3";
+}
+
+export type NhlClubStatsSeasonsResponse = CrawloraResponse<ModelNhlArrayResponseDoc>;
+export interface NhlClubStatsSeasonsParams {
+  "team": string;
+}
+
 export type NhlCountriesResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
 export interface NhlCountriesParams {
 }
@@ -135391,6 +136572,7 @@ export interface NhlEdgeGoalieParams {
   "player_id": string;
   "season"?: string;
   "game_type"?: "2" | "3";
+  "section"?: "detail" | "comparison" | "5v5" | "shot-location" | "save-percentage";
 }
 
 export type NhlEdgeSkaterResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
@@ -135398,6 +136580,7 @@ export interface NhlEdgeSkaterParams {
   "player_id": string;
   "season"?: string;
   "game_type"?: "2" | "3";
+  "section"?: "detail" | "comparison" | "shot-speed" | "skating-speed" | "skating-distance" | "zone-time" | "shot-location";
 }
 
 export type NhlEdgeTeamResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
@@ -135405,6 +136588,7 @@ export interface NhlEdgeTeamParams {
   "team_id": string;
   "season"?: string;
   "game_type"?: "2" | "3";
+  "section"?: "detail" | "comparison" | "zone-time" | "shot-speed" | "skating-speed" | "skating-distance" | "shot-location";
 }
 
 export type NhlGamecenterBoxscoreResponse = CrawloraResponse<ModelNhlGamecenterResponseDoc>;
@@ -135429,6 +136613,11 @@ export interface NhlGamecenterRightRailParams {
 
 export type NhlGamecenterShiftsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
 export interface NhlGamecenterShiftsParams {
+  "game_id": string;
+}
+
+export type NhlGamecenterStoryResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlGamecenterStoryParams {
   "game_id": string;
 }
 
@@ -135460,9 +136649,21 @@ export interface NhlPlayerGameLogParams {
   "game_type"?: "2" | "3";
 }
 
+export type NhlPlayersSearchResponse = CrawloraResponse<ModelNhlArrayResponseDoc>;
+export interface NhlPlayersSearchParams {
+  "q": string;
+  "limit"?: number;
+  "active"?: "true" | "false";
+}
+
 export type NhlPlayoffBracketResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
 export interface NhlPlayoffBracketParams {
   "year": string;
+}
+
+export type NhlProspectsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlProspectsParams {
+  "team": string;
 }
 
 export type NhlRosterResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
@@ -135493,6 +136694,10 @@ export interface NhlSeasonsParams {
 export type NhlStandingsResponse = CrawloraResponse<ModelNhlStandingsResponseDoc>;
 export interface NhlStandingsParams {
   "date"?: string;
+}
+
+export type NhlStandingsSeasonsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
+export interface NhlStandingsSeasonsParams {
 }
 
 export type NhlStatsResponse = CrawloraResponse<ModelNhlObjectResponseDoc>;
@@ -137334,6 +138539,12 @@ export interface PgaTourPgatourCupOptionsParams {
   "year"?: number;
 }
 
+export type PgaTourPgatourHoleByHoleResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourHoleByHoleParams {
+  "tournament_id": string;
+  "round"?: number;
+}
+
 export type PgaTourPgatourLeaderboardResponse = CrawloraResponse<ModelPgatourResponseDoc>;
 export interface PgaTourPgatourLeaderboardParams {
   "tour"?: "R" | "S" | "H" | "Y";
@@ -137371,6 +138582,21 @@ export interface PgaTourPgatourPlayerStatsParams {
   "season"?: string;
 }
 
+export type PgaTourPgatourPriorityRankingsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourPriorityRankingsParams {
+  "tour"?: "R" | "S" | "H" | "Y";
+  "year"?: number;
+}
+
+export type PgaTourPgatourRecordsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourRecordsParams {
+}
+
+export type PgaTourPgatourRecordStatResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourRecordStatParams {
+  "record_id": string;
+}
+
 export type PgaTourPgatourScheduleResponse = CrawloraResponse<ModelPgatourResponseDoc>;
 export interface PgaTourPgatourScheduleParams {
   "tour"?: "R" | "S" | "H" | "Y";
@@ -137401,6 +138627,10 @@ export interface PgaTourPgatourShotDetailsParams {
   "round": number;
 }
 
+export type PgaTourPgatourSignatureStandingsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourSignatureStandingsParams {
+}
+
 export type PgaTourPgatourStatsResponse = CrawloraResponse<ModelPgatourResponseDoc>;
 export interface PgaTourPgatourStatsParams {
   "tour"?: "R" | "S" | "H" | "Y";
@@ -137420,6 +138650,11 @@ export interface PgaTourPgatourStatOptionsParams {
   "stat_id": string;
   "tour"?: "R" | "S" | "H" | "Y";
   "year"?: number;
+}
+
+export type PgaTourPgatourTournamentLeaderboardResponse = CrawloraResponse<ModelPgatourResponseDoc>;
+export interface PgaTourPgatourTournamentLeaderboardParams {
+  "tournament_id": string;
 }
 
 export type PgaTourPgatourTournamentLinksResponse = CrawloraResponse<ModelPgatourTournamentLinksResponseDoc>;
@@ -143234,6 +144469,28 @@ export interface SpeedrunComSpeedrunCategoriesParams {
   "embed"?: Array<"game" | "variables">;
 }
 
+export type SpeedrunComSpeedrunDerivedGamesResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
+export interface SpeedrunComSpeedrunDerivedGamesParams {
+  "id": string;
+  "name"?: string;
+  "abbreviation"?: string;
+  "released"?: number;
+  "platform"?: string;
+  "region"?: string;
+  "gametype"?: string;
+  "genre"?: string;
+  "engine"?: string;
+  "developer"?: string;
+  "publisher"?: string;
+  "orderby"?: "name.int" | "name.jap" | "abbreviation" | "released" | "created" | "similarity";
+  "direction"?: "asc" | "desc";
+  "_bulk"?: boolean;
+  "romhack"?: boolean;
+  "embed"?: Array<"categories" | "levels" | "variables" | "platforms" | "regions" | "gametypes" | "genres" | "engines" | "developers" | "publishers">;
+  "max"?: number;
+  "offset"?: number;
+}
+
 export type SpeedrunComSpeedrunLevelsResponse = CrawloraResponse<ModelSpeedrunResponseDoc>;
 export interface SpeedrunComSpeedrunLevelsParams {
   "id": string;
@@ -143820,7 +145077,9 @@ export interface SpotHeroSpotheroDestinationRatesParams {
 
 export type SpotHeroSpotheroEventsResponse = CrawloraResponse<ModelSpotheroEventsResponse>;
 export interface SpotHeroSpotheroEventsParams {
-  "destination_id": number;
+  "destination_id"?: number;
+  "city"?: string;
+  "ordering"?: "starts" | "-starts" | "ends" | "-ends" | "title" | "-title";
   "starts"?: string;
   "ends"?: string;
   "page"?: number;
@@ -143841,6 +145100,7 @@ export interface SpotHeroSpotheroEventsSearchParams {
   "lat"?: string;
   "lon"?: string;
   "limit"?: number;
+  "ends"?: string;
 }
 
 export type SpotHeroSpotheroEventResponse = CrawloraResponse<ModelSpotheroEventResponse>;
@@ -143848,8 +145108,25 @@ export interface SpotHeroSpotheroEventParams {
   "id": number;
 }
 
+export type SpotHeroSpotheroEventDetailsResponse = CrawloraResponse<ModelSpotheroEventDetailsResponse>;
+export interface SpotHeroSpotheroEventDetailsParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroFacilitiesLookupResponse = CrawloraResponse<ModelSpotheroFacilitiesLookupResponse>;
+export interface SpotHeroSpotheroFacilitiesLookupParams {
+  "ids": string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type SpotHeroSpotheroFacilityResponse = CrawloraResponse<ModelSpotheroFacilityResponse>;
 export interface SpotHeroSpotheroFacilityParams {
+  "id": number;
+}
+
+export type SpotHeroSpotheroFacilityDetailsResponse = CrawloraResponse<ModelSpotheroFacilityDetailsResponse>;
+export interface SpotHeroSpotheroFacilityDetailsParams {
   "id": number;
 }
 
@@ -143857,6 +145134,12 @@ export type SpotHeroSpotheroFacilityMonthlyResponse = CrawloraResponse<ModelSpot
 export interface SpotHeroSpotheroFacilityMonthlyParams {
   "id": number;
   "starts"?: string;
+}
+
+export type SpotHeroSpotheroFacilityReviewsResponse = CrawloraResponse<ModelSpotheroFacilityReviewsResponse>;
+export interface SpotHeroSpotheroFacilityReviewsParams {
+  "id": number;
+  "page"?: number;
 }
 
 export type SpotHeroSpotheroFacilityTransientResponse = CrawloraResponse<ModelSpotheroFacilityRatesResponse>;
@@ -143879,6 +145162,23 @@ export interface SpotHeroSpotheroMonthlySearchParams {
   "show_unavailable"?: "true" | "false";
   "sort_by"?: "relevance";
   "after"?: string;
+}
+
+export type SpotHeroSpotheroPerformersResponse = CrawloraResponse<ModelSpotheroPerformersResponse>;
+export interface SpotHeroSpotheroPerformersParams {
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type SpotHeroSpotheroPerformersSearchResponse = CrawloraResponse<ModelSpotheroPerformersSearchResponse>;
+export interface SpotHeroSpotheroPerformersSearchParams {
+  "query": string;
+  "limit"?: number;
+}
+
+export type SpotHeroSpotheroPerformerResponse = CrawloraResponse<ModelSpotheroPerformerResponse>;
+export interface SpotHeroSpotheroPerformerParams {
+  "id": number;
 }
 
 export type SpotHeroSpotheroSearchParamsResponse = CrawloraResponse<ModelSpotheroSearchParamsResponse>;
@@ -148192,11 +149492,20 @@ export interface WebtoonSearchParams {
   "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
 }
 
+export type WebtoonSearchSuggestResponse = CrawloraResponse<ModelWebtoonSearchSuggestResponseDoc>;
+export interface WebtoonSearchSuggestParams {
+  "keyword": string;
+  "language"?: "en" | "zh-hant" | "th" | "id" | "es" | "fr" | "de";
+  "start"?: number;
+  "display"?: number;
+}
+
 export type WebtoonSeriesResponse = CrawloraResponse<ModelWebtoonSeriesResponseDoc>;
 export interface WebtoonSeriesParams {
   "title_no": number;
   "page"?: number;
   "type"?: "originals" | "canvas";
+  "sort"?: "newest" | "oldest";
 }
 
 export type WendysCategoriesResponse = CrawloraResponse<ModelWendysCategoriesResponseDoc>;
@@ -148604,6 +149913,20 @@ export interface WtaTournamentMatchesParams {
   "group_id": number;
   "year": number;
   "states"?: string;
+}
+
+export type WtaMatchPointByPointResponse = CrawloraResponse<ModelWtaTournamentResourceResponseDoc>;
+export interface WtaMatchPointByPointParams {
+  "group_id": number;
+  "year": number;
+  "match_id": string;
+}
+
+export type WtaMatchStatsResponse = CrawloraResponse<ModelWtaTournamentResourceResponseDoc>;
+export interface WtaMatchStatsParams {
+  "group_id": number;
+  "year": number;
+  "match_id": string;
 }
 
 export type WtaTournamentOrderOfPlayResponse = CrawloraResponse<ModelWtaTournamentResourceResponseDoc>;
@@ -150116,9 +151439,11 @@ export interface AllbirdsService {
 }
 
 export interface AllRecipesService {
+  allrecipesAuthor<T = AllRecipesAllrecipesAuthorResponse>(params: AllRecipesAllrecipesAuthorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesCategories<T = AllRecipesAllrecipesCategoriesResponse>(params?: AllRecipesAllrecipesCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesCuisines<T = AllRecipesAllrecipesCuisinesResponse>(params?: AllRecipesAllrecipesCuisinesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesRecipe<T = AllRecipesAllrecipesRecipeResponse>(params: AllRecipesAllrecipesRecipeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  allrecipesReviews<T = AllRecipesAllrecipesReviewsResponse>(params?: AllRecipesAllrecipesReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesSearch<T = AllRecipesAllrecipesSearchResponse>(params: AllRecipesAllrecipesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   allrecipesTaxonomy<T = AllRecipesAllrecipesTaxonomyResponse>(params: AllRecipesAllrecipesTaxonomyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -151492,12 +152817,15 @@ export interface DiscogsService {
 export interface DiscordService {
   app<T = DiscordAppResponse>(params: DiscordAppParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appCategories<T = DiscordAppCategoriesResponse>(params?: DiscordAppCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appCollections<T = DiscordAppCollectionsResponse>(params?: DiscordAppCollectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appRpc<T = DiscordAppRpcResponse>(params: DiscordAppRpcParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appSimilar<T = DiscordAppSimilarResponse>(params: DiscordAppSimilarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   apps<T = DiscordAppsResponse>(params?: DiscordAppsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   invite<T = DiscordInviteResponse>(params: DiscordInviteParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   server<T = DiscordServerResponse>(params: DiscordServerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   servers<T = DiscordServersResponse>(params?: DiscordServersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  template<T = DiscordTemplateResponse>(params: DiscordTemplateParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  widget<T = DiscordWidgetResponse>(params: DiscordWidgetParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface DollarTreeService {
@@ -152231,7 +153559,8 @@ export interface FreeMalaysiaTodayService {
 }
 
 export interface FreshaService {
-  landingVenues<T = FreshaLandingVenuesResponse>(params: FreshaLandingVenuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  landingPages<T = FreshaLandingPagesResponse>(params: FreshaLandingPagesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  landingVenues<T = FreshaLandingVenuesResponse>(params?: FreshaLandingVenuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchCount<T = FreshaSearchCountResponse>(params?: FreshaSearchCountParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchVenues<T = FreshaSearchVenuesResponse>(params?: FreshaSearchVenuesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   taxonomy<T = FreshaTaxonomyResponse>(params?: FreshaTaxonomyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -152798,6 +154127,7 @@ export interface HltvService {
   coach<T = HltvCoachResponse>(params: HltvCoachParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   event<T = HltvEventResponse>(params: HltvEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   events<T = HltvEventsResponse>(params?: HltvEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  eventsArchive<T = HltvEventsArchiveResponse>(params?: HltvEventsArchiveParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   match<T = HltvMatchResponse>(params: HltvMatchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   matches<T = HltvMatchesResponse>(params?: HltvMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   news<T = HltvNewsResponse>(params?: HltvNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153349,6 +154679,7 @@ export interface LetterboxdService {
 export interface LevelsFyiService {
   levelsfyiCities<T = LevelsFyiLevelsfyiCitiesResponse>(params: LevelsFyiLevelsfyiCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiCommunities<T = LevelsFyiLevelsfyiCommunitiesResponse>(params?: LevelsFyiLevelsfyiCommunitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiCommunityComments<T = LevelsFyiLevelsfyiCommunityCommentsResponse>(params: LevelsFyiLevelsfyiCommunityCommentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiCommunityFeed<T = LevelsFyiLevelsfyiCommunityFeedResponse>(params: LevelsFyiLevelsfyiCommunityFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiCommunityThread<T = LevelsFyiLevelsfyiCommunityThreadResponse>(params: LevelsFyiLevelsfyiCommunityThreadParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiCompaniesByLevel<T = LevelsFyiLevelsfyiCompaniesByLevelResponse>(params?: LevelsFyiLevelsfyiCompaniesByLevelParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153361,6 +154692,7 @@ export interface LevelsFyiService {
   levelsfyiJobFamilies<T = LevelsFyiLevelsfyiJobFamiliesResponse>(params?: LevelsFyiLevelsfyiJobFamiliesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiJobTitles<T = LevelsFyiLevelsfyiJobTitlesResponse>(params?: LevelsFyiLevelsfyiJobTitlesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiLocations<T = LevelsFyiLevelsfyiLocationsResponse>(params: LevelsFyiLevelsfyiLocationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  levelsfyiNewsStories<T = LevelsFyiLevelsfyiNewsStoriesResponse>(params?: LevelsFyiLevelsfyiNewsStoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiSalaries<T = LevelsFyiLevelsfyiSalariesResponse>(params: LevelsFyiLevelsfyiSalariesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiSitemap<T = LevelsFyiLevelsfyiSitemapResponse>(params?: LevelsFyiLevelsfyiSitemapParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   levelsfyiTopCompanies<T = LevelsFyiLevelsfyiTopCompaniesResponse>(params: LevelsFyiLevelsfyiTopCompaniesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153431,8 +154763,10 @@ export interface LichessService {
 
 export interface LimitlessTcgService {
   limitlessCard<T = LimitlessTcgLimitlessCardResponse>(params: LimitlessTcgLimitlessCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessCardPage<T = LimitlessTcgLimitlessCardPageResponse>(params: LimitlessTcgLimitlessCardPageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessCards<T = LimitlessTcgLimitlessCardsResponse>(params: LimitlessTcgLimitlessCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessDeck<T = LimitlessTcgLimitlessDeckResponse>(params: LimitlessTcgLimitlessDeckParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessDeckCards<T = LimitlessTcgLimitlessDeckCardsResponse>(params: LimitlessTcgLimitlessDeckCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessDecklist<T = LimitlessTcgLimitlessDecklistResponse>(params: LimitlessTcgLimitlessDecklistParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessDecklists<T = LimitlessTcgLimitlessDecklistsResponse>(params?: LimitlessTcgLimitlessDecklistsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessDecks<T = LimitlessTcgLimitlessDecksResponse>(params?: LimitlessTcgLimitlessDecksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153442,7 +154776,9 @@ export interface LimitlessTcgService {
   limitlessOnepieceCards<T = LimitlessTcgLimitlessOnepieceCardsResponse>(params: LimitlessTcgLimitlessOnepieceCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineMetagame<T = LimitlessTcgLimitlessOnlineMetagameResponse>(params?: LimitlessTcgLimitlessOnlineMetagameParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineMetagameFilters<T = LimitlessTcgLimitlessOnlineMetagameFiltersResponse>(params?: LimitlessTcgLimitlessOnlineMetagameFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessOnlineOrganizer<T = LimitlessTcgLimitlessOnlineOrganizerResponse>(params: LimitlessTcgLimitlessOnlineOrganizerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlinePairings<T = LimitlessTcgLimitlessOnlinePairingsResponse>(params: LimitlessTcgLimitlessOnlinePairingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessOnlineSchedule<T = LimitlessTcgLimitlessOnlineScheduleResponse>(params?: LimitlessTcgLimitlessOnlineScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineStandings<T = LimitlessTcgLimitlessOnlineStandingsResponse>(params: LimitlessTcgLimitlessOnlineStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineTournament<T = LimitlessTcgLimitlessOnlineTournamentResponse>(params: LimitlessTcgLimitlessOnlineTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessOnlineTournaments<T = LimitlessTcgLimitlessOnlineTournamentsResponse>(params?: LimitlessTcgLimitlessOnlineTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153451,6 +154787,7 @@ export interface LimitlessTcgService {
   limitlessPocketCard<T = LimitlessTcgLimitlessPocketCardResponse>(params: LimitlessTcgLimitlessPocketCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessPocketCards<T = LimitlessTcgLimitlessPocketCardsResponse>(params: LimitlessTcgLimitlessPocketCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournament<T = LimitlessTcgLimitlessTournamentResponse>(params: LimitlessTcgLimitlessTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  limitlessTournamentCards<T = LimitlessTcgLimitlessTournamentCardsResponse>(params: LimitlessTcgLimitlessTournamentCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournamentStatistics<T = LimitlessTcgLimitlessTournamentStatisticsResponse>(params: LimitlessTcgLimitlessTournamentStatisticsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournaments<T = LimitlessTcgLimitlessTournamentsResponse>(params?: LimitlessTcgLimitlessTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   limitlessTournamentsJapan<T = LimitlessTcgLimitlessTournamentsJapanResponse>(params?: LimitlessTcgLimitlessTournamentsJapanParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -153561,6 +154898,8 @@ export interface LumaService {
   placeCalendars<T = LumaPlaceCalendarsResponse>(params: LumaPlaceCalendarsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   placeEvents<T = LumaPlaceEventsResponse>(params: LumaPlaceEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   places<T = LumaPlacesResponse>(params?: LumaPlacesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  user<T = LumaUserResponse>(params: LumaUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  userEvents<T = LumaUserEventsResponse>(params: LumaUserEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface MacRumorsService {
@@ -153924,6 +155263,7 @@ export interface MotoGpService {
   motogpStandingsFiles<T = MotoGpMotogpStandingsFilesResponse>(params: MotoGpMotogpStandingsFilesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpStartingGrid<T = MotoGpMotogpStartingGridResponse>(params: MotoGpMotogpStartingGridParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpTeams<T = MotoGpMotogpTeamsResponse>(params: MotoGpMotogpTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  motogpTeam<T = MotoGpMotogpTeamResponse>(params: MotoGpMotogpTeamParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   motogpWorldStandings<T = MotoGpMotogpWorldStandingsResponse>(params: MotoGpMotogpWorldStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -153962,6 +155302,7 @@ export interface NascarService {
   schedule<T = NascarScheduleResponse>(params: NascarScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   series<T = NascarSeriesResponse>(params?: NascarSeriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   driverStandings<T = NascarDriverStandingsResponse>(params: NascarDriverStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  finalDriverStandings<T = NascarFinalDriverStandingsResponse>(params: NascarFinalDriverStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   manufacturerStandings<T = NascarManufacturerStandingsResponse>(params: NascarManufacturerStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   ownerStandings<T = NascarOwnerStandingsResponse>(params: NascarOwnerStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tracks<T = NascarTracksResponse>(params?: NascarTracksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154178,6 +155519,9 @@ export interface NfhsService {
 }
 
 export interface NhlService {
+  clubSchedule<T = NhlClubScheduleResponse>(params: NhlClubScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  clubStats<T = NhlClubStatsResponse>(params: NhlClubStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  clubStatsSeasons<T = NhlClubStatsSeasonsResponse>(params: NhlClubStatsSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   countries<T = NhlCountriesResponse>(params?: NhlCountriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   draftPicks<T = NhlDraftPicksResponse>(params?: NhlDraftPicksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   draftRankings<T = NhlDraftRankingsResponse>(params?: NhlDraftRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154189,17 +155533,21 @@ export interface NhlService {
   gamecenterPlayByPlay<T = NhlGamecenterPlayByPlayResponse>(params: NhlGamecenterPlayByPlayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gamecenterRightRail<T = NhlGamecenterRightRailResponse>(params: NhlGamecenterRightRailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gamecenterShifts<T = NhlGamecenterShiftsResponse>(params: NhlGamecenterShiftsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  gamecenterStory<T = NhlGamecenterStoryResponse>(params: NhlGamecenterStoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   leadersGoalies<T = NhlLeadersGoaliesResponse>(params?: NhlLeadersGoaliesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   leadersSkaters<T = NhlLeadersSkatersResponse>(params?: NhlLeadersSkatersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   player<T = NhlPlayerResponse>(params: NhlPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   playerGameLog<T = NhlPlayerGameLogResponse>(params: NhlPlayerGameLogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  playersSearch<T = NhlPlayersSearchResponse>(params: NhlPlayersSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   playoffBracket<T = NhlPlayoffBracketResponse>(params: NhlPlayoffBracketParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  prospects<T = NhlProspectsResponse>(params: NhlProspectsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   roster<T = NhlRosterResponse>(params: NhlRosterParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   rosterSeasons<T = NhlRosterSeasonsResponse>(params: NhlRosterSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   schedule<T = NhlScheduleResponse>(params?: NhlScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   scores<T = NhlScoresResponse>(params?: NhlScoresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   seasons<T = NhlSeasonsResponse>(params?: NhlSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   standings<T = NhlStandingsResponse>(params?: NhlStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  standingsSeasons<T = NhlStandingsSeasonsResponse>(params?: NhlStandingsSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   stats<T = NhlStatsResponse>(params: NhlStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   statsConfig<T = NhlStatsConfigResponse>(params?: NhlStatsConfigParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   teams<T = NhlTeamsResponse>(params?: NhlTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -154584,20 +155932,26 @@ export interface PgaTourService {
   pgatourCups<T = PgaTourPgatourCupsResponse>(params?: PgaTourPgatourCupsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourCupStandings<T = PgaTourPgatourCupStandingsResponse>(params: PgaTourPgatourCupStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourCupOptions<T = PgaTourPgatourCupOptionsResponse>(params: PgaTourPgatourCupOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourHoleByHole<T = PgaTourPgatourHoleByHoleResponse>(params: PgaTourPgatourHoleByHoleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourLeaderboard<T = PgaTourPgatourLeaderboardResponse>(params?: PgaTourPgatourLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayers<T = PgaTourPgatourPlayersResponse>(params?: PgaTourPgatourPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayer<T = PgaTourPgatourPlayerResponse>(params: PgaTourPgatourPlayerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayerCareer<T = PgaTourPgatourPlayerCareerResponse>(params: PgaTourPgatourPlayerCareerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayerResults<T = PgaTourPgatourPlayerResultsResponse>(params: PgaTourPgatourPlayerResultsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourPlayerStats<T = PgaTourPgatourPlayerStatsResponse>(params: PgaTourPgatourPlayerStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourPriorityRankings<T = PgaTourPgatourPriorityRankingsResponse>(params?: PgaTourPgatourPriorityRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourRecords<T = PgaTourPgatourRecordsResponse>(params?: PgaTourPgatourRecordsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourRecordStat<T = PgaTourPgatourRecordStatResponse>(params: PgaTourPgatourRecordStatParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourSchedule<T = PgaTourPgatourScheduleResponse>(params?: PgaTourPgatourScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourScheduleSeasons<T = PgaTourPgatourScheduleSeasonsResponse>(params?: PgaTourPgatourScheduleSeasonsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourScorecard<T = PgaTourPgatourScorecardResponse>(params: PgaTourPgatourScorecardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourScorecardStats<T = PgaTourPgatourScorecardStatsResponse>(params: PgaTourPgatourScorecardStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourShotDetails<T = PgaTourPgatourShotDetailsResponse>(params: PgaTourPgatourShotDetailsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourSignatureStandings<T = PgaTourPgatourSignatureStandingsResponse>(params?: PgaTourPgatourSignatureStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStats<T = PgaTourPgatourStatsResponse>(params?: PgaTourPgatourStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStatDetail<T = PgaTourPgatourStatDetailResponse>(params: PgaTourPgatourStatDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourStatOptions<T = PgaTourPgatourStatOptionsResponse>(params: PgaTourPgatourStatOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pgatourTournamentLeaderboard<T = PgaTourPgatourTournamentLeaderboardResponse>(params: PgaTourPgatourTournamentLeaderboardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourTournamentLinks<T = PgaTourPgatourTournamentLinksResponse>(params?: PgaTourPgatourTournamentLinksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourTournamentBroadcast<T = PgaTourPgatourTournamentBroadcastResponse>(params: PgaTourPgatourTournamentBroadcastParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pgatourTournamentCourseStats<T = PgaTourPgatourTournamentCourseStatsResponse>(params: PgaTourPgatourTournamentCourseStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -155797,6 +157151,7 @@ export interface SpeedrunComService {
   speedrunGames<T = SpeedrunComSpeedrunGamesResponse>(params?: SpeedrunComSpeedrunGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunGameDetail<T = SpeedrunComSpeedrunGameDetailResponse>(params: SpeedrunComSpeedrunGameDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunCategories<T = SpeedrunComSpeedrunCategoriesResponse>(params: SpeedrunComSpeedrunCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  speedrunDerivedGames<T = SpeedrunComSpeedrunDerivedGamesResponse>(params: SpeedrunComSpeedrunDerivedGamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunLevels<T = SpeedrunComSpeedrunLevelsResponse>(params: SpeedrunComSpeedrunLevelsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunRecords<T = SpeedrunComSpeedrunRecordsResponse>(params: SpeedrunComSpeedrunRecordsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   speedrunGameSummary<T = SpeedrunComSpeedrunGameSummaryResponse>(params: SpeedrunComSpeedrunGameSummaryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -155895,14 +157250,21 @@ export interface SpotHeroService {
   spotheroDestinations<T = SpotHeroSpotheroDestinationsResponse>(params?: SpotHeroSpotheroDestinationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroDestination<T = SpotHeroSpotheroDestinationResponse>(params: SpotHeroSpotheroDestinationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroDestinationRates<T = SpotHeroSpotheroDestinationRatesResponse>(params: SpotHeroSpotheroDestinationRatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  spotheroEvents<T = SpotHeroSpotheroEventsResponse>(params: SpotHeroSpotheroEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroEvents<T = SpotHeroSpotheroEventsResponse>(params?: SpotHeroSpotheroEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroEventsNearby<T = SpotHeroSpotheroEventsNearbyResponse>(params: SpotHeroSpotheroEventsNearbyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroEventsSearch<T = SpotHeroSpotheroEventsSearchResponse>(params: SpotHeroSpotheroEventsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroEvent<T = SpotHeroSpotheroEventResponse>(params: SpotHeroSpotheroEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroEventDetails<T = SpotHeroSpotheroEventDetailsResponse>(params: SpotHeroSpotheroEventDetailsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacilitiesLookup<T = SpotHeroSpotheroFacilitiesLookupResponse>(params: SpotHeroSpotheroFacilitiesLookupParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroFacility<T = SpotHeroSpotheroFacilityResponse>(params: SpotHeroSpotheroFacilityParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacilityDetails<T = SpotHeroSpotheroFacilityDetailsResponse>(params: SpotHeroSpotheroFacilityDetailsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroFacilityMonthly<T = SpotHeroSpotheroFacilityMonthlyResponse>(params: SpotHeroSpotheroFacilityMonthlyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroFacilityReviews<T = SpotHeroSpotheroFacilityReviewsResponse>(params: SpotHeroSpotheroFacilityReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroFacilityTransient<T = SpotHeroSpotheroFacilityTransientResponse>(params: SpotHeroSpotheroFacilityTransientParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroMonthlySearch<T = SpotHeroSpotheroMonthlySearchResponse>(params: SpotHeroSpotheroMonthlySearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroPerformers<T = SpotHeroSpotheroPerformersResponse>(params?: SpotHeroSpotheroPerformersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroPerformersSearch<T = SpotHeroSpotheroPerformersSearchResponse>(params: SpotHeroSpotheroPerformersSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotheroPerformer<T = SpotHeroSpotheroPerformerResponse>(params: SpotHeroSpotheroPerformerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroSearchParams<T = SpotHeroSpotheroSearchParamsResponse>(params?: SpotHeroSpotheroSearchParamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   spotheroTransientSearch<T = SpotHeroSpotheroTransientSearchResponse>(params: SpotHeroSpotheroTransientSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -156865,6 +158227,7 @@ export interface WebtoonService {
   originals<T = WebtoonOriginalsResponse>(params: WebtoonOriginalsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   rankings<T = WebtoonRankingsResponse>(params?: WebtoonRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = WebtoonSearchResponse>(params: WebtoonSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchSuggest<T = WebtoonSearchSuggestResponse>(params: WebtoonSearchSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   series<T = WebtoonSeriesResponse>(params: WebtoonSeriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -156959,6 +158322,8 @@ export interface WtaService {
   tournament<T = WtaTournamentResponse>(params: WtaTournamentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentDraws<T = WtaTournamentDrawsResponse>(params: WtaTournamentDrawsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentMatches<T = WtaTournamentMatchesResponse>(params: WtaTournamentMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  matchPointByPoint<T = WtaMatchPointByPointResponse>(params: WtaMatchPointByPointParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  matchStats<T = WtaMatchStatsResponse>(params: WtaMatchStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentOrderOfPlay<T = WtaTournamentOrderOfPlayResponse>(params: WtaTournamentOrderOfPlayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentPlayers<T = WtaTournamentPlayersResponse>(params: WtaTournamentPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tournamentStandings<T = WtaTournamentStandingsResponse>(params: WtaTournamentStandingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -157952,9 +159317,11 @@ export interface OperationParamsMap {
   "allbirds-sitemap-urls": AllbirdsSitemapUrlsParams;
   "allbirds-sitemaps": AllbirdsSitemapsParams;
   "allbirds-store": AllbirdsStoreParams;
+  "allrecipes-author": AllRecipesAllrecipesAuthorParams;
   "allrecipes-categories": AllRecipesAllrecipesCategoriesParams;
   "allrecipes-cuisines": AllRecipesAllrecipesCuisinesParams;
   "allrecipes-recipe": AllRecipesAllrecipesRecipeParams;
+  "allrecipes-reviews": AllRecipesAllrecipesReviewsParams;
   "allrecipes-search": AllRecipesAllrecipesSearchParams;
   "allrecipes-taxonomy": AllRecipesAllrecipesTaxonomyParams;
   "alt-asset": AltAssetParams;
@@ -158987,12 +160354,15 @@ export interface OperationParamsMap {
   "discogs-search": DiscogsSearchParams;
   "discord-app": DiscordAppParams;
   "discord-app-categories": DiscordAppCategoriesParams;
+  "discord-app-collections": DiscordAppCollectionsParams;
   "discord-app-rpc": DiscordAppRpcParams;
   "discord-app-similar": DiscordAppSimilarParams;
   "discord-apps": DiscordAppsParams;
   "discord-invite": DiscordInviteParams;
   "discord-server": DiscordServerParams;
   "discord-servers": DiscordServersParams;
+  "discord-template": DiscordTemplateParams;
+  "discord-widget": DiscordWidgetParams;
   "dollartree-blog-article": DollarTreeDollartreeBlogArticleParams;
   "dollartree-categories": DollarTreeDollartreeCategoriesParams;
   "dollartree-price": DollarTreeDollartreePriceParams;
@@ -159563,6 +160933,7 @@ export interface OperationParamsMap {
   "france24-sections": France24France24SectionsParams;
   "freemalaysiatoday-news": FreeMalaysiaTodayFreemalaysiatodayNewsParams;
   "freemalaysiatoday-sections": FreeMalaysiaTodayFreemalaysiatodaySectionsParams;
+  "fresha-landing-pages": FreshaLandingPagesParams;
   "fresha-landing-venues": FreshaLandingVenuesParams;
   "fresha-search-count": FreshaSearchCountParams;
   "fresha-search-venues": FreshaSearchVenuesParams;
@@ -160001,6 +161372,7 @@ export interface OperationParamsMap {
   "hltv-coach": HltvCoachParams;
   "hltv-event": HltvEventParams;
   "hltv-events": HltvEventsParams;
+  "hltv-events-archive": HltvEventsArchiveParams;
   "hltv-match": HltvMatchParams;
   "hltv-matches": HltvMatchesParams;
   "hltv-news": HltvNewsParams;
@@ -160402,6 +161774,7 @@ export interface OperationParamsMap {
   "letterboxd-search": LetterboxdSearchParams;
   "levelsfyi-cities": LevelsFyiLevelsfyiCitiesParams;
   "levelsfyi-communities": LevelsFyiLevelsfyiCommunitiesParams;
+  "levelsfyi-community-comments": LevelsFyiLevelsfyiCommunityCommentsParams;
   "levelsfyi-community-feed": LevelsFyiLevelsfyiCommunityFeedParams;
   "levelsfyi-community-thread": LevelsFyiLevelsfyiCommunityThreadParams;
   "levelsfyi-companies-by-level": LevelsFyiLevelsfyiCompaniesByLevelParams;
@@ -160414,6 +161787,7 @@ export interface OperationParamsMap {
   "levelsfyi-job-families": LevelsFyiLevelsfyiJobFamiliesParams;
   "levelsfyi-job-titles": LevelsFyiLevelsfyiJobTitlesParams;
   "levelsfyi-locations": LevelsFyiLevelsfyiLocationsParams;
+  "levelsfyi-news-stories": LevelsFyiLevelsfyiNewsStoriesParams;
   "levelsfyi-salaries": LevelsFyiLevelsfyiSalariesParams;
   "levelsfyi-sitemap": LevelsFyiLevelsfyiSitemapParams;
   "levelsfyi-top-companies": LevelsFyiLevelsfyiTopCompaniesParams;
@@ -160478,8 +161852,10 @@ export interface OperationParamsMap {
   "lichess-users-status": LichessUsersStatusParams;
   "lichess-version": LichessVersionParams;
   "limitless-card": LimitlessTcgLimitlessCardParams;
+  "limitless-card-page": LimitlessTcgLimitlessCardPageParams;
   "limitless-cards": LimitlessTcgLimitlessCardsParams;
   "limitless-deck": LimitlessTcgLimitlessDeckParams;
+  "limitless-deck-cards": LimitlessTcgLimitlessDeckCardsParams;
   "limitless-decklist": LimitlessTcgLimitlessDecklistParams;
   "limitless-decklists": LimitlessTcgLimitlessDecklistsParams;
   "limitless-decks": LimitlessTcgLimitlessDecksParams;
@@ -160489,7 +161865,9 @@ export interface OperationParamsMap {
   "limitless-onepiece-cards": LimitlessTcgLimitlessOnepieceCardsParams;
   "limitless-online-metagame": LimitlessTcgLimitlessOnlineMetagameParams;
   "limitless-online-metagame-filters": LimitlessTcgLimitlessOnlineMetagameFiltersParams;
+  "limitless-online-organizer": LimitlessTcgLimitlessOnlineOrganizerParams;
   "limitless-online-pairings": LimitlessTcgLimitlessOnlinePairingsParams;
+  "limitless-online-schedule": LimitlessTcgLimitlessOnlineScheduleParams;
   "limitless-online-standings": LimitlessTcgLimitlessOnlineStandingsParams;
   "limitless-online-tournament": LimitlessTcgLimitlessOnlineTournamentParams;
   "limitless-online-tournaments": LimitlessTcgLimitlessOnlineTournamentsParams;
@@ -160498,6 +161876,7 @@ export interface OperationParamsMap {
   "limitless-pocket-card": LimitlessTcgLimitlessPocketCardParams;
   "limitless-pocket-cards": LimitlessTcgLimitlessPocketCardsParams;
   "limitless-tournament": LimitlessTcgLimitlessTournamentParams;
+  "limitless-tournament-cards": LimitlessTcgLimitlessTournamentCardsParams;
   "limitless-tournament-statistics": LimitlessTcgLimitlessTournamentStatisticsParams;
   "limitless-tournaments": LimitlessTcgLimitlessTournamentsParams;
   "limitless-tournaments-japan": LimitlessTcgLimitlessTournamentsJapanParams;
@@ -160581,6 +161960,8 @@ export interface OperationParamsMap {
   "luma-place-calendars": LumaPlaceCalendarsParams;
   "luma-place-events": LumaPlaceEventsParams;
   "luma-places": LumaPlacesParams;
+  "luma-user": LumaUserParams;
+  "luma-user-events": LumaUserEventsParams;
   "macrumors-article": MacRumorsMacrumorsArticleParams;
   "macrumors-author": MacRumorsMacrumorsAuthorParams;
   "macrumors-headlines": MacRumorsMacrumorsHeadlinesParams;
@@ -160860,6 +162241,7 @@ export interface OperationParamsMap {
   "motogp-standings-files": MotoGpMotogpStandingsFilesParams;
   "motogp-starting-grid": MotoGpMotogpStartingGridParams;
   "motogp-teams": MotoGpMotogpTeamsParams;
+  "motogp-team": MotoGpMotogpTeamParams;
   "motogp-world-standings": MotoGpMotogpWorldStandingsParams;
   "mtggoldfish-archetype": MtggoldfishArchetypeParams;
   "mtggoldfish-autocomplete": MtggoldfishAutocompleteParams;
@@ -160892,6 +162274,7 @@ export interface OperationParamsMap {
   "nascar-schedule": NascarScheduleParams;
   "nascar-series": NascarSeriesParams;
   "nascar-driver-standings": NascarDriverStandingsParams;
+  "nascar-final-driver-standings": NascarFinalDriverStandingsParams;
   "nascar-manufacturer-standings": NascarManufacturerStandingsParams;
   "nascar-owner-standings": NascarOwnerStandingsParams;
   "nascar-tracks": NascarTracksParams;
@@ -161063,6 +162446,9 @@ export interface OperationParamsMap {
   "nfhs-sports": NfhsSportsParams;
   "nfhs-states": NfhsStatesParams;
   "nfhs-suggest": NfhsSuggestParams;
+  "nhl-club-schedule": NhlClubScheduleParams;
+  "nhl-club-stats": NhlClubStatsParams;
+  "nhl-club-stats-seasons": NhlClubStatsSeasonsParams;
   "nhl-countries": NhlCountriesParams;
   "nhl-draft-picks": NhlDraftPicksParams;
   "nhl-draft-rankings": NhlDraftRankingsParams;
@@ -161074,17 +162460,21 @@ export interface OperationParamsMap {
   "nhl-gamecenter-play-by-play": NhlGamecenterPlayByPlayParams;
   "nhl-gamecenter-right-rail": NhlGamecenterRightRailParams;
   "nhl-gamecenter-shifts": NhlGamecenterShiftsParams;
+  "nhl-gamecenter-story": NhlGamecenterStoryParams;
   "nhl-leaders-goalies": NhlLeadersGoaliesParams;
   "nhl-leaders-skaters": NhlLeadersSkatersParams;
   "nhl-player": NhlPlayerParams;
   "nhl-player-game-log": NhlPlayerGameLogParams;
+  "nhl-players-search": NhlPlayersSearchParams;
   "nhl-playoff-bracket": NhlPlayoffBracketParams;
+  "nhl-prospects": NhlProspectsParams;
   "nhl-roster": NhlRosterParams;
   "nhl-roster-seasons": NhlRosterSeasonsParams;
   "nhl-schedule": NhlScheduleParams;
   "nhl-scores": NhlScoresParams;
   "nhl-seasons": NhlSeasonsParams;
   "nhl-standings": NhlStandingsParams;
+  "nhl-standings-seasons": NhlStandingsSeasonsParams;
   "nhl-stats": NhlStatsParams;
   "nhl-stats-config": NhlStatsConfigParams;
   "nhl-teams": NhlTeamsParams;
@@ -161373,20 +162763,26 @@ export interface OperationParamsMap {
   "pgatour-cups": PgaTourPgatourCupsParams;
   "pgatour-cup-standings": PgaTourPgatourCupStandingsParams;
   "pgatour-cup-options": PgaTourPgatourCupOptionsParams;
+  "pgatour-hole-by-hole": PgaTourPgatourHoleByHoleParams;
   "pgatour-leaderboard": PgaTourPgatourLeaderboardParams;
   "pgatour-players": PgaTourPgatourPlayersParams;
   "pgatour-player": PgaTourPgatourPlayerParams;
   "pgatour-player-career": PgaTourPgatourPlayerCareerParams;
   "pgatour-player-results": PgaTourPgatourPlayerResultsParams;
   "pgatour-player-stats": PgaTourPgatourPlayerStatsParams;
+  "pgatour-priority-rankings": PgaTourPgatourPriorityRankingsParams;
+  "pgatour-records": PgaTourPgatourRecordsParams;
+  "pgatour-record-stat": PgaTourPgatourRecordStatParams;
   "pgatour-schedule": PgaTourPgatourScheduleParams;
   "pgatour-schedule-seasons": PgaTourPgatourScheduleSeasonsParams;
   "pgatour-scorecard": PgaTourPgatourScorecardParams;
   "pgatour-scorecard-stats": PgaTourPgatourScorecardStatsParams;
   "pgatour-shot-details": PgaTourPgatourShotDetailsParams;
+  "pgatour-signature-standings": PgaTourPgatourSignatureStandingsParams;
   "pgatour-stats": PgaTourPgatourStatsParams;
   "pgatour-stat-detail": PgaTourPgatourStatDetailParams;
   "pgatour-stat-options": PgaTourPgatourStatOptionsParams;
+  "pgatour-tournament-leaderboard": PgaTourPgatourTournamentLeaderboardParams;
   "pgatour-tournament-links": PgaTourPgatourTournamentLinksParams;
   "pgatour-tournament-broadcast": PgaTourPgatourTournamentBroadcastParams;
   "pgatour-tournament-course-stats": PgaTourPgatourTournamentCourseStatsParams;
@@ -162319,6 +163715,7 @@ export interface OperationParamsMap {
   "speedrun-games": SpeedrunComSpeedrunGamesParams;
   "speedrun-game-detail": SpeedrunComSpeedrunGameDetailParams;
   "speedrun-categories": SpeedrunComSpeedrunCategoriesParams;
+  "speedrun-derived-games": SpeedrunComSpeedrunDerivedGamesParams;
   "speedrun-levels": SpeedrunComSpeedrunLevelsParams;
   "speedrun-records": SpeedrunComSpeedrunRecordsParams;
   "speedrun-game-summary": SpeedrunComSpeedrunGameSummaryParams;
@@ -162409,10 +163806,17 @@ export interface OperationParamsMap {
   "spothero-events-nearby": SpotHeroSpotheroEventsNearbyParams;
   "spothero-events-search": SpotHeroSpotheroEventsSearchParams;
   "spothero-event": SpotHeroSpotheroEventParams;
+  "spothero-event-details": SpotHeroSpotheroEventDetailsParams;
+  "spothero-facilities-lookup": SpotHeroSpotheroFacilitiesLookupParams;
   "spothero-facility": SpotHeroSpotheroFacilityParams;
+  "spothero-facility-details": SpotHeroSpotheroFacilityDetailsParams;
   "spothero-facility-monthly": SpotHeroSpotheroFacilityMonthlyParams;
+  "spothero-facility-reviews": SpotHeroSpotheroFacilityReviewsParams;
   "spothero-facility-transient": SpotHeroSpotheroFacilityTransientParams;
   "spothero-monthly-search": SpotHeroSpotheroMonthlySearchParams;
+  "spothero-performers": SpotHeroSpotheroPerformersParams;
+  "spothero-performers-search": SpotHeroSpotheroPerformersSearchParams;
+  "spothero-performer": SpotHeroSpotheroPerformerParams;
   "spothero-search-params": SpotHeroSpotheroSearchParamsParams;
   "spothero-transient-search": SpotHeroSpotheroTransientSearchParams;
   "spotify-podcasts-categories": SpotifyPodcastsCategoriesParams;
@@ -163108,6 +164512,7 @@ export interface OperationParamsMap {
   "webtoon-originals": WebtoonOriginalsParams;
   "webtoon-rankings": WebtoonRankingsParams;
   "webtoon-search": WebtoonSearchParams;
+  "webtoon-search-suggest": WebtoonSearchSuggestParams;
   "webtoon-series": WebtoonSeriesParams;
   "wendys-categories": WendysCategoriesParams;
   "wendys-directory": WendysDirectoryParams;
@@ -163175,6 +164580,8 @@ export interface OperationParamsMap {
   "wta-tournament": WtaTournamentParams;
   "wta-tournament-draws": WtaTournamentDrawsParams;
   "wta-tournament-matches": WtaTournamentMatchesParams;
+  "wta-match-point-by-point": WtaMatchPointByPointParams;
+  "wta-match-stats": WtaMatchStatsParams;
   "wta-tournament-order-of-play": WtaTournamentOrderOfPlayParams;
   "wta-tournament-players": WtaTournamentPlayersParams;
   "wta-tournament-standings": WtaTournamentStandingsParams;
@@ -163503,9 +164910,11 @@ export interface OperationResponseMap {
   "allbirds-sitemap-urls": AllbirdsSitemapUrlsResponse;
   "allbirds-sitemaps": AllbirdsSitemapsResponse;
   "allbirds-store": AllbirdsStoreResponse;
+  "allrecipes-author": AllRecipesAllrecipesAuthorResponse;
   "allrecipes-categories": AllRecipesAllrecipesCategoriesResponse;
   "allrecipes-cuisines": AllRecipesAllrecipesCuisinesResponse;
   "allrecipes-recipe": AllRecipesAllrecipesRecipeResponse;
+  "allrecipes-reviews": AllRecipesAllrecipesReviewsResponse;
   "allrecipes-search": AllRecipesAllrecipesSearchResponse;
   "allrecipes-taxonomy": AllRecipesAllrecipesTaxonomyResponse;
   "alt-asset": AltAssetResponse;
@@ -164538,12 +165947,15 @@ export interface OperationResponseMap {
   "discogs-search": DiscogsSearchResponse;
   "discord-app": DiscordAppResponse;
   "discord-app-categories": DiscordAppCategoriesResponse;
+  "discord-app-collections": DiscordAppCollectionsResponse;
   "discord-app-rpc": DiscordAppRpcResponse;
   "discord-app-similar": DiscordAppSimilarResponse;
   "discord-apps": DiscordAppsResponse;
   "discord-invite": DiscordInviteResponse;
   "discord-server": DiscordServerResponse;
   "discord-servers": DiscordServersResponse;
+  "discord-template": DiscordTemplateResponse;
+  "discord-widget": DiscordWidgetResponse;
   "dollartree-blog-article": DollarTreeDollartreeBlogArticleResponse;
   "dollartree-categories": DollarTreeDollartreeCategoriesResponse;
   "dollartree-price": DollarTreeDollartreePriceResponse;
@@ -165114,6 +166526,7 @@ export interface OperationResponseMap {
   "france24-sections": France24France24SectionsResponse;
   "freemalaysiatoday-news": FreeMalaysiaTodayFreemalaysiatodayNewsResponse;
   "freemalaysiatoday-sections": FreeMalaysiaTodayFreemalaysiatodaySectionsResponse;
+  "fresha-landing-pages": FreshaLandingPagesResponse;
   "fresha-landing-venues": FreshaLandingVenuesResponse;
   "fresha-search-count": FreshaSearchCountResponse;
   "fresha-search-venues": FreshaSearchVenuesResponse;
@@ -165552,6 +166965,7 @@ export interface OperationResponseMap {
   "hltv-coach": HltvCoachResponse;
   "hltv-event": HltvEventResponse;
   "hltv-events": HltvEventsResponse;
+  "hltv-events-archive": HltvEventsArchiveResponse;
   "hltv-match": HltvMatchResponse;
   "hltv-matches": HltvMatchesResponse;
   "hltv-news": HltvNewsResponse;
@@ -165953,6 +167367,7 @@ export interface OperationResponseMap {
   "letterboxd-search": LetterboxdSearchResponse;
   "levelsfyi-cities": LevelsFyiLevelsfyiCitiesResponse;
   "levelsfyi-communities": LevelsFyiLevelsfyiCommunitiesResponse;
+  "levelsfyi-community-comments": LevelsFyiLevelsfyiCommunityCommentsResponse;
   "levelsfyi-community-feed": LevelsFyiLevelsfyiCommunityFeedResponse;
   "levelsfyi-community-thread": LevelsFyiLevelsfyiCommunityThreadResponse;
   "levelsfyi-companies-by-level": LevelsFyiLevelsfyiCompaniesByLevelResponse;
@@ -165965,6 +167380,7 @@ export interface OperationResponseMap {
   "levelsfyi-job-families": LevelsFyiLevelsfyiJobFamiliesResponse;
   "levelsfyi-job-titles": LevelsFyiLevelsfyiJobTitlesResponse;
   "levelsfyi-locations": LevelsFyiLevelsfyiLocationsResponse;
+  "levelsfyi-news-stories": LevelsFyiLevelsfyiNewsStoriesResponse;
   "levelsfyi-salaries": LevelsFyiLevelsfyiSalariesResponse;
   "levelsfyi-sitemap": LevelsFyiLevelsfyiSitemapResponse;
   "levelsfyi-top-companies": LevelsFyiLevelsfyiTopCompaniesResponse;
@@ -166029,8 +167445,10 @@ export interface OperationResponseMap {
   "lichess-users-status": LichessUsersStatusResponse;
   "lichess-version": LichessVersionResponse;
   "limitless-card": LimitlessTcgLimitlessCardResponse;
+  "limitless-card-page": LimitlessTcgLimitlessCardPageResponse;
   "limitless-cards": LimitlessTcgLimitlessCardsResponse;
   "limitless-deck": LimitlessTcgLimitlessDeckResponse;
+  "limitless-deck-cards": LimitlessTcgLimitlessDeckCardsResponse;
   "limitless-decklist": LimitlessTcgLimitlessDecklistResponse;
   "limitless-decklists": LimitlessTcgLimitlessDecklistsResponse;
   "limitless-decks": LimitlessTcgLimitlessDecksResponse;
@@ -166040,7 +167458,9 @@ export interface OperationResponseMap {
   "limitless-onepiece-cards": LimitlessTcgLimitlessOnepieceCardsResponse;
   "limitless-online-metagame": LimitlessTcgLimitlessOnlineMetagameResponse;
   "limitless-online-metagame-filters": LimitlessTcgLimitlessOnlineMetagameFiltersResponse;
+  "limitless-online-organizer": LimitlessTcgLimitlessOnlineOrganizerResponse;
   "limitless-online-pairings": LimitlessTcgLimitlessOnlinePairingsResponse;
+  "limitless-online-schedule": LimitlessTcgLimitlessOnlineScheduleResponse;
   "limitless-online-standings": LimitlessTcgLimitlessOnlineStandingsResponse;
   "limitless-online-tournament": LimitlessTcgLimitlessOnlineTournamentResponse;
   "limitless-online-tournaments": LimitlessTcgLimitlessOnlineTournamentsResponse;
@@ -166049,6 +167469,7 @@ export interface OperationResponseMap {
   "limitless-pocket-card": LimitlessTcgLimitlessPocketCardResponse;
   "limitless-pocket-cards": LimitlessTcgLimitlessPocketCardsResponse;
   "limitless-tournament": LimitlessTcgLimitlessTournamentResponse;
+  "limitless-tournament-cards": LimitlessTcgLimitlessTournamentCardsResponse;
   "limitless-tournament-statistics": LimitlessTcgLimitlessTournamentStatisticsResponse;
   "limitless-tournaments": LimitlessTcgLimitlessTournamentsResponse;
   "limitless-tournaments-japan": LimitlessTcgLimitlessTournamentsJapanResponse;
@@ -166132,6 +167553,8 @@ export interface OperationResponseMap {
   "luma-place-calendars": LumaPlaceCalendarsResponse;
   "luma-place-events": LumaPlaceEventsResponse;
   "luma-places": LumaPlacesResponse;
+  "luma-user": LumaUserResponse;
+  "luma-user-events": LumaUserEventsResponse;
   "macrumors-article": MacRumorsMacrumorsArticleResponse;
   "macrumors-author": MacRumorsMacrumorsAuthorResponse;
   "macrumors-headlines": MacRumorsMacrumorsHeadlinesResponse;
@@ -166411,6 +167834,7 @@ export interface OperationResponseMap {
   "motogp-standings-files": MotoGpMotogpStandingsFilesResponse;
   "motogp-starting-grid": MotoGpMotogpStartingGridResponse;
   "motogp-teams": MotoGpMotogpTeamsResponse;
+  "motogp-team": MotoGpMotogpTeamResponse;
   "motogp-world-standings": MotoGpMotogpWorldStandingsResponse;
   "mtggoldfish-archetype": MtggoldfishArchetypeResponse;
   "mtggoldfish-autocomplete": MtggoldfishAutocompleteResponse;
@@ -166443,6 +167867,7 @@ export interface OperationResponseMap {
   "nascar-schedule": NascarScheduleResponse;
   "nascar-series": NascarSeriesResponse;
   "nascar-driver-standings": NascarDriverStandingsResponse;
+  "nascar-final-driver-standings": NascarFinalDriverStandingsResponse;
   "nascar-manufacturer-standings": NascarManufacturerStandingsResponse;
   "nascar-owner-standings": NascarOwnerStandingsResponse;
   "nascar-tracks": NascarTracksResponse;
@@ -166614,6 +168039,9 @@ export interface OperationResponseMap {
   "nfhs-sports": NfhsSportsResponse;
   "nfhs-states": NfhsStatesResponse;
   "nfhs-suggest": NfhsSuggestResponse;
+  "nhl-club-schedule": NhlClubScheduleResponse;
+  "nhl-club-stats": NhlClubStatsResponse;
+  "nhl-club-stats-seasons": NhlClubStatsSeasonsResponse;
   "nhl-countries": NhlCountriesResponse;
   "nhl-draft-picks": NhlDraftPicksResponse;
   "nhl-draft-rankings": NhlDraftRankingsResponse;
@@ -166625,17 +168053,21 @@ export interface OperationResponseMap {
   "nhl-gamecenter-play-by-play": NhlGamecenterPlayByPlayResponse;
   "nhl-gamecenter-right-rail": NhlGamecenterRightRailResponse;
   "nhl-gamecenter-shifts": NhlGamecenterShiftsResponse;
+  "nhl-gamecenter-story": NhlGamecenterStoryResponse;
   "nhl-leaders-goalies": NhlLeadersGoaliesResponse;
   "nhl-leaders-skaters": NhlLeadersSkatersResponse;
   "nhl-player": NhlPlayerResponse;
   "nhl-player-game-log": NhlPlayerGameLogResponse;
+  "nhl-players-search": NhlPlayersSearchResponse;
   "nhl-playoff-bracket": NhlPlayoffBracketResponse;
+  "nhl-prospects": NhlProspectsResponse;
   "nhl-roster": NhlRosterResponse;
   "nhl-roster-seasons": NhlRosterSeasonsResponse;
   "nhl-schedule": NhlScheduleResponse;
   "nhl-scores": NhlScoresResponse;
   "nhl-seasons": NhlSeasonsResponse;
   "nhl-standings": NhlStandingsResponse;
+  "nhl-standings-seasons": NhlStandingsSeasonsResponse;
   "nhl-stats": NhlStatsResponse;
   "nhl-stats-config": NhlStatsConfigResponse;
   "nhl-teams": NhlTeamsResponse;
@@ -166924,20 +168356,26 @@ export interface OperationResponseMap {
   "pgatour-cups": PgaTourPgatourCupsResponse;
   "pgatour-cup-standings": PgaTourPgatourCupStandingsResponse;
   "pgatour-cup-options": PgaTourPgatourCupOptionsResponse;
+  "pgatour-hole-by-hole": PgaTourPgatourHoleByHoleResponse;
   "pgatour-leaderboard": PgaTourPgatourLeaderboardResponse;
   "pgatour-players": PgaTourPgatourPlayersResponse;
   "pgatour-player": PgaTourPgatourPlayerResponse;
   "pgatour-player-career": PgaTourPgatourPlayerCareerResponse;
   "pgatour-player-results": PgaTourPgatourPlayerResultsResponse;
   "pgatour-player-stats": PgaTourPgatourPlayerStatsResponse;
+  "pgatour-priority-rankings": PgaTourPgatourPriorityRankingsResponse;
+  "pgatour-records": PgaTourPgatourRecordsResponse;
+  "pgatour-record-stat": PgaTourPgatourRecordStatResponse;
   "pgatour-schedule": PgaTourPgatourScheduleResponse;
   "pgatour-schedule-seasons": PgaTourPgatourScheduleSeasonsResponse;
   "pgatour-scorecard": PgaTourPgatourScorecardResponse;
   "pgatour-scorecard-stats": PgaTourPgatourScorecardStatsResponse;
   "pgatour-shot-details": PgaTourPgatourShotDetailsResponse;
+  "pgatour-signature-standings": PgaTourPgatourSignatureStandingsResponse;
   "pgatour-stats": PgaTourPgatourStatsResponse;
   "pgatour-stat-detail": PgaTourPgatourStatDetailResponse;
   "pgatour-stat-options": PgaTourPgatourStatOptionsResponse;
+  "pgatour-tournament-leaderboard": PgaTourPgatourTournamentLeaderboardResponse;
   "pgatour-tournament-links": PgaTourPgatourTournamentLinksResponse;
   "pgatour-tournament-broadcast": PgaTourPgatourTournamentBroadcastResponse;
   "pgatour-tournament-course-stats": PgaTourPgatourTournamentCourseStatsResponse;
@@ -167870,6 +169308,7 @@ export interface OperationResponseMap {
   "speedrun-games": SpeedrunComSpeedrunGamesResponse;
   "speedrun-game-detail": SpeedrunComSpeedrunGameDetailResponse;
   "speedrun-categories": SpeedrunComSpeedrunCategoriesResponse;
+  "speedrun-derived-games": SpeedrunComSpeedrunDerivedGamesResponse;
   "speedrun-levels": SpeedrunComSpeedrunLevelsResponse;
   "speedrun-records": SpeedrunComSpeedrunRecordsResponse;
   "speedrun-game-summary": SpeedrunComSpeedrunGameSummaryResponse;
@@ -167960,10 +169399,17 @@ export interface OperationResponseMap {
   "spothero-events-nearby": SpotHeroSpotheroEventsNearbyResponse;
   "spothero-events-search": SpotHeroSpotheroEventsSearchResponse;
   "spothero-event": SpotHeroSpotheroEventResponse;
+  "spothero-event-details": SpotHeroSpotheroEventDetailsResponse;
+  "spothero-facilities-lookup": SpotHeroSpotheroFacilitiesLookupResponse;
   "spothero-facility": SpotHeroSpotheroFacilityResponse;
+  "spothero-facility-details": SpotHeroSpotheroFacilityDetailsResponse;
   "spothero-facility-monthly": SpotHeroSpotheroFacilityMonthlyResponse;
+  "spothero-facility-reviews": SpotHeroSpotheroFacilityReviewsResponse;
   "spothero-facility-transient": SpotHeroSpotheroFacilityTransientResponse;
   "spothero-monthly-search": SpotHeroSpotheroMonthlySearchResponse;
+  "spothero-performers": SpotHeroSpotheroPerformersResponse;
+  "spothero-performers-search": SpotHeroSpotheroPerformersSearchResponse;
+  "spothero-performer": SpotHeroSpotheroPerformerResponse;
   "spothero-search-params": SpotHeroSpotheroSearchParamsResponse;
   "spothero-transient-search": SpotHeroSpotheroTransientSearchResponse;
   "spotify-podcasts-categories": SpotifyPodcastsCategoriesResponse;
@@ -168659,6 +170105,7 @@ export interface OperationResponseMap {
   "webtoon-originals": WebtoonOriginalsResponse;
   "webtoon-rankings": WebtoonRankingsResponse;
   "webtoon-search": WebtoonSearchResponse;
+  "webtoon-search-suggest": WebtoonSearchSuggestResponse;
   "webtoon-series": WebtoonSeriesResponse;
   "wendys-categories": WendysCategoriesResponse;
   "wendys-directory": WendysDirectoryResponse;
@@ -168726,6 +170173,8 @@ export interface OperationResponseMap {
   "wta-tournament": WtaTournamentResponse;
   "wta-tournament-draws": WtaTournamentDrawsResponse;
   "wta-tournament-matches": WtaTournamentMatchesResponse;
+  "wta-match-point-by-point": WtaMatchPointByPointResponse;
+  "wta-match-stats": WtaMatchStatsResponse;
   "wta-tournament-order-of-play": WtaTournamentOrderOfPlayResponse;
   "wta-tournament-players": WtaTournamentPlayersResponse;
   "wta-tournament-standings": WtaTournamentStandingsResponse;
@@ -169054,9 +170503,11 @@ export interface OperationRequiredParamsMap {
   "allbirds-sitemap-urls": false;
   "allbirds-sitemaps": false;
   "allbirds-store": false;
+  "allrecipes-author": true;
   "allrecipes-categories": false;
   "allrecipes-cuisines": false;
   "allrecipes-recipe": true;
+  "allrecipes-reviews": false;
   "allrecipes-search": true;
   "allrecipes-taxonomy": true;
   "alt-asset": true;
@@ -170089,12 +171540,15 @@ export interface OperationRequiredParamsMap {
   "discogs-search": true;
   "discord-app": true;
   "discord-app-categories": false;
+  "discord-app-collections": false;
   "discord-app-rpc": true;
   "discord-app-similar": true;
   "discord-apps": false;
   "discord-invite": true;
   "discord-server": true;
   "discord-servers": false;
+  "discord-template": true;
+  "discord-widget": true;
   "dollartree-blog-article": true;
   "dollartree-categories": false;
   "dollartree-price": true;
@@ -170665,7 +172119,8 @@ export interface OperationRequiredParamsMap {
   "france24-sections": false;
   "freemalaysiatoday-news": false;
   "freemalaysiatoday-sections": false;
-  "fresha-landing-venues": true;
+  "fresha-landing-pages": true;
+  "fresha-landing-venues": false;
   "fresha-search-count": false;
   "fresha-search-venues": false;
   "fresha-taxonomy": false;
@@ -171103,6 +172558,7 @@ export interface OperationRequiredParamsMap {
   "hltv-coach": true;
   "hltv-event": true;
   "hltv-events": false;
+  "hltv-events-archive": false;
   "hltv-match": true;
   "hltv-matches": false;
   "hltv-news": false;
@@ -171504,6 +172960,7 @@ export interface OperationRequiredParamsMap {
   "letterboxd-search": true;
   "levelsfyi-cities": true;
   "levelsfyi-communities": false;
+  "levelsfyi-community-comments": true;
   "levelsfyi-community-feed": true;
   "levelsfyi-community-thread": true;
   "levelsfyi-companies-by-level": false;
@@ -171516,6 +172973,7 @@ export interface OperationRequiredParamsMap {
   "levelsfyi-job-families": false;
   "levelsfyi-job-titles": false;
   "levelsfyi-locations": true;
+  "levelsfyi-news-stories": false;
   "levelsfyi-salaries": true;
   "levelsfyi-sitemap": false;
   "levelsfyi-top-companies": true;
@@ -171580,8 +173038,10 @@ export interface OperationRequiredParamsMap {
   "lichess-users-status": true;
   "lichess-version": false;
   "limitless-card": true;
+  "limitless-card-page": true;
   "limitless-cards": true;
   "limitless-deck": true;
+  "limitless-deck-cards": true;
   "limitless-decklist": true;
   "limitless-decklists": false;
   "limitless-decks": false;
@@ -171591,7 +173051,9 @@ export interface OperationRequiredParamsMap {
   "limitless-onepiece-cards": true;
   "limitless-online-metagame": false;
   "limitless-online-metagame-filters": false;
+  "limitless-online-organizer": true;
   "limitless-online-pairings": true;
+  "limitless-online-schedule": false;
   "limitless-online-standings": true;
   "limitless-online-tournament": true;
   "limitless-online-tournaments": false;
@@ -171600,6 +173062,7 @@ export interface OperationRequiredParamsMap {
   "limitless-pocket-card": true;
   "limitless-pocket-cards": true;
   "limitless-tournament": true;
+  "limitless-tournament-cards": true;
   "limitless-tournament-statistics": true;
   "limitless-tournaments": false;
   "limitless-tournaments-japan": false;
@@ -171683,6 +173146,8 @@ export interface OperationRequiredParamsMap {
   "luma-place-calendars": true;
   "luma-place-events": true;
   "luma-places": false;
+  "luma-user": true;
+  "luma-user-events": true;
   "macrumors-article": true;
   "macrumors-author": false;
   "macrumors-headlines": true;
@@ -171962,6 +173427,7 @@ export interface OperationRequiredParamsMap {
   "motogp-standings-files": true;
   "motogp-starting-grid": true;
   "motogp-teams": true;
+  "motogp-team": true;
   "motogp-world-standings": true;
   "mtggoldfish-archetype": true;
   "mtggoldfish-autocomplete": true;
@@ -171994,6 +173460,7 @@ export interface OperationRequiredParamsMap {
   "nascar-schedule": true;
   "nascar-series": false;
   "nascar-driver-standings": true;
+  "nascar-final-driver-standings": true;
   "nascar-manufacturer-standings": true;
   "nascar-owner-standings": true;
   "nascar-tracks": false;
@@ -172165,6 +173632,9 @@ export interface OperationRequiredParamsMap {
   "nfhs-sports": false;
   "nfhs-states": false;
   "nfhs-suggest": true;
+  "nhl-club-schedule": true;
+  "nhl-club-stats": true;
+  "nhl-club-stats-seasons": true;
   "nhl-countries": false;
   "nhl-draft-picks": false;
   "nhl-draft-rankings": false;
@@ -172176,17 +173646,21 @@ export interface OperationRequiredParamsMap {
   "nhl-gamecenter-play-by-play": true;
   "nhl-gamecenter-right-rail": true;
   "nhl-gamecenter-shifts": true;
+  "nhl-gamecenter-story": true;
   "nhl-leaders-goalies": false;
   "nhl-leaders-skaters": false;
   "nhl-player": true;
   "nhl-player-game-log": true;
+  "nhl-players-search": true;
   "nhl-playoff-bracket": true;
+  "nhl-prospects": true;
   "nhl-roster": true;
   "nhl-roster-seasons": true;
   "nhl-schedule": false;
   "nhl-scores": false;
   "nhl-seasons": false;
   "nhl-standings": false;
+  "nhl-standings-seasons": false;
   "nhl-stats": true;
   "nhl-stats-config": false;
   "nhl-teams": false;
@@ -172475,20 +173949,26 @@ export interface OperationRequiredParamsMap {
   "pgatour-cups": false;
   "pgatour-cup-standings": true;
   "pgatour-cup-options": true;
+  "pgatour-hole-by-hole": true;
   "pgatour-leaderboard": false;
   "pgatour-players": false;
   "pgatour-player": true;
   "pgatour-player-career": true;
   "pgatour-player-results": true;
   "pgatour-player-stats": true;
+  "pgatour-priority-rankings": false;
+  "pgatour-records": false;
+  "pgatour-record-stat": true;
   "pgatour-schedule": false;
   "pgatour-schedule-seasons": false;
   "pgatour-scorecard": true;
   "pgatour-scorecard-stats": true;
   "pgatour-shot-details": true;
+  "pgatour-signature-standings": false;
   "pgatour-stats": false;
   "pgatour-stat-detail": true;
   "pgatour-stat-options": true;
+  "pgatour-tournament-leaderboard": true;
   "pgatour-tournament-links": false;
   "pgatour-tournament-broadcast": true;
   "pgatour-tournament-course-stats": true;
@@ -173421,6 +174901,7 @@ export interface OperationRequiredParamsMap {
   "speedrun-games": false;
   "speedrun-game-detail": true;
   "speedrun-categories": true;
+  "speedrun-derived-games": true;
   "speedrun-levels": true;
   "speedrun-records": true;
   "speedrun-game-summary": true;
@@ -173507,14 +174988,21 @@ export interface OperationRequiredParamsMap {
   "spothero-destinations": false;
   "spothero-destination": true;
   "spothero-destination-rates": true;
-  "spothero-events": true;
+  "spothero-events": false;
   "spothero-events-nearby": true;
   "spothero-events-search": true;
   "spothero-event": true;
+  "spothero-event-details": true;
+  "spothero-facilities-lookup": true;
   "spothero-facility": true;
+  "spothero-facility-details": true;
   "spothero-facility-monthly": true;
+  "spothero-facility-reviews": true;
   "spothero-facility-transient": true;
   "spothero-monthly-search": true;
+  "spothero-performers": false;
+  "spothero-performers-search": true;
+  "spothero-performer": true;
   "spothero-search-params": false;
   "spothero-transient-search": true;
   "spotify-podcasts-categories": false;
@@ -174210,6 +175698,7 @@ export interface OperationRequiredParamsMap {
   "webtoon-originals": true;
   "webtoon-rankings": false;
   "webtoon-search": true;
+  "webtoon-search-suggest": true;
   "webtoon-series": true;
   "wendys-categories": false;
   "wendys-directory": false;
@@ -174277,6 +175766,8 @@ export interface OperationRequiredParamsMap {
   "wta-tournament": true;
   "wta-tournament-draws": true;
   "wta-tournament-matches": true;
+  "wta-match-point-by-point": true;
+  "wta-match-stats": true;
   "wta-tournament-order-of-play": true;
   "wta-tournament-players": true;
   "wta-tournament-standings": true;
@@ -174612,9 +176103,11 @@ export type OperationIdLiteral =
   | "allbirds-sitemap-urls"
   | "allbirds-sitemaps"
   | "allbirds-store"
+  | "allrecipes-author"
   | "allrecipes-categories"
   | "allrecipes-cuisines"
   | "allrecipes-recipe"
+  | "allrecipes-reviews"
   | "allrecipes-search"
   | "allrecipes-taxonomy"
   | "alt-asset"
@@ -175647,12 +177140,15 @@ export type OperationIdLiteral =
   | "discogs-search"
   | "discord-app"
   | "discord-app-categories"
+  | "discord-app-collections"
   | "discord-app-rpc"
   | "discord-app-similar"
   | "discord-apps"
   | "discord-invite"
   | "discord-server"
   | "discord-servers"
+  | "discord-template"
+  | "discord-widget"
   | "dollartree-blog-article"
   | "dollartree-categories"
   | "dollartree-price"
@@ -176223,6 +177719,7 @@ export type OperationIdLiteral =
   | "france24-sections"
   | "freemalaysiatoday-news"
   | "freemalaysiatoday-sections"
+  | "fresha-landing-pages"
   | "fresha-landing-venues"
   | "fresha-search-count"
   | "fresha-search-venues"
@@ -176661,6 +178158,7 @@ export type OperationIdLiteral =
   | "hltv-coach"
   | "hltv-event"
   | "hltv-events"
+  | "hltv-events-archive"
   | "hltv-match"
   | "hltv-matches"
   | "hltv-news"
@@ -177062,6 +178560,7 @@ export type OperationIdLiteral =
   | "letterboxd-search"
   | "levelsfyi-cities"
   | "levelsfyi-communities"
+  | "levelsfyi-community-comments"
   | "levelsfyi-community-feed"
   | "levelsfyi-community-thread"
   | "levelsfyi-companies-by-level"
@@ -177074,6 +178573,7 @@ export type OperationIdLiteral =
   | "levelsfyi-job-families"
   | "levelsfyi-job-titles"
   | "levelsfyi-locations"
+  | "levelsfyi-news-stories"
   | "levelsfyi-salaries"
   | "levelsfyi-sitemap"
   | "levelsfyi-top-companies"
@@ -177138,8 +178638,10 @@ export type OperationIdLiteral =
   | "lichess-users-status"
   | "lichess-version"
   | "limitless-card"
+  | "limitless-card-page"
   | "limitless-cards"
   | "limitless-deck"
+  | "limitless-deck-cards"
   | "limitless-decklist"
   | "limitless-decklists"
   | "limitless-decks"
@@ -177149,7 +178651,9 @@ export type OperationIdLiteral =
   | "limitless-onepiece-cards"
   | "limitless-online-metagame"
   | "limitless-online-metagame-filters"
+  | "limitless-online-organizer"
   | "limitless-online-pairings"
+  | "limitless-online-schedule"
   | "limitless-online-standings"
   | "limitless-online-tournament"
   | "limitless-online-tournaments"
@@ -177158,6 +178662,7 @@ export type OperationIdLiteral =
   | "limitless-pocket-card"
   | "limitless-pocket-cards"
   | "limitless-tournament"
+  | "limitless-tournament-cards"
   | "limitless-tournament-statistics"
   | "limitless-tournaments"
   | "limitless-tournaments-japan"
@@ -177241,6 +178746,8 @@ export type OperationIdLiteral =
   | "luma-place-calendars"
   | "luma-place-events"
   | "luma-places"
+  | "luma-user"
+  | "luma-user-events"
   | "macrumors-article"
   | "macrumors-author"
   | "macrumors-headlines"
@@ -177520,6 +179027,7 @@ export type OperationIdLiteral =
   | "motogp-standings-files"
   | "motogp-starting-grid"
   | "motogp-teams"
+  | "motogp-team"
   | "motogp-world-standings"
   | "mtggoldfish-archetype"
   | "mtggoldfish-autocomplete"
@@ -177552,6 +179060,7 @@ export type OperationIdLiteral =
   | "nascar-schedule"
   | "nascar-series"
   | "nascar-driver-standings"
+  | "nascar-final-driver-standings"
   | "nascar-manufacturer-standings"
   | "nascar-owner-standings"
   | "nascar-tracks"
@@ -177723,6 +179232,9 @@ export type OperationIdLiteral =
   | "nfhs-sports"
   | "nfhs-states"
   | "nfhs-suggest"
+  | "nhl-club-schedule"
+  | "nhl-club-stats"
+  | "nhl-club-stats-seasons"
   | "nhl-countries"
   | "nhl-draft-picks"
   | "nhl-draft-rankings"
@@ -177734,17 +179246,21 @@ export type OperationIdLiteral =
   | "nhl-gamecenter-play-by-play"
   | "nhl-gamecenter-right-rail"
   | "nhl-gamecenter-shifts"
+  | "nhl-gamecenter-story"
   | "nhl-leaders-goalies"
   | "nhl-leaders-skaters"
   | "nhl-player"
   | "nhl-player-game-log"
+  | "nhl-players-search"
   | "nhl-playoff-bracket"
+  | "nhl-prospects"
   | "nhl-roster"
   | "nhl-roster-seasons"
   | "nhl-schedule"
   | "nhl-scores"
   | "nhl-seasons"
   | "nhl-standings"
+  | "nhl-standings-seasons"
   | "nhl-stats"
   | "nhl-stats-config"
   | "nhl-teams"
@@ -178033,20 +179549,26 @@ export type OperationIdLiteral =
   | "pgatour-cups"
   | "pgatour-cup-standings"
   | "pgatour-cup-options"
+  | "pgatour-hole-by-hole"
   | "pgatour-leaderboard"
   | "pgatour-players"
   | "pgatour-player"
   | "pgatour-player-career"
   | "pgatour-player-results"
   | "pgatour-player-stats"
+  | "pgatour-priority-rankings"
+  | "pgatour-records"
+  | "pgatour-record-stat"
   | "pgatour-schedule"
   | "pgatour-schedule-seasons"
   | "pgatour-scorecard"
   | "pgatour-scorecard-stats"
   | "pgatour-shot-details"
+  | "pgatour-signature-standings"
   | "pgatour-stats"
   | "pgatour-stat-detail"
   | "pgatour-stat-options"
+  | "pgatour-tournament-leaderboard"
   | "pgatour-tournament-links"
   | "pgatour-tournament-broadcast"
   | "pgatour-tournament-course-stats"
@@ -178979,6 +180501,7 @@ export type OperationIdLiteral =
   | "speedrun-games"
   | "speedrun-game-detail"
   | "speedrun-categories"
+  | "speedrun-derived-games"
   | "speedrun-levels"
   | "speedrun-records"
   | "speedrun-game-summary"
@@ -179069,10 +180592,17 @@ export type OperationIdLiteral =
   | "spothero-events-nearby"
   | "spothero-events-search"
   | "spothero-event"
+  | "spothero-event-details"
+  | "spothero-facilities-lookup"
   | "spothero-facility"
+  | "spothero-facility-details"
   | "spothero-facility-monthly"
+  | "spothero-facility-reviews"
   | "spothero-facility-transient"
   | "spothero-monthly-search"
+  | "spothero-performers"
+  | "spothero-performers-search"
+  | "spothero-performer"
   | "spothero-search-params"
   | "spothero-transient-search"
   | "spotify-podcasts-categories"
@@ -179768,6 +181298,7 @@ export type OperationIdLiteral =
   | "webtoon-originals"
   | "webtoon-rankings"
   | "webtoon-search"
+  | "webtoon-search-suggest"
   | "webtoon-series"
   | "wendys-categories"
   | "wendys-directory"
@@ -179835,6 +181366,8 @@ export type OperationIdLiteral =
   | "wta-tournament"
   | "wta-tournament-draws"
   | "wta-tournament-matches"
+  | "wta-match-point-by-point"
+  | "wta-match-stats"
   | "wta-tournament-order-of-play"
   | "wta-tournament-players"
   | "wta-tournament-standings"
@@ -180129,9 +181662,11 @@ export declare const OperationIds: Readonly<{
   AliExpressAliexpressSearchFilters: "aliexpress-search-filters";
   AliExpressAliexpressSuggest: "aliexpress-suggest";
   AliExpressAliexpressTrendingSearches: "aliexpress-trending-searches";
+  AllRecipesAllrecipesAuthor: "allrecipes-author";
   AllRecipesAllrecipesCategories: "allrecipes-categories";
   AllRecipesAllrecipesCuisines: "allrecipes-cuisines";
   AllRecipesAllrecipesRecipe: "allrecipes-recipe";
+  AllRecipesAllrecipesReviews: "allrecipes-reviews";
   AllRecipesAllrecipesSearch: "allrecipes-search";
   AllRecipesAllrecipesTaxonomy: "allrecipes-taxonomy";
   AllbirdsCollectionProducts: "allbirds-collection-products";
@@ -181161,12 +182696,15 @@ export declare const OperationIds: Readonly<{
   DiscogsSearch: "discogs-search";
   DiscordApp: "discord-app";
   DiscordAppCategories: "discord-app-categories";
+  DiscordAppCollections: "discord-app-collections";
   DiscordAppRpc: "discord-app-rpc";
   DiscordAppSimilar: "discord-app-similar";
   DiscordApps: "discord-apps";
   DiscordInvite: "discord-invite";
   DiscordServer: "discord-server";
   DiscordServers: "discord-servers";
+  DiscordTemplate: "discord-template";
+  DiscordWidget: "discord-widget";
   DollarTreeDollartreeBlogArticle: "dollartree-blog-article";
   DollarTreeDollartreeCategories: "dollartree-categories";
   DollarTreeDollartreeKeywordTypeahead: "dollartree-keyword-typeahead";
@@ -181739,6 +183277,7 @@ export declare const OperationIds: Readonly<{
   France24France24Sections: "france24-sections";
   FreeMalaysiaTodayFreemalaysiatodayNews: "freemalaysiatoday-news";
   FreeMalaysiaTodayFreemalaysiatodaySections: "freemalaysiatoday-sections";
+  FreshaLandingPages: "fresha-landing-pages";
   FreshaLandingVenues: "fresha-landing-venues";
   FreshaSearchCount: "fresha-search-count";
   FreshaSearchVenues: "fresha-search-venues";
@@ -182179,6 +183718,7 @@ export declare const OperationIds: Readonly<{
   HltvCoach: "hltv-coach";
   HltvEvent: "hltv-event";
   HltvEvents: "hltv-events";
+  HltvEventsArchive: "hltv-events-archive";
   HltvMatch: "hltv-match";
   HltvMatches: "hltv-matches";
   HltvNews: "hltv-news";
@@ -182554,6 +184094,7 @@ export declare const OperationIds: Readonly<{
   LetterboxdSearch: "letterboxd-search";
   LevelsFyiLevelsfyiCities: "levelsfyi-cities";
   LevelsFyiLevelsfyiCommunities: "levelsfyi-communities";
+  LevelsFyiLevelsfyiCommunityComments: "levelsfyi-community-comments";
   LevelsFyiLevelsfyiCommunityFeed: "levelsfyi-community-feed";
   LevelsFyiLevelsfyiCommunityThread: "levelsfyi-community-thread";
   LevelsFyiLevelsfyiCompaniesByLevel: "levelsfyi-companies-by-level";
@@ -182566,6 +184107,7 @@ export declare const OperationIds: Readonly<{
   LevelsFyiLevelsfyiJobFamilies: "levelsfyi-job-families";
   LevelsFyiLevelsfyiJobTitles: "levelsfyi-job-titles";
   LevelsFyiLevelsfyiLocations: "levelsfyi-locations";
+  LevelsFyiLevelsfyiNewsStories: "levelsfyi-news-stories";
   LevelsFyiLevelsfyiSalaries: "levelsfyi-salaries";
   LevelsFyiLevelsfyiSitemap: "levelsfyi-sitemap";
   LevelsFyiLevelsfyiTopCompanies: "levelsfyi-top-companies";
@@ -182630,8 +184172,10 @@ export declare const OperationIds: Readonly<{
   LichessUsersStatus: "lichess-users-status";
   LichessVersion: "lichess-version";
   LimitlessTcgLimitlessCard: "limitless-card";
+  LimitlessTcgLimitlessCardPage: "limitless-card-page";
   LimitlessTcgLimitlessCards: "limitless-cards";
   LimitlessTcgLimitlessDeck: "limitless-deck";
+  LimitlessTcgLimitlessDeckCards: "limitless-deck-cards";
   LimitlessTcgLimitlessDecklist: "limitless-decklist";
   LimitlessTcgLimitlessDecklists: "limitless-decklists";
   LimitlessTcgLimitlessDecks: "limitless-decks";
@@ -182641,7 +184185,9 @@ export declare const OperationIds: Readonly<{
   LimitlessTcgLimitlessOnepieceCards: "limitless-onepiece-cards";
   LimitlessTcgLimitlessOnlineMetagame: "limitless-online-metagame";
   LimitlessTcgLimitlessOnlineMetagameFilters: "limitless-online-metagame-filters";
+  LimitlessTcgLimitlessOnlineOrganizer: "limitless-online-organizer";
   LimitlessTcgLimitlessOnlinePairings: "limitless-online-pairings";
+  LimitlessTcgLimitlessOnlineSchedule: "limitless-online-schedule";
   LimitlessTcgLimitlessOnlineStandings: "limitless-online-standings";
   LimitlessTcgLimitlessOnlineTournament: "limitless-online-tournament";
   LimitlessTcgLimitlessOnlineTournaments: "limitless-online-tournaments";
@@ -182650,6 +184196,7 @@ export declare const OperationIds: Readonly<{
   LimitlessTcgLimitlessPocketCard: "limitless-pocket-card";
   LimitlessTcgLimitlessPocketCards: "limitless-pocket-cards";
   LimitlessTcgLimitlessTournament: "limitless-tournament";
+  LimitlessTcgLimitlessTournamentCards: "limitless-tournament-cards";
   LimitlessTcgLimitlessTournamentStatistics: "limitless-tournament-statistics";
   LimitlessTcgLimitlessTournaments: "limitless-tournaments";
   LimitlessTcgLimitlessTournamentsJapan: "limitless-tournaments-japan";
@@ -182732,6 +184279,8 @@ export declare const OperationIds: Readonly<{
   LumaPlaceCalendars: "luma-place-calendars";
   LumaPlaceEvents: "luma-place-events";
   LumaPlaces: "luma-places";
+  LumaUser: "luma-user";
+  LumaUserEvents: "luma-user-events";
   MacRumorsMacrumorsArticle: "macrumors-article";
   MacRumorsMacrumorsAuthor: "macrumors-author";
   MacRumorsMacrumorsHeadlines: "macrumors-headlines";
@@ -183018,6 +184567,7 @@ export declare const OperationIds: Readonly<{
   MotoGpMotogpStandings: "motogp-standings";
   MotoGpMotogpStandingsFiles: "motogp-standings-files";
   MotoGpMotogpStartingGrid: "motogp-starting-grid";
+  MotoGpMotogpTeam: "motogp-team";
   MotoGpMotogpTeams: "motogp-teams";
   MotoGpMotogpWorldStandings: "motogp-world-standings";
   MtggoldfishArchetype: "mtggoldfish-archetype";
@@ -183039,6 +184589,7 @@ export declare const OperationIds: Readonly<{
   MtggoldfishTournament: "mtggoldfish-tournament";
   MtggoldfishTournaments: "mtggoldfish-tournaments";
   NascarDriverStandings: "nascar-driver-standings";
+  NascarFinalDriverStandings: "nascar-final-driver-standings";
   NascarLapAverages: "nascar-lap-averages";
   NascarLapNotes: "nascar-lap-notes";
   NascarLapTimes: "nascar-lap-times";
@@ -183232,6 +184783,9 @@ export declare const OperationIds: Readonly<{
   NfhsSports: "nfhs-sports";
   NfhsStates: "nfhs-states";
   NfhsSuggest: "nfhs-suggest";
+  NhlClubSchedule: "nhl-club-schedule";
+  NhlClubStats: "nhl-club-stats";
+  NhlClubStatsSeasons: "nhl-club-stats-seasons";
   NhlCountries: "nhl-countries";
   NhlDraftPicks: "nhl-draft-picks";
   NhlDraftRankings: "nhl-draft-rankings";
@@ -183243,17 +184797,21 @@ export declare const OperationIds: Readonly<{
   NhlGamecenterPlayByPlay: "nhl-gamecenter-play-by-play";
   NhlGamecenterRightRail: "nhl-gamecenter-right-rail";
   NhlGamecenterShifts: "nhl-gamecenter-shifts";
+  NhlGamecenterStory: "nhl-gamecenter-story";
   NhlLeadersGoalies: "nhl-leaders-goalies";
   NhlLeadersSkaters: "nhl-leaders-skaters";
   NhlPlayer: "nhl-player";
   NhlPlayerGameLog: "nhl-player-game-log";
+  NhlPlayersSearch: "nhl-players-search";
   NhlPlayoffBracket: "nhl-playoff-bracket";
+  NhlProspects: "nhl-prospects";
   NhlRoster: "nhl-roster";
   NhlRosterSeasons: "nhl-roster-seasons";
   NhlSchedule: "nhl-schedule";
   NhlScores: "nhl-scores";
   NhlSeasons: "nhl-seasons";
   NhlStandings: "nhl-standings";
+  NhlStandingsSeasons: "nhl-standings-seasons";
   NhlStats: "nhl-stats";
   NhlStatsConfig: "nhl-stats-config";
   NhlTeams: "nhl-teams";
@@ -183522,23 +185080,29 @@ export declare const OperationIds: Readonly<{
   PgaTourPgatourCupOptions: "pgatour-cup-options";
   PgaTourPgatourCupStandings: "pgatour-cup-standings";
   PgaTourPgatourCups: "pgatour-cups";
+  PgaTourPgatourHoleByHole: "pgatour-hole-by-hole";
   PgaTourPgatourLeaderboard: "pgatour-leaderboard";
   PgaTourPgatourPlayer: "pgatour-player";
   PgaTourPgatourPlayerCareer: "pgatour-player-career";
   PgaTourPgatourPlayerResults: "pgatour-player-results";
   PgaTourPgatourPlayerStats: "pgatour-player-stats";
   PgaTourPgatourPlayers: "pgatour-players";
+  PgaTourPgatourPriorityRankings: "pgatour-priority-rankings";
+  PgaTourPgatourRecordStat: "pgatour-record-stat";
+  PgaTourPgatourRecords: "pgatour-records";
   PgaTourPgatourSchedule: "pgatour-schedule";
   PgaTourPgatourScheduleSeasons: "pgatour-schedule-seasons";
   PgaTourPgatourScorecard: "pgatour-scorecard";
   PgaTourPgatourScorecardStats: "pgatour-scorecard-stats";
   PgaTourPgatourShotDetails: "pgatour-shot-details";
+  PgaTourPgatourSignatureStandings: "pgatour-signature-standings";
   PgaTourPgatourStatDetail: "pgatour-stat-detail";
   PgaTourPgatourStatOptions: "pgatour-stat-options";
   PgaTourPgatourStats: "pgatour-stats";
   PgaTourPgatourTournamentBroadcast: "pgatour-tournament-broadcast";
   PgaTourPgatourTournamentCourseStats: "pgatour-tournament-course-stats";
   PgaTourPgatourTournamentField: "pgatour-tournament-field";
+  PgaTourPgatourTournamentLeaderboard: "pgatour-tournament-leaderboard";
   PgaTourPgatourTournamentLinks: "pgatour-tournament-links";
   PgaTourPgatourTournamentOverview: "pgatour-tournament-overview";
   PgaTourPgatourTournamentPastResults: "pgatour-tournament-past-results";
@@ -184489,6 +186053,7 @@ export declare const OperationIds: Readonly<{
   SpeedrunComSpeedrunCategoryDetail: "speedrun-category-detail";
   SpeedrunComSpeedrunCategoryRecords: "speedrun-category-records";
   SpeedrunComSpeedrunCategoryVariables: "speedrun-category-variables";
+  SpeedrunComSpeedrunDerivedGames: "speedrun-derived-games";
   SpeedrunComSpeedrunGameDetail: "speedrun-game-detail";
   SpeedrunComSpeedrunGameLeaderboard: "speedrun-game-leaderboard";
   SpeedrunComSpeedrunGameSummary: "speedrun-game-summary";
@@ -184578,13 +186143,20 @@ export declare const OperationIds: Readonly<{
   SpotHeroSpotheroDestinationRates: "spothero-destination-rates";
   SpotHeroSpotheroDestinations: "spothero-destinations";
   SpotHeroSpotheroEvent: "spothero-event";
+  SpotHeroSpotheroEventDetails: "spothero-event-details";
   SpotHeroSpotheroEvents: "spothero-events";
   SpotHeroSpotheroEventsNearby: "spothero-events-nearby";
   SpotHeroSpotheroEventsSearch: "spothero-events-search";
+  SpotHeroSpotheroFacilitiesLookup: "spothero-facilities-lookup";
   SpotHeroSpotheroFacility: "spothero-facility";
+  SpotHeroSpotheroFacilityDetails: "spothero-facility-details";
   SpotHeroSpotheroFacilityMonthly: "spothero-facility-monthly";
+  SpotHeroSpotheroFacilityReviews: "spothero-facility-reviews";
   SpotHeroSpotheroFacilityTransient: "spothero-facility-transient";
   SpotHeroSpotheroMonthlySearch: "spothero-monthly-search";
+  SpotHeroSpotheroPerformer: "spothero-performer";
+  SpotHeroSpotheroPerformers: "spothero-performers";
+  SpotHeroSpotheroPerformersSearch: "spothero-performers-search";
   SpotHeroSpotheroSearchParams: "spothero-search-params";
   SpotHeroSpotheroTransientSearch: "spothero-transient-search";
   SpotifyAlbum: "spotify-album";
@@ -185320,6 +186892,7 @@ export declare const OperationIds: Readonly<{
   WebtoonOriginals: "webtoon-originals";
   WebtoonRankings: "webtoon-rankings";
   WebtoonSearch: "webtoon-search";
+  WebtoonSearchSuggest: "webtoon-search-suggest";
   WebtoonSeries: "webtoon-series";
   WendysCategories: "wendys-categories";
   WendysDirectory: "wendys-directory";
@@ -185365,7 +186938,9 @@ export declare const OperationIds: Readonly<{
   WtaCoach: "wta-coach";
   WtaCoaches: "wta-coaches";
   WtaCountries: "wta-countries";
+  WtaMatchPointByPoint: "wta-match-point-by-point";
   WtaMatchStates: "wta-match-states";
+  WtaMatchStats: "wta-match-stats";
   WtaPlayer: "wta-player";
   WtaPlayerDetailed: "wta-player-detailed";
   WtaPlayerHeadToHead: "wta-player-head-to-head";
