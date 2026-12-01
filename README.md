@@ -10,6 +10,8 @@ recipes, sports, racing, golf, tennis, games, finance, and other public data end
 - Default API base URL: `https://api.crawlora.net/api/v1`
 - Reference: [operations](docs/operations.md) and [recipes](docs/recipes.md)
 
+[Try in Playground](https://crawlora.net/playground/bing-search?utm_source=npm&utm_medium=referral&utm_campaign=crawlora-typescript-sdk&utm_content=playground) · [Sign up](https://crawlora.net/signup?utm_source=npm&utm_medium=referral&utm_campaign=crawlora-typescript-sdk&utm_content=signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=npm&utm_medium=referral&utm_campaign=crawlora-typescript-sdk&utm_content=api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=npm&utm_medium=referral&utm_campaign=crawlora-typescript-sdk&utm_content=pricing)
+
 ## Install
 
 Install the latest published npm package:
