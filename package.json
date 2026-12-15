@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/sdk",
-  "version": "1.53.7",
+  "version": "1.54.0",
   "description": "TypeScript and JavaScript SDK for Crawlora’s public web data API. Make typed search, maps, marketplace, and media requests with retries and pagination.",
   "keywords": [
     "crawlora",
