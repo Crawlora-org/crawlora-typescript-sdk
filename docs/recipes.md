@@ -369,3 +369,28 @@ The current contract includes NASCAR race schedules, PGA Tour player records, Mo
 const tracks = await crawlora.request("nascar-tracks", {});
 const players = await crawlora.request("wta-player-search", { q: "Iga Swiatek" });
 ```
+
+
+## Additional Platform Catalogs
+
+Yahoo Flea catalog relation lookup:
+
+```ts
+const related = await crawlora.request("yahooflea-catalog-related-catalogs", { catalog_id: "catalog-id" });
+```
+
+
+```ts
+const arenaClub = await crawlora.request("arenaclub-auction-wins", {});
+const refurbished = await crawlora.request("backmarket-categories", { market: "us" });
+const beckett = await crawlora.request("beckett-pop-report-card", { master_item_id: 12345, grade_value: "10" });
+const bunjang = await crawlora.request("bunjang-categories", {});
+const cardTrader = await crawlora.request("cardtrader-blueprint", { id: 123, game: "magic" });
+const collectr = await crawlora.request("collectr-filters", { kind: "categories" });
+const dlsite = await crawlora.request("dlsite-genres", { site: "maniax" });
+const kream = await crawlora.request("kream-brand-products", { slug: "brand-slug" });
+const vividSeats = await crawlora.request("vividseats-categories", { category_id: "2" });
+const auctions = await crawlora.request("yahooauctions-categories", {});
+const flea = await crawlora.request("yahooflea-barter-fan-favorites", { q: "cards" });
+const yuyutei = await crawlora.request("yuyutei-card", { game: "ws", set: "set-id", card_id: "card-id" });
+```
