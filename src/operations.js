@@ -3204,6 +3204,72 @@ export const operations = {
         "name": "asset_id",
         "required": true,
         "type": "string"
+      },
+      {
+        "enum": [
+          "PSA",
+          "CGC",
+          "BGS",
+          "CSG",
+          "SGC",
+          "PSA/DNA",
+          "BVG",
+          "BCCG",
+          "Factory Sealed",
+          "BAS",
+          "AUTHENTIC",
+          "TAG",
+          "RELABEL",
+          "RECASE",
+          "JSA/BVG",
+          "REVIEW",
+          "INTERNAL",
+          "NEW/",
+          "BULK",
+          "OTHERS",
+          "UNGRADED",
+          "Raw",
+          "MBA"
+        ],
+        "in": "query",
+        "name": "grading_company",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grade",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "max_sales_per_grade",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "alt-auction-bids": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "alt-auction-bids",
+    "method": "GET",
+    "path": "/alt/auction-bids",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "listing_id",
+        "required": true,
+        "type": "string"
       }
     ],
     "security": [
@@ -3276,7 +3342,9 @@ export const operations = {
           "NEW/",
           "BULK",
           "OTHERS",
-          "UNGRADED"
+          "UNGRADED",
+          "Raw",
+          "MBA"
         ],
         "in": "query",
         "name": "grading_company",
@@ -3363,6 +3431,32 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "alt-cert": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "alt-cert",
+    "method": "GET",
+    "path": "/alt/cert",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "cert_number",
+        "required": true,
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -3482,7 +3576,10 @@ export const operations = {
           "Pristine Auction",
           "Goldin",
           "CardHobby",
-          "Memory Lane"
+          "Memory Lane",
+          "Heritage",
+          "MySlabs",
+          "Veriswap"
         ],
         "in": "query",
         "name": "auction_house",
@@ -3510,7 +3607,9 @@ export const operations = {
           "NEW/",
           "BULK",
           "OTHERS",
-          "UNGRADED"
+          "UNGRADED",
+          "Raw",
+          "MBA"
         ],
         "in": "query",
         "name": "grading_company",
@@ -3609,7 +3708,10 @@ export const operations = {
           "Pristine Auction",
           "Goldin",
           "CardHobby",
-          "Memory Lane"
+          "Memory Lane",
+          "Heritage",
+          "MySlabs",
+          "Veriswap"
         ],
         "in": "query",
         "name": "auction_house",
@@ -3637,7 +3739,9 @@ export const operations = {
           "NEW/",
           "BULK",
           "OTHERS",
-          "UNGRADED"
+          "UNGRADED",
+          "Raw",
+          "MBA"
         ],
         "in": "query",
         "name": "grading_company",
@@ -3831,6 +3935,57 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "alt-value-history": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "alt-value-history",
+    "method": "GET",
+    "path": "/alt/value-history",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "asset_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "PSA",
+          "BGS",
+          "CGC",
+          "SGC",
+          "CSG",
+          "MBA"
+        ],
+        "in": "query",
+        "name": "grading_company",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grade",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "autograph",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "amazon-charts": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -3873,6 +4028,36 @@ export const operations = {
         "in": "query",
         "name": "page",
         "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
       }
     ],
     "security": [
@@ -3913,6 +4098,139 @@ export const operations = {
       {
         "in": "query",
         "name": "node",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-deals": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-deals",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/amazon/deals",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brands",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_discount",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_discount",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "4"
+        ],
+        "in": "query",
+        "name": "min_rating",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "exclusive",
+          "early_access"
+        ],
+        "in": "query",
+        "name": "prime",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
         "type": "string"
       }
     ],
@@ -4079,7 +4397,19 @@ export const operations = {
     "queryParams": [
       {
         "enum": [
-          "en_US"
+          "en_US",
+          "en_CA",
+          "es_MX",
+          "pt_BR",
+          "en_GB",
+          "en_IE",
+          "pl_PL",
+          "tr_TR",
+          "en_AE",
+          "en_IN",
+          "en_SG",
+          "en_AU",
+          "en_ZA"
         ],
         "in": "query",
         "name": "language",
@@ -4087,10 +4417,138 @@ export const operations = {
       },
       {
         "enum": [
-          "USD"
+          "USD",
+          "CAD",
+          "MXN",
+          "BRL",
+          "GBP",
+          "EUR",
+          "SEK",
+          "PLN",
+          "TRY",
+          "AED",
+          "SAR",
+          "EGP",
+          "INR",
+          "JPY",
+          "SGD",
+          "AUD",
+          "ZAR"
         ],
         "in": "query",
         "name": "currency",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-product-offers": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-product-offers",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/amazon/product/{asin}/offers",
+    "pathParams": [
+      "asin"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "new",
+          "used",
+          "used_like_new",
+          "used_very_good",
+          "used_good",
+          "used_acceptable",
+          "collectible"
+        ],
+        "in": "query",
+        "name": "condition",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "prime",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "free_shipping",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
         "type": "string"
       }
     ],
@@ -4117,10 +4575,49 @@ export const operations = {
       {
         "in": "query",
         "name": "k",
-        "required": true,
         "type": "string"
       },
       {
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "node",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "refinements",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "seller_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevanceblender",
+          "relevancerank",
+          "featured-rank",
+          "price-asc-rank",
+          "price-desc-rank",
+          "review-rank",
+          "date-desc-rank",
+          "exact-aware-popularity-rank"
+        ],
         "in": "query",
         "name": "s",
         "type": "string"
@@ -4129,6 +4626,322 @@ export const operations = {
         "in": "query",
         "name": "page",
         "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-search-departments": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-search-departments",
+    "method": "GET",
+    "path": "/amazon/search/departments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-search-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-search-filters",
+    "method": "GET",
+    "path": "/amazon/search/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "k",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "node",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "refinements",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "seller_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevanceblender",
+          "relevancerank",
+          "featured-rank",
+          "price-asc-rank",
+          "price-desc-rank",
+          "review-rank",
+          "date-desc-rank",
+          "exact-aware-popularity-rank"
+        ],
+        "in": "query",
+        "name": "s",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-seller": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-seller",
+    "method": "GET",
+    "path": "/amazon/seller/{seller_id}",
+    "pathParams": [
+      "seller_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "amazon-seller-feedback": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "amazon-seller-feedback",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/amazon/seller/{seller_id}/feedback",
+    "pathParams": [
+      "seller_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "all",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "positive",
+          "critical"
+        ],
+        "in": "query",
+        "name": "rating",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "lifetime",
+          "365d",
+          "90d",
+          "30d"
+        ],
+        "in": "query",
+        "name": "period",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
       }
     ],
     "security": [
@@ -4151,7 +4964,43 @@ export const operations = {
     "produces": [
       "application/json"
     ],
-    "queryParams": [],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "department",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "mx",
+          "br",
+          "uk",
+          "ie",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "nl",
+          "be",
+          "se",
+          "pl",
+          "tr",
+          "ae",
+          "sa",
+          "eg",
+          "in",
+          "jp",
+          "sg",
+          "au",
+          "za"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -13855,247 +14704,6 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
-  "beckett-pop-report-card": {
-    "bodyParam": null,
-    "bodyRequired": false,
-    "consumes": [],
-    "formParams": [],
-    "id": "beckett-pop-report-card",
-    "method": "GET",
-    "path": "/beckett/pop-report/card",
-    "pathParams": [],
-    "produces": [
-      "application/json"
-    ],
-    "queryParams": [
-      {
-        "in": "query",
-        "name": "master_item_id",
-        "required": true,
-        "type": "integer"
-      },
-      {
-        "in": "query",
-        "name": "grade_value",
-        "required": true,
-        "type": "string"
-      }
-    ],
-    "security": [
-      "ApiKeyAuth"
-    ]
-  },
-  "beckett-pop-report-cards": {
-    "bodyParam": null,
-    "bodyRequired": false,
-    "consumes": [],
-    "formParams": [],
-    "id": "beckett-pop-report-cards",
-    "method": "GET",
-    "paginatable": true,
-    "path": "/beckett/pop-report/cards",
-    "pathParams": [],
-    "produces": [
-      "application/json"
-    ],
-    "queryParams": [
-      {
-        "in": "query",
-        "name": "q",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "enum": [
-          "player",
-          "set",
-          "card",
-          "item"
-        ],
-        "in": "query",
-        "name": "type",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "page",
-        "type": "integer"
-      },
-      {
-        "in": "query",
-        "name": "page_size",
-        "type": "integer"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "sport",
-        "type": "array"
-      },
-      {
-        "enum": [
-          "NAME_ASC",
-          "NAME_DESC",
-          "HIGHEST_GRADE_DESC",
-          "LOWEST_GRADE_ASC"
-        ],
-        "in": "query",
-        "name": "sort",
-        "type": "string"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "player",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "year",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "manufacturer",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "set",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "set_type",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "brand",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "team",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "player_college",
-        "type": "array"
-      }
-    ],
-    "security": [
-      "ApiKeyAuth"
-    ]
-  },
-  "beckett-pop-report-search": {
-    "bodyParam": null,
-    "bodyRequired": false,
-    "consumes": [],
-    "formParams": [],
-    "id": "beckett-pop-report-search",
-    "method": "GET",
-    "paginatable": true,
-    "path": "/beckett/pop-report/search",
-    "pathParams": [],
-    "produces": [
-      "application/json"
-    ],
-    "queryParams": [
-      {
-        "in": "query",
-        "name": "q",
-        "type": "string"
-      },
-      {
-        "enum": [
-          "ALL",
-          "PLAYER",
-          "SET",
-          "CARD"
-        ],
-        "in": "query",
-        "name": "type",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "page",
-        "type": "integer"
-      },
-      {
-        "in": "query",
-        "name": "limit",
-        "type": "integer"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "sport",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "player",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "year",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "manufacturer",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "set",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "set_type",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "brand",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "team",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "multi",
-        "in": "query",
-        "name": "player_college",
-        "type": "array"
-      }
-    ],
-    "security": [
-      "ApiKeyAuth"
-    ]
-  },
   "benzinga-article": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -14606,6 +15214,113 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "bilibili-article": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-article",
+    "method": "GET",
+    "path": "/bilibili/article",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-article-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-article-categories",
+    "method": "GET",
+    "path": "/bilibili/article-categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-article-ranking": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-article-ranking",
+    "method": "GET",
+    "path": "/bilibili/article-ranking",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-articles": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-articles",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/articles",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "newest",
+          "likes",
+          "comments",
+          "favorites",
+          "views"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "bilibili-autocomplete": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -14632,6 +15347,284 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "bilibili-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-categories",
+    "method": "GET",
+    "path": "/bilibili/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-category-ranking": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-category-ranking",
+    "method": "GET",
+    "path": "/bilibili/category-ranking",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category_id",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-category-tags": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-category-tags",
+    "method": "GET",
+    "path": "/bilibili/category-tags",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category_id",
+        "required": true,
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-category-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-category-videos",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/category-videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category_id",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "plays",
+          "comments",
+          "favorites",
+          "coins",
+          "danmaku",
+          "newest"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-comic-ranking": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-comic-ranking",
+    "method": "GET",
+    "path": "/bilibili/comic-ranking",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "new",
+          "chinese",
+          "korean",
+          "tipped",
+          "monthly_tickets",
+          "treasure",
+          "rising",
+          "free",
+          "male",
+          "female",
+          "finished"
+        ],
+        "in": "query",
+        "name": "ranking",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-comment-replies": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-comment-replies",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/comment-replies",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "video",
+          "article"
+        ],
+        "in": "query",
+        "name": "content_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "comment_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-comments": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "bilibili-comments",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/comments",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "video",
+          "article"
+        ],
+        "in": "query",
+        "name": "content_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "hot",
+          "newest"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "bilibili-creator": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -14650,6 +15643,158 @@ export const operations = {
       {
         "in": "query",
         "name": "mid",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-creator-articles": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-creator-articles",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/creator-articles",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "mid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "newest",
+          "views",
+          "favorites"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-creator-collection-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-creator-collection-videos",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/creator-collection-videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "mid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "season",
+          "series"
+        ],
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-creator-collections": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-creator-collections",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/creator-collections",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "mid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-creator-stats": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-creator-stats",
+    "method": "GET",
+    "path": "/bilibili/creator-stats",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "mids",
         "required": true,
         "type": "string"
       }
@@ -14684,6 +15829,213 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "bilibili-creator-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-creator-videos",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/creator-videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "mid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "newest",
+          "plays"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-esports-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-esports-filters",
+    "method": "GET",
+    "path": "/bilibili/esports-filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-esports-matches": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-esports-matches",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/esports-matches",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "game_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "tournament_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "any",
+          "upcoming",
+          "live",
+          "finished"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "oldest",
+          "newest"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-event-cities": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-event-cities",
+    "method": "GET",
+    "path": "/bilibili/event-cities",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-events": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-events",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/events",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "city_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "all",
+          "performance",
+          "exhibition",
+          "local"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "bilibili-guochuang-home": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -14699,6 +16051,623 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-live-areas": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-live-areas",
+    "method": "GET",
+    "path": "/bilibili/live-areas",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-live-room": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-live-room",
+    "method": "GET",
+    "path": "/bilibili/live-room",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "room_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-live-rooms": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-live-rooms",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/live-rooms",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "main_area_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "area_id",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "popular",
+          "newest",
+          "income"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-live-status": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-live-status",
+    "method": "GET",
+    "path": "/bilibili/live-status",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "mids",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-live-supporters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-live-supporters",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/live-supporters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "room_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "mid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "members",
+          "contributors"
+        ],
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-media-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-media-filters",
+    "method": "GET",
+    "path": "/bilibili/media-filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "anime",
+          "movie",
+          "documentary",
+          "guochuang",
+          "tv",
+          "variety",
+          "short_drama"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-media-index": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-media-index",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/media-index",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "anime",
+          "movie",
+          "documentary",
+          "guochuang",
+          "tv",
+          "variety",
+          "short_drama"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "updated",
+          "danmaku",
+          "plays",
+          "followers",
+          "score",
+          "started",
+          "released",
+          "overall"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "desc",
+          "asc"
+        ],
+        "in": "query",
+        "name": "direction",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "style_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "area",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season_month",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "release_date",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "is_finish",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season_status",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "copyright",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season_version",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "spoken_language_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "producer_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-media-ranking": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-media-ranking",
+    "method": "GET",
+    "path": "/bilibili/media-ranking",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "anime",
+          "movie",
+          "documentary",
+          "guochuang",
+          "tv",
+          "variety"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-media-recommendations": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-media-recommendations",
+    "method": "GET",
+    "path": "/bilibili/media-recommendations",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "season_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-media-reviews": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "bilibili-media-reviews",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/media-reviews",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "media_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "short",
+          "long"
+        ],
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "default",
+          "newest"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-media-schedule": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-media-schedule",
+    "method": "GET",
+    "path": "/bilibili/media-schedule",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "anime",
+          "movie",
+          "guochuang"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "days_before",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "days_after",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-media-season": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-media-season",
+    "method": "GET",
+    "path": "/bilibili/media-season",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "season_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "episode_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-music-chart": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-music-chart",
+    "method": "GET",
+    "path": "/bilibili/music-chart",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-music-charts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-music-charts",
+    "method": "GET",
+    "path": "/bilibili/music-charts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "hot",
+          "fan_made",
+          "original"
+        ],
+        "in": "query",
+        "name": "chart",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-music-track": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-music-track",
+    "method": "GET",
+    "path": "/bilibili/music-track",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-music-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-music-videos",
+    "method": "GET",
+    "path": "/bilibili/music-videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -14770,6 +16739,507 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "bilibili-related-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-related-videos",
+    "method": "GET",
+    "path": "/bilibili/related-videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-search-articles": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-search-articles",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/search-articles",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "newest",
+          "views",
+          "likes",
+          "comments"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "all",
+          "animation",
+          "games",
+          "film",
+          "life",
+          "hobbies",
+          "light_novels",
+          "technology",
+          "notes"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-search-creators": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-search-creators",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/search-creators",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "most_fans",
+          "fewest_fans",
+          "highest_level",
+          "lowest_level"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "any",
+          "uploader",
+          "ordinary",
+          "verified"
+        ],
+        "in": "query",
+        "name": "user_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-search-live": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-search-live",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/search-live",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "rooms",
+          "streamers"
+        ],
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "popular",
+          "newest"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-search-media": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-search-media",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/search-media",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "anime",
+          "film"
+        ],
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-search-topics": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "bilibili-search-topics",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/search-topics",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-search-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-search-videos",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/search-videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "plays",
+          "newest",
+          "danmaku",
+          "favorites",
+          "comments"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "any",
+          "under_10",
+          "10_to_30",
+          "30_to_60",
+          "over_60"
+        ],
+        "in": "query",
+        "name": "duration",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-tag": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-tag",
+    "method": "GET",
+    "path": "/bilibili/tag",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-tag-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-tag-videos",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/tag-videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-topic": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-topic",
+    "method": "GET",
+    "path": "/bilibili/topic",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-topic-posts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "bilibili-topic-posts",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/bilibili/topic-posts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "hot",
+          "newest"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-trending-searches": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-trending-searches",
+    "method": "GET",
+    "path": "/bilibili/trending-searches",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "bilibili-vertical-home": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -14794,6 +17264,110 @@ export const operations = {
         ],
         "in": "query",
         "name": "category",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-video-danmaku": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-video-danmaku",
+    "method": "GET",
+    "path": "/bilibili/video-danmaku",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "cid",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-video-parts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-video-parts",
+    "method": "GET",
+    "path": "/bilibili/video-parts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-video-tags": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-video-tags",
+    "method": "GET",
+    "path": "/bilibili/video-tags",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "bilibili-videos": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "bilibili-videos",
+    "method": "GET",
+    "path": "/bilibili/videos",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "ids",
         "required": true,
         "type": "string"
       }
@@ -39005,6 +41579,137 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "crunchbase-acquisition": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "crunchbase-acquisition",
+    "method": "GET",
+    "path": "/crunchbase/acquisition/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchbase-event": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "crunchbase-event",
+    "method": "GET",
+    "path": "/crunchbase/event/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchbase-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "crunchbase-filters",
+    "method": "GET",
+    "path": "/crunchbase/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchbase-funding-round": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "crunchbase-funding-round",
+    "method": "GET",
+    "path": "/crunchbase/funding-round/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchbase-hub": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "crunchbase-hub",
+    "method": "GET",
+    "path": "/crunchbase/hub/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchbase-organization": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "crunchbase-organization",
+    "method": "GET",
+    "path": "/crunchbase/organization/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "crunchbase-person": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "crunchbase-person",
+    "method": "GET",
+    "path": "/crunchbase/person/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "crunchyroll-browse": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -42828,6 +45533,468 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "datasets-alt-card-sales-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-alt-card-sales-facets",
+    "method": "GET",
+    "path": "/datasets/alt-card-sales/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "category",
+          "auction_house",
+          "auction_type",
+          "grading_company",
+          "grade_key",
+          "brand",
+          "subject",
+          "year"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "asset_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "subject",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brand",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "card_number",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "POKEMON_CARDS",
+          "BASEBALL_CARDS",
+          "BASKETBALL_CARDS",
+          "FOOTBALL_CARDS",
+          "SOCCER_CARDS",
+          "ONE_PIECE_CARDS",
+          "POP-CULTURE_CARDS",
+          "HOCKEY_CARDS",
+          "OTHER_CARDS",
+          "TCG_CARDS",
+          "COMBAT_SPORTS_CARDS",
+          "RACING_CARDS",
+          "YUGIOH_CARDS",
+          "MAGIC_CARDS",
+          "TENNIS_CARDS",
+          "GOLF_CARDS"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "auction_house",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "AUCTION",
+          "BEST_OFFER",
+          "BUY_IT_NOW"
+        ],
+        "in": "query",
+        "name": "auction_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "AUCTION",
+          "FIXED_PRICE",
+          "EXTERNAL_AUCTION",
+          "EXTERNAL_FIXED_PRICE"
+        ],
+        "in": "query",
+        "name": "listing_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grading_company",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grade",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "has_serial",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "has_print_run",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "min_pop",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_pop",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "rookie_year_card",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "sold_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sold_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "added_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "added_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "active",
+          "removed",
+          "all"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-alt-card-sales-history": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-alt-card-sales-history",
+    "method": "GET",
+    "path": "/datasets/alt-card-sales/history/{asset_id}",
+    "pathParams": [
+      "asset_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "grading_company",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grade",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sold_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sold_to",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-alt-card-sales-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-alt-card-sales-item",
+    "method": "GET",
+    "path": "/datasets/alt-card-sales/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-alt-card-sales-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-alt-card-sales-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/alt-card-sales/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "asset_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "subject",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brand",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "card_number",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "POKEMON_CARDS",
+          "BASEBALL_CARDS",
+          "BASKETBALL_CARDS",
+          "FOOTBALL_CARDS",
+          "SOCCER_CARDS",
+          "ONE_PIECE_CARDS",
+          "POP-CULTURE_CARDS",
+          "HOCKEY_CARDS",
+          "OTHER_CARDS",
+          "TCG_CARDS",
+          "COMBAT_SPORTS_CARDS",
+          "RACING_CARDS",
+          "YUGIOH_CARDS",
+          "MAGIC_CARDS",
+          "TENNIS_CARDS",
+          "GOLF_CARDS"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "auction_house",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "AUCTION",
+          "BEST_OFFER",
+          "BUY_IT_NOW"
+        ],
+        "in": "query",
+        "name": "auction_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "AUCTION",
+          "FIXED_PRICE",
+          "EXTERNAL_AUCTION",
+          "EXTERNAL_FIXED_PRICE"
+        ],
+        "in": "query",
+        "name": "listing_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grading_company",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grade",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "has_serial",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "has_print_run",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "min_pop",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_pop",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "rookie_year_card",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "sold_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sold_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "added_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "added_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "active",
+          "removed",
+          "all"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "sold_desc",
+          "sold_asc",
+          "added_desc",
+          "added_asc",
+          "price_desc",
+          "price_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "datasets-antibot-domains-facets": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -44072,6 +47239,286 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "datasets-apps-editorial-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-apps-editorial-facets",
+    "method": "GET",
+    "path": "/datasets/apps-editorial/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "country",
+          "device",
+          "section",
+          "kind",
+          "shelf_title",
+          "category_title",
+          "category_id",
+          "developer",
+          "app_id",
+          "snapshot_date"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "app_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "bundle_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "developer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "shelf",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "au",
+          "br",
+          "ca",
+          "cn",
+          "de",
+          "es",
+          "fr",
+          "gb",
+          "in",
+          "it",
+          "jp",
+          "kr",
+          "mx",
+          "ru",
+          "us"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "iphone",
+          "ipad",
+          "mac",
+          "vision",
+          "watch",
+          "tv"
+        ],
+        "in": "query",
+        "name": "device",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "main",
+          "arcade",
+          "category"
+        ],
+        "in": "query",
+        "name": "section",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-apps-editorial-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-apps-editorial-item",
+    "method": "GET",
+    "path": "/datasets/apps-editorial/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-apps-editorial-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-apps-editorial-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/apps-editorial/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "app_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "bundle_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "developer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "shelf",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "au",
+          "br",
+          "ca",
+          "cn",
+          "de",
+          "es",
+          "fr",
+          "gb",
+          "in",
+          "it",
+          "jp",
+          "kr",
+          "mx",
+          "ru",
+          "us"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "iphone",
+          "ipad",
+          "mac",
+          "vision",
+          "watch",
+          "tv"
+        ],
+        "in": "query",
+        "name": "device",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "main",
+          "arcade",
+          "category"
+        ],
+        "in": "query",
+        "name": "section",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "date_desc",
+          "date_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "datasets-apps-facets": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -44478,6 +47925,290 @@ export const operations = {
           "installs_desc",
           "updated_at_desc",
           "popularity_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-audible-audiobooks-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-audible-audiobooks-facets",
+    "method": "GET",
+    "path": "/datasets/audible-audiobooks/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "category",
+          "language",
+          "format",
+          "availability",
+          "publisher",
+          "author",
+          "narrator"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "author",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "narrator",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "series",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "publisher",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "available",
+          "preorder",
+          "unavailable"
+        ],
+        "in": "query",
+        "name": "availability",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_rating",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_ratings",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_runtime_minutes",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_runtime_minutes",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "released_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "released_to",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-audible-audiobooks-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-audible-audiobooks-item",
+    "method": "GET",
+    "path": "/datasets/audible-audiobooks/items/{asin}",
+    "pathParams": [
+      "asin"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-audible-audiobooks-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-audible-audiobooks-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/audible-audiobooks/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "author",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "narrator",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "series",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "publisher",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "format",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "available",
+          "preorder",
+          "unavailable"
+        ],
+        "in": "query",
+        "name": "availability",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_rating",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_ratings",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_runtime_minutes",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_runtime_minutes",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "released_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "released_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "ratings_desc",
+          "rating_desc",
+          "release_date_desc",
+          "release_date_asc",
+          "runtime_desc",
+          "runtime_asc",
+          "price_desc",
+          "price_asc",
+          "last_seen_desc"
         ],
         "in": "query",
         "name": "sort",
@@ -45446,6 +49177,233 @@ export const operations = {
           "lifetime_rank_asc",
           "year_desc",
           "year_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-boxofficemojo-weekends-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-boxofficemojo-weekends-facets",
+    "method": "GET",
+    "path": "/datasets/boxofficemojo-weekends/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "distributor",
+          "year",
+          "release",
+          "estimated"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "release_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "distributor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "week",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "weekend_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "weekend_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "max_rank",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_gross",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_theaters",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "new_this_week",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "estimated",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-boxofficemojo-weekends-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-boxofficemojo-weekends-item",
+    "method": "GET",
+    "path": "/datasets/boxofficemojo-weekends/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-boxofficemojo-weekends-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-boxofficemojo-weekends-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/boxofficemojo-weekends/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "release_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "distributor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "week",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "weekend_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "weekend_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "max_rank",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_gross",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_theaters",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "new_this_week",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "estimated",
+        "type": "boolean"
+      },
+      {
+        "enum": [
+          "relevance",
+          "date_desc",
+          "date_asc",
+          "gross_desc",
+          "average_desc",
+          "theaters_desc"
         ],
         "in": "query",
         "name": "sort",
@@ -46964,6 +50922,7 @@ export const operations = {
           "profile",
           "posts",
           "follower_graph",
+          "ranked_video",
           "commented_video",
           "bio",
           "third_party"
@@ -47142,6 +51101,7 @@ export const operations = {
           "profile",
           "posts",
           "follower_graph",
+          "ranked_video",
           "commented_video",
           "bio",
           "third_party"
@@ -47227,6 +51187,1386 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "datasets-crunchbase-acquisitions-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-acquisitions-facets",
+    "method": "GET",
+    "path": "/datasets/crunchbase-acquisitions/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "acquirer",
+          "acquisition_type",
+          "disposition_of_acquired",
+          "status",
+          "terms"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "acquirer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "acquiree",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "acquisition",
+          "merge",
+          "lbo",
+          "acquihire",
+          "management_buyout"
+        ],
+        "in": "query",
+        "name": "acquisition_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "subsidiary",
+          "separate_entity",
+          "combined",
+          "division",
+          "product"
+        ],
+        "in": "query",
+        "name": "disposition_of_acquired",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "complete",
+          "pending"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "cash",
+          "stock",
+          "cash_and_stock"
+        ],
+        "in": "query",
+        "name": "terms",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-acquisitions-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-acquisitions-item",
+    "method": "GET",
+    "path": "/datasets/crunchbase-acquisitions/items/{permalink}",
+    "pathParams": [
+      "permalink"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-acquisitions-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-acquisitions-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/crunchbase-acquisitions/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "acquirer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "acquiree",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "acquisition",
+          "merge",
+          "lbo",
+          "acquihire",
+          "management_buyout"
+        ],
+        "in": "query",
+        "name": "acquisition_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "subsidiary",
+          "separate_entity",
+          "combined",
+          "division",
+          "product"
+        ],
+        "in": "query",
+        "name": "disposition_of_acquired",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "complete",
+          "pending"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "cash",
+          "stock",
+          "cash_and_stock"
+        ],
+        "in": "query",
+        "name": "terms",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "name_asc",
+          "recently_crawled_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-changes-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-changes-facets",
+    "method": "GET",
+    "path": "/datasets/crunchbase-changes/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "entity_type",
+          "field",
+          "country",
+          "new_value"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "organization",
+          "person"
+        ],
+        "in": "query",
+        "name": "entity_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "entity",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "acquired_by",
+          "city",
+          "country",
+          "domain_key",
+          "hub_tags",
+          "ipo_status",
+          "last_funding_type",
+          "name",
+          "number_of_acquisitions",
+          "number_of_employees",
+          "number_of_founded_organizations",
+          "number_of_funding_rounds",
+          "number_of_funds",
+          "number_of_investments",
+          "number_of_investors",
+          "number_of_partner_investments",
+          "operating_status",
+          "primary_job_title",
+          "primary_organization_id",
+          "stock_symbol"
+        ],
+        "in": "query",
+        "name": "field",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "new_value",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "detected_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "detected_before",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-changes-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-changes-item",
+    "method": "GET",
+    "path": "/datasets/crunchbase-changes/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-changes-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-changes-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/crunchbase-changes/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "organization",
+          "person"
+        ],
+        "in": "query",
+        "name": "entity_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "entity",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "acquired_by",
+          "city",
+          "country",
+          "domain_key",
+          "hub_tags",
+          "ipo_status",
+          "last_funding_type",
+          "name",
+          "number_of_acquisitions",
+          "number_of_employees",
+          "number_of_founded_organizations",
+          "number_of_funding_rounds",
+          "number_of_funds",
+          "number_of_investments",
+          "number_of_investors",
+          "number_of_partner_investments",
+          "operating_status",
+          "primary_job_title",
+          "primary_organization_id",
+          "stock_symbol"
+        ],
+        "in": "query",
+        "name": "field",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "new_value",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "detected_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "detected_before",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "detected_desc",
+          "name_asc",
+          "recently_crawled_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-events-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-events-facets",
+    "method": "GET",
+    "path": "/datasets/crunchbase-events/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "event_type",
+          "category",
+          "country",
+          "state",
+          "city",
+          "location_group"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "conference",
+          "meetup",
+          "demo_day",
+          "networking",
+          "hackathon",
+          "seminar",
+          "expo",
+          "competition",
+          "festival",
+          "webinar",
+          "virtual",
+          "class",
+          "other"
+        ],
+        "in": "query",
+        "name": "event_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "location_group",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "organizer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "starts_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "starts_before",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-events-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-events-item",
+    "method": "GET",
+    "path": "/datasets/crunchbase-events/items/{permalink}",
+    "pathParams": [
+      "permalink"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-events-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-events-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/crunchbase-events/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "conference",
+          "meetup",
+          "demo_day",
+          "networking",
+          "hackathon",
+          "seminar",
+          "expo",
+          "competition",
+          "festival",
+          "webinar",
+          "virtual",
+          "class",
+          "other"
+        ],
+        "in": "query",
+        "name": "event_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "location_group",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "organizer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "starts_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "starts_before",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "speakers_desc",
+          "starts_on_asc",
+          "starts_on_desc",
+          "name_asc",
+          "recently_crawled_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-funding-rounds-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-funding-rounds-facets",
+    "method": "GET",
+    "path": "/datasets/crunchbase-funding-rounds/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "investment_type",
+          "investment_stage",
+          "investor",
+          "lead_investor"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "pre_seed",
+          "seed",
+          "series_a",
+          "series_b",
+          "series_c",
+          "series_d",
+          "series_e",
+          "series_f",
+          "series_g",
+          "series_h",
+          "series_i",
+          "series_j",
+          "series_unknown",
+          "angel",
+          "private_equity",
+          "debt_financing",
+          "convertible_note",
+          "grant",
+          "corporate_round",
+          "equity_crowdfunding",
+          "product_crowdfunding",
+          "secondary_market",
+          "post_ipo_equity",
+          "post_ipo_debt",
+          "post_ipo_secondary",
+          "non_equity_assistance",
+          "initial_coin_offering",
+          "undisclosed"
+        ],
+        "in": "query",
+        "name": "investment_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "seed",
+          "early_stage_venture",
+          "late_stage_venture",
+          "private_equity"
+        ],
+        "in": "query",
+        "name": "investment_stage",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "organization",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "investor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lead_investor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "announced_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "announced_before",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-funding-rounds-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-funding-rounds-item",
+    "method": "GET",
+    "path": "/datasets/crunchbase-funding-rounds/items/{permalink}",
+    "pathParams": [
+      "permalink"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-funding-rounds-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-funding-rounds-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/crunchbase-funding-rounds/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "pre_seed",
+          "seed",
+          "series_a",
+          "series_b",
+          "series_c",
+          "series_d",
+          "series_e",
+          "series_f",
+          "series_g",
+          "series_h",
+          "series_i",
+          "series_j",
+          "series_unknown",
+          "angel",
+          "private_equity",
+          "debt_financing",
+          "convertible_note",
+          "grant",
+          "corporate_round",
+          "equity_crowdfunding",
+          "product_crowdfunding",
+          "secondary_market",
+          "post_ipo_equity",
+          "post_ipo_debt",
+          "post_ipo_secondary",
+          "non_equity_assistance",
+          "initial_coin_offering",
+          "undisclosed"
+        ],
+        "in": "query",
+        "name": "investment_type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "seed",
+          "early_stage_venture",
+          "late_stage_venture",
+          "private_equity"
+        ],
+        "in": "query",
+        "name": "investment_stage",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "organization",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "investor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lead_investor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "announced_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "announced_before",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "announced_desc",
+          "investors_desc",
+          "name_asc",
+          "recently_crawled_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-hubs-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-hubs-facets",
+    "method": "GET",
+    "path": "/datasets/crunchbase-hubs/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "hub_type",
+          "category",
+          "category_group",
+          "location"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "company",
+          "investor"
+        ],
+        "in": "query",
+        "name": "hub_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category_group",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "location",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "organization",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_organizations",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-hubs-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-hubs-item",
+    "method": "GET",
+    "path": "/datasets/crunchbase-hubs/items/{permalink}",
+    "pathParams": [
+      "permalink"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-hubs-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-hubs-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/crunchbase-hubs/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "company",
+          "investor"
+        ],
+        "in": "query",
+        "name": "hub_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category_group",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "location",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "organization",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_organizations",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "relevance",
+          "funding_total_desc",
+          "organizations_desc",
+          "rank_asc",
+          "name_asc",
+          "recently_crawled_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-news-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-news-facets",
+    "method": "GET",
+    "path": "/datasets/crunchbase-news/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "category",
+          "tag",
+          "author",
+          "organization",
+          "person"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tag",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "author",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "organization",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "person",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "published_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "published_before",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-news-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-news-item",
+    "method": "GET",
+    "path": "/datasets/crunchbase-news/items/{permalink}",
+    "pathParams": [
+      "permalink"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-news-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-news-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/crunchbase-news/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tag",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "author",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "organization",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "person",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "published_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "published_before",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "published_desc",
+          "name_asc",
+          "recently_crawled_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "datasets-crunchbase-organizations-facets": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -47252,11 +52592,34 @@ export const operations = {
           "number_of_employees",
           "last_funding_type",
           "operating_status",
-          "company_type"
+          "company_type",
+          "ipo_status",
+          "hub_tag",
+          "investor",
+          "hub"
         ],
         "in": "query",
         "name": "facet",
         "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
         "type": "string"
       },
       {
@@ -47306,6 +52669,36 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "Pre-Seed",
+          "Seed",
+          "Series A",
+          "Series B",
+          "Series C",
+          "Series D",
+          "Series E",
+          "Series F",
+          "Series G",
+          "Series H",
+          "Series I",
+          "Series J",
+          "Venture - Series Unknown",
+          "Angel",
+          "Private Equity",
+          "Debt Financing",
+          "Convertible Note",
+          "Grant",
+          "Corporate Round",
+          "Equity Crowdfunding",
+          "Product Crowdfunding",
+          "Secondary Market",
+          "Post-IPO Equity",
+          "Post-IPO Debt",
+          "Post-IPO Secondary",
+          "Non-equity Assistance",
+          "Initial Coin Offering",
+          "Undisclosed"
+        ],
         "in": "query",
         "name": "last_funding_type",
         "type": "string"
@@ -47320,6 +52713,10 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "For-profit",
+          "Non-profit"
+        ],
         "in": "query",
         "name": "company_type",
         "type": "string"
@@ -47327,6 +52724,43 @@ export const operations = {
       {
         "in": "query",
         "name": "founder",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "public",
+          "delisted",
+          "private"
+        ],
+        "in": "query",
+        "name": "ipo_status",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "cbvp",
+          "pledge_one_percent",
+          "unicorn",
+          "emerging_unicorn",
+          "exited_unicorn"
+        ],
+        "in": "query",
+        "name": "hub_tag",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "investor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "hub",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "acquirer",
         "type": "string"
       }
     ],
@@ -47418,6 +52852,36 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "Pre-Seed",
+          "Seed",
+          "Series A",
+          "Series B",
+          "Series C",
+          "Series D",
+          "Series E",
+          "Series F",
+          "Series G",
+          "Series H",
+          "Series I",
+          "Series J",
+          "Venture - Series Unknown",
+          "Angel",
+          "Private Equity",
+          "Debt Financing",
+          "Convertible Note",
+          "Grant",
+          "Corporate Round",
+          "Equity Crowdfunding",
+          "Product Crowdfunding",
+          "Secondary Market",
+          "Post-IPO Equity",
+          "Post-IPO Debt",
+          "Post-IPO Secondary",
+          "Non-equity Assistance",
+          "Initial Coin Offering",
+          "Undisclosed"
+        ],
         "in": "query",
         "name": "last_funding_type",
         "type": "string"
@@ -47432,6 +52896,10 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "For-profit",
+          "Non-profit"
+        ],
         "in": "query",
         "name": "company_type",
         "type": "string"
@@ -47439,6 +52907,43 @@ export const operations = {
       {
         "in": "query",
         "name": "founder",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "public",
+          "delisted",
+          "private"
+        ],
+        "in": "query",
+        "name": "ipo_status",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "cbvp",
+          "pledge_one_percent",
+          "unicorn",
+          "emerging_unicorn",
+          "exited_unicorn"
+        ],
+        "in": "query",
+        "name": "hub_tag",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "investor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "hub",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "acquirer",
         "type": "string"
       },
       {
@@ -47488,11 +52993,32 @@ export const operations = {
           "state",
           "city",
           "region",
-          "gender"
+          "gender",
+          "event",
+          "hub"
         ],
         "in": "query",
         "name": "facet",
         "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
         "type": "string"
       },
       {
@@ -47538,6 +53064,26 @@ export const operations = {
       {
         "in": "query",
         "name": "school",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "board_organization",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "invested_in",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "event",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "hub",
         "type": "string"
       },
       {
@@ -47634,6 +53180,26 @@ export const operations = {
       },
       {
         "in": "query",
+        "name": "board_organization",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "invested_in",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "event",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "hub",
+        "type": "string"
+      },
+      {
+        "in": "query",
         "name": "min_investments",
         "type": "integer"
       },
@@ -47643,6 +53209,181 @@ export const operations = {
           "rank_asc",
           "name_asc",
           "investments_desc",
+          "recently_crawled_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-unicorns-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-unicorns-facets",
+    "method": "GET",
+    "path": "/datasets/crunchbase-unicorns/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "board",
+          "country",
+          "continent"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "count_desc",
+          "value_asc"
+        ],
+        "in": "query",
+        "name": "order",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "unicorn",
+          "emerging_unicorn",
+          "left"
+        ],
+        "in": "query",
+        "name": "board",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "continent",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_valuation",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-unicorns-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-unicorns-item",
+    "method": "GET",
+    "path": "/datasets/crunchbase-unicorns/items/{permalink}",
+    "pathParams": [
+      "permalink"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-crunchbase-unicorns-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-crunchbase-unicorns-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/crunchbase-unicorns/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "unicorn",
+          "emerging_unicorn",
+          "left"
+        ],
+        "in": "query",
+        "name": "board",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "continent",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_valuation",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "relevance",
+          "board_since_desc",
+          "funding_total_desc",
+          "valuation_desc",
+          "name_asc",
           "recently_crawled_desc"
         ],
         "in": "query",
@@ -48428,6 +54169,257 @@ export const operations = {
           "followers_asc",
           "hydrated_at_desc",
           "hydrated_at_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-fanaticscollect-card-sales-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-fanaticscollect-card-sales-facets",
+    "method": "GET",
+    "path": "/datasets/fanaticscollect-card-sales/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "category",
+          "marketplace",
+          "grading_service",
+          "grade",
+          "year"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cert",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "WEEKLY",
+          "MONTHLY",
+          "FIXED",
+          "FLASH",
+          "PREMIER"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grading_service",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "alt_asset_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_grade",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_grade",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "sold_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sold_to",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-fanaticscollect-card-sales-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-fanaticscollect-card-sales-item",
+    "method": "GET",
+    "path": "/datasets/fanaticscollect-card-sales/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-fanaticscollect-card-sales-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-fanaticscollect-card-sales-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/fanaticscollect-card-sales/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cert",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "WEEKLY",
+          "MONTHLY",
+          "FIXED",
+          "FLASH",
+          "PREMIER"
+        ],
+        "in": "query",
+        "name": "marketplace",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "grading_service",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "alt_asset_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_grade",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_grade",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "sold_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "sold_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "sold_desc",
+          "sold_asc",
+          "price_desc",
+          "price_asc"
         ],
         "in": "query",
         "name": "sort",
@@ -50148,6 +56140,258 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "datasets-h1b-sponsors-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-h1b-sponsors-facets",
+    "method": "GET",
+    "path": "/datasets/h1b-sponsors/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "sponsors_visa",
+          "visa_class",
+          "state",
+          "job_category",
+          "occupation",
+          "first_quarter",
+          "last_quarter"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "H-1B",
+          "H-1B1 Chile",
+          "H-1B1 Singapore",
+          "E-3 Australian"
+        ],
+        "in": "query",
+        "name": "visa_class",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "job_category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "occupation",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_median_wage",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_median_wage",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "sponsors_visa",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "min_filings",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_filings",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_denied",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "active_since",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "new_since",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-h1b-sponsors-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-h1b-sponsors-item",
+    "method": "GET",
+    "path": "/datasets/h1b-sponsors/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-h1b-sponsors-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-h1b-sponsors-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/h1b-sponsors/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "H-1B",
+          "H-1B1 Chile",
+          "H-1B1 Singapore",
+          "E-3 Australian"
+        ],
+        "in": "query",
+        "name": "visa_class",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "job_category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "occupation",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_median_wage",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_median_wage",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "sponsors_visa",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "min_filings",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_filings",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_denied",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "active_since",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "new_since",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "filings_desc",
+          "certified_desc",
+          "denied_desc",
+          "active_desc",
+          "median_wage_desc",
+          "company_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "datasets-housing-markets-facets": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -50521,7 +56765,10 @@ export const operations = {
           "has_bio",
           "has_external_url",
           "category_name",
-          "source_tier"
+          "source_tier",
+          "country",
+          "state",
+          "city"
         ],
         "in": "query",
         "name": "facet",
@@ -50555,6 +56802,16 @@ export const operations = {
       },
       {
         "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
         "name": "is_verified",
         "type": "boolean"
       },
@@ -50571,6 +56828,11 @@ export const operations = {
       {
         "in": "query",
         "name": "has_external_url",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "is_unavailable",
         "type": "boolean"
       },
       {
@@ -50706,6 +56968,16 @@ export const operations = {
       },
       {
         "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
         "name": "is_verified",
         "type": "boolean"
       },
@@ -50722,6 +56994,11 @@ export const operations = {
       {
         "in": "query",
         "name": "has_external_url",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "is_unavailable",
         "type": "boolean"
       },
       {
@@ -50873,12 +57150,18 @@ export const operations = {
           "ncs",
           "taiwanjobs",
           "iskur",
+          "kariyer",
+          "isinolsun",
           "hkies",
           "neaims",
           "bne",
           "inpa",
           "computrabajo",
           "jobtopgun",
+          "youthall",
+          "secretcv",
+          "ilangovtr",
+          "yenibiris",
           "beisen",
           "mcloud",
           "mercedes-jobs",
@@ -50907,6 +57190,8 @@ export const operations = {
           "herp",
           "vng-jobs",
           "ravensburger-jobs",
+          "tenet-jobs",
+          "check24-jobs",
           "jobcan",
           "cornerstone",
           "sea-jobs",
@@ -50916,6 +57201,7 @@ export const operations = {
           "softgarden",
           "dvinci",
           "paradox",
+          "brassring",
           "applitrack",
           "nelex",
           "fountain",
@@ -50926,10 +57212,42 @@ export const operations = {
           "greetinghr",
           "taleo",
           "taleobe",
-          "neogov"
+          "neogov",
+          "eleman"
         ],
         "in": "query",
         "name": "provider",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "aerospace_defense",
+          "automotive",
+          "business_services",
+          "construction_engineering",
+          "consumer_goods",
+          "consumer_services",
+          "education",
+          "electronics",
+          "energy_utilities",
+          "finance_insurance",
+          "food_agriculture",
+          "government",
+          "healthcare",
+          "hospitality_travel",
+          "industrial_manufacturing",
+          "media_entertainment",
+          "nonprofit",
+          "pharma_medical",
+          "real_estate",
+          "retail_wholesale",
+          "staffing_recruiting",
+          "technology",
+          "telecommunications",
+          "transportation_logistics"
+        ],
+        "in": "query",
+        "name": "industry",
         "type": "string"
       },
       {
@@ -51020,6 +57338,37 @@ export const operations = {
         "in": "query",
         "name": "size",
         "type": "integer"
+      },
+      {
+        "enum": [
+          "aerospace_defense",
+          "automotive",
+          "business_services",
+          "construction_engineering",
+          "consumer_goods",
+          "consumer_services",
+          "education",
+          "electronics",
+          "energy_utilities",
+          "finance_insurance",
+          "food_agriculture",
+          "government",
+          "healthcare",
+          "hospitality_travel",
+          "industrial_manufacturing",
+          "media_entertainment",
+          "nonprofit",
+          "pharma_medical",
+          "real_estate",
+          "retail_wholesale",
+          "staffing_recruiting",
+          "technology",
+          "telecommunications",
+          "transportation_logistics"
+        ],
+        "in": "query",
+        "name": "industry",
+        "type": "string"
       }
     ],
     "security": [
@@ -51139,12 +57488,18 @@ export const operations = {
           "ncs",
           "taiwanjobs",
           "iskur",
+          "kariyer",
+          "isinolsun",
           "hkies",
           "neaims",
           "bne",
           "inpa",
           "computrabajo",
           "jobtopgun",
+          "youthall",
+          "secretcv",
+          "ilangovtr",
+          "yenibiris",
           "beisen",
           "mcloud",
           "mercedes-jobs",
@@ -51173,6 +57528,8 @@ export const operations = {
           "herp",
           "vng-jobs",
           "ravensburger-jobs",
+          "tenet-jobs",
+          "check24-jobs",
           "jobcan",
           "cornerstone",
           "sea-jobs",
@@ -51182,6 +57539,7 @@ export const operations = {
           "softgarden",
           "dvinci",
           "paradox",
+          "brassring",
           "applitrack",
           "nelex",
           "fountain",
@@ -51192,10 +57550,42 @@ export const operations = {
           "greetinghr",
           "taleo",
           "taleobe",
-          "neogov"
+          "neogov",
+          "eleman"
         ],
         "in": "query",
         "name": "provider",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "aerospace_defense",
+          "automotive",
+          "business_services",
+          "construction_engineering",
+          "consumer_goods",
+          "consumer_services",
+          "education",
+          "electronics",
+          "energy_utilities",
+          "finance_insurance",
+          "food_agriculture",
+          "government",
+          "healthcare",
+          "hospitality_travel",
+          "industrial_manufacturing",
+          "media_entertainment",
+          "nonprofit",
+          "pharma_medical",
+          "real_estate",
+          "retail_wholesale",
+          "staffing_recruiting",
+          "technology",
+          "telecommunications",
+          "transportation_logistics"
+        ],
+        "in": "query",
+        "name": "industry",
         "type": "string"
       },
       {
@@ -51207,6 +57597,26 @@ export const operations = {
         "in": "query",
         "name": "include_duplicates",
         "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "first_seen_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "first_seen_before",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last_seen_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last_seen_before",
+        "type": "string"
       },
       {
         "in": "query",
@@ -51308,12 +57718,18 @@ export const operations = {
           "ncs",
           "taiwanjobs",
           "iskur",
+          "kariyer",
+          "isinolsun",
           "hkies",
           "neaims",
           "bne",
           "inpa",
           "computrabajo",
           "jobtopgun",
+          "youthall",
+          "secretcv",
+          "ilangovtr",
+          "yenibiris",
           "beisen",
           "mcloud",
           "mercedes-jobs",
@@ -51342,6 +57758,8 @@ export const operations = {
           "herp",
           "vng-jobs",
           "ravensburger-jobs",
+          "tenet-jobs",
+          "check24-jobs",
           "jobcan",
           "cornerstone",
           "sea-jobs",
@@ -51351,6 +57769,7 @@ export const operations = {
           "softgarden",
           "dvinci",
           "paradox",
+          "brassring",
           "applitrack",
           "nelex",
           "fountain",
@@ -51361,7 +57780,8 @@ export const operations = {
           "greetinghr",
           "taleo",
           "taleobe",
-          "neogov"
+          "neogov",
+          "eleman"
         ],
         "in": "query",
         "name": "provider",
@@ -51403,6 +57823,37 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "aerospace_defense",
+          "automotive",
+          "business_services",
+          "construction_engineering",
+          "consumer_goods",
+          "consumer_services",
+          "education",
+          "electronics",
+          "energy_utilities",
+          "finance_insurance",
+          "food_agriculture",
+          "government",
+          "healthcare",
+          "hospitality_travel",
+          "industrial_manufacturing",
+          "media_entertainment",
+          "nonprofit",
+          "pharma_medical",
+          "real_estate",
+          "retail_wholesale",
+          "staffing_recruiting",
+          "technology",
+          "telecommunications",
+          "transportation_logistics"
+        ],
+        "in": "query",
+        "name": "industry",
+        "type": "string"
+      },
+      {
         "in": "query",
         "name": "remote",
         "type": "boolean"
@@ -51426,6 +57877,26 @@ export const operations = {
         "in": "query",
         "name": "include_duplicates",
         "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "first_seen_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "first_seen_before",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last_seen_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "last_seen_before",
+        "type": "string"
       },
       {
         "in": "query",
@@ -51774,6 +58245,231 @@ export const operations = {
           "outlet_asc",
           "crawled_desc",
           "readiness_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-justwatch-titles-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-justwatch-titles-facets",
+    "method": "GET",
+    "path": "/datasets/justwatch-titles/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "type",
+          "genre",
+          "content_rating",
+          "provider",
+          "offer_type",
+          "quality"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "movie",
+          "show"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "content_rating",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "provider",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "FLATRATE",
+          "BUY",
+          "RENT",
+          "ADS",
+          "FREE",
+          "FAST",
+          "CINEMA"
+        ],
+        "in": "query",
+        "name": "offer_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_imdb_score",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_imdb_votes",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-justwatch-titles-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-justwatch-titles-item",
+    "method": "GET",
+    "path": "/datasets/justwatch-titles/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-justwatch-titles-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-justwatch-titles-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/justwatch-titles/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "movie",
+          "show"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "content_rating",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "provider",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "FLATRATE",
+          "BUY",
+          "RENT",
+          "ADS",
+          "FREE",
+          "FAST",
+          "CINEMA"
+        ],
+        "in": "query",
+        "name": "offer_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_imdb_score",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_imdb_votes",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "relevance",
+          "imdb_votes_desc",
+          "imdb_score_desc",
+          "release_date_desc",
+          "release_date_asc",
+          "last_seen_desc"
         ],
         "in": "query",
         "name": "sort",
@@ -56065,6 +62761,296 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "datasets-sec-insider-trades-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-sec-insider-trades-facets",
+    "method": "GET",
+    "path": "/datasets/sec-insider-trades/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "code",
+          "form",
+          "ticker",
+          "owner_title",
+          "is_director",
+          "is_officer",
+          "is_ten_percent_owner",
+          "price_check"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "ticker",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "company_cik",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "owner_cik",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "code",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "buy",
+          "sell"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "4",
+          "5",
+          "4/A",
+          "5/A"
+        ],
+        "in": "query",
+        "name": "form",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "director",
+          "officer",
+          "ten_percent_owner"
+        ],
+        "in": "query",
+        "name": "role",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "planned",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "min_value",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_value",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filed_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filed_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "exclude_amendments",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-sec-insider-trades-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-sec-insider-trades-item",
+    "method": "GET",
+    "path": "/datasets/sec-insider-trades/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-sec-insider-trades-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-sec-insider-trades-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/sec-insider-trades/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "ticker",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "company_cik",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "owner_cik",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "code",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "buy",
+          "sell"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "4",
+          "5",
+          "4/A",
+          "5/A"
+        ],
+        "in": "query",
+        "name": "form",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "director",
+          "officer",
+          "ten_percent_owner"
+        ],
+        "in": "query",
+        "name": "role",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "planned",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "min_value",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_value",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filed_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "filed_to",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "exclude_amendments",
+        "type": "boolean"
+      },
+      {
+        "enum": [
+          "filed_desc",
+          "date_desc",
+          "value_desc",
+          "value_asc",
+          "relevance"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "datasets-sec-institutional-positions-facets": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -56146,6 +63132,530 @@ export const operations = {
           "value_desc",
           "value_asc",
           "shares_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-snkrdunk-card-sales-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-snkrdunk-card-sales-facets",
+    "method": "GET",
+    "path": "/datasets/snkrdunk-card-sales/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "brand",
+          "kind",
+          "condition",
+          "code"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "code",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "product_number",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "pokemon",
+          "onepiece"
+        ],
+        "in": "query",
+        "name": "brand",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "single",
+          "sealed"
+        ],
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "like_new",
+          "minor_scratches",
+          "moderate_scratches",
+          "significant_damage",
+          "psa_10",
+          "psa_9",
+          "psa_8_below",
+          "bgs_10_black",
+          "bgs_10_gold",
+          "bgs_9_5",
+          "bgs_9_below",
+          "ars_10_plus",
+          "ars_10",
+          "ars_9",
+          "ars_8_below",
+          "other_grading_company"
+        ],
+        "in": "query",
+        "name": "condition",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-snkrdunk-card-sales-history": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-snkrdunk-card-sales-history",
+    "method": "GET",
+    "path": "/datasets/snkrdunk-card-sales/history/{code}",
+    "pathParams": [
+      "code"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "condition",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-snkrdunk-card-sales-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-snkrdunk-card-sales-item",
+    "method": "GET",
+    "path": "/datasets/snkrdunk-card-sales/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-snkrdunk-card-sales-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-snkrdunk-card-sales-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/snkrdunk-card-sales/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "code",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "product_number",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "pokemon",
+          "onepiece"
+        ],
+        "in": "query",
+        "name": "brand",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "single",
+          "sealed"
+        ],
+        "in": "query",
+        "name": "kind",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "like_new",
+          "minor_scratches",
+          "moderate_scratches",
+          "significant_damage",
+          "psa_10",
+          "psa_9",
+          "psa_8_below",
+          "bgs_10_black",
+          "bgs_10_gold",
+          "bgs_9_5",
+          "bgs_9_below",
+          "ars_10_plus",
+          "ars_10",
+          "ars_9",
+          "ars_8_below",
+          "other_grading_company"
+        ],
+        "in": "query",
+        "name": "condition",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_price",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_price",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "relevance",
+          "date_desc",
+          "date_asc",
+          "price_desc",
+          "price_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-sofascore-matches-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-sofascore-matches-facets",
+    "method": "GET",
+    "path": "/datasets/sofascore-matches/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "competition",
+          "season",
+          "team",
+          "winner",
+          "sport"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "competition",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "football",
+          "basketball"
+        ],
+        "in": "query",
+        "name": "sport",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "in": "query",
+        "name": "winner",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_total",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_total",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_home_odds",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_home_odds",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_away_odds",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_away_odds",
+        "type": "number"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-sofascore-matches-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-sofascore-matches-item",
+    "method": "GET",
+    "path": "/datasets/sofascore-matches/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "parts",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-sofascore-matches-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-sofascore-matches-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/sofascore-matches/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "competition",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "football",
+          "basketball"
+        ],
+        "in": "query",
+        "name": "sport",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "in": "query",
+        "name": "winner",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_total",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_total",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_home_odds",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_home_odds",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_away_odds",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "max_away_odds",
+        "type": "number"
+      },
+      {
+        "enum": [
+          "date_desc",
+          "date_asc",
+          "total_desc"
         ],
         "in": "query",
         "name": "sort",
@@ -58309,6 +65819,244 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "datasets-tmdb-titles-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-tmdb-titles-facets",
+    "method": "GET",
+    "path": "/datasets/tmdb-titles/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "type",
+          "genre",
+          "country",
+          "language",
+          "status",
+          "person"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "movie",
+          "tv"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Released",
+          "Ended",
+          "Returning Series",
+          "Canceled",
+          "In Production",
+          "Planned",
+          "Post Production",
+          "Rumored",
+          "Pilot"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "person",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_rating",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_votes",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-tmdb-titles-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-tmdb-titles-item",
+    "method": "GET",
+    "path": "/datasets/tmdb-titles/items/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-tmdb-titles-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-tmdb-titles-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/tmdb-titles/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "movie",
+          "tv"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Released",
+          "Ended",
+          "Returning Series",
+          "Canceled",
+          "In Production",
+          "Planned",
+          "Post Production",
+          "Rumored",
+          "Pilot"
+        ],
+        "in": "query",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "person",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "max_year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_rating",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "min_votes",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "relevance",
+          "votes_desc",
+          "release_date_desc",
+          "release_date_asc",
+          "last_seen_desc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "datasets-trustmrr-facets": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -60084,6 +67832,384 @@ export const operations = {
           "discount_desc",
           "release_desc",
           "release_asc"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-yelp-businesses-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-yelp-businesses-categories",
+    "method": "GET",
+    "path": "/datasets/yelp-businesses/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "parent",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "top_level",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "country_code",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-yelp-businesses-facets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-yelp-businesses-facets",
+    "method": "GET",
+    "path": "/datasets/yelp-businesses/facets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "category",
+          "category_title",
+          "city",
+          "state",
+          "postal_code",
+          "country_code",
+          "price"
+        ],
+        "in": "query",
+        "name": "facet",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "postal_code",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country_code",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "$",
+          "$$",
+          "$$$",
+          "$$$$",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "in": "query",
+        "name": "price",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_rating",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_review_count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "is_closed",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "last_seen_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lat",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lon",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "radius_m",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-yelp-businesses-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-yelp-businesses-item",
+    "method": "GET",
+    "path": "/datasets/yelp-businesses/items/{business_id}",
+    "pathParams": [
+      "business_id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-yelp-businesses-nearby": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-yelp-businesses-nearby",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/yelp-businesses/nearby",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "lat",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lon",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "radius_m",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "$",
+          "$$",
+          "$$$",
+          "$$$$",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "in": "query",
+        "name": "price",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_rating",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_review_count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "is_closed",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "datasets-yelp-businesses-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "datasets-yelp-businesses-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/datasets/yelp-businesses/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "city",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "postal_code",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country_code",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "$",
+          "$$",
+          "$$$",
+          "$$$$",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "in": "query",
+        "name": "price",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_rating",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "min_review_count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "is_closed",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "last_seen_after",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "lat",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "lon",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "radius_m",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "relevance",
+          "rating_desc",
+          "review_count_desc",
+          "updated_at_desc",
+          "distance_asc"
         ],
         "in": "query",
         "name": "sort",
@@ -68750,6 +76876,204 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "ebay-app-deals": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ebay-app-deals",
+    "method": "GET",
+    "path": "/ebay/app/deals",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "raw",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ebay-app-item-media": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ebay-app-item-media",
+    "method": "GET",
+    "path": "/ebay/app/item-media",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "collectionFormat": "csv",
+        "in": "query",
+        "name": "listing_ids",
+        "required": true,
+        "type": "array"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ebay-app-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ebay-app-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/ebay/app/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "keyword",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "60",
+          "120",
+          "240"
+        ],
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "raw",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ebay-app-status": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ebay-app-status",
+    "method": "GET",
+    "path": "/ebay/app/status",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ebay-app-taxonomy": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ebay-app-taxonomy",
+    "method": "GET",
+    "path": "/ebay/app/taxonomy",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "node_id",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "raw",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "ebay-autosuggest": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "ebay-autosuggest",
+    "method": "GET",
+    "path": "/ebay/autosuggest",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "keyword",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "us",
+          "ca",
+          "uk",
+          "au",
+          "at",
+          "be_fr",
+          "fr",
+          "de",
+          "motors_us",
+          "it",
+          "be_nl",
+          "nl",
+          "es",
+          "ch",
+          "ie",
+          "ca_fr",
+          "pl"
+        ],
+        "in": "query",
+        "name": "site",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "ebay-item": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -68830,6 +77154,15 @@ export const operations = {
     "queryParams": [
       {
         "enum": [
+          "us",
+          "uk"
+        ],
+        "in": "query",
+        "name": "site",
+        "type": "string"
+      },
+      {
+        "enum": [
           "explore",
           "IPqZx79LNuwFcSVt",
           "oHjQFTlZ5cYgWkjB",
@@ -68846,7 +77179,25 @@ export const operations = {
           "GU4UfBzZSF4jiteS",
           "IO7Oih07PtNJSWhU",
           "cF4xtF8z9riubmLh",
-          "bywKDIdtxhi4hUSO"
+          "bywKDIdtxhi4hUSO",
+          "FWmfQGrdorhkCRcS",
+          "B0V98wGD2SvEETl1",
+          "4aJGoEhOfnexASJQ",
+          "GYP4ceSnL12U6XFI",
+          "xvah1RiN8JzAoBUB",
+          "7NTMbOoj5MtfowFA",
+          "zG1UPbiGO0jIyLHC",
+          "aIZVYv3jvWG7OEQr",
+          "FPk6xeBZNAf0o2tp",
+          "X45pku2s5j1iGIHQ",
+          "DnZMB854u3dOleru",
+          "rPDSrtU3Cjl2Lekr",
+          "xzJnUUNDNSiFM7GF",
+          "q4sTx3JHULTbgnZY",
+          "yL5f6VSRPcjzJXR6",
+          "PakqvVk4okSbbQcr",
+          "orQs6iRA7QeAegK3",
+          "ggoQmMxosnrqkeCz"
         ],
         "in": "query",
         "name": "category",
@@ -75185,6 +83536,25 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "fanaticscollect-auction-calendar": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fanaticscollect-auction-calendar",
+    "method": "GET",
+    "path": "/fanaticscollect/auction-calendar",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "fanaticscollect-auctions": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -75200,6 +83570,73 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fanaticscollect-card-catalog-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fanaticscollect-card-catalog-item",
+    "method": "GET",
+    "path": "/fanaticscollect/card-catalog/item",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "variant_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cert_number",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "parallel_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fanaticscollect-card-catalog-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fanaticscollect-card-catalog-search",
+    "method": "GET",
+    "path": "/fanaticscollect/card-catalog/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -75665,6 +84102,42 @@ export const operations = {
         ],
         "in": "query",
         "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "fanaticscollect-search-suggestions": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "fanaticscollect-search-suggestions",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/fanaticscollect/search-suggestions",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
         "type": "string"
       },
       {
@@ -86254,8 +94727,7 @@ export const operations = {
           "south-america",
           "asia",
           "africa",
-          "oceania",
-          "antarctica"
+          "oceania"
         ],
         "in": "query",
         "name": "continent",
@@ -97106,31 +105578,6 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
-  "gdelt-tv-concept-entities": {
-    "bodyParam": null,
-    "bodyRequired": false,
-    "consumes": [
-      "application/json"
-    ],
-    "formParams": [],
-    "id": "gdelt-tv-concept-entities",
-    "method": "GET",
-    "path": "/gdelt/tv-concept-entities",
-    "pathParams": [],
-    "produces": [
-      "application/json"
-    ],
-    "queryParams": [
-      {
-        "in": "query",
-        "name": "limit",
-        "type": "integer"
-      }
-    ],
-    "security": [
-      "ApiKeyAuth"
-    ]
-  },
   "gdelt-tv-search": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -97161,19 +105608,7 @@ export const operations = {
       {
         "collectionFormat": "csv",
         "in": "query",
-        "name": "concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
         "name": "onscreen_text",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "visual",
         "type": "array"
       },
       {
@@ -97191,45 +105626,14 @@ export const operations = {
       {
         "collectionFormat": "csv",
         "in": "query",
-        "name": "exclude_concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
         "name": "exclude_onscreen_text",
         "type": "array"
       },
       {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_visual",
-        "type": "array"
-      },
-      {
-        "enum": [
-          "CNN",
-          "MSNBC",
-          "FOXNEWS",
-          "BBCNEWS",
-          "KGO",
-          "KPIX",
-          "KNTV"
-        ],
         "in": "query",
         "name": "station",
         "required": true,
         "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "show",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "day_of_week",
-        "type": "integer"
       },
       {
         "in": "query",
@@ -97248,9 +105652,7 @@ export const operations = {
       },
       {
         "enum": [
-          "relevance",
-          "datedesc",
-          "dateasc"
+          "datedesc"
         ],
         "in": "query",
         "name": "sort",
@@ -97260,122 +105662,6 @@ export const operations = {
         "in": "query",
         "name": "maxrecords",
         "type": "integer"
-      }
-    ],
-    "security": [
-      "ApiKeyAuth"
-    ]
-  },
-  "gdelt-tv-showchart": {
-    "bodyParam": null,
-    "bodyRequired": false,
-    "consumes": [
-      "application/json"
-    ],
-    "formParams": [],
-    "id": "gdelt-tv-showchart",
-    "method": "GET",
-    "path": "/gdelt/tv-showchart",
-    "pathParams": [],
-    "produces": [
-      "application/json"
-    ],
-    "queryParams": [
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "transcript",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "caption",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "onscreen_text",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "visual",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_transcript",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_caption",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_onscreen_text",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_visual",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "enum": [
-          "CNN",
-          "MSNBC",
-          "FOXNEWS",
-          "BBCNEWS",
-          "KGO",
-          "KPIX",
-          "KNTV"
-        ],
-        "in": "query",
-        "name": "station",
-        "required": true,
-        "type": "array"
-      },
-      {
-        "in": "query",
-        "name": "show",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "timespan",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "from",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "to",
-        "type": "string"
       }
     ],
     "security": [
@@ -97412,19 +105698,7 @@ export const operations = {
       {
         "collectionFormat": "csv",
         "in": "query",
-        "name": "concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
         "name": "onscreen_text",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "visual",
         "type": "array"
       },
       {
@@ -97442,41 +105716,15 @@ export const operations = {
       {
         "collectionFormat": "csv",
         "in": "query",
-        "name": "exclude_concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
         "name": "exclude_onscreen_text",
         "type": "array"
       },
       {
         "collectionFormat": "csv",
         "in": "query",
-        "name": "exclude_visual",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "enum": [
-          "CNN",
-          "MSNBC",
-          "FOXNEWS",
-          "BBCNEWS",
-          "KGO",
-          "KPIX",
-          "KNTV"
-        ],
-        "in": "query",
         "name": "station",
         "required": true,
         "type": "array"
-      },
-      {
-        "in": "query",
-        "name": "show",
-        "type": "string"
       },
       {
         "in": "query",
@@ -97512,7 +105760,17 @@ export const operations = {
     "produces": [
       "application/json"
     ],
-    "queryParams": [],
+    "queryParams": [
+      {
+        "enum": [
+          "transcript",
+          "onscreen_text"
+        ],
+        "in": "query",
+        "name": "match_channel",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -97547,19 +105805,7 @@ export const operations = {
       {
         "collectionFormat": "csv",
         "in": "query",
-        "name": "concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
         "name": "onscreen_text",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "visual",
         "type": "array"
       },
       {
@@ -97577,197 +105823,13 @@ export const operations = {
       {
         "collectionFormat": "csv",
         "in": "query",
-        "name": "exclude_concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
         "name": "exclude_onscreen_text",
         "type": "array"
       },
       {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_visual",
-        "type": "array"
-      },
-      {
-        "enum": [
-          "CNN",
-          "MSNBC",
-          "FOXNEWS",
-          "BBCNEWS",
-          "KGO",
-          "KPIX",
-          "KNTV"
-        ],
         "in": "query",
         "name": "station",
         "required": true,
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "show",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "timespan",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "from",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "to",
-        "type": "string"
-      }
-    ],
-    "security": [
-      "ApiKeyAuth"
-    ]
-  },
-  "gdelt-tv-visual-entities": {
-    "bodyParam": null,
-    "bodyRequired": false,
-    "consumes": [
-      "application/json"
-    ],
-    "formParams": [],
-    "id": "gdelt-tv-visual-entities",
-    "method": "GET",
-    "path": "/gdelt/tv-visual-entities",
-    "pathParams": [],
-    "produces": [
-      "application/json"
-    ],
-    "queryParams": [
-      {
-        "in": "query",
-        "name": "limit",
-        "type": "integer"
-      }
-    ],
-    "security": [
-      "ApiKeyAuth"
-    ]
-  },
-  "gdelt-tv-wordcloud": {
-    "bodyParam": null,
-    "bodyRequired": false,
-    "consumes": [
-      "application/json"
-    ],
-    "formParams": [],
-    "id": "gdelt-tv-wordcloud",
-    "method": "GET",
-    "path": "/gdelt/tv-wordcloud",
-    "pathParams": [],
-    "produces": [
-      "application/json"
-    ],
-    "queryParams": [
-      {
-        "enum": [
-          "transcript",
-          "caption",
-          "concept",
-          "onscreen_text",
-          "visual"
-        ],
-        "in": "query",
-        "name": "channel",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "transcript",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "caption",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "onscreen_text",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "visual",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_transcript",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_caption",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_concept",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_onscreen_text",
-        "type": "array"
-      },
-      {
-        "collectionFormat": "csv",
-        "in": "query",
-        "name": "exclude_visual",
-        "type": "array"
-      },
-      {
-        "enum": [
-          "CNN",
-          "MSNBC",
-          "FOXNEWS",
-          "BBCNEWS",
-          "KGO",
-          "KPIX",
-          "KNTV"
-        ],
-        "in": "query",
-        "name": "station",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "show",
-        "type": "string"
-      },
-      {
-        "in": "query",
-        "name": "day_of_week",
         "type": "string"
       },
       {
@@ -103633,6 +111695,57 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "google-map-autocomplete": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "google-map-autocomplete",
+    "method": "GET",
+    "path": "/google/map/autocomplete",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "latitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "longitude",
+        "type": "number"
+      },
+      {
+        "in": "query",
+        "name": "radius",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "google-map-place": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -103698,6 +111811,17 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [
+      {
+        "enum": [
+          "most_relevant",
+          "newest",
+          "highest_rated",
+          "lowest_rated"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
       {
         "in": "query",
         "name": "limit",
@@ -110264,6 +118388,242 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hackernews-item": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hackernews-item",
+    "method": "GET",
+    "path": "/hackernews/item",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hackernews-item-tree": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hackernews-item-tree",
+    "method": "GET",
+    "path": "/hackernews/item/tree",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hackernews-maxitem": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hackernews-maxitem",
+    "method": "GET",
+    "path": "/hackernews/maxitem",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hackernews-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hackernews-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hackernews/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tags",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "numericFilters",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "hitsPerPage",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "restrictSearchableAttributes",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hackernews-search-by-date": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hackernews-search-by-date",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/hackernews/search/by-date",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "query",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tags",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "numericFilters",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "hitsPerPage",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "restrictSearchableAttributes",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hackernews-stories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hackernews-stories",
+    "method": "GET",
+    "path": "/hackernews/stories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "top",
+          "new",
+          "best",
+          "ask",
+          "show",
+          "job"
+        ],
+        "in": "query",
+        "name": "type",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hackernews-updates": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hackernews-updates",
+    "method": "GET",
+    "path": "/hackernews/updates",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "hackernews-user": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "hackernews-user",
+    "method": "GET",
+    "path": "/hackernews/user",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -131267,6 +139627,16 @@ export const operations = {
         "type": "string"
       },
       {
+        "enum": [
+          "Luxury",
+          "Contemporary",
+          "Vintage"
+        ],
+        "in": "query",
+        "name": "collection",
+        "type": "string"
+      },
+      {
         "in": "query",
         "name": "delivery_method",
         "type": "string"
@@ -131421,6 +139791,21 @@ export const operations = {
       {
         "in": "query",
         "name": "brand_name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brand_filter_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Luxury",
+          "Contemporary",
+          "Vintage"
+        ],
+        "in": "query",
+        "name": "collection",
         "type": "string"
       },
       {
@@ -131671,7 +140056,6 @@ export const operations = {
       {
         "in": "query",
         "name": "keyword",
-        "required": true,
         "type": "string"
       },
       {
@@ -131701,6 +140085,21 @@ export const operations = {
       {
         "in": "query",
         "name": "brand_name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brand_filter_id",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Luxury",
+          "Contemporary",
+          "Vintage"
+        ],
+        "in": "query",
+        "name": "collection",
         "type": "string"
       },
       {
@@ -132221,6 +140620,312 @@ export const operations = {
       {
         "in": "query",
         "name": "location_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "kworb-radio": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "kworb-radio",
+    "method": "GET",
+    "path": "/kworb/radio",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "date",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "kworb-spotify-chart": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "kworb-spotify-chart",
+    "method": "GET",
+    "path": "/kworb/spotify/chart",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "global",
+          "us",
+          "gb",
+          "ad",
+          "ae",
+          "ar",
+          "at",
+          "au",
+          "be",
+          "bg",
+          "bo",
+          "br",
+          "by",
+          "ca",
+          "ch",
+          "cl",
+          "co",
+          "cr",
+          "cy",
+          "cz",
+          "de",
+          "dk",
+          "do",
+          "ec",
+          "ee",
+          "eg",
+          "es",
+          "fi",
+          "fr",
+          "gr",
+          "gt",
+          "hk",
+          "hn",
+          "hu",
+          "id",
+          "ie",
+          "il",
+          "in",
+          "is",
+          "it",
+          "jp",
+          "kr",
+          "kz",
+          "lt",
+          "lu",
+          "lv",
+          "ma",
+          "mt",
+          "mx",
+          "my",
+          "ng",
+          "ni",
+          "nl",
+          "no",
+          "nz",
+          "pa",
+          "pe",
+          "ph",
+          "pk",
+          "pl",
+          "pt",
+          "py",
+          "ro",
+          "ru",
+          "sa",
+          "se",
+          "sg",
+          "sk",
+          "sv",
+          "th",
+          "tr",
+          "tw",
+          "ua",
+          "uy",
+          "ve",
+          "vn",
+          "za"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "daily",
+          "weekly"
+        ],
+        "in": "query",
+        "name": "period",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "kworb-spotify-countries": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "kworb-spotify-countries",
+    "method": "GET",
+    "path": "/kworb/spotify/countries",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "kworb-spotify-totals": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "kworb-spotify-totals",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/kworb/spotify/totals",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "global",
+          "us",
+          "gb",
+          "ad",
+          "ae",
+          "ar",
+          "at",
+          "au",
+          "be",
+          "bg",
+          "bo",
+          "br",
+          "by",
+          "ca",
+          "ch",
+          "cl",
+          "co",
+          "cr",
+          "cy",
+          "cz",
+          "de",
+          "dk",
+          "do",
+          "ec",
+          "ee",
+          "eg",
+          "es",
+          "fi",
+          "fr",
+          "gr",
+          "gt",
+          "hk",
+          "hn",
+          "hu",
+          "id",
+          "ie",
+          "il",
+          "in",
+          "is",
+          "it",
+          "jp",
+          "kr",
+          "kz",
+          "lt",
+          "lu",
+          "lv",
+          "ma",
+          "mt",
+          "mx",
+          "my",
+          "ng",
+          "ni",
+          "nl",
+          "no",
+          "nz",
+          "pa",
+          "pe",
+          "ph",
+          "pk",
+          "pl",
+          "pt",
+          "py",
+          "ro",
+          "ru",
+          "sa",
+          "se",
+          "sg",
+          "sk",
+          "sv",
+          "th",
+          "tr",
+          "tw",
+          "ua",
+          "uy",
+          "ve",
+          "vn",
+          "za"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "daily",
+          "weekly"
+        ],
+        "in": "query",
+        "name": "period",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "per_page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "kworb-spotify-track": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "kworb-spotify-track",
+    "method": "GET",
+    "path": "/kworb/spotify/track",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "track_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "daily",
+          "weekly"
+        ],
+        "in": "query",
+        "name": "period",
         "type": "string"
       }
     ],
@@ -138287,6 +146992,34 @@ export const operations = {
       "application/json"
     ],
     "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "linkme-page": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "linkme-page",
+    "method": "GET",
+    "path": "/linkme/page",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "username",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -184440,6 +193173,34 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "pillar-page": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "pillar-page",
+    "method": "GET",
+    "path": "/pillar/page",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "username",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "pinedrama-browse": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -213138,6 +221899,57 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "sofascore-day-matches": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "sofascore-day-matches",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/sofascore/day-matches",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "category_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "date",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "parts",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "sofascore-default-tournaments": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -215412,6 +224224,57 @@ export const operations = {
       {
         "in": "query",
         "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "sofascore-season-matches": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "sofascore-season-matches",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/sofascore/season-matches",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "season",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "parts",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page_size",
         "type": "integer"
       }
     ],
@@ -224960,6 +233823,34 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "stan-page": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "stan-page",
+    "method": "GET",
+    "path": "/stan/page",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "username",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "standard-article": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -225477,6 +234368,37 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "steam-app-depots": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-app-depots",
+    "method": "GET",
+    "path": "/steam/app/depots",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "appid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "branch",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "steam-app-dlc": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -225511,6 +234433,161 @@ export const operations = {
       {
         "in": "query",
         "name": "l",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-app-events": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "steam-app-events",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steam/app/events",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "appid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "all",
+          "news",
+          "events",
+          "streaming",
+          "updates",
+          "releases",
+          "sales"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "since",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "maxlength",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "english",
+          "german",
+          "french",
+          "italian",
+          "koreana",
+          "spanish",
+          "schinese",
+          "tchinese",
+          "russian",
+          "thai",
+          "japanese",
+          "portuguese",
+          "polish",
+          "danish",
+          "dutch",
+          "finnish",
+          "norwegian",
+          "swedish",
+          "hungarian",
+          "czech",
+          "romanian",
+          "turkish",
+          "brazilian",
+          "bulgarian",
+          "greek",
+          "arabic",
+          "ukrainian",
+          "latam",
+          "vietnamese",
+          "sc_schinese",
+          "indonesian",
+          "malay"
+        ],
+        "in": "query",
+        "name": "l",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-app-followers": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-app-followers",
+    "method": "GET",
+    "path": "/steam/app/followers",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "appid",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-app-info": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-app-info",
+    "method": "GET",
+    "path": "/steam/app/info",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "appid",
+        "required": true,
         "type": "string"
       }
     ],
@@ -225597,6 +234674,343 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "steam-app-updates": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "steam-app-updates",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steam/app/updates",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "appid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "all",
+          "small",
+          "regular",
+          "major"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "patch_notes_only",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "since",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "maxlength",
+        "type": "integer"
+      },
+      {
+        "enum": [
+          "english",
+          "german",
+          "french",
+          "italian",
+          "koreana",
+          "spanish",
+          "schinese",
+          "tchinese",
+          "russian",
+          "thai",
+          "japanese",
+          "portuguese",
+          "polish",
+          "danish",
+          "dutch",
+          "finnish",
+          "norwegian",
+          "swedish",
+          "hungarian",
+          "czech",
+          "romanian",
+          "turkish",
+          "brazilian",
+          "bulgarian",
+          "greek",
+          "arabic",
+          "ukrainian",
+          "latam",
+          "vietnamese",
+          "sc_schinese",
+          "indonesian",
+          "malay"
+        ],
+        "in": "query",
+        "name": "l",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-bundle": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-bundle",
+    "method": "GET",
+    "path": "/steam/bundle",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "bundleid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cc",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "l",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-catalog": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "steam-catalog",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steam/catalog",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "top_sellers",
+          "global_top_sellers",
+          "most_wishlisted",
+          "most_played",
+          "highest_rated",
+          "lowest_rated",
+          "newest",
+          "name",
+          "appid"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "released",
+          "coming_soon",
+          "all"
+        ],
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "types",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tags",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "any_tags",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "exclude_tags",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "categories",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "any",
+          "free",
+          "paid"
+        ],
+        "in": "query",
+        "name": "price",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "min_discount",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "discount_ends_within",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "released_from",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "released_to",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "overwhelmingly_negative",
+          "very_negative",
+          "negative",
+          "mostly_negative",
+          "mixed",
+          "mostly_positive",
+          "positive",
+          "very_positive",
+          "overwhelmingly_positive"
+        ],
+        "in": "query",
+        "name": "min_rating",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "deck",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "platforms",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "content_descriptors",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "exclude_content_descriptors",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "parent_appid",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "mod_for_appid",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cc",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "l",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-categories",
+    "method": "GET",
+    "path": "/steam/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "l",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "steam-category": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -225652,6 +235066,31 @@ export const operations = {
         "in": "query",
         "name": "l",
         "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-changes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-changes",
+    "method": "GET",
+    "path": "/steam/changes",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "since",
+        "type": "integer"
       }
     ],
     "security": [
@@ -226191,6 +235630,187 @@ export const operations = {
         "in": "query",
         "name": "appid",
         "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-curator": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-curator",
+    "method": "GET",
+    "path": "/steam/curator",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "curator_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-curator-lists": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "steam-curator-lists",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steam/curator/lists",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "curator_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-curator-reviews": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "steam-curator-reviews",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steam/curator/reviews",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "curator_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "recent",
+          "topsellers",
+          "newreleases",
+          "discounted"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "all",
+          "recommended",
+          "not_recommended",
+          "informational"
+        ],
+        "in": "query",
+        "name": "verdict",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tags",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cc",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-curators": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "steam-curators",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steam/curators",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "active",
+          "all"
+        ],
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
       }
     ],
     "security": [
@@ -227130,6 +236750,32 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "steam-package-contents": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-package-contents",
+    "method": "GET",
+    "path": "/steam/package/contents",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "packageid",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "steam-players": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -227149,6 +236795,174 @@ export const operations = {
         "in": "query",
         "name": "appid",
         "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-points-shop-apps": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "start"
+    ],
+    "formParams": [],
+    "id": "steam-points-shop-apps",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steam/points-shop/apps",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "events_only",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "open_only",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "start",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-points-shop-items": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "steam-points-shop-items",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steam/points-shop/items",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "appids",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "background",
+          "emoticon",
+          "sticker",
+          "chat_effect",
+          "mini_profile_background",
+          "avatar_frame",
+          "animated_avatar",
+          "profile",
+          "keyboard_skin",
+          "startup_movie",
+          "badge",
+          "bundle"
+        ],
+        "in": "query",
+        "name": "type",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "any",
+          "animated",
+          "still",
+          "profile_bundle",
+          "tiled"
+        ],
+        "in": "query",
+        "name": "filter",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "search",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tags",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "newest",
+          "popular"
+        ],
+        "in": "query",
+        "name": "sort",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "include_unavailable",
+        "type": "boolean"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "l",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-promotions": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-promotions",
+    "method": "GET",
+    "path": "/steam/promotions",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "cc",
         "type": "string"
       }
     ],
@@ -227303,6 +237117,36 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "steam-search-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-search-filters",
+    "method": "GET",
+    "path": "/steam/search/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "l",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cc",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "steam-search-results": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -227345,7 +237189,8 @@ export const operations = {
           "Name_ASC",
           "Price_ASC",
           "Price_DESC",
-          "Reviews_DESC"
+          "Reviews_DESC",
+          "DeckCompatDate_DESC"
         ],
         "in": "query",
         "name": "sort_by",
@@ -227362,6 +237207,89 @@ export const operations = {
         "type": "string"
       }
     ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-stats-bandwidth": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-stats-bandwidth",
+    "method": "GET",
+    "path": "/steam/stats/bandwidth",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-stats-downloads": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-stats-downloads",
+    "method": "GET",
+    "path": "/steam/stats/downloads",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-stats-downloads-networks": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-stats-downloads-networks",
+    "method": "GET",
+    "path": "/steam/stats/downloads/networks",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "country",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steam-stats-users": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "steam-stats-users",
+    "method": "GET",
+    "path": "/steam/stats/users",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
     "security": [
       "ApiKeyAuth"
     ]
@@ -227457,11 +237385,6 @@ export const operations = {
         "type": "boolean"
       },
       {
-        "enum": [
-          "1",
-          "2",
-          "3"
-        ],
         "in": "query",
         "name": "deck_compatibility",
         "type": "string"
@@ -227469,6 +237392,36 @@ export const operations = {
       {
         "in": "query",
         "name": "vrsupport",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "unvrsupport",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "controllersupport",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "accessibility",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "developer",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "publisher",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "franchise",
         "type": "string"
       },
       {
@@ -227497,7 +237450,8 @@ export const operations = {
           "Name_ASC",
           "Price_ASC",
           "Price_DESC",
-          "Reviews_DESC"
+          "Reviews_DESC",
+          "DeckCompatDate_DESC"
         ],
         "in": "query",
         "name": "sort_by",
@@ -227800,6 +237754,109 @@ export const operations = {
     "pathParams": [
       "id"
     ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steamcharts-app": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "steamcharts-app",
+    "method": "GET",
+    "path": "/steamcharts/app/{appid}",
+    "pathParams": [
+      "appid"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steamcharts-app-history": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "steamcharts-app-history",
+    "method": "GET",
+    "path": "/steamcharts/app/{appid}/history",
+    "pathParams": [
+      "appid"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steamcharts-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "steamcharts-search",
+    "method": "GET",
+    "path": "/steamcharts/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steamcharts-top": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "steamcharts-top",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/steamcharts/top",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "steamcharts-trending": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "steamcharts-trending",
+    "method": "GET",
+    "path": "/steamcharts/trending",
+    "pathParams": [],
     "produces": [
       "application/json"
     ],
@@ -232430,6 +242487,34 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "taplink-page": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "taplink-page",
+    "method": "GET",
+    "path": "/taplink/page",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "nickname",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "taptap-app": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -232871,6 +242956,1478 @@ export const operations = {
       {
         "in": "query",
         "name": "within",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-birthdays": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-birthdays",
+    "method": "GET",
+    "path": "/tcdb/birthdays",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "month",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "day",
+        "required": true,
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-card": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-card",
+    "method": "GET",
+    "path": "/tcdb/card",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "path",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "card_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-card-of-the-day": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-card-of-the-day",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/card-of-the-day",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-card-prices": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-card-prices",
+    "method": "GET",
+    "path": "/tcdb/card/prices",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "set_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "card_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-card-rankings": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-card-rankings",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/card-rankings",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "person_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-card-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-card-search",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/card-search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set_name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "number",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "note",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-card-show": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-card-show",
+    "method": "GET",
+    "path": "/tcdb/card-show",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-card-shows": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-card-shows",
+    "method": "GET",
+    "path": "/tcdb/card-shows",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-companies": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-companies",
+    "method": "GET",
+    "path": "/tcdb/companies",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-filter-options": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-filter-options",
+    "method": "GET",
+    "path": "/tcdb/filter-options",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "person_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set_names",
+        "type": "boolean"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-glossary": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-glossary",
+    "method": "GET",
+    "path": "/tcdb/glossary",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "letter",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-hall-of-fame": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-hall-of-fame",
+    "method": "GET",
+    "path": "/tcdb/hall-of-fame",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Australian Football Hall of Fame",
+          "Canadian Football Hall of Fame",
+          "Hockey Hall of Fame",
+          "ICC Cricket Hall of Fame",
+          "International Boxing Hall of Fame",
+          "International Motorsports Hall of Fame",
+          "International Professional Wrestling Hall of Fame",
+          "International Tennis Hall of Fame",
+          "Japanese Baseball Hall of Fame",
+          "Motorsports Hall of Fame of America",
+          "Naismith Memorial Basketball Hall of Fame",
+          "National Baseball Hall of Fame",
+          "National Soccer Hall of Fame",
+          "Pro Football Hall of Fame",
+          "Professional Wrestling Hall of Fame",
+          "UFC Hall of Fame",
+          "World Golf Hall of Fame"
+        ],
+        "in": "query",
+        "name": "hall",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-in-memoriam": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-in-memoriam",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/in-memoriam",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-names": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-names",
+    "method": "GET",
+    "path": "/tcdb/names",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "letter",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "name",
+          "city",
+          "country",
+          "state",
+          "college"
+        ],
+        "in": "query",
+        "name": "group_by",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-person": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-person",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/person",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "path",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "card_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "number",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "note",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set_name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brand",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-publication": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-publication",
+    "method": "GET",
+    "path": "/tcdb/publication",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-publications": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-publications",
+    "method": "GET",
+    "path": "/tcdb/publications",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "title",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-releases": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-releases",
+    "method": "GET",
+    "path": "/tcdb/releases",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "month",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-search": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-search",
+    "method": "GET",
+    "path": "/tcdb/search",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "q",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-set": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-set",
+    "method": "GET",
+    "path": "/tcdb/set",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "path",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-set-checklist": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-set-checklist",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/set/checklist",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "set_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "all",
+          "rookies",
+          "hall_of_fame",
+          "errors_variations"
+        ],
+        "in": "query",
+        "name": "view",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "note",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-set-filters": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-set-filters",
+    "method": "GET",
+    "path": "/tcdb/set/filters",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "set_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-set-images": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-set-images",
+    "method": "GET",
+    "path": "/tcdb/set/images",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "set_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-set-index": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-set-index",
+    "method": "GET",
+    "path": "/tcdb/set-index",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "letter",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-set-inserts": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-set-inserts",
+    "method": "GET",
+    "path": "/tcdb/set/inserts",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "set_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-set-prices": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-set-prices",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/set/prices",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "set_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-set-types": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-set-types",
+    "method": "GET",
+    "path": "/tcdb/set-types",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-sets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-sets",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/sets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brand",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-tagged": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-tagged",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/tagged",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "path",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-tags": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-tags",
+    "method": "GET",
+    "path": "/tcdb/tags",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-team": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-team",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/team",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "path",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "url",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "card_type",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "number",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "note",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "set_name",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brand",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-team-people": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-team-people",
+    "method": "GET",
+    "path": "/tcdb/team/people",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "team_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "roster",
+          "all",
+          "hall_of_fame"
+        ],
+        "in": "query",
+        "name": "view",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "year",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-teams": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-teams",
+    "method": "GET",
+    "path": "/tcdb/teams",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-top-collectors": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-top-collectors",
+    "method": "GET",
+    "path": "/tcdb/top-collectors",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "person_id",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "team_id",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-top-searches": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-top-searches",
+    "method": "GET",
+    "path": "/tcdb/top-searches",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "24h",
+          "7d",
+          "30d",
+          "6m"
+        ],
+        "in": "query",
+        "name": "period",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tcdb-top-sets": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [],
+    "formParams": [],
+    "id": "tcdb-top-sets",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tcdb/top-sets",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "Baseball",
+          "Basketball",
+          "Boxing",
+          "Cricket",
+          "Football",
+          "Gaming",
+          "Golf",
+          "Hockey",
+          "Misc Sports",
+          "MMA",
+          "Multi-Sport",
+          "Non-Sport",
+          "Racing",
+          "Soccer",
+          "Tennis",
+          "Wrestling"
+        ],
+        "in": "query",
+        "name": "sport",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "brand",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "page",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "limit",
         "type": "integer"
       }
     ],
@@ -239109,6 +250666,72 @@ export const operations = {
       "ApiKeyAuth"
     ]
   },
+  "tiktok-live-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "tiktok-live-categories",
+    "method": "GET",
+    "path": "/tiktok/live/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "0",
+          "1"
+        ],
+        "in": "query",
+        "name": "scene",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tiktok-live-feed": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "tiktok-live-feed",
+    "method": "GET",
+    "path": "/tiktok/live/feed",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "for_you",
+          "recommended",
+          "gaming",
+          "lifestyle",
+          "section"
+        ],
+        "in": "query",
+        "name": "tab",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "tag",
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
   "tiktok-mobile-anchor-list": {
     "bodyParam": null,
     "bodyRequired": false,
@@ -241540,6 +253163,232 @@ export const operations = {
         "in": "query",
         "name": "cursor",
         "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tiktok-shortdrama-categories": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "tiktok-shortdrama-categories",
+    "method": "GET",
+    "path": "/tiktok/shortdrama/categories",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tiktok-shortdrama-creator": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "tiktok-shortdrama-creator",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tiktok/shortdrama/creator",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "sec_uid",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tiktok-shortdrama-detail": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "tiktok-shortdrama-detail",
+    "method": "GET",
+    "path": "/tiktok/shortdrama/detail",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "drama_id",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tiktok-shortdrama-episodes": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "tiktok-shortdrama-episodes",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tiktok/shortdrama/episodes",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "drama_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tiktok-shortdrama-list": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "cursorParams": [
+      "cursor"
+    ],
+    "formParams": [],
+    "id": "tiktok-shortdrama-list",
+    "method": "GET",
+    "paginatable": true,
+    "path": "/tiktok/shortdrama/list",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "enum": [
+          "all",
+          "trending",
+          "new",
+          "latest"
+        ],
+        "in": "query",
+        "name": "tab",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "genre",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "character",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "story",
+        "type": "string"
+      },
+      {
+        "enum": [
+          "7",
+          "30"
+        ],
+        "in": "query",
+        "name": "released",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "count",
+        "type": "integer"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "tiktok-shortdrama-recommendations": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "tiktok-shortdrama-recommendations",
+    "method": "GET",
+    "path": "/tiktok/shortdrama/recommendations",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "drama_id",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "author_uid",
+        "required": true,
+        "type": "string"
       }
     ],
     "security": [
@@ -258486,19 +270335,16 @@ export const operations = {
       {
         "in": "query",
         "name": "q",
-        "required": true,
         "type": "string"
       },
       {
         "in": "query",
         "name": "latitude",
-        "required": true,
         "type": "number"
       },
       {
         "in": "query",
         "name": "longitude",
-        "required": true,
         "type": "number"
       },
       {
@@ -260977,9 +272823,13 @@ export const operations = {
     "consumes": [
       "application/json"
     ],
+    "cursorParams": [
+      "cursor"
+    ],
     "formParams": [],
     "id": "whatnot-browse",
     "method": "GET",
+    "paginatable": true,
     "path": "/whatnot/browse",
     "pathParams": [],
     "produces": [
@@ -260990,6 +272840,33 @@ export const operations = {
         "in": "query",
         "name": "category",
         "required": true,
+        "type": "string"
+      },
+      {
+        "enum": [
+          "US",
+          "GB",
+          "CA",
+          "AU",
+          "DE",
+          "FR",
+          "NL",
+          "AT",
+          "JP",
+          "BE"
+        ],
+        "in": "query",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "type": "integer"
+      },
+      {
+        "in": "query",
+        "name": "cursor",
         "type": "string"
       }
     ],
@@ -261022,9 +272899,13 @@ export const operations = {
     "consumes": [
       "application/json"
     ],
+    "cursorParams": [
+      "cursor"
+    ],
     "formParams": [],
     "id": "whatnot-live",
     "method": "GET",
+    "paginatable": true,
     "path": "/whatnot/live/{id}",
     "pathParams": [
       "id"
@@ -261032,7 +272913,13 @@ export const operations = {
     "produces": [
       "application/json"
     ],
-    "queryParams": [],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "cursor",
+        "type": "string"
+      }
+    ],
     "security": [
       "ApiKeyAuth"
     ]
@@ -274225,20 +286112,29 @@ export const groups = {
   },
   "alt": {
     "asset": "alt-asset",
+    "auctionBids": "alt-auction-bids",
     "auctions": "alt-auctions",
     "cardSearch": "alt-card-search",
     "categories": "alt-categories",
+    "cert": "alt-cert",
     "listing": "alt-listing",
     "marketTrends": "alt-market-trends",
     "search": "alt-search",
     "soldListings": "alt-sold-listings",
-    "topMovers": "alt-top-movers"
+    "topMovers": "alt-top-movers",
+    "valueHistory": "alt-value-history"
   },
   "amazon": {
     "charts": "amazon-charts",
     "chartsCategories": "amazon-charts-categories",
+    "deals": "amazon-deals",
     "product": "amazon-product",
+    "productOffers": "amazon-product-offers",
     "search": "amazon-search",
+    "searchDepartments": "amazon-search-departments",
+    "searchFilters": "amazon-search-filters",
+    "seller": "amazon-seller",
+    "sellerFeedback": "amazon-seller-feedback",
     "suggest": "amazon-suggest"
   },
   "amazonJobs": {
@@ -274514,11 +286410,6 @@ export const groups = {
     "live": "bbc-live",
     "search": "bbc-search"
   },
-  "beckett": {
-    "popReportCard": "beckett-pop-report-card",
-    "popReportCards": "beckett-pop-report-cards",
-    "popReportSearch": "beckett-pop-report-search"
-  },
   "benzinga": {
     "article": "benzinga-article",
     "headlines": "benzinga-headlines",
@@ -274546,14 +286437,66 @@ export const groups = {
   },
   "bilibili": {
     "animeHome": "bilibili-anime-home",
+    "article": "bilibili-article",
+    "articleCategories": "bilibili-article-categories",
+    "articleRanking": "bilibili-article-ranking",
+    "articles": "bilibili-articles",
     "autocomplete": "bilibili-autocomplete",
+    "categories": "bilibili-categories",
+    "categoryRanking": "bilibili-category-ranking",
+    "categoryTags": "bilibili-category-tags",
+    "categoryVideos": "bilibili-category-videos",
+    "comicRanking": "bilibili-comic-ranking",
+    "commentReplies": "bilibili-comment-replies",
+    "comments": "bilibili-comments",
     "creator": "bilibili-creator",
+    "creatorArticles": "bilibili-creator-articles",
+    "creatorCollectionVideos": "bilibili-creator-collection-videos",
+    "creatorCollections": "bilibili-creator-collections",
+    "creatorStats": "bilibili-creator-stats",
     "creatorTopVideo": "bilibili-creator-top-video",
+    "creatorVideos": "bilibili-creator-videos",
+    "esportsFilters": "bilibili-esports-filters",
+    "esportsMatches": "bilibili-esports-matches",
+    "eventCities": "bilibili-event-cities",
+    "events": "bilibili-events",
     "guochuangHome": "bilibili-guochuang-home",
+    "liveAreas": "bilibili-live-areas",
+    "liveRoom": "bilibili-live-room",
+    "liveRooms": "bilibili-live-rooms",
+    "liveStatus": "bilibili-live-status",
+    "liveSupporters": "bilibili-live-supporters",
+    "mediaFilters": "bilibili-media-filters",
+    "mediaIndex": "bilibili-media-index",
+    "mediaRanking": "bilibili-media-ranking",
+    "mediaRecommendations": "bilibili-media-recommendations",
+    "mediaReviews": "bilibili-media-reviews",
+    "mediaSchedule": "bilibili-media-schedule",
+    "mediaSeason": "bilibili-media-season",
+    "musicChart": "bilibili-music-chart",
+    "musicCharts": "bilibili-music-charts",
+    "musicTrack": "bilibili-music-track",
+    "musicVideos": "bilibili-music-videos",
     "mustWatch": "bilibili-must-watch",
     "popular": "bilibili-popular",
     "ranking": "bilibili-ranking",
+    "relatedVideos": "bilibili-related-videos",
+    "searchArticles": "bilibili-search-articles",
+    "searchCreators": "bilibili-search-creators",
+    "searchLive": "bilibili-search-live",
+    "searchMedia": "bilibili-search-media",
+    "searchTopics": "bilibili-search-topics",
+    "searchVideos": "bilibili-search-videos",
+    "tag": "bilibili-tag",
+    "tagVideos": "bilibili-tag-videos",
+    "topic": "bilibili-topic",
+    "topicPosts": "bilibili-topic-posts",
+    "trendingSearches": "bilibili-trending-searches",
     "verticalHome": "bilibili-vertical-home",
+    "videoDanmaku": "bilibili-video-danmaku",
+    "videoParts": "bilibili-video-parts",
+    "videoTags": "bilibili-video-tags",
+    "videos": "bilibili-videos",
     "weekly": "bilibili-weekly"
   },
   "billboard": {
@@ -275288,6 +287231,15 @@ export const groups = {
     "venueMatches": "cricinfo-venue-matches",
     "videos": "cricinfo-videos"
   },
+  "crunchbase": {
+    "acquisition": "crunchbase-acquisition",
+    "event": "crunchbase-event",
+    "filters": "crunchbase-filters",
+    "fundingRound": "crunchbase-funding-round",
+    "hub": "crunchbase-hub",
+    "organization": "crunchbase-organization",
+    "person": "crunchbase-person"
+  },
   "crunchyroll": {
     "browse": "crunchyroll-browse",
     "browseIndex": "crunchyroll-browse-index",
@@ -275400,6 +287352,10 @@ export const groups = {
     "airbnbMarketsItem": "datasets-airbnb-markets-item",
     "airbnbMarketsNearby": "datasets-airbnb-markets-nearby",
     "airbnbMarketsSearch": "datasets-airbnb-markets-search",
+    "altCardSalesFacets": "datasets-alt-card-sales-facets",
+    "altCardSalesHistory": "datasets-alt-card-sales-history",
+    "altCardSalesItem": "datasets-alt-card-sales-item",
+    "altCardSalesSearch": "datasets-alt-card-sales-search",
     "antibotDomainsFacets": "datasets-antibot-domains-facets",
     "antibotDomainsItem": "datasets-antibot-domains-item",
     "antibotDomainsSearch": "datasets-antibot-domains-search",
@@ -275417,12 +287373,18 @@ export const groups = {
     "appsChartsFacets": "datasets-apps-charts-facets",
     "appsChartsItem": "datasets-apps-charts-item",
     "appsChartsSearch": "datasets-apps-charts-search",
+    "appsEditorialFacets": "datasets-apps-editorial-facets",
+    "appsEditorialItem": "datasets-apps-editorial-item",
+    "appsEditorialSearch": "datasets-apps-editorial-search",
     "appsFacets": "datasets-apps-facets",
     "appsItem": "datasets-apps-item",
     "appsReviewsFacets": "datasets-apps-reviews-facets",
     "appsReviewsItem": "datasets-apps-reviews-item",
     "appsReviewsSearch": "datasets-apps-reviews-search",
     "appsSearch": "datasets-apps-search",
+    "audibleAudiobooksFacets": "datasets-audible-audiobooks-facets",
+    "audibleAudiobooksItem": "datasets-audible-audiobooks-item",
+    "audibleAudiobooksSearch": "datasets-audible-audiobooks-search",
     "bbbBusinessesFacets": "datasets-bbb-businesses-facets",
     "bbbBusinessesItem": "datasets-bbb-businesses-item",
     "bbbBusinessesSearch": "datasets-bbb-businesses-search",
@@ -275435,6 +287397,9 @@ export const groups = {
     "boxofficemojoFacets": "datasets-boxofficemojo-facets",
     "boxofficemojoItem": "datasets-boxofficemojo-item",
     "boxofficemojoSearch": "datasets-boxofficemojo-search",
+    "boxofficemojoWeekendsFacets": "datasets-boxofficemojo-weekends-facets",
+    "boxofficemojoWeekendsItem": "datasets-boxofficemojo-weekends-item",
+    "boxofficemojoWeekendsSearch": "datasets-boxofficemojo-weekends-search",
     "chromeExtensionsChanges": "datasets-chrome-extensions-changes",
     "chromeExtensionsFacets": "datasets-chrome-extensions-facets",
     "chromeExtensionsHistory": "datasets-chrome-extensions-history",
@@ -275453,12 +287418,33 @@ export const groups = {
     "creatorsFacets": "datasets-creators-facets",
     "creatorsItem": "datasets-creators-item",
     "creatorsSearch": "datasets-creators-search",
+    "crunchbaseAcquisitionsFacets": "datasets-crunchbase-acquisitions-facets",
+    "crunchbaseAcquisitionsItem": "datasets-crunchbase-acquisitions-item",
+    "crunchbaseAcquisitionsSearch": "datasets-crunchbase-acquisitions-search",
+    "crunchbaseChangesFacets": "datasets-crunchbase-changes-facets",
+    "crunchbaseChangesItem": "datasets-crunchbase-changes-item",
+    "crunchbaseChangesSearch": "datasets-crunchbase-changes-search",
+    "crunchbaseEventsFacets": "datasets-crunchbase-events-facets",
+    "crunchbaseEventsItem": "datasets-crunchbase-events-item",
+    "crunchbaseEventsSearch": "datasets-crunchbase-events-search",
+    "crunchbaseFundingRoundsFacets": "datasets-crunchbase-funding-rounds-facets",
+    "crunchbaseFundingRoundsItem": "datasets-crunchbase-funding-rounds-item",
+    "crunchbaseFundingRoundsSearch": "datasets-crunchbase-funding-rounds-search",
+    "crunchbaseHubsFacets": "datasets-crunchbase-hubs-facets",
+    "crunchbaseHubsItem": "datasets-crunchbase-hubs-item",
+    "crunchbaseHubsSearch": "datasets-crunchbase-hubs-search",
+    "crunchbaseNewsFacets": "datasets-crunchbase-news-facets",
+    "crunchbaseNewsItem": "datasets-crunchbase-news-item",
+    "crunchbaseNewsSearch": "datasets-crunchbase-news-search",
     "crunchbaseOrganizationsFacets": "datasets-crunchbase-organizations-facets",
     "crunchbaseOrganizationsItem": "datasets-crunchbase-organizations-item",
     "crunchbaseOrganizationsSearch": "datasets-crunchbase-organizations-search",
     "crunchbasePeopleFacets": "datasets-crunchbase-people-facets",
     "crunchbasePeopleItem": "datasets-crunchbase-people-item",
     "crunchbasePeopleSearch": "datasets-crunchbase-people-search",
+    "crunchbaseUnicornsFacets": "datasets-crunchbase-unicorns-facets",
+    "crunchbaseUnicornsItem": "datasets-crunchbase-unicorns-item",
+    "crunchbaseUnicornsSearch": "datasets-crunchbase-unicorns-search",
     "deadwebDomainsFacets": "datasets-deadweb-domains-facets",
     "deadwebDomainsItem": "datasets-deadweb-domains-item",
     "deadwebDomainsSearch": "datasets-deadweb-domains-search",
@@ -275470,6 +287456,9 @@ export const groups = {
     "facebookPagesFacets": "datasets-facebook-pages-facets",
     "facebookPagesItem": "datasets-facebook-pages-item",
     "facebookPagesSearch": "datasets-facebook-pages-search",
+    "fanaticscollectCardSalesFacets": "datasets-fanaticscollect-card-sales-facets",
+    "fanaticscollectCardSalesItem": "datasets-fanaticscollect-card-sales-item",
+    "fanaticscollectCardSalesSearch": "datasets-fanaticscollect-card-sales-search",
     "gabAccountsFacets": "datasets-gab-accounts-facets",
     "gabAccountsItem": "datasets-gab-accounts-item",
     "gabAccountsSearch": "datasets-gab-accounts-search",
@@ -275490,6 +287479,9 @@ export const groups = {
     "googleMapBusinessesItem": "datasets-google-map-businesses-item",
     "googleMapBusinessesNearby": "datasets-google-map-businesses-nearby",
     "googleMapBusinessesSearch": "datasets-google-map-businesses-search",
+    "h1BSponsorsFacets": "datasets-h1b-sponsors-facets",
+    "h1BSponsorsItem": "datasets-h1b-sponsors-item",
+    "h1BSponsorsSearch": "datasets-h1b-sponsors-search",
     "housingMarketsFacets": "datasets-housing-markets-facets",
     "housingMarketsItem": "datasets-housing-markets-item",
     "housingMarketsSearch": "datasets-housing-markets-search",
@@ -275505,6 +287497,9 @@ export const groups = {
     "journalistsFacets": "datasets-journalists-facets",
     "journalistsItem": "datasets-journalists-item",
     "journalistsSearch": "datasets-journalists-search",
+    "justwatchTitlesFacets": "datasets-justwatch-titles-facets",
+    "justwatchTitlesItem": "datasets-justwatch-titles-item",
+    "justwatchTitlesSearch": "datasets-justwatch-titles-search",
     "linkedinCompaniesFacets": "datasets-linkedin-companies-facets",
     "linkedinCompaniesItem": "datasets-linkedin-companies-item",
     "linkedinCompaniesSearch": "datasets-linkedin-companies-search",
@@ -275560,8 +287555,18 @@ export const groups = {
     "secCompaniesInsider": "datasets-sec-companies-insider",
     "secCompaniesItem": "datasets-sec-companies-item",
     "secCompaniesSearch": "datasets-sec-companies-search",
+    "secInsiderTradesFacets": "datasets-sec-insider-trades-facets",
+    "secInsiderTradesItem": "datasets-sec-insider-trades-item",
+    "secInsiderTradesSearch": "datasets-sec-insider-trades-search",
     "secInstitutionalPositionsFacets": "datasets-sec-institutional-positions-facets",
     "secInstitutionalPositionsSearch": "datasets-sec-institutional-positions-search",
+    "snkrdunkCardSalesFacets": "datasets-snkrdunk-card-sales-facets",
+    "snkrdunkCardSalesHistory": "datasets-snkrdunk-card-sales-history",
+    "snkrdunkCardSalesItem": "datasets-snkrdunk-card-sales-item",
+    "snkrdunkCardSalesSearch": "datasets-snkrdunk-card-sales-search",
+    "sofascoreMatchesFacets": "datasets-sofascore-matches-facets",
+    "sofascoreMatchesItem": "datasets-sofascore-matches-item",
+    "sofascoreMatchesSearch": "datasets-sofascore-matches-search",
     "starbucksStoresFacets": "datasets-starbucks-stores-facets",
     "starbucksStoresItem": "datasets-starbucks-stores-item",
     "starbucksStoresNearby": "datasets-starbucks-stores-nearby",
@@ -275596,6 +287601,9 @@ export const groups = {
     "threadsUsersFacets": "datasets-threads-users-facets",
     "threadsUsersItem": "datasets-threads-users-item",
     "threadsUsersSearch": "datasets-threads-users-search",
+    "tmdbTitlesFacets": "datasets-tmdb-titles-facets",
+    "tmdbTitlesItem": "datasets-tmdb-titles-item",
+    "tmdbTitlesSearch": "datasets-tmdb-titles-search",
     "trustmrrFacets": "datasets-trustmrr-facets",
     "trustmrrHistory": "datasets-trustmrr-history",
     "trustmrrItem": "datasets-trustmrr-item",
@@ -275619,6 +287627,11 @@ export const groups = {
     "xboxGamesFacets": "datasets-xbox-games-facets",
     "xboxGamesItem": "datasets-xbox-games-item",
     "xboxGamesSearch": "datasets-xbox-games-search",
+    "yelpBusinessesCategories": "datasets-yelp-businesses-categories",
+    "yelpBusinessesFacets": "datasets-yelp-businesses-facets",
+    "yelpBusinessesItem": "datasets-yelp-businesses-item",
+    "yelpBusinessesNearby": "datasets-yelp-businesses-nearby",
+    "yelpBusinessesSearch": "datasets-yelp-businesses-search",
     "youtubeCreatorsFacets": "datasets-youtube-creators-facets",
     "youtubeCreatorsItem": "datasets-youtube-creators-item",
     "youtubeCreatorsSearch": "datasets-youtube-creators-search"
@@ -275889,6 +287902,12 @@ export const groups = {
     "sections": "dw-sections"
   },
   "eBay": {
+    "ebayAppDeals": "ebay-app-deals",
+    "ebayAppItemMedia": "ebay-app-item-media",
+    "ebayAppSearch": "ebay-app-search",
+    "ebayAppStatus": "ebay-app-status",
+    "ebayAppTaxonomy": "ebay-app-taxonomy",
+    "ebayAutosuggest": "ebay-autosuggest",
     "ebayItem": "ebay-item",
     "ebayLiveStream": "ebay-live-stream",
     "ebayLiveStreamItems": "ebay-live-stream-items",
@@ -276166,7 +288185,10 @@ export const groups = {
     "search": "fanatics-search"
   },
   "fanaticsCollect": {
+    "fanaticscollectAuctionCalendar": "fanaticscollect-auction-calendar",
     "fanaticscollectAuctions": "fanaticscollect-auctions",
+    "fanaticscollectCardCatalogItem": "fanaticscollect-card-catalog-item",
+    "fanaticscollectCardCatalogSearch": "fanaticscollect-card-catalog-search",
     "fanaticscollectCategories": "fanaticscollect-categories",
     "fanaticscollectInstantPackRelease": "fanaticscollect-instant-pack-release",
     "fanaticscollectInstantPackReleases": "fanaticscollect-instant-pack-releases",
@@ -276179,6 +288201,7 @@ export const groups = {
     "fanaticscollectNewsroomFilters": "fanaticscollect-newsroom-filters",
     "fanaticscollectRecentlyRipped": "fanaticscollect-recently-ripped",
     "fanaticscollectSearch": "fanaticscollect-search",
+    "fanaticscollectSearchSuggestions": "fanaticscollect-search-suggestions",
     "fanaticscollectSoldItems": "fanaticscollect-sold-items",
     "fanaticscollectTrendingSearches": "fanaticscollect-trending-searches"
   },
@@ -276708,14 +288731,10 @@ export const groups = {
     "search": "gdelt-search",
     "timeline": "gdelt-timeline",
     "tonechart": "gdelt-tonechart",
-    "tvConceptEntities": "gdelt-tv-concept-entities",
     "tvSearch": "gdelt-tv-search",
-    "tvShowchart": "gdelt-tv-showchart",
     "tvStationchart": "gdelt-tv-stationchart",
     "tvStationdetails": "gdelt-tv-stationdetails",
-    "tvTimeline": "gdelt-tv-timeline",
-    "tvVisualEntities": "gdelt-tv-visual-entities",
-    "tvWordcloud": "gdelt-tv-wordcloud"
+    "tvTimeline": "gdelt-tv-timeline"
   },
   "gemRate": {
     "gemrateCard": "gemrate-card",
@@ -276921,6 +288940,7 @@ export const groups = {
     "lensOcr": "google-lens-ocr",
     "lensTranslate": "google-lens-translate",
     "lensVisual": "google-lens-visual",
+    "mapAutocomplete": "google-map-autocomplete",
     "mapPlace": "google-map-place",
     "mapPlacePhotos": "google-map-place-photos",
     "mapPlaceReviews": "google-map-place-reviews",
@@ -277138,6 +289158,16 @@ export const groups = {
     "hmSearch": "hm-search",
     "hmSearchSuggestions": "hm-search-suggestions",
     "hmStores": "hm-stores"
+  },
+  "hackerNews": {
+    "hackernewsItem": "hackernews-item",
+    "hackernewsItemTree": "hackernews-item-tree",
+    "hackernewsMaxitem": "hackernews-maxitem",
+    "hackernewsSearch": "hackernews-search",
+    "hackernewsSearchByDate": "hackernews-search-by-date",
+    "hackernewsStories": "hackernews-stories",
+    "hackernewsUpdates": "hackernews-updates",
+    "hackernewsUser": "hackernews-user"
   },
   "harvardBusinessReview": {
     "hbrArticle": "hbr-article",
@@ -277761,6 +289791,13 @@ export const groups = {
     "store": "kroger-store",
     "suggest": "kroger-suggest"
   },
+  "kworb": {
+    "radio": "kworb-radio",
+    "spotifyChart": "kworb-spotify-chart",
+    "spotifyCountries": "kworb-spotify-countries",
+    "spotifyTotals": "kworb-spotify-totals",
+    "spotifyTrack": "kworb-spotify-track"
+  },
   "kylieCosmetics": {
     "kyliecosmeticsCollectionProducts": "kyliecosmetics-collection-products",
     "kyliecosmeticsCollections": "kyliecosmetics-collections",
@@ -277929,6 +289966,9 @@ export const groups = {
     "linkedinProductCategories": "linkedin-product-categories",
     "linkedinProductsSearch": "linkedin-products-search",
     "linkedinShowcase": "linkedin-showcase"
+  },
+  "linkme": {
+    "page": "linkme-page"
   },
   "liquipedia": {
     "allPages": "liquipedia-all-pages",
@@ -279177,6 +291217,9 @@ export const groups = {
     "physorgNews": "physorg-news",
     "physorgSections": "physorg-sections"
   },
+  "pillar": {
+    "page": "pillar-page"
+  },
   "pineDrama": {
     "pinedramaBrowse": "pinedrama-browse",
     "pinedramaDrama": "pinedrama-drama",
@@ -280119,6 +292162,7 @@ export const groups = {
     "sofascoreCategories": "sofascore-categories",
     "sofascoreCategoryTournaments": "sofascore-category-tournaments",
     "sofascoreDailyCategories": "sofascore-daily-categories",
+    "sofascoreDayMatches": "sofascore-day-matches",
     "sofascoreDefaultTournaments": "sofascore-default-tournaments",
     "sofascoreDraft": "sofascore-draft",
     "sofascoreDraftPicks": "sofascore-draft-picks",
@@ -280188,6 +292232,7 @@ export const groups = {
     "sofascoreSearch": "sofascore-search",
     "sofascoreSearchTyped": "sofascore-search-typed",
     "sofascoreSeasonEvents": "sofascore-season-events",
+    "sofascoreSeasonMatches": "sofascore-season-matches",
     "sofascoreSports": "sofascore-sports",
     "sofascoreStage": "sofascore-stage",
     "sofascoreStageCategories": "sofascore-stage-categories",
@@ -280460,6 +292505,9 @@ export const groups = {
     "showEpisodes": "spotify-podcasts-show-episodes",
     "showRecommendations": "spotify-podcasts-show-recommendations"
   },
+  "stan": {
+    "page": "stan-page"
+  },
   "staples": {
     "category": "staples-category",
     "product": "staples-product"
@@ -280477,10 +292525,19 @@ export const groups = {
   "steam": {
     "achievements": "steam-achievements",
     "app": "steam-app",
+    "appDepots": "steam-app-depots",
     "appDlc": "steam-app-dlc",
+    "appEvents": "steam-app-events",
+    "appFollowers": "steam-app-followers",
+    "appInfo": "steam-app-info",
     "appMedia": "steam-app-media",
     "appMediaDiscovery": "steam-app-media-discovery",
+    "appUpdates": "steam-app-updates",
+    "bundle": "steam-bundle",
+    "catalog": "steam-catalog",
+    "categories": "steam-categories",
     "category": "steam-category",
+    "changes": "steam-changes",
     "chartsBestOfYear": "steam-charts-best-of-year",
     "chartsConcurrent": "steam-charts-concurrent",
     "chartsMonthlyTopReleases": "steam-charts-monthly-top-releases",
@@ -280494,6 +292551,10 @@ export const groups = {
     "creatorProfile": "steam-creator-profile",
     "creatorWorkshop": "steam-creator-workshop",
     "creatorWorkshopDiscovery": "steam-creator-workshop-discovery",
+    "curator": "steam-curator",
+    "curatorLists": "steam-curator-lists",
+    "curatorReviews": "steam-curator-reviews",
+    "curators": "steam-curators",
     "discussionBoardTopics": "steam-discussion-board-topics",
     "discussionBoards": "steam-discussion-boards",
     "discussionSearch": "steam-discussion-search",
@@ -280514,11 +292575,20 @@ export const groups = {
     "marketSearch": "steam-market-search",
     "news": "steam-news",
     "package": "steam-package",
+    "packageContents": "steam-package-contents",
     "players": "steam-players",
+    "pointsShopApps": "steam-points-shop-apps",
+    "pointsShopItems": "steam-points-shop-items",
+    "promotions": "steam-promotions",
     "reviews": "steam-reviews",
     "reviewsHistogram": "steam-reviews-histogram",
     "search": "steam-search",
+    "searchFilters": "steam-search-filters",
     "searchResults": "steam-search-results",
+    "statsBandwidth": "steam-stats-bandwidth",
+    "statsDownloads": "steam-stats-downloads",
+    "statsDownloadsNetworks": "steam-stats-downloads-networks",
+    "statsUsers": "steam-stats-users",
     "steamspy": "steam-steamspy",
     "tags": "steam-tags",
     "tagsList": "steam-tags-list",
@@ -280528,6 +292598,13 @@ export const groups = {
     "workshopComments": "steam-workshop-comments",
     "workshopDiscovery": "steam-workshop-discovery",
     "workshopItem": "steam-workshop-item"
+  },
+  "steamCharts": {
+    "steamchartsApp": "steamcharts-app",
+    "steamchartsAppHistory": "steamcharts-app-history",
+    "steamchartsSearch": "steamcharts-search",
+    "steamchartsTop": "steamcharts-top",
+    "steamchartsTrending": "steamcharts-trending"
   },
   "steveMadden": {
     "stevemaddenCollectionProducts": "stevemadden-collection-products",
@@ -280666,6 +292743,9 @@ export const groups = {
     "taptapTagGames": "taptap-tag-games",
     "taptapTopCharts": "taptap-top-charts"
   },
+  "taplink": {
+    "page": "taplink-page"
+  },
   "target": {
     "categories": "target-categories",
     "categoryProducts": "target-category-products",
@@ -280675,6 +292755,44 @@ export const groups = {
     "reviews": "target-reviews",
     "search": "target-search",
     "stores": "target-stores"
+  },
+  "tcdb": {
+    "birthdays": "tcdb-birthdays",
+    "card": "tcdb-card",
+    "cardOfTheDay": "tcdb-card-of-the-day",
+    "cardPrices": "tcdb-card-prices",
+    "cardRankings": "tcdb-card-rankings",
+    "cardSearch": "tcdb-card-search",
+    "cardShow": "tcdb-card-show",
+    "cardShows": "tcdb-card-shows",
+    "companies": "tcdb-companies",
+    "filterOptions": "tcdb-filter-options",
+    "glossary": "tcdb-glossary",
+    "hallOfFame": "tcdb-hall-of-fame",
+    "inMemoriam": "tcdb-in-memoriam",
+    "names": "tcdb-names",
+    "person": "tcdb-person",
+    "publication": "tcdb-publication",
+    "publications": "tcdb-publications",
+    "releases": "tcdb-releases",
+    "search": "tcdb-search",
+    "set": "tcdb-set",
+    "setChecklist": "tcdb-set-checklist",
+    "setFilters": "tcdb-set-filters",
+    "setImages": "tcdb-set-images",
+    "setIndex": "tcdb-set-index",
+    "setInserts": "tcdb-set-inserts",
+    "setPrices": "tcdb-set-prices",
+    "setTypes": "tcdb-set-types",
+    "sets": "tcdb-sets",
+    "tagged": "tcdb-tagged",
+    "tags": "tcdb-tags",
+    "team": "tcdb-team",
+    "teamPeople": "tcdb-team-people",
+    "teams": "tcdb-teams",
+    "topCollectors": "tcdb-top-collectors",
+    "topSearches": "tcdb-top-searches",
+    "topSets": "tcdb-top-sets"
   },
   "tcgplayer": {
     "filters": "tcgplayer-filters",
@@ -280998,6 +293116,8 @@ export const groups = {
     "creativeCenterHashtags": "tiktok-creative-center-hashtags",
     "creativeCenterVideos": "tiktok-creative-center-videos",
     "explore": "tiktok-explore",
+    "liveCategories": "tiktok-live-categories",
+    "liveFeed": "tiktok-live-feed",
     "mobileAnchorList": "tiktok-mobile-anchor-list",
     "mobileCollectionDetail": "tiktok-mobile-collection-detail",
     "mobileCollectionList": "tiktok-mobile-collection-list",
@@ -281068,6 +293188,12 @@ export const groups = {
     "search": "tiktok-search",
     "searchHashtag": "tiktok-search-hashtag",
     "searchUser": "tiktok-search-user",
+    "shortdramaCategories": "tiktok-shortdrama-categories",
+    "shortdramaCreator": "tiktok-shortdrama-creator",
+    "shortdramaDetail": "tiktok-shortdrama-detail",
+    "shortdramaEpisodes": "tiktok-shortdrama-episodes",
+    "shortdramaList": "tiktok-shortdrama-list",
+    "shortdramaRecommendations": "tiktok-shortdrama-recommendations",
     "topAdsAnalysis": "tiktok-top-ads-analysis",
     "topAdsDetail": "tiktok-top-ads-detail",
     "topAdsFilters": "tiktok-top-ads-filters",
@@ -282085,7 +294211,7 @@ export const groups = {
   }
 };
 
-export const operationCount = 6666;
+export const operationCount = 6889;
 
 // PascalCase aliases for every operation id, for discoverable, typo-safe
 // dynamic calls: client.request(OperationIds.BingSearch, { q: "coffee" }).
@@ -282169,21 +294295,30 @@ export const OperationIds = Object.freeze({
   "AllbirdsSitemaps": "allbirds-sitemaps",
   "AllbirdsStore": "allbirds-store",
   "AltAsset": "alt-asset",
+  "AltAuctionBids": "alt-auction-bids",
   "AltAuctions": "alt-auctions",
   "AltCardSearch": "alt-card-search",
   "AltCategories": "alt-categories",
+  "AltCert": "alt-cert",
   "AltListing": "alt-listing",
   "AltMarketTrends": "alt-market-trends",
   "AltSearch": "alt-search",
   "AltSoldListings": "alt-sold-listings",
   "AltTopMovers": "alt-top-movers",
+  "AltValueHistory": "alt-value-history",
   "AmazonCharts": "amazon-charts",
   "AmazonChartsCategories": "amazon-charts-categories",
+  "AmazonDeals": "amazon-deals",
   "AmazonJobsCategories": "amazon-jobs-categories",
   "AmazonJobsJob": "amazon-jobs-job",
   "AmazonJobsSearch": "amazon-jobs-search",
   "AmazonProduct": "amazon-product",
+  "AmazonProductOffers": "amazon-product-offers",
   "AmazonSearch": "amazon-search",
+  "AmazonSearchDepartments": "amazon-search-departments",
+  "AmazonSearchFilters": "amazon-search-filters",
+  "AmazonSeller": "amazon-seller",
+  "AmazonSellerFeedback": "amazon-seller-feedback",
   "AmazonSuggest": "amazon-suggest",
   "AndroidAuthorityAndroidauthorityArticle": "androidauthority-article",
   "AndroidAuthorityAndroidauthorityHeadlines": "androidauthority-headlines",
@@ -282399,9 +294534,6 @@ export const OperationIds = Object.freeze({
   "BbcHeadlines": "bbc-headlines",
   "BbcLive": "bbc-live",
   "BbcSearch": "bbc-search",
-  "BeckettPopReportCard": "beckett-pop-report-card",
-  "BeckettPopReportCards": "beckett-pop-report-cards",
-  "BeckettPopReportSearch": "beckett-pop-report-search",
   "BenzingaArticle": "benzinga-article",
   "BenzingaHeadlines": "benzinga-headlines",
   "BenzingaNews": "benzinga-news",
@@ -282422,14 +294554,66 @@ export const OperationIds = Object.freeze({
   "BigCommerceBigcommerceProduct": "bigcommerce-product",
   "BigCommerceBigcommerceSearch": "bigcommerce-search",
   "BilibiliAnimeHome": "bilibili-anime-home",
+  "BilibiliArticle": "bilibili-article",
+  "BilibiliArticleCategories": "bilibili-article-categories",
+  "BilibiliArticleRanking": "bilibili-article-ranking",
+  "BilibiliArticles": "bilibili-articles",
   "BilibiliAutocomplete": "bilibili-autocomplete",
+  "BilibiliCategories": "bilibili-categories",
+  "BilibiliCategoryRanking": "bilibili-category-ranking",
+  "BilibiliCategoryTags": "bilibili-category-tags",
+  "BilibiliCategoryVideos": "bilibili-category-videos",
+  "BilibiliComicRanking": "bilibili-comic-ranking",
+  "BilibiliCommentReplies": "bilibili-comment-replies",
+  "BilibiliComments": "bilibili-comments",
   "BilibiliCreator": "bilibili-creator",
+  "BilibiliCreatorArticles": "bilibili-creator-articles",
+  "BilibiliCreatorCollectionVideos": "bilibili-creator-collection-videos",
+  "BilibiliCreatorCollections": "bilibili-creator-collections",
+  "BilibiliCreatorStats": "bilibili-creator-stats",
   "BilibiliCreatorTopVideo": "bilibili-creator-top-video",
+  "BilibiliCreatorVideos": "bilibili-creator-videos",
+  "BilibiliEsportsFilters": "bilibili-esports-filters",
+  "BilibiliEsportsMatches": "bilibili-esports-matches",
+  "BilibiliEventCities": "bilibili-event-cities",
+  "BilibiliEvents": "bilibili-events",
   "BilibiliGuochuangHome": "bilibili-guochuang-home",
+  "BilibiliLiveAreas": "bilibili-live-areas",
+  "BilibiliLiveRoom": "bilibili-live-room",
+  "BilibiliLiveRooms": "bilibili-live-rooms",
+  "BilibiliLiveStatus": "bilibili-live-status",
+  "BilibiliLiveSupporters": "bilibili-live-supporters",
+  "BilibiliMediaFilters": "bilibili-media-filters",
+  "BilibiliMediaIndex": "bilibili-media-index",
+  "BilibiliMediaRanking": "bilibili-media-ranking",
+  "BilibiliMediaRecommendations": "bilibili-media-recommendations",
+  "BilibiliMediaReviews": "bilibili-media-reviews",
+  "BilibiliMediaSchedule": "bilibili-media-schedule",
+  "BilibiliMediaSeason": "bilibili-media-season",
+  "BilibiliMusicChart": "bilibili-music-chart",
+  "BilibiliMusicCharts": "bilibili-music-charts",
+  "BilibiliMusicTrack": "bilibili-music-track",
+  "BilibiliMusicVideos": "bilibili-music-videos",
   "BilibiliMustWatch": "bilibili-must-watch",
   "BilibiliPopular": "bilibili-popular",
   "BilibiliRanking": "bilibili-ranking",
+  "BilibiliRelatedVideos": "bilibili-related-videos",
+  "BilibiliSearchArticles": "bilibili-search-articles",
+  "BilibiliSearchCreators": "bilibili-search-creators",
+  "BilibiliSearchLive": "bilibili-search-live",
+  "BilibiliSearchMedia": "bilibili-search-media",
+  "BilibiliSearchTopics": "bilibili-search-topics",
+  "BilibiliSearchVideos": "bilibili-search-videos",
+  "BilibiliTag": "bilibili-tag",
+  "BilibiliTagVideos": "bilibili-tag-videos",
+  "BilibiliTopic": "bilibili-topic",
+  "BilibiliTopicPosts": "bilibili-topic-posts",
+  "BilibiliTrendingSearches": "bilibili-trending-searches",
   "BilibiliVerticalHome": "bilibili-vertical-home",
+  "BilibiliVideoDanmaku": "bilibili-video-danmaku",
+  "BilibiliVideoParts": "bilibili-video-parts",
+  "BilibiliVideoTags": "bilibili-video-tags",
+  "BilibiliVideos": "bilibili-videos",
   "BilibiliWeekly": "bilibili-weekly",
   "BillboardArticle": "billboard-article",
   "BillboardAuthor": "billboard-author",
@@ -283033,6 +295217,13 @@ export const OperationIds = Object.freeze({
   "CricinfoVenue": "cricinfo-venue",
   "CricinfoVenueMatches": "cricinfo-venue-matches",
   "CricinfoVideos": "cricinfo-videos",
+  "CrunchbaseAcquisition": "crunchbase-acquisition",
+  "CrunchbaseEvent": "crunchbase-event",
+  "CrunchbaseFilters": "crunchbase-filters",
+  "CrunchbaseFundingRound": "crunchbase-funding-round",
+  "CrunchbaseHub": "crunchbase-hub",
+  "CrunchbaseOrganization": "crunchbase-organization",
+  "CrunchbasePerson": "crunchbase-person",
   "CrunchyrollBrowse": "crunchyroll-browse",
   "CrunchyrollBrowseIndex": "crunchyroll-browse-index",
   "CrunchyrollCategories": "crunchyroll-categories",
@@ -283122,6 +295313,10 @@ export const OperationIds = Object.freeze({
   "DatasetsAirbnbMarketsItem": "datasets-airbnb-markets-item",
   "DatasetsAirbnbMarketsNearby": "datasets-airbnb-markets-nearby",
   "DatasetsAirbnbMarketsSearch": "datasets-airbnb-markets-search",
+  "DatasetsAltCardSalesFacets": "datasets-alt-card-sales-facets",
+  "DatasetsAltCardSalesHistory": "datasets-alt-card-sales-history",
+  "DatasetsAltCardSalesItem": "datasets-alt-card-sales-item",
+  "DatasetsAltCardSalesSearch": "datasets-alt-card-sales-search",
   "DatasetsAntibotDomainsFacets": "datasets-antibot-domains-facets",
   "DatasetsAntibotDomainsItem": "datasets-antibot-domains-item",
   "DatasetsAntibotDomainsSearch": "datasets-antibot-domains-search",
@@ -283139,12 +295334,18 @@ export const OperationIds = Object.freeze({
   "DatasetsAppsChartsFacets": "datasets-apps-charts-facets",
   "DatasetsAppsChartsItem": "datasets-apps-charts-item",
   "DatasetsAppsChartsSearch": "datasets-apps-charts-search",
+  "DatasetsAppsEditorialFacets": "datasets-apps-editorial-facets",
+  "DatasetsAppsEditorialItem": "datasets-apps-editorial-item",
+  "DatasetsAppsEditorialSearch": "datasets-apps-editorial-search",
   "DatasetsAppsFacets": "datasets-apps-facets",
   "DatasetsAppsItem": "datasets-apps-item",
   "DatasetsAppsReviewsFacets": "datasets-apps-reviews-facets",
   "DatasetsAppsReviewsItem": "datasets-apps-reviews-item",
   "DatasetsAppsReviewsSearch": "datasets-apps-reviews-search",
   "DatasetsAppsSearch": "datasets-apps-search",
+  "DatasetsAudibleAudiobooksFacets": "datasets-audible-audiobooks-facets",
+  "DatasetsAudibleAudiobooksItem": "datasets-audible-audiobooks-item",
+  "DatasetsAudibleAudiobooksSearch": "datasets-audible-audiobooks-search",
   "DatasetsBbbBusinessesFacets": "datasets-bbb-businesses-facets",
   "DatasetsBbbBusinessesItem": "datasets-bbb-businesses-item",
   "DatasetsBbbBusinessesSearch": "datasets-bbb-businesses-search",
@@ -283157,6 +295358,9 @@ export const OperationIds = Object.freeze({
   "DatasetsBoxofficemojoFacets": "datasets-boxofficemojo-facets",
   "DatasetsBoxofficemojoItem": "datasets-boxofficemojo-item",
   "DatasetsBoxofficemojoSearch": "datasets-boxofficemojo-search",
+  "DatasetsBoxofficemojoWeekendsFacets": "datasets-boxofficemojo-weekends-facets",
+  "DatasetsBoxofficemojoWeekendsItem": "datasets-boxofficemojo-weekends-item",
+  "DatasetsBoxofficemojoWeekendsSearch": "datasets-boxofficemojo-weekends-search",
   "DatasetsChromeExtensionsChanges": "datasets-chrome-extensions-changes",
   "DatasetsChromeExtensionsFacets": "datasets-chrome-extensions-facets",
   "DatasetsChromeExtensionsHistory": "datasets-chrome-extensions-history",
@@ -283175,12 +295379,33 @@ export const OperationIds = Object.freeze({
   "DatasetsCreatorsFacets": "datasets-creators-facets",
   "DatasetsCreatorsItem": "datasets-creators-item",
   "DatasetsCreatorsSearch": "datasets-creators-search",
+  "DatasetsCrunchbaseAcquisitionsFacets": "datasets-crunchbase-acquisitions-facets",
+  "DatasetsCrunchbaseAcquisitionsItem": "datasets-crunchbase-acquisitions-item",
+  "DatasetsCrunchbaseAcquisitionsSearch": "datasets-crunchbase-acquisitions-search",
+  "DatasetsCrunchbaseChangesFacets": "datasets-crunchbase-changes-facets",
+  "DatasetsCrunchbaseChangesItem": "datasets-crunchbase-changes-item",
+  "DatasetsCrunchbaseChangesSearch": "datasets-crunchbase-changes-search",
+  "DatasetsCrunchbaseEventsFacets": "datasets-crunchbase-events-facets",
+  "DatasetsCrunchbaseEventsItem": "datasets-crunchbase-events-item",
+  "DatasetsCrunchbaseEventsSearch": "datasets-crunchbase-events-search",
+  "DatasetsCrunchbaseFundingRoundsFacets": "datasets-crunchbase-funding-rounds-facets",
+  "DatasetsCrunchbaseFundingRoundsItem": "datasets-crunchbase-funding-rounds-item",
+  "DatasetsCrunchbaseFundingRoundsSearch": "datasets-crunchbase-funding-rounds-search",
+  "DatasetsCrunchbaseHubsFacets": "datasets-crunchbase-hubs-facets",
+  "DatasetsCrunchbaseHubsItem": "datasets-crunchbase-hubs-item",
+  "DatasetsCrunchbaseHubsSearch": "datasets-crunchbase-hubs-search",
+  "DatasetsCrunchbaseNewsFacets": "datasets-crunchbase-news-facets",
+  "DatasetsCrunchbaseNewsItem": "datasets-crunchbase-news-item",
+  "DatasetsCrunchbaseNewsSearch": "datasets-crunchbase-news-search",
   "DatasetsCrunchbaseOrganizationsFacets": "datasets-crunchbase-organizations-facets",
   "DatasetsCrunchbaseOrganizationsItem": "datasets-crunchbase-organizations-item",
   "DatasetsCrunchbaseOrganizationsSearch": "datasets-crunchbase-organizations-search",
   "DatasetsCrunchbasePeopleFacets": "datasets-crunchbase-people-facets",
   "DatasetsCrunchbasePeopleItem": "datasets-crunchbase-people-item",
   "DatasetsCrunchbasePeopleSearch": "datasets-crunchbase-people-search",
+  "DatasetsCrunchbaseUnicornsFacets": "datasets-crunchbase-unicorns-facets",
+  "DatasetsCrunchbaseUnicornsItem": "datasets-crunchbase-unicorns-item",
+  "DatasetsCrunchbaseUnicornsSearch": "datasets-crunchbase-unicorns-search",
   "DatasetsDeadwebDomainsFacets": "datasets-deadweb-domains-facets",
   "DatasetsDeadwebDomainsItem": "datasets-deadweb-domains-item",
   "DatasetsDeadwebDomainsSearch": "datasets-deadweb-domains-search",
@@ -283192,6 +295417,9 @@ export const OperationIds = Object.freeze({
   "DatasetsFacebookPagesFacets": "datasets-facebook-pages-facets",
   "DatasetsFacebookPagesItem": "datasets-facebook-pages-item",
   "DatasetsFacebookPagesSearch": "datasets-facebook-pages-search",
+  "DatasetsFanaticscollectCardSalesFacets": "datasets-fanaticscollect-card-sales-facets",
+  "DatasetsFanaticscollectCardSalesItem": "datasets-fanaticscollect-card-sales-item",
+  "DatasetsFanaticscollectCardSalesSearch": "datasets-fanaticscollect-card-sales-search",
   "DatasetsGabAccountsFacets": "datasets-gab-accounts-facets",
   "DatasetsGabAccountsItem": "datasets-gab-accounts-item",
   "DatasetsGabAccountsSearch": "datasets-gab-accounts-search",
@@ -283212,6 +295440,9 @@ export const OperationIds = Object.freeze({
   "DatasetsGoogleMapBusinessesItem": "datasets-google-map-businesses-item",
   "DatasetsGoogleMapBusinessesNearby": "datasets-google-map-businesses-nearby",
   "DatasetsGoogleMapBusinessesSearch": "datasets-google-map-businesses-search",
+  "DatasetsH1BsponsorsFacets": "datasets-h1b-sponsors-facets",
+  "DatasetsH1BsponsorsItem": "datasets-h1b-sponsors-item",
+  "DatasetsH1BsponsorsSearch": "datasets-h1b-sponsors-search",
   "DatasetsHousingMarketsFacets": "datasets-housing-markets-facets",
   "DatasetsHousingMarketsItem": "datasets-housing-markets-item",
   "DatasetsHousingMarketsSearch": "datasets-housing-markets-search",
@@ -283227,6 +295458,9 @@ export const OperationIds = Object.freeze({
   "DatasetsJournalistsFacets": "datasets-journalists-facets",
   "DatasetsJournalistsItem": "datasets-journalists-item",
   "DatasetsJournalistsSearch": "datasets-journalists-search",
+  "DatasetsJustwatchTitlesFacets": "datasets-justwatch-titles-facets",
+  "DatasetsJustwatchTitlesItem": "datasets-justwatch-titles-item",
+  "DatasetsJustwatchTitlesSearch": "datasets-justwatch-titles-search",
   "DatasetsLinkedinCompaniesFacets": "datasets-linkedin-companies-facets",
   "DatasetsLinkedinCompaniesItem": "datasets-linkedin-companies-item",
   "DatasetsLinkedinCompaniesSearch": "datasets-linkedin-companies-search",
@@ -283282,8 +295516,18 @@ export const OperationIds = Object.freeze({
   "DatasetsSecCompaniesInsider": "datasets-sec-companies-insider",
   "DatasetsSecCompaniesItem": "datasets-sec-companies-item",
   "DatasetsSecCompaniesSearch": "datasets-sec-companies-search",
+  "DatasetsSecInsiderTradesFacets": "datasets-sec-insider-trades-facets",
+  "DatasetsSecInsiderTradesItem": "datasets-sec-insider-trades-item",
+  "DatasetsSecInsiderTradesSearch": "datasets-sec-insider-trades-search",
   "DatasetsSecInstitutionalPositionsFacets": "datasets-sec-institutional-positions-facets",
   "DatasetsSecInstitutionalPositionsSearch": "datasets-sec-institutional-positions-search",
+  "DatasetsSnkrdunkCardSalesFacets": "datasets-snkrdunk-card-sales-facets",
+  "DatasetsSnkrdunkCardSalesHistory": "datasets-snkrdunk-card-sales-history",
+  "DatasetsSnkrdunkCardSalesItem": "datasets-snkrdunk-card-sales-item",
+  "DatasetsSnkrdunkCardSalesSearch": "datasets-snkrdunk-card-sales-search",
+  "DatasetsSofascoreMatchesFacets": "datasets-sofascore-matches-facets",
+  "DatasetsSofascoreMatchesItem": "datasets-sofascore-matches-item",
+  "DatasetsSofascoreMatchesSearch": "datasets-sofascore-matches-search",
   "DatasetsStarbucksStoresFacets": "datasets-starbucks-stores-facets",
   "DatasetsStarbucksStoresItem": "datasets-starbucks-stores-item",
   "DatasetsStarbucksStoresNearby": "datasets-starbucks-stores-nearby",
@@ -283318,6 +295562,9 @@ export const OperationIds = Object.freeze({
   "DatasetsThreadsUsersFacets": "datasets-threads-users-facets",
   "DatasetsThreadsUsersItem": "datasets-threads-users-item",
   "DatasetsThreadsUsersSearch": "datasets-threads-users-search",
+  "DatasetsTmdbTitlesFacets": "datasets-tmdb-titles-facets",
+  "DatasetsTmdbTitlesItem": "datasets-tmdb-titles-item",
+  "DatasetsTmdbTitlesSearch": "datasets-tmdb-titles-search",
   "DatasetsTrustmrrFacets": "datasets-trustmrr-facets",
   "DatasetsTrustmrrHistory": "datasets-trustmrr-history",
   "DatasetsTrustmrrItem": "datasets-trustmrr-item",
@@ -283341,6 +295588,11 @@ export const OperationIds = Object.freeze({
   "DatasetsXboxGamesFacets": "datasets-xbox-games-facets",
   "DatasetsXboxGamesItem": "datasets-xbox-games-item",
   "DatasetsXboxGamesSearch": "datasets-xbox-games-search",
+  "DatasetsYelpBusinessesCategories": "datasets-yelp-businesses-categories",
+  "DatasetsYelpBusinessesFacets": "datasets-yelp-businesses-facets",
+  "DatasetsYelpBusinessesItem": "datasets-yelp-businesses-item",
+  "DatasetsYelpBusinessesNearby": "datasets-yelp-businesses-nearby",
+  "DatasetsYelpBusinessesSearch": "datasets-yelp-businesses-search",
   "DatasetsYoutubeCreatorsFacets": "datasets-youtube-creators-facets",
   "DatasetsYoutubeCreatorsItem": "datasets-youtube-creators-item",
   "DatasetsYoutubeCreatorsSearch": "datasets-youtube-creators-search",
@@ -283559,6 +295811,12 @@ export const OperationIds = Object.freeze({
   "DwHeadlines": "dw-headlines",
   "DwNews": "dw-news",
   "DwSections": "dw-sections",
+  "EBayEbayAppDeals": "ebay-app-deals",
+  "EBayEbayAppItemMedia": "ebay-app-item-media",
+  "EBayEbayAppSearch": "ebay-app-search",
+  "EBayEbayAppStatus": "ebay-app-status",
+  "EBayEbayAppTaxonomy": "ebay-app-taxonomy",
+  "EBayEbayAutosuggest": "ebay-autosuggest",
   "EBayEbayItem": "ebay-item",
   "EBayEbayLiveStream": "ebay-live-stream",
   "EBayEbayLiveStreamItems": "ebay-live-stream-items",
@@ -283796,7 +296054,10 @@ export const OperationIds = Object.freeze({
   "FanDuelFanduelSportsbookTrending": "fanduel-sportsbook-trending",
   "FanaticsCategories": "fanatics-categories",
   "FanaticsCategory": "fanatics-category",
+  "FanaticsCollectFanaticscollectAuctionCalendar": "fanaticscollect-auction-calendar",
   "FanaticsCollectFanaticscollectAuctions": "fanaticscollect-auctions",
+  "FanaticsCollectFanaticscollectCardCatalogItem": "fanaticscollect-card-catalog-item",
+  "FanaticsCollectFanaticscollectCardCatalogSearch": "fanaticscollect-card-catalog-search",
   "FanaticsCollectFanaticscollectCategories": "fanaticscollect-categories",
   "FanaticsCollectFanaticscollectInstantPackRelease": "fanaticscollect-instant-pack-release",
   "FanaticsCollectFanaticscollectInstantPackReleases": "fanaticscollect-instant-pack-releases",
@@ -283809,6 +296070,7 @@ export const OperationIds = Object.freeze({
   "FanaticsCollectFanaticscollectNewsroomFilters": "fanaticscollect-newsroom-filters",
   "FanaticsCollectFanaticscollectRecentlyRipped": "fanaticscollect-recently-ripped",
   "FanaticsCollectFanaticscollectSearch": "fanaticscollect-search",
+  "FanaticsCollectFanaticscollectSearchSuggestions": "fanaticscollect-search-suggestions",
   "FanaticsCollectFanaticscollectSoldItems": "fanaticscollect-sold-items",
   "FanaticsCollectFanaticscollectTrendingSearches": "fanaticscollect-trending-searches",
   "FanaticsLiveFanaticsliveBreak": "fanaticslive-break",
@@ -284266,14 +296528,10 @@ export const OperationIds = Object.freeze({
   "GdeltSearch": "gdelt-search",
   "GdeltTimeline": "gdelt-timeline",
   "GdeltTonechart": "gdelt-tonechart",
-  "GdeltTvConceptEntities": "gdelt-tv-concept-entities",
   "GdeltTvSearch": "gdelt-tv-search",
-  "GdeltTvShowchart": "gdelt-tv-showchart",
   "GdeltTvStationchart": "gdelt-tv-stationchart",
   "GdeltTvStationdetails": "gdelt-tv-stationdetails",
   "GdeltTvTimeline": "gdelt-tv-timeline",
-  "GdeltTvVisualEntities": "gdelt-tv-visual-entities",
-  "GdeltTvWordcloud": "gdelt-tv-wordcloud",
   "GemRateGemrateCard": "gemrate-card",
   "GemRateGemrateCategories": "gemrate-categories",
   "GemRateGemrateGradingTrends": "gemrate-grading-trends",
@@ -284449,6 +296707,7 @@ export const OperationIds = Object.freeze({
   "GoogleLensOcr": "google-lens-ocr",
   "GoogleLensTranslate": "google-lens-translate",
   "GoogleLensVisual": "google-lens-visual",
+  "GoogleMapAutocomplete": "google-map-autocomplete",
   "GoogleMapPlace": "google-map-place",
   "GoogleMapPlacePhotos": "google-map-place-photos",
   "GoogleMapPlaceReviews": "google-map-place-reviews",
@@ -284630,6 +296889,14 @@ export const OperationIds = Object.freeze({
   "HMHmSearch": "hm-search",
   "HMHmSearchSuggestions": "hm-search-suggestions",
   "HMHmStores": "hm-stores",
+  "HackerNewsHackernewsItem": "hackernews-item",
+  "HackerNewsHackernewsItemTree": "hackernews-item-tree",
+  "HackerNewsHackernewsMaxitem": "hackernews-maxitem",
+  "HackerNewsHackernewsSearch": "hackernews-search",
+  "HackerNewsHackernewsSearchByDate": "hackernews-search-by-date",
+  "HackerNewsHackernewsStories": "hackernews-stories",
+  "HackerNewsHackernewsUpdates": "hackernews-updates",
+  "HackerNewsHackernewsUser": "hackernews-user",
   "HarvardBusinessReviewHbrArticle": "hbr-article",
   "HarvardBusinessReviewHbrCategories": "hbr-categories",
   "HarvardBusinessReviewHbrHeadlines": "hbr-headlines",
@@ -285138,6 +297405,11 @@ export const OperationIds = Object.freeze({
   "KrogerSearch": "kroger-search",
   "KrogerStore": "kroger-store",
   "KrogerSuggest": "kroger-suggest",
+  "KworbRadio": "kworb-radio",
+  "KworbSpotifyChart": "kworb-spotify-chart",
+  "KworbSpotifyCountries": "kworb-spotify-countries",
+  "KworbSpotifyTotals": "kworb-spotify-totals",
+  "KworbSpotifyTrack": "kworb-spotify-track",
   "KylieCosmeticsKyliecosmeticsCollectionProducts": "kyliecosmetics-collection-products",
   "KylieCosmeticsKyliecosmeticsCollections": "kyliecosmetics-collections",
   "KylieCosmeticsKyliecosmeticsPage": "kyliecosmetics-page",
@@ -285291,6 +297563,7 @@ export const OperationIds = Object.freeze({
   "LinkedInLinkedinProductCategories": "linkedin-product-categories",
   "LinkedInLinkedinProductsSearch": "linkedin-products-search",
   "LinkedInLinkedinShowcase": "linkedin-showcase",
+  "LinkmePage": "linkme-page",
   "LiquipediaAllPages": "liquipedia-all-pages",
   "LiquipediaBacklinks": "liquipedia-backlinks",
   "LiquipediaCategories": "liquipedia-categories",
@@ -286338,6 +298611,7 @@ export const OperationIds = Object.freeze({
   "PhysOrgPhysorgHeadlines": "physorg-headlines",
   "PhysOrgPhysorgNews": "physorg-news",
   "PhysOrgPhysorgSections": "physorg-sections",
+  "PillarPage": "pillar-page",
   "PineDramaPinedramaBrowse": "pinedrama-browse",
   "PineDramaPinedramaDrama": "pinedrama-drama",
   "PineDramaPinedramaFilters": "pinedrama-filters",
@@ -287127,6 +299401,7 @@ export const OperationIds = Object.freeze({
   "SofaScoreSofascoreCategories": "sofascore-categories",
   "SofaScoreSofascoreCategoryTournaments": "sofascore-category-tournaments",
   "SofaScoreSofascoreDailyCategories": "sofascore-daily-categories",
+  "SofaScoreSofascoreDayMatches": "sofascore-day-matches",
   "SofaScoreSofascoreDefaultTournaments": "sofascore-default-tournaments",
   "SofaScoreSofascoreDraft": "sofascore-draft",
   "SofaScoreSofascoreDraftPicks": "sofascore-draft-picks",
@@ -287196,6 +299471,7 @@ export const OperationIds = Object.freeze({
   "SofaScoreSofascoreSearch": "sofascore-search",
   "SofaScoreSofascoreSearchTyped": "sofascore-search-typed",
   "SofaScoreSofascoreSeasonEvents": "sofascore-season-events",
+  "SofaScoreSofascoreSeasonMatches": "sofascore-season-matches",
   "SofaScoreSofascoreSports": "sofascore-sports",
   "SofaScoreSofascoreStage": "sofascore-stage",
   "SofaScoreSofascoreStageCategories": "sofascore-stage-categories",
@@ -287443,6 +299719,7 @@ export const OperationIds = Object.freeze({
   "SpotifyTrackRecommended": "spotify-track-recommended",
   "SpotifyTrackSimilarAlbums": "spotify-track-similar-albums",
   "SpotifyTracksSearch": "spotify-tracks-search",
+  "StanPage": "stan-page",
   "StaplesCategory": "staples-category",
   "StaplesProduct": "staples-product",
   "StarbucksMenu": "starbucks-menu",
@@ -287453,15 +299730,29 @@ export const OperationIds = Object.freeze({
   "StartpageSuggest": "startpage-suggest",
   "SteamAchievements": "steam-achievements",
   "SteamApp": "steam-app",
+  "SteamAppDepots": "steam-app-depots",
   "SteamAppDlc": "steam-app-dlc",
+  "SteamAppEvents": "steam-app-events",
+  "SteamAppFollowers": "steam-app-followers",
+  "SteamAppInfo": "steam-app-info",
   "SteamAppMedia": "steam-app-media",
   "SteamAppMediaDiscovery": "steam-app-media-discovery",
+  "SteamAppUpdates": "steam-app-updates",
+  "SteamBundle": "steam-bundle",
+  "SteamCatalog": "steam-catalog",
+  "SteamCategories": "steam-categories",
   "SteamCategory": "steam-category",
+  "SteamChanges": "steam-changes",
   "SteamChartsBestOfYear": "steam-charts-best-of-year",
   "SteamChartsConcurrent": "steam-charts-concurrent",
   "SteamChartsMonthlyTopReleases": "steam-charts-monthly-top-releases",
   "SteamChartsMostPlayed": "steam-charts-most-played",
   "SteamChartsSteamDeck": "steam-charts-steam-deck",
+  "SteamChartsSteamchartsApp": "steamcharts-app",
+  "SteamChartsSteamchartsAppHistory": "steamcharts-app-history",
+  "SteamChartsSteamchartsSearch": "steamcharts-search",
+  "SteamChartsSteamchartsTop": "steamcharts-top",
+  "SteamChartsSteamchartsTrending": "steamcharts-trending",
   "SteamChartsTopReleases": "steam-charts-top-releases",
   "SteamChartsYearlyTopReleases": "steam-charts-yearly-top-releases",
   "SteamCommunityRecommendations": "steam-community-recommendations",
@@ -287470,6 +299761,10 @@ export const OperationIds = Object.freeze({
   "SteamCreatorProfile": "steam-creator-profile",
   "SteamCreatorWorkshop": "steam-creator-workshop",
   "SteamCreatorWorkshopDiscovery": "steam-creator-workshop-discovery",
+  "SteamCurator": "steam-curator",
+  "SteamCuratorLists": "steam-curator-lists",
+  "SteamCuratorReviews": "steam-curator-reviews",
+  "SteamCurators": "steam-curators",
   "SteamDiscussionBoardTopics": "steam-discussion-board-topics",
   "SteamDiscussionBoards": "steam-discussion-boards",
   "SteamDiscussionSearch": "steam-discussion-search",
@@ -287490,11 +299785,20 @@ export const OperationIds = Object.freeze({
   "SteamMarketSearch": "steam-market-search",
   "SteamNews": "steam-news",
   "SteamPackage": "steam-package",
+  "SteamPackageContents": "steam-package-contents",
   "SteamPlayers": "steam-players",
+  "SteamPointsShopApps": "steam-points-shop-apps",
+  "SteamPointsShopItems": "steam-points-shop-items",
+  "SteamPromotions": "steam-promotions",
   "SteamReviews": "steam-reviews",
   "SteamReviewsHistogram": "steam-reviews-histogram",
   "SteamSearch": "steam-search",
+  "SteamSearchFilters": "steam-search-filters",
   "SteamSearchResults": "steam-search-results",
+  "SteamStatsBandwidth": "steam-stats-bandwidth",
+  "SteamStatsDownloads": "steam-stats-downloads",
+  "SteamStatsDownloadsNetworks": "steam-stats-downloads-networks",
+  "SteamStatsUsers": "steam-stats-users",
   "SteamSteamspy": "steam-steamspy",
   "SteamTags": "steam-tags",
   "SteamTagsList": "steam-tags-list",
@@ -287613,6 +299917,7 @@ export const OperationIds = Object.freeze({
   "TapTapTaptapPost": "taptap-post",
   "TapTapTaptapTagGames": "taptap-tag-games",
   "TapTapTaptapTopCharts": "taptap-top-charts",
+  "TaplinkPage": "taplink-page",
   "TargetCategories": "target-categories",
   "TargetCategoryProducts": "target-category-products",
   "TargetFilterOptions": "target-filter-options",
@@ -287621,6 +299926,42 @@ export const OperationIds = Object.freeze({
   "TargetReviews": "target-reviews",
   "TargetSearch": "target-search",
   "TargetStores": "target-stores",
+  "TcdbBirthdays": "tcdb-birthdays",
+  "TcdbCard": "tcdb-card",
+  "TcdbCardOfTheDay": "tcdb-card-of-the-day",
+  "TcdbCardPrices": "tcdb-card-prices",
+  "TcdbCardRankings": "tcdb-card-rankings",
+  "TcdbCardSearch": "tcdb-card-search",
+  "TcdbCardShow": "tcdb-card-show",
+  "TcdbCardShows": "tcdb-card-shows",
+  "TcdbCompanies": "tcdb-companies",
+  "TcdbFilterOptions": "tcdb-filter-options",
+  "TcdbGlossary": "tcdb-glossary",
+  "TcdbHallOfFame": "tcdb-hall-of-fame",
+  "TcdbInMemoriam": "tcdb-in-memoriam",
+  "TcdbNames": "tcdb-names",
+  "TcdbPerson": "tcdb-person",
+  "TcdbPublication": "tcdb-publication",
+  "TcdbPublications": "tcdb-publications",
+  "TcdbReleases": "tcdb-releases",
+  "TcdbSearch": "tcdb-search",
+  "TcdbSet": "tcdb-set",
+  "TcdbSetChecklist": "tcdb-set-checklist",
+  "TcdbSetFilters": "tcdb-set-filters",
+  "TcdbSetImages": "tcdb-set-images",
+  "TcdbSetIndex": "tcdb-set-index",
+  "TcdbSetInserts": "tcdb-set-inserts",
+  "TcdbSetPrices": "tcdb-set-prices",
+  "TcdbSetTypes": "tcdb-set-types",
+  "TcdbSets": "tcdb-sets",
+  "TcdbTagged": "tcdb-tagged",
+  "TcdbTags": "tcdb-tags",
+  "TcdbTeam": "tcdb-team",
+  "TcdbTeamPeople": "tcdb-team-people",
+  "TcdbTeams": "tcdb-teams",
+  "TcdbTopCollectors": "tcdb-top-collectors",
+  "TcdbTopSearches": "tcdb-top-searches",
+  "TcdbTopSets": "tcdb-top-sets",
   "TcgplayerFilters": "tcgplayer-filters",
   "TcgplayerListings": "tcgplayer-listings",
   "TcgplayerPriceGuide": "tcgplayer-price-guide",
@@ -287866,6 +300207,8 @@ export const OperationIds = Object.freeze({
   "TiktokCreativeCenterHashtags": "tiktok-creative-center-hashtags",
   "TiktokCreativeCenterVideos": "tiktok-creative-center-videos",
   "TiktokExplore": "tiktok-explore",
+  "TiktokLiveCategories": "tiktok-live-categories",
+  "TiktokLiveFeed": "tiktok-live-feed",
   "TiktokMobileAnchorList": "tiktok-mobile-anchor-list",
   "TiktokMobileCollectionDetail": "tiktok-mobile-collection-detail",
   "TiktokMobileCollectionList": "tiktok-mobile-collection-list",
@@ -287936,6 +300279,12 @@ export const OperationIds = Object.freeze({
   "TiktokSearch": "tiktok-search",
   "TiktokSearchHashtag": "tiktok-search-hashtag",
   "TiktokSearchUser": "tiktok-search-user",
+  "TiktokShortdramaCategories": "tiktok-shortdrama-categories",
+  "TiktokShortdramaCreator": "tiktok-shortdrama-creator",
+  "TiktokShortdramaDetail": "tiktok-shortdrama-detail",
+  "TiktokShortdramaEpisodes": "tiktok-shortdrama-episodes",
+  "TiktokShortdramaList": "tiktok-shortdrama-list",
+  "TiktokShortdramaRecommendations": "tiktok-shortdrama-recommendations",
   "TiktokTopAdsAnalysis": "tiktok-top-ads-analysis",
   "TiktokTopAdsDetail": "tiktok-top-ads-detail",
   "TiktokTopAdsFilters": "tiktok-top-ads-filters",
