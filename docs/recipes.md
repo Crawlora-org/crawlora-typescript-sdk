@@ -394,3 +394,15 @@ const auctions = await crawlora.request("yahooauctions-categories", {});
 const flea = await crawlora.request("yahooflea-barter-fan-favorites", { q: "cards" });
 const yuyutei = await crawlora.request("yuyutei-card", { game: "ws", set: "set-id", card_id: "card-id" });
 ```
+
+```ts
+const crunchbase = await crawlora.request("crunchbase-filters", {});
+const hackernews = await crawlora.request("hackernews-maxitem", {});
+const kworb = await crawlora.request("kworb-radio", {});
+const linkme = await crawlora.request("linkme-page", {});
+const pillar = await crawlora.request("pillar-page", {});
+const stan = await crawlora.request("stan-page", {});
+const steamcharts = await crawlora.request("steamcharts-search", {"q": "dota 2"});
+const taplink = await crawlora.request("taplink-page", {});
+const tcdb = await crawlora.request("tcdb-card-of-the-day", {});
+```

@@ -1672,9 +1672,33 @@ export interface ModelAltAssetResult {
   "population"?: Array<ModelAltCardPop>;
   "print_run"?: number;
   "recent_sales"?: Array<ModelAltRecentSale>;
+  "sales_total"?: number;
   "subject"?: string;
   "variety"?: string;
   "year"?: number;
+}
+
+export interface ModelAltAuctionBid {
+  "amount"?: number;
+  "automatic"?: boolean;
+  "bidder"?: ModelAltAuctionBidder;
+  "placed_at"?: string;
+  "price_after_bid"?: number;
+}
+
+export interface ModelAltAuctionBidder {
+  "avatar_color_index"?: number;
+  "handle"?: string;
+  "key"?: string;
+}
+
+export interface ModelAltAuctionBidsResponse {
+  "bid_count"?: number;
+  "bids"?: Array<ModelAltAuctionBid>;
+  "complete"?: boolean;
+  "current_price"?: number;
+  "generated_at"?: string;
+  "listing_id"?: string;
 }
 
 export interface ModelAltAuctionsResponse {
@@ -1721,6 +1745,42 @@ export interface ModelAltCategoriesResponse {
   "grading_company"?: Array<string>;
   "listing_type"?: Array<string>;
   "sort"?: Array<string>;
+}
+
+export interface ModelAltCertCard {
+  "asset_id"?: string;
+  "brand"?: string;
+  "card_number"?: string;
+  "category"?: string;
+  "name"?: string;
+  "print_run"?: number;
+  "subject"?: string;
+  "variety"?: string;
+  "year"?: number;
+}
+
+export interface ModelAltCertResponse {
+  "autograph"?: string;
+  "card"?: ModelAltCertCard;
+  "cert_number"?: string;
+  "grade"?: string;
+  "grading_company"?: string;
+  "qualifier"?: string;
+  "subgrades"?: ModelAltCertSubgrades;
+}
+
+export interface ModelAltCertSubgrades {
+  "centering"?: string;
+  "corners"?: string;
+  "edges"?: string;
+  "surfaces"?: string;
+}
+
+export interface ModelAltCurrentValue {
+  "confidence"?: number;
+  "high"?: number;
+  "low"?: number;
+  "value"?: number;
 }
 
 export interface ModelAltImage {
@@ -1822,8 +1882,17 @@ export interface ModelAltMarketTrendsResponse {
 }
 
 export interface ModelAltRecentSale {
+  "auction_house"?: string;
+  "auction_type"?: string;
+  "autograph"?: string;
   "date"?: string;
+  "excluded_reason"?: string;
+  "grade"?: string;
+  "grading_company"?: string;
+  "id"?: string;
+  "label"?: string;
   "price"?: number;
+  "subject_to_change"?: boolean;
 }
 
 export interface ModelAltSearchResponse {
@@ -1879,9 +1948,35 @@ export interface ModelAltTopMoversResponse {
   "version"?: string;
 }
 
+export interface ModelAltValueHistoryResponse {
+  "asset_id"?: string;
+  "autograph"?: string;
+  "current"?: ModelAltCurrentValue;
+  "end_date"?: string;
+  "grade"?: string;
+  "grading_company"?: string;
+  "name"?: string;
+  "points"?: Array<ModelAltValuePoint>;
+  "shown_on_site"?: boolean;
+  "start_date"?: string;
+}
+
+export interface ModelAltValuePoint {
+  "date"?: string;
+  "high"?: number;
+  "low"?: number;
+  "value"?: number;
+}
+
 export interface ModelAltAssetResponseDoc {
   "code"?: number;
   "data"?: ModelAltAssetResult;
+  "msg"?: string;
+}
+
+export interface ModelAltAuctionBidsResponseDoc {
+  "code"?: number;
+  "data"?: ModelAltAuctionBidsResponse;
   "msg"?: string;
 }
 
@@ -1900,6 +1995,12 @@ export interface ModelAltCardSearchResponseDoc {
 export interface ModelAltCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelAltCategoriesResponse;
+  "msg"?: string;
+}
+
+export interface ModelAltCertResponseDoc {
+  "code"?: number;
+  "data"?: ModelAltCertResponse;
   "msg"?: string;
 }
 
@@ -1933,6 +2034,17 @@ export interface ModelAltTopMoversResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelAltValueHistoryResponseDoc {
+  "code"?: number;
+  "data"?: ModelAltValueHistoryResponse;
+  "msg"?: string;
+}
+
+export interface ModelAmazonBestSellersRank {
+  "category"?: string;
+  "rank"?: number;
+}
+
 export interface ModelAmazonChartCategoriesResponse {
   "categories"?: Array<ModelAmazonChartCategory>;
   "category"?: ModelAmazonChartCategory;
@@ -1962,6 +2074,7 @@ export interface ModelAmazonChartItem {
 export interface ModelAmazonChartResponse {
   "category_name"?: string;
   "chart"?: string;
+  "currency"?: string;
   "department"?: string;
   "has_next_page"?: boolean;
   "items"?: Array<ModelAmazonChartItem>;
@@ -1970,21 +2083,115 @@ export interface ModelAmazonChartResponse {
   "source_url"?: string;
 }
 
+export interface ModelAmazonDeal {
+  "asin"?: string;
+  "badge"?: string;
+  "brand"?: string;
+  "brand_id"?: string;
+  "deal_state"?: string;
+  "deal_type"?: string;
+  "department_ids"?: Array<string>;
+  "discount_percent"?: number;
+  "image"?: string;
+  "link"?: string;
+  "list_price"?: number;
+  "list_price_label"?: string;
+  "percent_claimed"?: number;
+  "price"?: number;
+  "product_type"?: string;
+  "rating"?: number;
+  "review_count"?: number;
+  "title"?: string;
+  "unit_price"?: string;
+}
+
+export interface ModelAmazonDealFilterOption {
+  "id"?: string;
+  "is_selected"?: boolean;
+  "name"?: string;
+}
+
+export interface ModelAmazonDealFilters {
+  "brands"?: Array<ModelAmazonDealFilterOption>;
+  "departments"?: Array<ModelAmazonDealFilterOption>;
+  "discount_range"?: ModelAmazonPriceRange;
+  "price_range"?: ModelAmazonPriceRange;
+}
+
+export interface ModelAmazonDealsPage {
+  "currency"?: string;
+  "filters"?: ModelAmazonDealFilters;
+  "has_next_page"?: boolean;
+  "items"?: Array<ModelAmazonDeal>;
+  "page"?: number;
+}
+
+export interface ModelAmazonOffer {
+  "condition"?: string;
+  "condition_note"?: string;
+  "delivery"?: Array<ModelAmazonOfferDelivery>;
+  "list_price"?: number;
+  "price"?: number;
+  "seller_id"?: string;
+  "seller_name"?: string;
+  "seller_positive_percent"?: number;
+  "seller_rating"?: number;
+  "seller_rating_count"?: number;
+  "ships_from"?: string;
+}
+
+export interface ModelAmazonOfferDelivery {
+  "price"?: number;
+  "text"?: string;
+  "time"?: string;
+}
+
+export interface ModelAmazonOfferList {
+  "asin"?: string;
+  "currency"?: string;
+  "featured_offer"?: ModelAmazonOffer;
+  "has_next_page"?: boolean;
+  "offers"?: Array<ModelAmazonOffer>;
+  "page"?: number;
+  "rating"?: number;
+  "review_count"?: number;
+  "title"?: string;
+  "total_offers"?: number;
+}
+
+export interface ModelAmazonPriceRange {
+  "max"?: number;
+  "min"?: number;
+}
+
 export interface ModelAmazonProduct {
   "about"?: string;
   "asin"?: string;
   "availability"?: boolean;
+  "availability_text"?: string;
+  "badges"?: Array<string>;
+  "best_sellers_ranks"?: Array<ModelAmazonBestSellersRank>;
   "brand_link"?: string;
   "brand_name"?: string;
+  "categories"?: Array<ModelAmazonProductCategory>;
+  "contributors"?: Array<ModelAmazonProductContributor>;
+  "currency"?: string;
   "customers_say"?: string;
+  "delivery"?: string;
   "description"?: string;
+  "format"?: string;
   "images"?: Array<string>;
   "is_free_delivery"?: boolean;
   "is_free_return"?: boolean;
   "link"?: string;
+  "list_price"?: number;
   "low_confidence"?: boolean;
+  "marketplace"?: string;
   "number_of_bought_in_last_month"?: number;
+  "other_offers_count"?: number;
+  "other_offers_from_price"?: number;
   "overview"?: Record<string, string>;
+  "parent_asin"?: string;
   "price"?: number;
   "product_details"?: Record<string, string>;
   "rating"?: number;
@@ -1993,9 +2200,28 @@ export interface ModelAmazonProduct {
   "review_images"?: Array<ModelAmazonReviewImage>;
   "review_insights"?: Array<ModelAmazonReviewInsight>;
   "reviews"?: Array<ModelAmazonReview>;
+  "seller_id"?: string;
   "seller_link"?: string;
   "seller_name"?: string;
+  "ships_from"?: string;
   "title"?: string;
+  "variants"?: Array<ModelAmazonProductVariant>;
+}
+
+export interface ModelAmazonProductCategory {
+  "name"?: string;
+  "node"?: string;
+}
+
+export interface ModelAmazonProductContributor {
+  "link"?: string;
+  "name"?: string;
+  "role"?: string;
+}
+
+export interface ModelAmazonProductVariant {
+  "asin"?: string;
+  "attributes"?: Record<string, string>;
 }
 
 export interface ModelAmazonReview {
@@ -2025,8 +2251,46 @@ export interface ModelAmazonReviewInsight {
   "summary"?: string;
 }
 
+export interface ModelAmazonSearchCategory {
+  "is_current"?: boolean;
+  "level"?: number;
+  "name"?: string;
+  "node"?: string;
+}
+
+export interface ModelAmazonSearchDepartment {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelAmazonSearchFilterGroup {
+  "id"?: string;
+  "name"?: string;
+  "options"?: Array<ModelAmazonSearchFilterOption>;
+}
+
+export interface ModelAmazonSearchFilterOption {
+  "is_selected"?: boolean;
+  "name"?: string;
+  "refinement"?: string;
+}
+
+export interface ModelAmazonSearchFilters {
+  "categories"?: Array<ModelAmazonSearchCategory>;
+  "currency"?: string;
+  "filters"?: Array<ModelAmazonSearchFilterGroup>;
+  "price_range"?: ModelAmazonPriceRange;
+  "sorts"?: Array<ModelAmazonSearchSortOption>;
+  "source_url"?: string;
+  "total_results"?: number;
+}
+
 export interface ModelAmazonSearchResponseItem {
   "asin"?: string;
+  "badges"?: Array<string>;
+  "coupon"?: string;
+  "currency"?: string;
+  "delivery"?: string;
   "image"?: string;
   "is_free_delivery"?: boolean;
   "is_sponsored"?: boolean;
@@ -2038,6 +2302,67 @@ export interface ModelAmazonSearchResponseItem {
   "rating"?: number;
   "review_count"?: number;
   "title"?: string;
+  "unit_price"?: string;
+}
+
+export interface ModelAmazonSearchSortOption {
+  "is_selected"?: boolean;
+  "name"?: string;
+  "value"?: string;
+}
+
+export interface ModelAmazonSeller {
+  "about"?: string;
+  "business_address"?: Array<string>;
+  "business_details"?: Record<string, string>;
+  "business_name"?: string;
+  "link"?: string;
+  "logo"?: string;
+  "name"?: string;
+  "phone"?: string;
+  "positive_percent"?: number;
+  "rating"?: number;
+  "ratings"?: ModelAmazonSellerRatings;
+  "return_policy"?: string;
+  "seller_id"?: string;
+  "shipping_policy"?: string;
+  "storefront_link"?: string;
+}
+
+export interface ModelAmazonSellerFeedback {
+  "has_next_page"?: boolean;
+  "items"?: Array<ModelAmazonSellerFeedbackItem>;
+  "page"?: number;
+  "period"?: string;
+  "rating"?: string;
+  "seller_id"?: string;
+}
+
+export interface ModelAmazonSellerFeedbackItem {
+  "content"?: string;
+  "date"?: string;
+  "is_suppressed"?: boolean;
+  "rating"?: number;
+  "seller_reply"?: string;
+  "seller_reply_date"?: string;
+  "suppress_reason"?: string;
+  "user_avatar"?: string;
+  "user_link"?: string;
+  "user_name"?: string;
+}
+
+export interface ModelAmazonSellerRatingPeriod {
+  "count"?: number;
+  "count_by_star"?: Record<string, number>;
+  "count_with_text"?: number;
+  "percent_by_star"?: Record<string, number>;
+}
+
+export interface ModelAmazonSellerRatings {
+  "30d"?: ModelAmazonSellerRatingPeriod;
+  "365d"?: ModelAmazonSellerRatingPeriod;
+  "90d"?: ModelAmazonSellerRatingPeriod;
+  "lifetime"?: ModelAmazonSellerRatingPeriod;
 }
 
 export interface ModelAmazonChartCategoriesResponseDoc {
@@ -2052,15 +2377,51 @@ export interface ModelAmazonChartsResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelAmazonDealsResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonDealsPage;
+  "msg"?: string;
+}
+
+export interface ModelAmazonProductOffersResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonOfferList;
+  "msg"?: string;
+}
+
 export interface ModelAmazonProductResponseDoc {
   "code"?: number;
   "data"?: ModelAmazonProduct;
   "msg"?: string;
 }
 
+export interface ModelAmazonSearchDepartmentsResponseDoc {
+  "code"?: number;
+  "data"?: Array<ModelAmazonSearchDepartment>;
+  "msg"?: string;
+}
+
+export interface ModelAmazonSearchFiltersResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonSearchFilters;
+  "msg"?: string;
+}
+
 export interface ModelAmazonSearchResponseDoc {
   "code"?: number;
   "data"?: Array<ModelAmazonSearchResponseItem>;
+  "msg"?: string;
+}
+
+export interface ModelAmazonSellerFeedbackResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonSellerFeedback;
+  "msg"?: string;
+}
+
+export interface ModelAmazonSellerResponseDoc {
+  "code"?: number;
+  "data"?: ModelAmazonSeller;
   "msg"?: string;
 }
 
@@ -2813,7 +3174,9 @@ export interface ModelApnewsAuthorResponse {
 export interface ModelAppResponse {
   "code"?: number;
   "data"?: unknown;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplebooksAudiobook {
@@ -3624,109 +3987,145 @@ export interface ModelApplemapsVenueLevel {
 export interface ModelApplemapsAutocompleteResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsAutocompleteResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsDirectionsResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsDirectionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsEtaResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsEtaresponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsGuideResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsGuideResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsGuidesCitiesResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsGuidesCitiesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsGuidesHomeResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsGuidesHomeResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsGuidesLookupResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsGuidesLookupResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsGuidesNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsGuidesNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsGuidesPublishersResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsGuidesPublishersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsPlacePhotosResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsPlacePhotosResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsPlaceResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsPlaceResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsPlacesResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsPlacesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsPublisherResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsPublisherResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsReverseGeocodeResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsReverseGeocodeResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsSearchResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsTransitDeparturesResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsTransitDeparturesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplemapsVenueBrowseResponseDoc {
   "code"?: number;
   "data"?: ModelApplemapsVenueBrowseResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelApplepodcastsChartRankingItem {
@@ -4762,31 +5161,41 @@ export interface ModelArbysNutritionFacts {
 export interface ModelArbysCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelArbysCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelArbysDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelArbysDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelArbysLocationResponseDoc {
   "code"?: number;
   "data"?: ModelArbysLocationResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelArbysMenuResponseDoc {
   "code"?: number;
   "data"?: ModelArbysMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelArbysNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelArbysNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelArenaclubFacetsResponse {
@@ -7920,121 +8329,6 @@ export interface ModelBbcSearchResponseDoc {
   "msg"?: string;
 }
 
-export interface ModelBeckettCardPopulation {
-  "all_graded_cards_url"?: string;
-  "copies_graded"?: number;
-  "first_graded"?: string;
-  "grade"?: string;
-  "graded_equal_percentage"?: number;
-  "graded_higher_percentage"?: number;
-  "graded_lower_percentage"?: number;
-  "graded_mint_value"?: number;
-  "last_graded"?: string;
-  "raw_mint_value"?: number;
-  "set_population"?: number;
-  "sold_ebay"?: number;
-  "sold_heritage_auctions"?: number;
-  "valuation"?: number;
-}
-
-export interface ModelBeckettCardResponse {
-  "card_data"?: ModelBeckettCardPopulation;
-  "grade_name"?: string;
-  "grade_value"?: string;
-  "master_item_id"?: number;
-  "name"?: string;
-  "no_subgrades"?: number;
-  "subgrades"?: Array<ModelBeckettSubgrade>;
-}
-
-export interface ModelBeckettGradeCount {
-  "count"?: number;
-  "higher_grade"?: number;
-  "lower_grade"?: number;
-  "percent_of"?: number;
-  "value"?: string;
-}
-
-export interface ModelBeckettGradeSummary {
-  "grades"?: Array<ModelBeckettGradeCount>;
-  "total_items"?: number;
-}
-
-export interface ModelBeckettListResponse {
-  "cards"?: Array<ModelBeckettListedCard>;
-  "filters"?: Record<string, Record<string, number>>;
-  "page"?: number;
-  "page_size"?: number;
-  "query"?: string;
-  "summary"?: ModelBeckettGradeSummary;
-  "total_count"?: number;
-  "type"?: string;
-}
-
-export interface ModelBeckettListedCard {
-  "bgs_total_sum"?: number;
-  "card_number"?: string;
-  "first_graded"?: string;
-  "front_url"?: string;
-  "grades"?: Array<ModelBeckettGradeCount>;
-  "item_attr_id"?: number;
-  "item_attr_name"?: string;
-  "item_name"?: string;
-  "last_graded"?: string;
-  "master_item_id"?: number;
-  "player_full_name"?: string;
-  "players"?: Array<string>;
-  "price_high"?: number;
-  "sport_name"?: string;
-  "title_name"?: string;
-  "url"?: string;
-}
-
-export interface ModelBeckettSearchResponse {
-  "all_total"?: number;
-  "card_total"?: number;
-  "filters"?: Record<string, Record<string, number>>;
-  "player_total"?: number;
-  "set_total"?: number;
-  "values"?: Array<ModelBeckettSearchValue>;
-}
-
-export interface ModelBeckettSearchValue {
-  "front_url"?: string;
-  "name"?: string;
-  "sport"?: Array<string>;
-  "sum"?: number;
-  "type"?: string;
-}
-
-export interface ModelBeckettSubgrade {
-  "autograph"?: number;
-  "centering"?: number;
-  "corners"?: number;
-  "edges"?: number;
-  "final_grade"?: number;
-  "quantity"?: number;
-  "surface"?: number;
-}
-
-export interface ModelBeckettCardResponseDoc {
-  "code"?: number;
-  "data"?: ModelBeckettCardResponse;
-  "msg"?: string;
-}
-
-export interface ModelBeckettCardsResponseDoc {
-  "code"?: number;
-  "data"?: ModelBeckettListResponse;
-  "msg"?: string;
-}
-
-export interface ModelBeckettSearchResponseDoc {
-  "code"?: number;
-  "data"?: ModelBeckettSearchResponse;
-  "msg"?: string;
-}
-
 export interface ModelBestbuyBrand {
   "id"?: string;
   "name"?: string;
@@ -8422,10 +8716,240 @@ export interface ModelBilibiliAnimeTitle {
   "views"?: number;
 }
 
+export interface ModelBilibiliArticle {
+  "author"?: ModelBilibiliArticleAuthor;
+  "category"?: string;
+  "category_id"?: number;
+  "cover"?: string;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "images"?: Array<string>;
+  "published_at"?: number;
+  "stats"?: ModelBilibiliArticleCounts;
+  "summary"?: string;
+  "title"?: string;
+  "url"?: string;
+  "words"?: number;
+}
+
+export interface ModelBilibiliArticleAuthor {
+  "avatar"?: string;
+  "fans"?: number;
+  "mid"?: string;
+  "name"?: string;
+}
+
+export interface ModelBilibiliArticleCategoriesResponse {
+  "categories"?: Array<ModelBilibiliArticleCategory>;
+}
+
+export interface ModelBilibiliArticleCategory {
+  "children"?: Array<ModelBilibiliArticleCategory>;
+  "extras"?: Record<string, unknown>;
+  "id"?: number;
+  "name"?: string;
+}
+
+export interface ModelBilibiliArticleCounts {
+  "coins"?: number;
+  "comments"?: number;
+  "favorites"?: number;
+  "likes"?: number;
+  "shares"?: number;
+  "views"?: number;
+}
+
+export interface ModelBilibiliArticleRankingResponse {
+  "articles"?: Array<ModelBilibiliArticle>;
+}
+
+export interface ModelBilibiliArticlesResponse {
+  "articles"?: Array<ModelBilibiliArticle>;
+  "category_id"?: number;
+  "order"?: "newest" | "likes" | "comments" | "favorites" | "views";
+  "page"?: number;
+}
+
 export interface ModelBilibiliAutocompleteResponse {
   "count"?: number;
   "query"?: string;
   "suggestions"?: Array<string>;
+}
+
+export interface ModelBilibiliCategoriesResponse {
+  "ranking_categories"?: Array<ModelBilibiliCategoryName>;
+  "search_categories"?: Array<ModelBilibiliCategoryName>;
+  "video_categories"?: Array<ModelBilibiliCategoryName>;
+}
+
+export interface ModelBilibiliCategoryListingResponse {
+  "category"?: string;
+  "category_id"?: number;
+  "extras"?: Record<string, unknown>;
+  "from"?: string;
+  "order"?: "plays" | "comments" | "favorites" | "coins" | "danmaku" | "newest";
+  "page"?: number;
+  "page_size"?: number;
+  "pages"?: number;
+  "to"?: string;
+  "total"?: number;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliCategoryName {
+  "id"?: number;
+  "name"?: string;
+}
+
+export interface ModelBilibiliCategoryRankingResponse {
+  "category"?: string;
+  "category_id"?: number;
+  "extras"?: Record<string, unknown>;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliCategoryTag {
+  "extras"?: Record<string, unknown>;
+  "highlighted"?: boolean;
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelBilibiliCategoryTagsResponse {
+  "category_id"?: number;
+  "tags"?: Array<ModelBilibiliCategoryTag>;
+}
+
+export interface ModelBilibiliCollectionVideosResponse {
+  "cover"?: string;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "kind"?: "season" | "series";
+  "mid"?: string;
+  "page"?: number;
+  "page_size"?: number;
+  "title"?: string;
+  "total"?: number;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliComic {
+  "authors"?: Array<string>;
+  "chapter_count"?: number;
+  "cover"?: string;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "is_finished"?: boolean;
+  "last_rank"?: number;
+  "latest_chapter"?: string;
+  "metric"?: number;
+  "rank"?: number;
+  "styles"?: Array<ModelBilibiliComicStyle>;
+  "tags"?: Array<string>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliComicRankingResponse {
+  "comics"?: Array<ModelBilibiliComic>;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "ranking"?: "new" | "chinese" | "korean" | "tipped" | "monthly_tickets" | "treasure" | "rising" | "free" | "male" | "female" | "finished";
+  "title"?: string;
+}
+
+export interface ModelBilibiliComicStyle {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelBilibiliComment {
+  "author"?: ModelBilibiliCommentAuthor;
+  "created_at"?: number;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "likes"?: number;
+  "parent_id"?: string;
+  "replies"?: number;
+  "root_id"?: string;
+  "text"?: string;
+}
+
+export interface ModelBilibiliCommentAuthor {
+  "avatar"?: string;
+  "extras"?: Record<string, unknown>;
+  "level"?: number;
+  "mid"?: string;
+  "name"?: string;
+  "sex"?: string;
+  "sign"?: string;
+}
+
+export interface ModelBilibiliCommentRepliesResponse {
+  "comment"?: ModelBilibiliComment;
+  "content_type"?: "video" | "article";
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "page"?: number;
+  "page_size"?: number;
+  "replies"?: Array<ModelBilibiliComment>;
+  "total"?: number;
+}
+
+export interface ModelBilibiliCommentThread {
+  "author"?: ModelBilibiliCommentAuthor;
+  "created_at"?: number;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "likes"?: number;
+  "parent_id"?: string;
+  "replies"?: number;
+  "root_id"?: string;
+  "text"?: string;
+  "top_replies"?: Array<ModelBilibiliComment>;
+}
+
+export interface ModelBilibiliCommentsResponse {
+  "comments"?: Array<ModelBilibiliCommentThread>;
+  "content_type"?: "video" | "article";
+  "extras"?: Record<string, unknown>;
+  "has_more"?: boolean;
+  "id"?: string;
+  "next_cursor"?: string;
+  "pinned"?: Array<ModelBilibiliCommentThread>;
+  "sort"?: "hot" | "newest";
+  "total"?: number;
+}
+
+export interface ModelBilibiliCreatorArticlesResponse {
+  "articles"?: Array<ModelBilibiliArticle>;
+  "extras"?: Record<string, unknown>;
+  "mid"?: string;
+  "order"?: "newest" | "views" | "favorites";
+  "page"?: number;
+  "total"?: number;
+}
+
+export interface ModelBilibiliCreatorCollection {
+  "cover"?: string;
+  "created_at"?: number;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "kind"?: "season" | "series";
+  "title"?: string;
+  "updated_at"?: number;
+  "video_count"?: number;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliCreatorCollectionsResponse {
+  "collections"?: Array<ModelBilibiliCreatorCollection>;
+  "mid"?: string;
+  "page"?: number;
+  "total"?: number;
 }
 
 export interface ModelBilibiliCreatorLevel {
@@ -8472,6 +8996,19 @@ export interface ModelBilibiliCreatorResponse {
   "sex"?: string;
   "sign"?: string;
   "vip"?: ModelBilibiliCreatorVip;
+}
+
+export interface ModelBilibiliCreatorStat {
+  "extras"?: Record<string, unknown>;
+  "fans"?: number;
+  "following"?: number;
+  "mid"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliCreatorStatsResponse {
+  "creators"?: Array<ModelBilibiliCreatorStat>;
+  "missing"?: Array<string>;
 }
 
 export interface ModelBilibiliCreatorTopVideo {
@@ -8533,6 +9070,126 @@ export interface ModelBilibiliCreatorVideoStats {
   "views"?: number;
 }
 
+export interface ModelBilibiliCreatorVideosResponse {
+  "extras"?: Record<string, unknown>;
+  "mid"?: string;
+  "order"?: "newest" | "plays";
+  "page"?: number;
+  "page_size"?: number;
+  "total"?: number;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliDanmaku {
+  "at_seconds"?: number;
+  "color"?: string;
+  "font_size"?: number;
+  "id"?: string;
+  "mode"?: "scroll" | "bottom" | "top" | "reverse" | "positioned" | "code" | "advanced" | "unknown";
+  "pool"?: number;
+  "sender_hash"?: string;
+  "sent_at"?: number;
+  "text"?: string;
+  "weight"?: number;
+}
+
+export interface ModelBilibiliDanmakuResponse {
+  "cid"?: string;
+  "count"?: number;
+  "danmaku"?: Array<ModelBilibiliDanmaku>;
+  "limit"?: number;
+}
+
+export interface ModelBilibiliEsportsFiltersResponse {
+  "games"?: Array<ModelBilibiliEsportsName>;
+  "teams"?: Array<ModelBilibiliEsportsName>;
+  "tournaments"?: Array<ModelBilibiliEsportsName>;
+}
+
+export interface ModelBilibiliEsportsMatch {
+  "away"?: ModelBilibiliEsportsName;
+  "away_score"?: number;
+  "ends_at"?: number;
+  "extras"?: Record<string, unknown>;
+  "home"?: ModelBilibiliEsportsName;
+  "home_score"?: number;
+  "id"?: string;
+  "replay_url"?: string;
+  "room_id"?: string;
+  "season"?: string;
+  "season_id"?: string;
+  "stage"?: string;
+  "starts_at"?: number;
+  "status"?: "upcoming" | "live" | "finished" | "unknown";
+  "title"?: string;
+  "winner_id"?: string;
+}
+
+export interface ModelBilibiliEsportsMatchesResponse {
+  "extras"?: Record<string, unknown>;
+  "matches"?: Array<ModelBilibiliEsportsMatch>;
+  "page"?: number;
+  "page_size"?: number;
+  "total"?: number;
+}
+
+export interface ModelBilibiliEsportsName {
+  "extras"?: Record<string, unknown>;
+  "full_name"?: string;
+  "id"?: string;
+  "logo"?: string;
+  "name"?: string;
+}
+
+export interface ModelBilibiliEvent {
+  "category"?: string;
+  "city"?: string;
+  "city_id"?: string;
+  "cover"?: string;
+  "dates"?: string;
+  "district"?: string;
+  "end_date"?: string;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "interested"?: number;
+  "latitude"?: number;
+  "longitude"?: number;
+  "name"?: string;
+  "price_high_fen"?: number;
+  "price_low_fen"?: number;
+  "sale_ends_at"?: string;
+  "sale_starts_at"?: string;
+  "sale_status"?: string;
+  "start_date"?: string;
+  "starts_at"?: number;
+  "url"?: string;
+  "venue"?: string;
+  "venue_id"?: string;
+}
+
+export interface ModelBilibiliEventCitiesResponse {
+  "cities"?: Array<ModelBilibiliEventCity>;
+  "popular"?: Array<ModelBilibiliEventCity>;
+}
+
+export interface ModelBilibiliEventCity {
+  "event_count"?: number;
+  "extras"?: Record<string, unknown>;
+  "full_name"?: string;
+  "id"?: string;
+  "kind"?: "province" | "city";
+  "name"?: string;
+  "parent_id"?: string;
+}
+
+export interface ModelBilibiliEventsResponse {
+  "city_id"?: number;
+  "events"?: Array<ModelBilibiliEvent>;
+  "extras"?: Record<string, unknown>;
+  "page"?: number;
+  "type"?: "all" | "performance" | "exhibition" | "local";
+}
+
 export interface ModelBilibiliGuochuangHomeResponse {
   "featured"?: Array<ModelBilibiliAnimeTitle>;
   "featured_count"?: number;
@@ -8547,6 +9204,366 @@ export interface ModelBilibiliGuochuangHomeResponse {
   "schedule"?: Array<ModelBilibiliAnimeScheduleDay>;
   "schedule_day_count"?: number;
   "schedule_title"?: string;
+}
+
+export interface ModelBilibiliLiveArea {
+  "children"?: Array<ModelBilibiliLiveArea>;
+  "extras"?: Record<string, unknown>;
+  "icon"?: string;
+  "id"?: string;
+  "is_hot"?: boolean;
+  "name"?: string;
+}
+
+export interface ModelBilibiliLiveAreasResponse {
+  "areas"?: Array<ModelBilibiliLiveArea>;
+}
+
+export interface ModelBilibiliLiveRoom {
+  "area"?: string;
+  "area_id"?: string;
+  "avatar"?: string;
+  "cover"?: string;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "followers"?: number;
+  "keyframe"?: string;
+  "main_area"?: string;
+  "main_area_id"?: string;
+  "mid"?: string;
+  "name"?: string;
+  "popularity"?: number;
+  "room_id"?: string;
+  "short_id"?: string;
+  "started_at"?: number;
+  "status"?: "offline" | "live" | "replay";
+  "tags"?: Array<string>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliLiveRoomResponse {
+  "room"?: ModelBilibiliLiveRoom;
+  "streamer"?: ModelBilibiliLiveStreamer;
+}
+
+export interface ModelBilibiliLiveRoomsResponse {
+  "extras"?: Record<string, unknown>;
+  "page"?: number;
+  "page_size"?: number;
+  "rooms"?: Array<ModelBilibiliLiveRoom>;
+  "sort"?: "popular" | "newest" | "income";
+  "total"?: number;
+}
+
+export interface ModelBilibiliLiveStatusResponse {
+  "missing"?: Array<string>;
+  "rooms"?: Array<ModelBilibiliLiveRoom>;
+}
+
+export interface ModelBilibiliLiveStreamer {
+  "avatar"?: string;
+  "extras"?: Record<string, unknown>;
+  "fan_medal"?: string;
+  "followers"?: number;
+  "level"?: number;
+  "mid"?: string;
+  "name"?: string;
+  "notice"?: string;
+  "url"?: string;
+  "verification"?: string;
+}
+
+export interface ModelBilibiliLiveSupporter {
+  "avatar"?: string;
+  "days"?: number;
+  "extras"?: Record<string, unknown>;
+  "medal_level"?: number;
+  "member_level"?: number;
+  "mid"?: string;
+  "name"?: string;
+  "rank"?: number;
+  "score"?: number;
+}
+
+export interface ModelBilibiliLiveSupportersResponse {
+  "extras"?: Record<string, unknown>;
+  "kind"?: "members" | "contributors";
+  "mid"?: string;
+  "page"?: number;
+  "pages"?: number;
+  "room_id"?: string;
+  "supporters"?: Array<ModelBilibiliLiveSupporter>;
+  "top"?: Array<ModelBilibiliLiveSupporter>;
+  "total"?: number;
+}
+
+export interface ModelBilibiliMediaArea {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelBilibiliMediaCounts {
+  "coins"?: number;
+  "comments"?: number;
+  "danmaku"?: number;
+  "extras"?: Record<string, unknown>;
+  "favorites"?: number;
+  "followers"?: number;
+  "likes"?: number;
+  "shares"?: number;
+  "views"?: number;
+}
+
+export interface ModelBilibiliMediaEpisode {
+  "aid"?: string;
+  "badge"?: string;
+  "bvid"?: string;
+  "cid"?: string;
+  "cover"?: string;
+  "duration_ms"?: number;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "label"?: string;
+  "published_at"?: number;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliMediaFilter {
+  "extras"?: Record<string, unknown>;
+  "label"?: string;
+  "name"?: string;
+  "values"?: Array<ModelBilibiliMediaFilterValue>;
+}
+
+export interface ModelBilibiliMediaFilterValue {
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelBilibiliMediaFiltersResponse {
+  "filters"?: Array<ModelBilibiliMediaFilter>;
+  "orders"?: Array<ModelBilibiliMediaOrder>;
+  "type"?: "anime" | "movie" | "documentary" | "guochuang" | "tv" | "variety" | "short_drama";
+}
+
+export interface ModelBilibiliMediaIndexResponse {
+  "extras"?: Record<string, unknown>;
+  "has_more"?: boolean;
+  "order"?: "updated" | "danmaku" | "plays" | "followers" | "score" | "started" | "released" | "overall";
+  "page"?: number;
+  "page_size"?: number;
+  "titles"?: Array<ModelBilibiliMediaTitle>;
+  "total"?: number;
+  "type"?: "anime" | "movie" | "documentary" | "guochuang" | "tv" | "variety" | "short_drama";
+}
+
+export interface ModelBilibiliMediaOrder {
+  "ascending"?: boolean;
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelBilibiliMediaRankingResponse {
+  "extras"?: Record<string, unknown>;
+  "note"?: string;
+  "titles"?: Array<ModelBilibiliMediaTitle>;
+  "type"?: "anime" | "movie" | "documentary" | "guochuang" | "tv" | "variety";
+}
+
+export interface ModelBilibiliMediaRecommendationsResponse {
+  "extras"?: Record<string, unknown>;
+  "season_id"?: string;
+  "titles"?: Array<ModelBilibiliMediaTitle>;
+}
+
+export interface ModelBilibiliMediaReview {
+  "article_id"?: string;
+  "avatar"?: string;
+  "comments"?: number;
+  "created_at"?: number;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "level"?: number;
+  "likes"?: number;
+  "mid"?: string;
+  "name"?: string;
+  "progress"?: string;
+  "score"?: number;
+  "text"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliMediaReviewsResponse {
+  "extras"?: Record<string, unknown>;
+  "kind"?: "short" | "long";
+  "media_id"?: string;
+  "next_cursor"?: string;
+  "reviews"?: Array<ModelBilibiliMediaReview>;
+  "sort"?: "default" | "newest";
+  "total"?: number;
+}
+
+export interface ModelBilibiliMediaScheduleDay {
+  "date"?: string;
+  "day_of_week"?: number;
+  "episodes"?: Array<ModelBilibiliMediaScheduleEpisode>;
+  "extras"?: Record<string, unknown>;
+  "is_today"?: boolean;
+  "starts_at"?: number;
+}
+
+export interface ModelBilibiliMediaScheduleEpisode {
+  "cover"?: string;
+  "delay_reason"?: string;
+  "episode"?: string;
+  "episode_id"?: string;
+  "extras"?: Record<string, unknown>;
+  "is_delayed"?: boolean;
+  "is_released"?: boolean;
+  "released_at"?: number;
+  "season_id"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliMediaScheduleResponse {
+  "days"?: Array<ModelBilibiliMediaScheduleDay>;
+  "type"?: "anime" | "movie" | "guochuang";
+}
+
+export interface ModelBilibiliMediaSeason {
+  "alias"?: string;
+  "areas"?: Array<ModelBilibiliMediaArea>;
+  "cast"?: string;
+  "cover"?: string;
+  "description"?: string;
+  "episodes"?: Array<ModelBilibiliMediaEpisode>;
+  "extras"?: Record<string, unknown>;
+  "is_finished"?: boolean;
+  "media_id"?: string;
+  "original_title"?: string;
+  "progress"?: string;
+  "published_at"?: number;
+  "score"?: number;
+  "score_count"?: number;
+  "season_id"?: string;
+  "season_title"?: string;
+  "seasons"?: Array<ModelBilibiliRelatedSeason>;
+  "sections"?: Array<ModelBilibiliMediaSection>;
+  "series"?: string;
+  "series_id"?: string;
+  "staff"?: string;
+  "stats"?: ModelBilibiliMediaCounts;
+  "styles"?: Array<string>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliMediaSection {
+  "episodes"?: Array<ModelBilibiliMediaEpisode>;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "title"?: string;
+}
+
+export interface ModelBilibiliMediaTitle {
+  "badge"?: string;
+  "cover"?: string;
+  "danmaku"?: number;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "followers"?: number;
+  "is_finish"?: number;
+  "media_id"?: string;
+  "metric"?: string;
+  "progress"?: string;
+  "rank"?: number;
+  "score"?: string;
+  "season_id"?: string;
+  "subtitle"?: string;
+  "title"?: string;
+  "url"?: string;
+  "views"?: number;
+}
+
+export interface ModelBilibiliMusicArtist {
+  "avatar"?: string;
+  "extras"?: Record<string, unknown>;
+  "mid"?: string;
+  "name"?: string;
+  "role"?: string;
+}
+
+export interface ModelBilibiliMusicChartEntry {
+  "achievements"?: Array<string>;
+  "album"?: string;
+  "artist"?: string;
+  "cover"?: string;
+  "extras"?: Record<string, unknown>;
+  "heat"?: number;
+  "last_rank"?: number;
+  "music_id"?: string;
+  "mv_bvid"?: string;
+  "rank"?: number;
+  "title"?: string;
+  "video_bvid"?: string;
+  "video_creator"?: string;
+  "video_mid"?: string;
+  "video_plays"?: number;
+  "video_title"?: string;
+}
+
+export interface ModelBilibiliMusicChartResponse {
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "songs"?: Array<ModelBilibiliMusicChartEntry>;
+}
+
+export interface ModelBilibiliMusicChartsResponse {
+  "chart"?: "hot" | "fan_made" | "original";
+  "periods"?: Array<ModelBilibiliMusicPeriod>;
+}
+
+export interface ModelBilibiliMusicHeat {
+  "date"?: number;
+  "heat"?: number;
+}
+
+export interface ModelBilibiliMusicPeriod {
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "number"?: number;
+  "published_at"?: number;
+  "year"?: string;
+}
+
+export interface ModelBilibiliMusicTrack {
+  "album"?: string;
+  "artist"?: string;
+  "artists"?: Array<ModelBilibiliMusicArtist>;
+  "cover"?: string;
+  "extras"?: Record<string, unknown>;
+  "fan_made_chart_best"?: string;
+  "heat_history"?: Array<ModelBilibiliMusicHeat>;
+  "hot_chart_best"?: string;
+  "id"?: string;
+  "latest_heat"?: number;
+  "mv_bvid"?: string;
+  "mv_favorites"?: number;
+  "mv_likes"?: number;
+  "mv_shares"?: number;
+  "plays"?: number;
+  "published"?: string;
+  "title"?: string;
+}
+
+export interface ModelBilibiliMusicVideosResponse {
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "videos"?: Array<ModelBilibiliVideo>;
 }
 
 export interface ModelBilibiliMustWatchResponse {
@@ -8625,6 +9642,225 @@ export interface ModelBilibiliRankingVideo {
   "views"?: number;
 }
 
+export interface ModelBilibiliRelatedSeason {
+  "cover"?: string;
+  "extras"?: Record<string, unknown>;
+  "media_id"?: string;
+  "season_id"?: string;
+  "title"?: string;
+}
+
+export interface ModelBilibiliRelatedVideosResponse {
+  "aid"?: string;
+  "bvid"?: string;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliSearchArticlesResponse {
+  "articles"?: Array<ModelBilibiliArticle>;
+  "category"?: "all" | "animation" | "games" | "film" | "life" | "hobbies" | "light_novels" | "technology" | "notes";
+  "extras"?: Record<string, unknown>;
+  "order"?: "relevance" | "newest" | "views" | "likes" | "comments";
+  "page"?: number;
+  "pages"?: number;
+  "query"?: string;
+  "total"?: number;
+}
+
+export interface ModelBilibiliSearchCreator {
+  "avatar"?: string;
+  "extras"?: Record<string, unknown>;
+  "fans"?: number;
+  "is_live"?: boolean;
+  "is_uploader"?: boolean;
+  "level"?: number;
+  "mid"?: string;
+  "name"?: string;
+  "room_id"?: string;
+  "sign"?: string;
+  "url"?: string;
+  "verification"?: string;
+  "video_count"?: number;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliSearchCreatorsResponse {
+  "creators"?: Array<ModelBilibiliSearchCreator>;
+  "extras"?: Record<string, unknown>;
+  "order"?: "relevance" | "most_fans" | "fewest_fans" | "highest_level" | "lowest_level";
+  "page"?: number;
+  "pages"?: number;
+  "query"?: string;
+  "total"?: number;
+}
+
+export interface ModelBilibiliSearchLiveResponse {
+  "extras"?: Record<string, unknown>;
+  "kind"?: "rooms" | "streamers";
+  "page"?: number;
+  "pages"?: number;
+  "query"?: string;
+  "rooms"?: Array<ModelBilibiliLiveRoom>;
+  "total"?: number;
+}
+
+export interface ModelBilibiliSearchMediaEpisode {
+  "cover"?: string;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "label"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliSearchMediaResponse {
+  "extras"?: Record<string, unknown>;
+  "kind"?: "anime" | "film";
+  "page"?: number;
+  "pages"?: number;
+  "query"?: string;
+  "titles"?: Array<ModelBilibiliSearchMediaTitle>;
+  "total"?: number;
+}
+
+export interface ModelBilibiliSearchMediaTitle {
+  "areas"?: string;
+  "cast"?: string;
+  "cover"?: string;
+  "description"?: string;
+  "episode_count"?: number;
+  "episodes"?: Array<ModelBilibiliSearchMediaEpisode>;
+  "extras"?: Record<string, unknown>;
+  "media_id"?: string;
+  "original_title"?: string;
+  "progress"?: string;
+  "published_at"?: number;
+  "score"?: number;
+  "score_count"?: number;
+  "season_id"?: string;
+  "staff"?: string;
+  "styles"?: string;
+  "title"?: string;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliSearchTopicsResponse {
+  "extras"?: Record<string, unknown>;
+  "has_more"?: boolean;
+  "next_cursor"?: number;
+  "query"?: string;
+  "topics"?: Array<ModelBilibiliTopic>;
+}
+
+export interface ModelBilibiliSearchVideosResponse {
+  "extras"?: Record<string, unknown>;
+  "order"?: "relevance" | "plays" | "newest" | "danmaku" | "favorites" | "comments";
+  "page"?: number;
+  "pages"?: number;
+  "query"?: string;
+  "total"?: number;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliSimilarTag {
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelBilibiliTag {
+  "cover"?: string;
+  "created_at"?: number;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "followers"?: number;
+  "id"?: string;
+  "name"?: string;
+  "summary"?: string;
+  "video_count"?: number;
+  "views"?: number;
+}
+
+export interface ModelBilibiliTagVideosResponse {
+  "extras"?: Record<string, unknown>;
+  "page"?: number;
+  "page_size"?: number;
+  "similar"?: Array<ModelBilibiliSimilarTag>;
+  "tag"?: ModelBilibiliTag;
+  "total"?: number;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
+export interface ModelBilibiliTopic {
+  "created_at"?: number;
+  "description"?: string;
+  "discussions"?: number;
+  "extras"?: Record<string, unknown>;
+  "favorites"?: number;
+  "id"?: string;
+  "likes"?: number;
+  "name"?: string;
+  "posts"?: number;
+  "shares"?: number;
+  "url"?: string;
+  "views"?: number;
+}
+
+export interface ModelBilibiliTopicCreator {
+  "avatar"?: string;
+  "mid"?: string;
+  "name"?: string;
+}
+
+export interface ModelBilibiliTopicPost {
+  "avatar"?: string;
+  "bvid"?: string;
+  "comments"?: number;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "likes"?: number;
+  "mid"?: string;
+  "name"?: string;
+  "published_at"?: number;
+  "reposts"?: number;
+  "text"?: string;
+  "title"?: string;
+  "type"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliTopicPostsResponse {
+  "extras"?: Record<string, unknown>;
+  "has_more"?: boolean;
+  "id"?: string;
+  "next_cursor"?: string;
+  "posts"?: Array<ModelBilibiliTopicPost>;
+  "sort"?: "hot" | "newest";
+}
+
+export interface ModelBilibiliTopicResponse {
+  "creator"?: ModelBilibiliTopicCreator;
+  "extras"?: Record<string, unknown>;
+  "topic"?: ModelBilibiliTopic;
+}
+
+export interface ModelBilibiliTrendingSearch {
+  "extras"?: Record<string, unknown>;
+  "heat"?: number;
+  "icon"?: string;
+  "is_commercial"?: boolean;
+  "position"?: number;
+  "query"?: string;
+  "title"?: string;
+}
+
+export interface ModelBilibiliTrendingSearchesResponse {
+  "extras"?: Record<string, unknown>;
+  "pinned"?: Array<ModelBilibiliTrendingSearch>;
+  "searches"?: Array<ModelBilibiliTrendingSearch>;
+}
+
 export interface ModelBilibiliVerticalCard {
   "brief"?: string;
   "cover"?: string;
@@ -8672,6 +9908,83 @@ export interface ModelBilibiliVerticalSection {
   "title"?: string;
 }
 
+export interface ModelBilibiliVideo {
+  "aid"?: string;
+  "bvid"?: string;
+  "category"?: string;
+  "category_id"?: number;
+  "cid"?: string;
+  "copyright"?: number;
+  "cover"?: string;
+  "created_at"?: number;
+  "description"?: string;
+  "duration_seconds"?: number;
+  "extras"?: Record<string, unknown>;
+  "main_category"?: string;
+  "owner"?: ModelBilibiliVideoOwner;
+  "parts"?: number;
+  "published_at"?: number;
+  "stats"?: ModelBilibiliVideoCounts;
+  "tags"?: Array<string>;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliVideoCounts {
+  "coins"?: number;
+  "comments"?: number;
+  "current_rank"?: number;
+  "danmaku"?: number;
+  "favorites"?: number;
+  "historical_rank"?: number;
+  "likes"?: number;
+  "shares"?: number;
+  "views"?: number;
+}
+
+export interface ModelBilibiliVideoOwner {
+  "avatar"?: string;
+  "mid"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelBilibiliVideoPart {
+  "cid"?: string;
+  "created_at"?: number;
+  "duration_seconds"?: number;
+  "extras"?: Record<string, unknown>;
+  "height"?: number;
+  "page"?: number;
+  "title"?: string;
+  "width"?: number;
+}
+
+export interface ModelBilibiliVideoPartsResponse {
+  "aid"?: string;
+  "bvid"?: string;
+  "parts"?: Array<ModelBilibiliVideoPart>;
+}
+
+export interface ModelBilibiliVideoTag {
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "music_id"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelBilibiliVideoTagsResponse {
+  "aid"?: string;
+  "bvid"?: string;
+  "tags"?: Array<ModelBilibiliVideoTag>;
+}
+
+export interface ModelBilibiliVideosResponse {
+  "missing"?: Array<string>;
+  "videos"?: Array<ModelBilibiliVideo>;
+}
+
 export interface ModelBilibiliWeeklyResponse {
   "count"?: number;
   "cover"?: string;
@@ -8706,9 +10019,93 @@ export interface ModelBilibiliAnimeHomeResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelBilibiliArticleCategoriesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliArticleCategoriesResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliArticleDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliArticle;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliArticleRankingDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliArticleRankingResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliArticlesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliArticlesResponse;
+  "msg"?: string;
+}
+
 export interface ModelBilibiliAutocompleteResponseDoc {
   "code"?: number;
   "data"?: ModelBilibiliAutocompleteResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCategoriesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCategoriesResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCategoryListingDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCategoryListingResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCategoryRankingDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCategoryRankingResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCategoryTagsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCategoryTagsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCollectionVideosDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCollectionVideosResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliComicRankingDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliComicRankingResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCommentRepliesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCommentRepliesResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCommentsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCommentsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCreatorArticlesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCreatorArticlesResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliCreatorCollectionsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCreatorCollectionsResponse;
   "msg"?: string;
 }
 
@@ -8718,15 +10115,147 @@ export interface ModelBilibiliCreatorResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelBilibiliCreatorStatsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCreatorStatsResponse;
+  "msg"?: string;
+}
+
 export interface ModelBilibiliCreatorTopVideoResponseDoc {
   "code"?: number;
   "data"?: ModelBilibiliCreatorTopVideoResponse;
   "msg"?: string;
 }
 
+export interface ModelBilibiliCreatorVideosDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliCreatorVideosResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliEsportsFiltersDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliEsportsFiltersResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliEsportsMatchesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliEsportsMatchesResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliEventCitiesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliEventCitiesResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliEventsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliEventsResponse;
+  "msg"?: string;
+}
+
 export interface ModelBilibiliGuochuangHomeResponseDoc {
   "code"?: number;
   "data"?: ModelBilibiliGuochuangHomeResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliLiveAreasDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliLiveAreasResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliLiveRoomDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliLiveRoomResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliLiveRoomsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliLiveRoomsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliLiveStatusDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliLiveStatusResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliLiveSupportersDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliLiveSupportersResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMediaFiltersDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMediaFiltersResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMediaIndexDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMediaIndexResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMediaRankingDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMediaRankingResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMediaRecommendationsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMediaRecommendationsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMediaReviewsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMediaReviewsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMediaScheduleDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMediaScheduleResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMediaSeasonDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMediaSeason;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMusicChartDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMusicChartResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMusicChartsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMusicChartsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMusicTrackDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMusicTrack;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliMusicVideosDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliMusicVideosResponse;
   "msg"?: string;
 }
 
@@ -8748,9 +10277,105 @@ export interface ModelBilibiliRankingResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelBilibiliRelatedVideosDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliRelatedVideosResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliSearchArticlesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliSearchArticlesResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliSearchCreatorsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliSearchCreatorsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliSearchLiveDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliSearchLiveResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliSearchMediaDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliSearchMediaResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliSearchTopicsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliSearchTopicsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliSearchVideosDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliSearchVideosResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliTagDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliTag;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliTagVideosDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliTagVideosResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliTopicDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliTopicResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliTopicPostsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliTopicPostsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliTrendingSearchesDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliTrendingSearchesResponse;
+  "msg"?: string;
+}
+
 export interface ModelBilibiliVerticalHomeResponseDoc {
   "code"?: number;
   "data"?: ModelBilibiliVerticalHomeResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliVideoDanmakuDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliDanmakuResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliVideoPartsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliVideoPartsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliVideoTagsDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliVideoTagsResponse;
+  "msg"?: string;
+}
+
+export interface ModelBilibiliVideosDoc {
+  "code"?: number;
+  "data"?: ModelBilibiliVideosResponse;
   "msg"?: string;
 }
 
@@ -8786,12 +10411,15 @@ export interface ModelBillingSpendControlsView {
   "credits_used"?: number;
   "included_credits"?: number;
   "overage_amount_cents"?: number;
+  "overage_billed_cents"?: number;
   "overage_cap_cents"?: number;
   "overage_cap_credits"?: number;
   "overage_cap_remaining_cents"?: number;
   "overage_credits"?: number;
   "overage_enabled"?: boolean;
+  "overage_paid_cents"?: number;
   "overage_price_per_1000"?: number;
+  "overage_unbilled_cents"?: number;
   "period_end"?: string;
   "plan"?: string;
   "plan_allows_overage"?: boolean;
@@ -8804,6 +10432,7 @@ export interface ModelBillingStripeSubscriptionChangePreview {
   "amount_due_cents"?: number;
   "amount_due_now_cents"?: number;
   "currency"?: string;
+  "current_billing_interval"?: string;
   "current_period_end"?: string;
   "current_plan"?: string;
   "effective_at"?: string;
@@ -8815,6 +10444,7 @@ export interface ModelBillingStripeSubscriptionChangePreview {
   "remaining_credits_after_change"?: number;
   "subscription_cancel_at"?: string;
   "target_allows_overage"?: boolean;
+  "target_billing_interval"?: string;
   "target_daily_credit_limit"?: number;
   "target_included_credits"?: number;
   "target_overage_disclosure"?: string;
@@ -8839,6 +10469,7 @@ export interface ModelBillingStripeSubscriptionChangeResult {
   "action"?: string;
   "amount_due_cents"?: number;
   "currency"?: string;
+  "current_billing_interval"?: string;
   "current_plan"?: string;
   "effective_at"?: string;
   "hosted_invoice_url"?: string;
@@ -8847,6 +10478,7 @@ export interface ModelBillingStripeSubscriptionChangeResult {
   "payment_action_required"?: boolean;
   "payment_client_secret"?: string;
   "payment_status"?: string;
+  "target_billing_interval"?: string;
   "target_plan"?: string;
 }
 
@@ -8991,6 +10623,7 @@ export interface ModelBillingBillingPeriodStatementDoc {
   "invoice_events"?: Array<ModelBillingBillingStatementInvoiceEventEvidenceDoc>;
   "mismatch"?: ModelBillingBillingStatementMismatchDoc;
   "overage_invoice"?: ModelBillingBillingStatementOverageInvoiceEvidenceDoc;
+  "overage_step_invoices"?: Array<ModelBillingBillingStatementOverageInvoiceEvidenceDoc>;
   "period"?: ModelBillingBillingStatementPeriodDoc;
   "period_actual"?: ModelBillingBillingStatementPeriodActualDoc;
   "plan"?: string;
@@ -9008,6 +10641,7 @@ export interface ModelBillingBillingPeriodStatementResponseDoc {
 
 export interface ModelBillingBillingStateDoc {
   "allow_overage"?: boolean;
+  "billing_interval"?: "month" | "year";
   "created_at"?: string;
   "credit_packs"?: ModelBillingCreditPackBalance;
   "credit_packs_unavailable"?: boolean;
@@ -9023,6 +10657,8 @@ export interface ModelBillingBillingStateDoc {
   "hard_limit"?: boolean;
   "included_credits"?: number;
   "overage_credits"?: number;
+  "payment_restriction"?: ModelBillingPaymentRestrictionView;
+  "pending_billing_interval"?: "month" | "year";
   "pending_plan"?: string;
   "pending_plan_effective_at"?: string;
   "period_end"?: string;
@@ -9160,6 +10796,7 @@ export interface ModelBillingBillingStatementOverageInvoiceEvidenceDoc {
   "period_start"?: string;
   "reconciliation_status"?: string;
   "refund_cents"?: number;
+  "step"?: number;
   "stripe_invoice_id"?: string;
   "stripe_invoice_number"?: string;
   "stripe_invoice_status"?: string;
@@ -9296,6 +10933,15 @@ export interface ModelBillingMyRejectionsResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelBillingPaymentRestrictionView {
+  "credit_cap"?: number;
+  "daily_credit_limit"?: number;
+  "daily_credits_remaining"?: number;
+  "next_payment_attempt"?: string;
+  "payment_url"?: string;
+  "since"?: string;
+}
+
 export interface ModelBillingSpendControlsRequest {
   "overage_cap_cents"?: number;
   "overage_enabled": boolean;
@@ -9310,6 +10956,7 @@ export interface ModelBillingSpendControlsResponseDoc {
 
 export interface ModelBillingStripeCheckoutRequestDoc {
   "cancel_url"?: string;
+  "interval"?: "month" | "year";
   "plan"?: string;
   "success_url"?: string;
 }
@@ -9350,6 +10997,7 @@ export interface ModelBillingStripeSubscriptionChangePreviewResponseDoc {
 
 export interface ModelBillingStripeSubscriptionChangeRequestDoc {
   "idempotency_key"?: string;
+  "interval"?: "month" | "year";
   "plan"?: string;
   "previewed_at"?: string;
   "proration_date"?: number;
@@ -9421,7 +11069,6 @@ export interface ModelBingSearchPagination {
 
 export interface ModelBingSearchResponse {
   "context"?: ModelBingSearchContext;
-  "low_confidence"?: boolean;
   "news"?: Array<ModelBingNewsResult>;
   "pagination"?: ModelBingSearchPagination;
   "people_also_ask"?: Array<string>;
@@ -14099,25 +15746,33 @@ export interface ModelBurgerkingServiceModeForecast {
 export interface ModelBurgerkingAvailabilityResponseDoc {
   "code"?: number;
   "data"?: ModelBurgerkingAvailabilityResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelBurgerkingLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelBurgerkingLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelBurgerkingMenuResponseDoc {
   "code"?: number;
   "data"?: ModelBurgerkingMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelBurgerkingProductResponseDoc {
   "code"?: number;
   "data"?: ModelBurgerkingProductResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelBuscadordeempleoDetailField {
@@ -16295,49 +17950,65 @@ export interface ModelChickfilaTaxonomyRef {
 export interface ModelChickfilaContentResponseDoc {
   "code"?: number;
   "data"?: ModelChickfilaContentResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChickfilaContentTaxonomyResponseDoc {
   "code"?: number;
   "data"?: ModelChickfilaMenuTaxonomyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChickfilaFaqResponseDoc {
   "code"?: number;
   "data"?: ModelChickfilaFaqresponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChickfilaLocationResponseDoc {
   "code"?: number;
   "data"?: ModelChickfilaLocationResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChickfilaLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelChickfilaLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChickfilaMenuItemResponseDoc {
   "code"?: number;
   "data"?: ModelChickfilaMenuItemResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChickfilaMenuResponseDoc {
   "code"?: number;
   "data"?: ModelChickfilaMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChickfilaMenuTaxonomyResponseDoc {
   "code"?: number;
   "data"?: ModelChickfilaMenuTaxonomyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChickfilaPagination {
@@ -16628,49 +18299,65 @@ export interface ModelChipotleRestaurantsResponse {
 export interface ModelChipotleIngredientsResponseDoc {
   "code"?: number;
   "data"?: ModelChipotleIngredientsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChipotleMealsResponseDoc {
   "code"?: number;
   "data"?: ModelChipotleMealsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChipotleMenuMetadataResponseDoc {
   "code"?: number;
   "data"?: ModelChipotleMenuMetadataResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChipotleNationalMenuResponseDoc {
   "code"?: number;
   "data"?: ModelChipotleNationalMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChipotleRestaurantMealsResponseDoc {
   "code"?: number;
   "data"?: ModelChipotleRestaurantMealsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChipotleRestaurantMenuResponseDoc {
   "code"?: number;
   "data"?: ModelChipotleRestaurantMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChipotleRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelChipotleRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChipotleRestaurantsResponseDoc {
   "code"?: number;
   "data"?: ModelChipotleRestaurantsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelChristiesArtist {
@@ -23544,6 +25231,267 @@ export interface ModelCricinfoVideosResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelCrunchbaseDescribedEntity {
+  "description"?: string;
+  "id"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelCrunchbaseEntityReference {
+  "id"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelCrunchbaseEventParticipant {
+  "description"?: string;
+  "id"?: string;
+  "name"?: string;
+  "organization_id"?: string;
+  "organization_name"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelCrunchbaseFundReference {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelCrunchbaseHubAcquisition {
+  "acquirer_id"?: string;
+  "acquirer_name"?: string;
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelCrunchbaseHubEvent {
+  "id"?: string;
+  "locations"?: Array<string>;
+  "name"?: string;
+  "rank"?: number;
+  "starts_on"?: string;
+}
+
+export interface ModelCrunchbaseHubExit {
+  "description"?: string;
+  "funding_stage"?: string;
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelCrunchbaseHubFund {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelCrunchbaseHubFundingRound {
+  "id"?: string;
+  "name"?: string;
+  "number_of_investors"?: number;
+  "organization_id"?: string;
+  "organization_name"?: string;
+}
+
+export interface ModelCrunchbaseHubInvestment {
+  "funding_round_id"?: string;
+  "funding_round_name"?: string;
+  "investor"?: ModelCrunchbaseEntityReference;
+}
+
+export interface ModelCrunchbaseHubOrganization {
+  "id"?: string;
+  "name"?: string;
+  "number_of_funding_rounds"?: number;
+  "rank"?: number;
+  "rank_trend_30d"?: number;
+}
+
+export interface ModelCrunchbaseHubPerson {
+  "id"?: string;
+  "name"?: string;
+  "organization_id"?: string;
+  "organization_name"?: string;
+  "rank"?: number;
+  "title"?: string;
+}
+
+export interface ModelCrunchbaseHubReference {
+  "id"?: string;
+  "name"?: string;
+  "rank"?: number;
+}
+
+export interface ModelCrunchbaseInterestTopic {
+  "category"?: string;
+  "name"?: string;
+  "score"?: number;
+  "weeks_surging"?: number;
+}
+
+export interface ModelCrunchbaseInvestorReference {
+  "id"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelCrunchbaseNewsReference {
+  "author"?: string;
+  "date"?: string;
+  "publisher"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelCrunchbaseOrganizationAcquisition {
+  "id"?: string;
+  "organization_id"?: string;
+  "organization_name"?: string;
+}
+
+export interface ModelCrunchbaseOrganizationAdvisor {
+  "id"?: string;
+  "name"?: string;
+  "role"?: string;
+  "started_on"?: string;
+}
+
+export interface ModelCrunchbaseOrganizationFundingRound {
+  "id"?: string;
+  "investment_type"?: string;
+  "lead_investors"?: Array<ModelCrunchbaseInvestorReference>;
+  "name"?: string;
+  "number_of_investors"?: number;
+}
+
+export interface ModelCrunchbaseOrganizationInvestment {
+  "funding_round_id"?: string;
+  "funding_round_name"?: string;
+  "is_lead_investor"?: boolean;
+  "organization_id"?: string;
+  "organization_name"?: string;
+}
+
+export interface ModelCrunchbaseOrganizationInvestor {
+  "funding_round_id"?: string;
+  "funding_round_name"?: string;
+  "id"?: string;
+  "is_lead_investor"?: boolean;
+  "name"?: string;
+  "partners"?: Array<ModelCrunchbasePersonReference>;
+  "type"?: string;
+}
+
+export interface ModelCrunchbaseOrganizationKeyEvent {
+  "date"?: string;
+  "description"?: string;
+  "source_publisher"?: string;
+  "source_title"?: string;
+  "source_url"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelCrunchbaseOrganizationTeamMember {
+  "id"?: string;
+  "name"?: string;
+  "title"?: string;
+}
+
+export interface ModelCrunchbasePartnerInvestment {
+  "funding_round_id"?: string;
+  "funding_round_name"?: string;
+  "investor_id"?: string;
+  "investor_name"?: string;
+  "is_lead_investor"?: boolean;
+  "organization_id"?: string;
+  "organization_name"?: string;
+}
+
+export interface ModelCrunchbasePersonEventAppearance {
+  "event_id"?: string;
+  "event_name"?: string;
+  "locations"?: Array<string>;
+  "role"?: string;
+  "starts_on"?: string;
+}
+
+export interface ModelCrunchbasePersonFundingRound {
+  "announced_on"?: string;
+  "funding_round_id"?: string;
+  "funding_round_name"?: string;
+  "number_of_investors"?: number;
+  "organization_id"?: string;
+  "organization_name"?: string;
+}
+
+export interface ModelCrunchbasePersonReference {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelCrunchbaseRoundInvestor {
+  "id"?: string;
+  "name"?: string;
+  "partners"?: Array<ModelCrunchbaseEntityReference>;
+  "type"?: string;
+}
+
+export interface ModelCrunchbaseSimilarOrganization {
+  "id"?: string;
+  "name"?: string;
+  "score"?: number;
+}
+
+export interface ModelCrunchbaseSubOrganization {
+  "id"?: string;
+  "name"?: string;
+  "ownership_type"?: string;
+}
+
+export interface ModelCrunchbaseAcquisitionResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseAcquisitionRecord;
+  "msg"?: string;
+}
+
+export interface ModelCrunchbaseEventResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseEventRecord;
+  "msg"?: string;
+}
+
+export interface ModelCrunchbaseFiltersResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseFiltersResponse;
+  "msg"?: string;
+}
+
+export interface ModelCrunchbaseFundingRoundResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseFundingRoundRecord;
+  "msg"?: string;
+}
+
+export interface ModelCrunchbaseHubResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseHubRecord;
+  "msg"?: string;
+}
+
+export interface ModelCrunchbaseOrganizationResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseOrganizationRecord;
+  "msg"?: string;
+}
+
+export interface ModelCrunchbasePersonResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbasePersonRecord;
+  "msg"?: string;
+}
+
 export interface ModelCrunchyrollAdBreak {
   "offset_ms"?: number;
   "type"?: string;
@@ -24648,43 +26596,57 @@ export interface ModelCulversStoreTemporalClosure {
 export interface ModelCulversCalendarResponseDoc {
   "code"?: number;
   "data"?: ModelCulversCalendarResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelCulversCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelCulversCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelCulversDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelCulversDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelCulversFlavorResponseDoc {
   "code"?: number;
   "data"?: ModelCulversFlavorResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelCulversItemResponseDoc {
   "code"?: number;
   "data"?: ModelCulversItemResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelCulversMenuResponseDoc {
   "code"?: number;
   "data"?: ModelCulversMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelCulversStoreResponseDoc {
   "code"?: number;
   "data"?: ModelCulversStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelCvsBrand {
@@ -24990,6 +26952,57 @@ export interface ModelDatasetsAirbnbMarketSearchResponse {
   "total"?: number;
 }
 
+export interface ModelDatasetsAltCardSale {
+  "added_at"?: string;
+  "asset_id"?: string;
+  "auction_house"?: string;
+  "auction_type"?: string;
+  "brand"?: string;
+  "card_number"?: string;
+  "category"?: string;
+  "currency"?: string;
+  "first_seen_at"?: string;
+  "grade"?: string;
+  "grading_company"?: string;
+  "has_print_run"?: boolean;
+  "has_serial"?: boolean;
+  "id"?: string;
+  "images"?: Array<ModelEsAltCardSaleImage>;
+  "last_seen_at"?: string;
+  "listing_id"?: string;
+  "listing_title"?: string;
+  "listing_type"?: string;
+  "name"?: string;
+  "payment_state"?: string;
+  "pop"?: number;
+  "price"?: number;
+  "rookie_year_card"?: boolean;
+  "sold_date"?: string;
+  "status"?: string;
+  "subject"?: string;
+  "url"?: string;
+  "variety"?: string;
+  "year"?: number;
+}
+
+export interface ModelDatasetsAltCardSalesHistoryResponse {
+  "asset_id"?: string;
+  "currency"?: string;
+  "dataset"?: string;
+  "grade"?: string;
+  "grading_company"?: string;
+  "weeks"?: Array<ModelEsStoredPriceWeek>;
+}
+
+export interface ModelDatasetsAltCardSalesSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsAltCardSale>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
 export interface ModelDatasetsAntibotDomainsFacetResponse {
   "census"?: string;
   "dataset"?: string;
@@ -25102,9 +27115,77 @@ export interface ModelDatasetsApplePodcastsShowsSearchResponse {
   "total"?: number;
 }
 
+export interface ModelDatasetsAppsEditorialPlacement {
+  "app_id"?: string;
+  "bundle_id"?: string;
+  "category_id"?: string;
+  "category_title"?: string;
+  "country"?: string;
+  "crawled_at"?: string;
+  "developer"?: string;
+  "device"?: string;
+  "icon_url"?: string;
+  "id"?: string;
+  "item_position"?: number;
+  "kind"?: string;
+  "section"?: string;
+  "shelf_position"?: number;
+  "shelf_title"?: string;
+  "snapshot_date"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelDatasetsAppsEditorialSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsAppsEditorialPlacement>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
 export interface ModelDatasetsAppsSearchResponse {
   "dataset"?: string;
   "items"?: Array<ModelEsAppRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsAudibleAudiobook {
+  "asin"?: string;
+  "authors"?: Array<ModelAudibleContributor>;
+  "availability"?: string;
+  "categories"?: Array<ModelAudibleCategoryLadder>;
+  "description"?: string;
+  "format"?: string;
+  "image_url"?: string;
+  "language"?: string;
+  "last_seen_at"?: string;
+  "narrators"?: Array<ModelAudibleContributor>;
+  "price"?: ModelAudiblePrice;
+  "publisher"?: string;
+  "rating"?: ModelAudibleRating;
+  "release_date"?: string;
+  "runtime_minutes"?: number;
+  "sample_url"?: string;
+  "series"?: Array<ModelAudibleSeriesEntry>;
+  "subtitle"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelDatasetsAudibleAudiobookFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsAudibleAudiobookFacetItem>;
+}
+
+export interface ModelDatasetsAudibleAudiobookSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsAudibleAudiobook>;
   "page"?: number;
   "page_size"?: number;
   "sort"?: string;
@@ -25201,6 +27282,38 @@ export interface ModelDatasetsBoxOfficeMojoFacetResponse {
 export interface ModelDatasetsBoxOfficeMojoSearchResponse {
   "dataset"?: string;
   "items"?: Array<ModelEsBoxOfficeMojoTitleRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsBoxOfficeMojoWeekend {
+  "change_percent"?: number;
+  "distributor"?: string;
+  "estimated"?: boolean;
+  "id"?: string;
+  "last_seen_at"?: string;
+  "last_week_rank"?: number;
+  "new_this_week"?: boolean;
+  "rank"?: number;
+  "release_id"?: string;
+  "release_name"?: string;
+  "theater_average"?: number;
+  "theater_change"?: number;
+  "theaters"?: number;
+  "title_id"?: string;
+  "total_gross"?: number;
+  "week"?: number;
+  "weekend_gross"?: number;
+  "weekend_start"?: string;
+  "weeks_in_release"?: number;
+  "year"?: number;
+}
+
+export interface ModelDatasetsBoxOfficeMojoWeekendsSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsBoxOfficeMojoWeekend>;
   "page"?: number;
   "page_size"?: number;
   "sort"?: string;
@@ -25425,10 +27538,126 @@ export interface ModelDatasetsCreatorsSearchResponse {
   "total"?: number;
 }
 
+export interface ModelDatasetsCrunchbaseAcquisitionsFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseAcquisitionsSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsCrunchbaseAcquisitionRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsCrunchbaseChangesFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseChangesSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsCrunchbaseChangeRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsCrunchbaseDatasetFilters {
+  "dataset"?: string;
+  "facets"?: Array<string>;
+  "filters"?: Array<ModelDatasetsCrunchbaseFilter>;
+  "lookup_path"?: string;
+  "sorts"?: Array<string>;
+}
+
+export interface ModelDatasetsCrunchbaseEventsFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseEventsSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsCrunchbaseEventRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsCrunchbaseFilter {
+  "description"?: string;
+  "name"?: string;
+  "type"?: "values" | "facet" | "permalink" | "date" | "number" | "text";
+  "values"?: Array<string>;
+}
+
+export interface ModelDatasetsCrunchbaseFiltersResponse {
+  "datasets"?: Array<ModelDatasetsCrunchbaseDatasetFilters>;
+}
+
+export interface ModelDatasetsCrunchbaseFundingRoundsFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseFundingRoundsSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsCrunchbaseFundingRoundRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsCrunchbaseHubsFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseHubsSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsCrunchbaseHubRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsCrunchbaseNewsFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseNewsSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsCrunchbaseNewsRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
 export interface ModelDatasetsCrunchbaseOrganizationsFacetResponse {
   "dataset"?: string;
   "facet"?: string;
   "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
 }
 
 export interface ModelDatasetsCrunchbaseOrganizationsSearchResponse {
@@ -25444,11 +27673,28 @@ export interface ModelDatasetsCrunchbasePeopleFacetResponse {
   "dataset"?: string;
   "facet"?: string;
   "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
 }
 
 export interface ModelDatasetsCrunchbasePeopleSearchResponse {
   "dataset"?: string;
   "items"?: Array<ModelEsCrunchbasePersonRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsCrunchbaseUnicornsFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsCrunchbaseFacetItem>;
+  "next_after"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseUnicornsSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsCrunchbaseUnicornRecord>;
   "page"?: number;
   "page_size"?: number;
   "sort"?: string;
@@ -25533,6 +27779,36 @@ export interface ModelDatasetsFacebookPageFacetResponse {
 export interface ModelDatasetsFacebookPageSearchResponse {
   "dataset"?: string;
   "items"?: Array<ModelEsFacebookPageDatasetItem>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsFanaticsCollectCardSale {
+  "alt_asset_id"?: string;
+  "category"?: string;
+  "cert"?: string;
+  "currency"?: string;
+  "eye_appeal_grade"?: string;
+  "grade"?: number;
+  "grading_service"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "last_seen_at"?: string;
+  "marketplace"?: string;
+  "price"?: number;
+  "sold_at"?: string;
+  "subtitle"?: string;
+  "thumbnail_url"?: string;
+  "title"?: string;
+  "url"?: string;
+  "year"?: number;
+}
+
+export interface ModelDatasetsFanaticsCollectCardSalesSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsFanaticsCollectCardSale>;
   "page"?: number;
   "page_size"?: number;
   "sort"?: string;
@@ -25694,6 +27970,37 @@ export interface ModelDatasetsGoogleBusinessSearchResponse {
   "total"?: number;
 }
 
+export interface ModelDatasetsH1Bsponsor {
+  "annual_wage"?: ModelEsLcaannualWage;
+  "certified_count"?: number;
+  "certified_withdrawn_count"?: number;
+  "company"?: string;
+  "denied_count"?: number;
+  "employer_names"?: Array<string>;
+  "filing_count"?: number;
+  "first_fiscal_quarter"?: string;
+  "id"?: string;
+  "job_categories"?: Array<ModelEsLcacount>;
+  "last_fiscal_quarter"?: string;
+  "occupations"?: Array<ModelEsLcaoccupation>;
+  "sample_job_titles"?: Array<string>;
+  "sponsors_visa"?: boolean;
+  "updated_at"?: string;
+  "visa_classes"?: Array<ModelEsLcacount>;
+  "withdrawn_count"?: number;
+  "worksite_cities"?: Array<ModelEsLcacity>;
+  "worksite_states"?: Array<ModelEsLcacount>;
+}
+
+export interface ModelDatasetsH1BsponsorsSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsH1Bsponsor>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
 export interface ModelDatasetsHousingFacetResponse {
   "dataset"?: string;
   "facet"?: string;
@@ -25751,6 +28058,33 @@ export interface ModelDatasetsJournalistsFacetResponse {
 export interface ModelDatasetsJournalistsSearchResponse {
   "dataset"?: string;
   "items"?: Array<ModelEsJournalistRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsJustWatchTitle {
+  "content_rating"?: string;
+  "description"?: string;
+  "genres"?: Array<string>;
+  "id"?: string;
+  "last_seen_at"?: string;
+  "offers"?: Array<ModelJustwatchOffer>;
+  "offers_country"?: string;
+  "poster_url"?: string;
+  "release_date"?: string;
+  "runtime_minutes"?: number;
+  "scoring"?: ModelJustwatchScoring;
+  "title"?: string;
+  "type"?: string;
+  "url"?: string;
+  "year"?: number;
+}
+
+export interface ModelDatasetsJustWatchTitlesSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsJustWatchTitle>;
   "page"?: number;
   "page_size"?: number;
   "sort"?: string;
@@ -26223,6 +28557,15 @@ export interface ModelDatasetsSecCompanySearchResponse {
   "total"?: number;
 }
 
+export interface ModelDatasetsSecInsiderTradesSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsSecInsiderTrade>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
 export interface ModelDatasetsSecInstitutionalPositionsFacetResponse {
   "dataset"?: string;
   "facet"?: string;
@@ -26232,6 +28575,107 @@ export interface ModelDatasetsSecInstitutionalPositionsFacetResponse {
 export interface ModelDatasetsSecInstitutionalPositionsSearchResponse {
   "dataset"?: string;
   "items"?: Array<ModelEsSecInstitutionalPositionRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsSnkrdunkCardSale {
+  "brand"?: string;
+  "code"?: string;
+  "condition"?: string;
+  "condition_label"?: string;
+  "currency"?: string;
+  "first_seen_at"?: string;
+  "id"?: string;
+  "kind"?: string;
+  "last_seen_at"?: string;
+  "name"?: string;
+  "price"?: number;
+  "product_number"?: string;
+  "quantity"?: number;
+  "sold_date"?: string;
+}
+
+export interface ModelDatasetsSnkrdunkCardSalesFacetResponse {
+  "currency"?: string;
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsStoredFacetItem>;
+}
+
+export interface ModelDatasetsSnkrdunkCardSalesHistoryResponse {
+  "code"?: string;
+  "condition"?: string;
+  "currency"?: string;
+  "dataset"?: string;
+  "weeks"?: Array<ModelEsStoredPriceWeek>;
+}
+
+export interface ModelDatasetsSnkrdunkCardSalesSearchResponse {
+  "currency"?: string;
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsSnkrdunkCardSale>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsSofascoreMatch {
+  "available_parts"?: Array<string>;
+  "away_penalties"?: number;
+  "away_score"?: number;
+  "away_team"?: ModelEsSofascoreMatchTeam;
+  "competition"?: string;
+  "competition_id"?: number;
+  "finish"?: string;
+  "home_penalties"?: number;
+  "home_score"?: number;
+  "home_team"?: ModelEsSofascoreMatchTeam;
+  "id"?: string;
+  "last_seen_at"?: string;
+  "odds"?: ModelEsSofascoreMatchOdds;
+  "round"?: number;
+  "season"?: string;
+  "season_id"?: number;
+  "sport"?: string;
+  "start_time"?: string;
+  "winner"?: string;
+}
+
+export interface ModelDatasetsSofascoreMatchDetail {
+  "available_parts"?: Array<string>;
+  "away_penalties"?: number;
+  "away_score"?: number;
+  "away_team"?: ModelEsSofascoreMatchTeam;
+  "competition"?: string;
+  "competition_id"?: number;
+  "credits"?: number;
+  "finish"?: string;
+  "home_penalties"?: number;
+  "home_score"?: number;
+  "home_team"?: ModelEsSofascoreMatchTeam;
+  "id"?: string;
+  "incidents"?: Array<Record<string, unknown>>;
+  "last_seen_at"?: string;
+  "lineups"?: Record<string, unknown>;
+  "odds"?: ModelEsSofascoreMatchOdds;
+  "odds_markets"?: Array<ModelEsSofascoreMatchMarket>;
+  "round"?: number;
+  "season"?: string;
+  "season_id"?: number;
+  "shots"?: Array<Record<string, unknown>>;
+  "sport"?: string;
+  "start_time"?: string;
+  "statistics"?: Array<ModelEsSofascoreMatchStatistic>;
+  "winner"?: string;
+}
+
+export interface ModelDatasetsSofascoreMatchesSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsSofascoreMatch>;
   "page"?: number;
   "page_size"?: number;
   "sort"?: string;
@@ -26323,6 +28767,12 @@ export interface ModelDatasetsSteamSearchResponse {
   "total"?: number;
 }
 
+export interface ModelDatasetsStoredFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsStoredFacetItem>;
+}
+
 export interface ModelDatasetsSubstackDatasetFacetResponse {
   "dataset"?: string;
   "facet"?: string;
@@ -26344,6 +28794,42 @@ export interface ModelDatasetsSubstackDatasetRecord {
 export interface ModelDatasetsSubstackDatasetSearchResponse {
   "dataset"?: string;
   "items"?: Array<ModelDatasetsSubstackDatasetRecord>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsTmdbtitle {
+  "budget"?: number;
+  "cast"?: Array<ModelTmdbCastCredit>;
+  "countries"?: Array<string>;
+  "genres"?: Array<string>;
+  "homepage"?: string;
+  "id"?: string;
+  "last_air_year"?: number;
+  "last_seen_at"?: string;
+  "number_of_episodes"?: number;
+  "original_language"?: string;
+  "overview"?: string;
+  "poster_url"?: string;
+  "rating"?: ModelTmdbRating;
+  "release_date"?: string;
+  "revenue"?: number;
+  "runtime_minutes"?: number;
+  "status"?: string;
+  "tagline"?: string;
+  "title"?: string;
+  "tmdb_id"?: string;
+  "top_crew"?: Array<ModelTmdbCrewCredit>;
+  "type"?: string;
+  "url"?: string;
+  "year"?: number;
+}
+
+export interface ModelDatasetsTmdbtitlesSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsTmdbtitle>;
   "page"?: number;
   "page_size"?: number;
   "sort"?: string;
@@ -26629,6 +29115,35 @@ export interface ModelDatasetsXboxGamesSearchResponse {
   "total"?: number;
 }
 
+export interface ModelDatasetsYelpBusinessFacetResponse {
+  "dataset"?: string;
+  "facet"?: string;
+  "items"?: Array<ModelEsYelpBusinessDatasetFacetItem>;
+}
+
+export interface ModelDatasetsYelpBusinessSearchResponse {
+  "dataset"?: string;
+  "items"?: Array<ModelEsYelpBusinessDatasetItem>;
+  "page"?: number;
+  "page_size"?: number;
+  "sort"?: string;
+  "total"?: number;
+}
+
+export interface ModelDatasetsYelpCategoriesResponse {
+  "as_of"?: string;
+  "dataset"?: string;
+  "items"?: Array<ModelDatasetsYelpCategory>;
+  "total"?: number;
+}
+
+export interface ModelDatasetsYelpCategory {
+  "alias"?: string;
+  "countries"?: Array<string>;
+  "parents"?: Array<string>;
+  "title"?: string;
+}
+
 export interface ModelDatasetsYoutubeCreatorFacetResponse {
   "dataset"?: string;
   "facet"?: string;
@@ -26683,6 +29198,24 @@ export interface ModelDatasetsAirbnbMarketsNearbyResponseDoc {
 export interface ModelDatasetsAirbnbMarketsSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsAirbnbMarketSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsAltCardSalesHistoryResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsAltCardSalesHistoryResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsAltCardSalesItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsAltCardSale;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsAltCardSalesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsAltCardSalesSearchResponse;
   "msg"?: string;
 }
 
@@ -26782,9 +29315,39 @@ export interface ModelDatasetsAppsDatasetItemResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelDatasetsAppsEditorialItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsAppsEditorialPlacement;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsAppsEditorialSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsAppsEditorialSearchResponse;
+  "msg"?: string;
+}
+
 export interface ModelDatasetsAppsSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsAppsSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsAudibleAudiobookFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsAudibleAudiobookFacetResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsAudibleAudiobookResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsAudibleAudiobook;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsAudibleAudiobookSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsAudibleAudiobookSearchResponse;
   "msg"?: string;
 }
 
@@ -26839,6 +29402,18 @@ export interface ModelDatasetsBoxOfficeMojoItemResponseDoc {
 export interface ModelDatasetsBoxOfficeMojoSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsBoxOfficeMojoSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsBoxOfficeMojoWeekendsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsBoxOfficeMojoWeekend;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsBoxOfficeMojoWeekendsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsBoxOfficeMojoWeekendsSearchResponse;
   "msg"?: string;
 }
 
@@ -26938,6 +29513,126 @@ export interface ModelDatasetsCreatorsSearchResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelDatasetsCrunchbaseAcquisitionsFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseAcquisitionsFacetResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseAcquisitionsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseAcquisitionRecord;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseAcquisitionsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseAcquisitionsSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseChangesFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseChangesFacetResponse;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelDatasetsCrunchbaseChangesItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseChangeRecord;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelDatasetsCrunchbaseChangesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseChangesSearchResponse;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelDatasetsCrunchbaseEventsFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseEventsFacetResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseEventsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseEventRecord;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseEventsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseEventsSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseFundingRoundsFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseFundingRoundsFacetResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseFundingRoundsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseFundingRoundRecord;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseFundingRoundsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseFundingRoundsSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseHubsFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseHubsFacetResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseHubsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseHubRecord;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseHubsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseHubsSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseNewsFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseNewsFacetResponse;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelDatasetsCrunchbaseNewsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseNewsRecord;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelDatasetsCrunchbaseNewsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseNewsSearchResponse;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
 export interface ModelDatasetsCrunchbaseOrganizationsFacetResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsCrunchbaseOrganizationsFacetResponse;
@@ -26972,6 +29667,30 @@ export interface ModelDatasetsCrunchbasePeopleSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsCrunchbasePeopleSearchResponse;
   "msg"?: string;
+}
+
+export interface ModelDatasetsCrunchbaseUnicornsFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseUnicornsFacetResponse;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelDatasetsCrunchbaseUnicornsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsCrunchbaseUnicornRecord;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelDatasetsCrunchbaseUnicornsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsCrunchbaseUnicornsSearchResponse;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDatasetsDatasetFacetResponseDoc {
@@ -27037,6 +29756,18 @@ export interface ModelDatasetsFacebookPagesFacetResponseDoc {
 export interface ModelDatasetsFacebookPagesSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsFacebookPageSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsFanaticsCollectCardSalesItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsFanaticsCollectCardSale;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsFanaticsCollectCardSalesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsFanaticsCollectCardSalesSearchResponse;
   "msg"?: string;
 }
 
@@ -27148,6 +29879,18 @@ export interface ModelDatasetsGoogleMapBusinessesSearchResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelDatasetsH1BsponsorsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsH1Bsponsor;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsH1BsponsorsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsH1BsponsorsSearchResponse;
+  "msg"?: string;
+}
+
 export interface ModelDatasetsHousingMarketItemResponseDoc {
   "code"?: number;
   "data"?: ModelEsHousingMarketRecord;
@@ -27223,6 +29966,18 @@ export interface ModelDatasetsJournalistsItemResponseDoc {
 export interface ModelDatasetsJournalistsSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsJournalistsSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsJustWatchTitlesItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsJustWatchTitle;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsJustWatchTitlesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsJustWatchTitlesSearchResponse;
   "msg"?: string;
 }
 
@@ -27562,6 +30317,18 @@ export interface ModelDatasetsSecCompaniesSearchResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelDatasetsSecInsiderTradesItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsSecInsiderTrade;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsSecInsiderTradesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsSecInsiderTradesSearchResponse;
+  "msg"?: string;
+}
+
 export interface ModelDatasetsSecInstitutionalPositionsFacetResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsSecInstitutionalPositionsFacetResponse;
@@ -27571,6 +30338,42 @@ export interface ModelDatasetsSecInstitutionalPositionsFacetResponseDoc {
 export interface ModelDatasetsSecInstitutionalPositionsSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsSecInstitutionalPositionsSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsSnkrdunkCardSalesFacetsResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsSnkrdunkCardSalesFacetResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsSnkrdunkCardSalesHistoryResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsSnkrdunkCardSalesHistoryResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsSnkrdunkCardSalesItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsSnkrdunkCardSale;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsSnkrdunkCardSalesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsSnkrdunkCardSalesSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsSofascoreMatchesItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsSofascoreMatchDetail;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsSofascoreMatchesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsSofascoreMatchesSearchResponse;
   "msg"?: string;
 }
 
@@ -27682,6 +30485,12 @@ export interface ModelDatasetsSteamReviewsSearchResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelDatasetsStoredFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsStoredFacetResponse;
+  "msg"?: string;
+}
+
 export interface ModelDatasetsSubstackDatasetFacetResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsSubstackDatasetFacetResponse;
@@ -27697,6 +30506,18 @@ export interface ModelDatasetsSubstackDatasetItemResponseDoc {
 export interface ModelDatasetsSubstackDatasetSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsSubstackDatasetSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsTMdbtitlesItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsTmdbtitle;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsTMdbtitlesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsTmdbtitlesSearchResponse;
   "msg"?: string;
 }
 
@@ -27871,6 +30692,30 @@ export interface ModelDatasetsXboxGamesItemResponseDoc {
 export interface ModelDatasetsXboxGamesSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDatasetsXboxGamesSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsYelpBusinessResponseDoc {
+  "code"?: number;
+  "data"?: ModelEsYelpBusinessDatasetRecord;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsYelpBusinessesCategoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsYelpCategoriesResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsYelpBusinessesFacetResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsYelpBusinessFacetResponse;
+  "msg"?: string;
+}
+
+export interface ModelDatasetsYelpBusinessesSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelDatasetsYelpBusinessSearchResponse;
   "msg"?: string;
 }
 
@@ -28062,31 +30907,41 @@ export interface ModelDeliverooSortOption {
 export interface ModelDeliverooFiltersResponseDoc {
   "code"?: number;
   "data"?: ModelDeliverooFiltersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDeliverooFulfillmentTimesResponseDoc {
   "code"?: number;
   "data"?: ModelDeliverooFulfillmentTimesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDeliverooMenuResponseDoc {
   "code"?: number;
   "data"?: ModelDeliverooMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDeliverooRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelDeliverooRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDeliverooSearchResponseDoc {
   "code"?: number;
   "data"?: ModelDeliverooSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDenverpostAuthorArticle {
@@ -30152,37 +33007,49 @@ export interface ModelDominosWaitEstimate {
 export interface ModelDominosCouponsResponseDoc {
   "code"?: number;
   "data"?: ModelDominosCouponsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDominosCustomizationResponseDoc {
   "code"?: number;
   "data"?: ModelDominosCustomizationResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDominosMenuResponseDoc {
   "code"?: number;
   "data"?: ModelDominosMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDominosNutritionResponseDoc {
   "code"?: number;
   "data"?: ModelDominosNutritionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDominosStoreDetailResponseDoc {
   "code"?: number;
   "data"?: ModelDominosStoreDetailResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDominosStoreLocatorResponseDoc {
   "code"?: number;
   "data"?: ModelDominosStoreLocatorResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDoordashAddress {
@@ -31370,25 +34237,33 @@ export interface ModelDunkinStoreResponse {
 export interface ModelDunkinDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelDunkinDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDunkinMenuResponseDoc {
   "code"?: number;
   "data"?: ModelDunkinMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDunkinNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelDunkinNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDunkinStoreResponseDoc {
   "code"?: number;
   "data"?: ModelDunkinStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelDwAuthorResponse {
@@ -31409,6 +34284,133 @@ export interface ModelDwHeadlineItem {
   "title"?: string;
   "type"?: string;
   "url"?: string;
+}
+
+export interface ModelEbayAppCategory {
+  "aggregate_seo_score"?: number;
+  "call_next_level"?: boolean;
+  "category_node_id"?: string;
+  "image_url"?: string;
+  "level"?: number;
+  "name"?: string;
+  "parent_category_node_id"?: string;
+  "url"?: string;
+  "use_case"?: string;
+}
+
+export interface ModelEbayAppDealListing {
+  "currency"?: string;
+  "hotness_text"?: string;
+  "image_height"?: number;
+  "image_url"?: string;
+  "image_width"?: number;
+  "listing_id"?: string;
+  "price_text"?: string;
+  "price_value"?: number;
+  "quantity_text"?: string;
+  "quantity_value"?: number;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelEbayAppDealSection {
+  "category_id"?: string;
+  "category_name"?: string;
+  "deal_type"?: string;
+  "key"?: string;
+  "listing_count"?: number;
+  "listings"?: Array<ModelEbayAppDealListing>;
+  "see_all_count"?: number;
+  "see_all_title"?: string;
+  "sub_title"?: string;
+  "title"?: string;
+}
+
+export interface ModelEbayAppDealsResp {
+  "listing_count"?: number;
+  "raw"?: Record<string, unknown>;
+  "section_count"?: number;
+  "sections"?: Array<ModelEbayAppDealSection>;
+}
+
+export interface ModelEbayAppMediaImage {
+  "height"?: number;
+  "image_id"?: string;
+  "url"?: string;
+  "width"?: number;
+}
+
+export interface ModelEbayAppMediaItem {
+  "images"?: Array<ModelEbayAppMediaImage>;
+  "listing_id"?: string;
+}
+
+export interface ModelEbayAppMediaResp {
+  "items"?: Array<ModelEbayAppMediaItem>;
+}
+
+export interface ModelEbayAppSearchListing {
+  "condition_text"?: string;
+  "currency"?: string;
+  "image_url"?: string;
+  "listing_id"?: string;
+  "location_text"?: string;
+  "presentity_id"?: string;
+  "price_text"?: string;
+  "price_value"?: number;
+  "quantity_text"?: string;
+  "quantity_value"?: number;
+  "seller_text"?: string;
+  "shipping_text"?: string;
+  "sold_text"?: string;
+  "title"?: string;
+  "url"?: string;
+  "variation_id"?: string;
+}
+
+export interface ModelEbayAppSearchResp {
+  "keyword"?: string;
+  "listing_count"?: number;
+  "listings"?: Array<ModelEbayAppSearchListing>;
+  "module_count"?: number;
+  "page"?: number;
+  "page_size"?: number;
+  "raw"?: Record<string, unknown>;
+}
+
+export interface ModelEbayAppStatusResp {
+  "configured"?: boolean;
+  "hmac_algorithm"?: string;
+  "hmac_key_days_remaining"?: number;
+  "hmac_key_expires_at"?: string;
+  "provisioned_at"?: string;
+  "rotation_due"?: boolean;
+  "token_cached"?: boolean;
+  "token_expires_at"?: string;
+  "warnings"?: Array<string>;
+}
+
+export interface ModelEbayAppTaxonomyResp {
+  "categories"?: Array<ModelEbayAppCategory>;
+  "category_count"?: number;
+  "module_key"?: string;
+  "module_type"?: string;
+  "node_id"?: number;
+  "raw"?: Record<string, unknown>;
+}
+
+export interface ModelEbayAutosuggestCategory {
+  "id"?: number;
+  "name"?: string;
+}
+
+export interface ModelEbayAutosuggestResp {
+  "categories"?: Array<ModelEbayAutosuggestCategory>;
+  "extras"?: Record<string, unknown>;
+  "keyword"?: string;
+  "site"?: string;
+  "site_id"?: number;
+  "suggestions"?: Array<string>;
 }
 
 export interface ModelEbayItem {
@@ -31441,6 +34443,19 @@ export interface ModelEbayItem {
   "seller_total_feedback_count"?: number;
   "shipping"?: string;
   "title"?: string;
+}
+
+export interface ModelEbayLiveBreak {
+  "id"?: string;
+  "image_url"?: string;
+  "name"?: string;
+  "type"?: string;
+}
+
+export interface ModelEbayLiveBreakSpot {
+  "break"?: ModelEbayLiveBreak;
+  "id"?: string;
+  "name"?: string;
 }
 
 export interface ModelEbayLiveStream {
@@ -31508,6 +34523,7 @@ export interface ModelEbayLiveStreamItem {
   "auction_price"?: number;
   "auction_status"?: string;
   "bid_count"?: number;
+  "break_spot"?: ModelEbayLiveBreakSpot;
   "currency"?: string;
   "end_date"?: string;
   "extras"?: Record<string, unknown>;
@@ -31519,6 +34535,8 @@ export interface ModelEbayLiveStreamItem {
   "pin"?: boolean;
   "price"?: number;
   "purchasable"?: boolean;
+  "quantity_available"?: number;
+  "quantity_sold"?: number;
   "sale_type"?: string;
   "status"?: string;
   "title"?: string;
@@ -31540,6 +34558,7 @@ export interface ModelEbayLiveStreamsResp {
   "category"?: string;
   "next_request_number"?: number;
   "session_id"?: string;
+  "site"?: string;
   "streams"?: Array<ModelEbayLiveStream>;
 }
 
@@ -31658,64 +34677,132 @@ export interface ModelEbaySellerReview {
   "verified_purchase"?: boolean;
 }
 
+export interface ModelEbayAppDealsResponseDoc {
+  "code"?: number;
+  "data"?: ModelEbayAppDealsResp;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelEbayAppMediaResponseDoc {
+  "code"?: number;
+  "data"?: ModelEbayAppMediaResp;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelEbayAppSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelEbayAppSearchResp;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelEbayAppStatusResponseDoc {
+  "code"?: number;
+  "data"?: ModelEbayAppStatusResp;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelEbayAppTaxonomyResponseDoc {
+  "code"?: number;
+  "data"?: ModelEbayAppTaxonomyResp;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelEbayAutosuggestResponseDoc {
+  "code"?: number;
+  "data"?: ModelEbayAutosuggestResp;
+  "error_code"?: string;
+  "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
 export interface ModelEbayItemResponseDoc {
   "code"?: number;
   "data"?: ModelEbayItem;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbayLiveStreamItemsResponseDoc {
   "code"?: number;
   "data"?: ModelEbayLiveStreamItemsResp;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbayLiveStreamResponseDoc {
   "code"?: number;
   "data"?: ModelEbayLiveStreamDetail;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbayLiveStreamsBatchResponseDoc {
   "code"?: number;
   "data"?: ModelEbayLiveStreamsBatchResp;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbayLiveStreamsResponseDoc {
   "code"?: number;
   "data"?: ModelEbayLiveStreamsResp;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbaySearchResponseDoc {
   "code"?: number;
   "data"?: ModelEbaySearchResp;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbaySellerAboutResponseDoc {
   "code"?: number;
   "data"?: ModelEbaySellerAbout;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbaySellerFeedbackResponseDoc {
   "code"?: number;
   "data"?: ModelEbaySellerFeedback;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbaySellerResponseDoc {
   "code"?: number;
   "data"?: ModelEbaySeller;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEbaySellerShopResponseDoc {
   "code"?: number;
   "data"?: ModelEbaySearchResp;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelEconomictimesAuthorArticle {
@@ -32033,6 +35120,11 @@ export interface ModelEsAirbnbPriceUsdstats {
   "p75"?: number;
 }
 
+export interface ModelEsAltCardSaleImage {
+  "position"?: string;
+  "url"?: string;
+}
+
 export interface ModelEsAntibotCategoryStat {
   "avg_score"?: number;
   "category"?: string;
@@ -32313,6 +35405,11 @@ export interface ModelEsApplePodcastsShowsDatasetFacetItem {
   "value"?: string;
 }
 
+export interface ModelEsAudibleAudiobookFacetItem {
+  "count"?: number;
+  "value"?: string;
+}
+
 export interface ModelEsBbbbusinessAlert {
   "id"?: string;
   "links"?: Array<ModelEsBbbbusinessAlertLink>;
@@ -32364,6 +35461,7 @@ export interface ModelEsBbbbusinessRecord {
   "licensing_note"?: string;
   "more_info_url"?: string;
   "name"?: string;
+  "not_found_at"?: string;
   "phone"?: string;
   "products_and_services"?: Array<string>;
   "rating"?: string;
@@ -32650,12 +35748,76 @@ export interface ModelEsCreatorRecord {
   "youtube_channel_id"?: string;
 }
 
+export interface ModelEsCrunchbaseAcquisitionRecord {
+  "acquiree"?: ModelCrunchbaseDescribedEntity;
+  "acquirer"?: ModelCrunchbaseDescribedEntity;
+  "acquisition_type"?: string;
+  "cb_url"?: string;
+  "crawled_at"?: string;
+  "disposition_of_acquired"?: string;
+  "name"?: string;
+  "news"?: Array<ModelCrunchbaseNewsReference>;
+  "number_of_news"?: number;
+  "permalink"?: string;
+  "status"?: string;
+  "terms"?: string;
+  "uuid"?: string;
+}
+
+export interface ModelEsCrunchbaseChangeRecord {
+  "country"?: string;
+  "detected_at"?: string;
+  "entity_type"?: string;
+  "field"?: string;
+  "id"?: string;
+  "name"?: string;
+  "new_value"?: string;
+  "old_value"?: string;
+  "permalink"?: string;
+  "previous_crawled_at"?: string;
+}
+
 export interface ModelEsCrunchbaseEducation {
   "degree"?: string;
   "field_of_study"?: string;
   "graduation_year"?: string;
   "organization_id"?: string;
   "organization_name"?: string;
+  "start_date"?: string;
+}
+
+export interface ModelEsCrunchbaseEventRecord {
+  "categories"?: Array<string>;
+  "cb_url"?: string;
+  "city"?: string;
+  "contestants"?: Array<ModelCrunchbaseEventParticipant>;
+  "country"?: string;
+  "crawled_at"?: string;
+  "description"?: string;
+  "ends_on"?: string;
+  "event_types"?: Array<string>;
+  "event_url"?: string;
+  "exhibitors"?: Array<ModelCrunchbaseEventParticipant>;
+  "hubs"?: Array<ModelCrunchbaseHubReference>;
+  "location_groups"?: Array<string>;
+  "locations"?: Array<string>;
+  "name"?: string;
+  "news"?: Array<ModelCrunchbaseNewsReference>;
+  "number_of_contestants"?: number;
+  "number_of_exhibitors"?: number;
+  "number_of_news"?: number;
+  "number_of_speakers"?: number;
+  "number_of_sponsors"?: number;
+  "organizers"?: Array<ModelCrunchbaseEntityReference>;
+  "permalink"?: string;
+  "registration_url"?: string;
+  "short_description"?: string;
+  "speakers"?: Array<ModelCrunchbaseEventParticipant>;
+  "sponsors"?: Array<ModelCrunchbaseEventParticipant>;
+  "starts_on"?: string;
+  "state"?: string;
+  "uuid"?: string;
+  "venue_name"?: string;
 }
 
 export interface ModelEsCrunchbaseFacetItem {
@@ -32668,10 +35830,102 @@ export interface ModelEsCrunchbaseFounder {
   "name"?: string;
 }
 
+export interface ModelEsCrunchbaseFundingRoundRecord {
+  "announced_on"?: string;
+  "cb_url"?: string;
+  "crawled_at"?: string;
+  "investment_stage"?: string;
+  "investment_type"?: string;
+  "investors"?: Array<ModelCrunchbaseRoundInvestor>;
+  "lead_investors"?: Array<ModelCrunchbaseDescribedEntity>;
+  "name"?: string;
+  "news"?: Array<ModelCrunchbaseNewsReference>;
+  "number_of_investors"?: number;
+  "number_of_news"?: number;
+  "number_of_partners"?: number;
+  "organization_id"?: string;
+  "organization_name"?: string;
+  "permalink"?: string;
+  "uuid"?: string;
+}
+
+export interface ModelEsCrunchbaseHubRecord {
+  "acquisitions"?: Array<ModelCrunchbaseHubAcquisition>;
+  "average_founded_date"?: string;
+  "average_ipo_date"?: string;
+  "average_organization_rank"?: number;
+  "categories"?: Array<string>;
+  "category_groups"?: Array<string>;
+  "cb_url"?: string;
+  "crawled_at"?: string;
+  "description"?: string;
+  "employee_range"?: string;
+  "events"?: Array<ModelCrunchbaseHubEvent>;
+  "exits"?: Array<ModelCrunchbaseHubExit>;
+  "funding_stage"?: string;
+  "funding_total_usd"?: number;
+  "funds"?: Array<ModelCrunchbaseHubFund>;
+  "funds_total_usd"?: number;
+  "hub_type"?: string;
+  "investments"?: Array<ModelCrunchbaseHubInvestment>;
+  "investor_stage"?: string;
+  "investor_type"?: string;
+  "ipo_raised_median_usd"?: number;
+  "ipo_raised_total_usd"?: number;
+  "ipo_valuation_median_usd"?: number;
+  "ipo_valuation_total_usd"?: number;
+  "locations"?: Array<string>;
+  "median_number_of_exits"?: number;
+  "median_number_of_funding_rounds"?: number;
+  "median_number_of_investments"?: number;
+  "median_number_of_lead_investments"?: number;
+  "name"?: string;
+  "news"?: Array<ModelCrunchbaseNewsReference>;
+  "number_of_acquisitions"?: number;
+  "number_of_events"?: number;
+  "number_of_exits"?: number;
+  "number_of_for_profit_companies"?: number;
+  "number_of_founders"?: number;
+  "number_of_funding_rounds"?: number;
+  "number_of_funds"?: number;
+  "number_of_investments"?: number;
+  "number_of_investors"?: number;
+  "number_of_ipos"?: number;
+  "number_of_lead_investments"?: number;
+  "number_of_lead_investors"?: number;
+  "number_of_non_profit_companies"?: number;
+  "number_of_organizations"?: number;
+  "number_of_parent_organizations"?: number;
+  "number_of_people"?: number;
+  "number_of_portfolio_organizations"?: number;
+  "number_of_sub_organizations"?: number;
+  "organization_id"?: string;
+  "organization_name"?: string;
+  "people"?: Array<ModelCrunchbaseHubPerson>;
+  "permalink"?: string;
+  "portfolio"?: Array<ModelCrunchbaseHubOrganization>;
+  "rank"?: number;
+  "recent_funding_rounds"?: Array<ModelCrunchbaseHubFundingRound>;
+  "revenue_range"?: string;
+  "share_acquired"?: number;
+  "share_delisted"?: number;
+  "share_non_profit"?: number;
+  "share_public"?: number;
+  "short_description"?: string;
+  "title"?: string;
+  "top_funding_rounds"?: Array<ModelCrunchbaseHubFundingRound>;
+  "top_funding_types"?: Array<string>;
+  "top_investor_types"?: Array<string>;
+  "top_investors"?: Array<ModelCrunchbaseEntityReference>;
+  "trending_organizations"?: Array<ModelCrunchbaseHubOrganization>;
+  "uuid"?: string;
+}
+
 export interface ModelEsCrunchbaseInvestment {
   "announced_date"?: string;
   "funding_round_id"?: string;
   "funding_round_name"?: string;
+  "is_lead_investor"?: boolean;
   "money_raised"?: number;
   "organization_id"?: string;
   "organization_name"?: string;
@@ -32686,8 +35940,32 @@ export interface ModelEsCrunchbaseJob {
   "title"?: string;
 }
 
+export interface ModelEsCrunchbaseNewsRecord {
+  "authors"?: Array<string>;
+  "categories"?: Array<string>;
+  "crawled_at"?: string;
+  "image_url"?: string;
+  "modified_at"?: string;
+  "name"?: string;
+  "organizations"?: Array<ModelCrunchbaseEntityReference>;
+  "paragraphs"?: Array<string>;
+  "people"?: Array<ModelCrunchbaseEntityReference>;
+  "permalink"?: string;
+  "post_id"?: number;
+  "published_at"?: string;
+  "summary"?: string;
+  "tags"?: Array<string>;
+  "url"?: string;
+}
+
 export interface ModelEsCrunchbaseOrganizationRecord {
   "about"?: string;
+  "acquired_by"?: ModelCrunchbaseOrganizationAcquisition;
+  "acquisitions"?: Array<ModelCrunchbaseOrganizationAcquisition>;
+  "advisors"?: Array<ModelCrunchbaseOrganizationAdvisor>;
+  "aliases"?: Array<string>;
+  "app_downloads_30d"?: number;
+  "apps"?: Array<string>;
   "cb_rank"?: number;
   "cb_url"?: string;
   "city"?: string;
@@ -32698,29 +35976,81 @@ export interface ModelEsCrunchbaseOrganizationRecord {
   "created_at"?: string;
   "crunchbase_id"?: string;
   "description"?: string;
+  "diversity_investments"?: Array<ModelCrunchbaseOrganizationInvestment>;
+  "diversity_spotlights"?: Array<string>;
   "domain_key"?: string;
+  "exits"?: Array<ModelCrunchbaseDescribedEntity>;
   "founded_date"?: string;
   "founders"?: Array<ModelEsCrunchbaseFounder>;
+  "funding_rounds"?: Array<ModelCrunchbaseOrganizationFundingRound>;
+  "funds"?: Array<ModelCrunchbaseFundReference>;
+  "growth_score"?: number;
+  "growth_score_delta_90d"?: number;
+  "growth_score_weekly"?: Array<number>;
+  "heat_score"?: number;
+  "heat_score_delta_90d"?: number;
+  "heat_score_weekly"?: Array<number>;
+  "hub_tags"?: Array<string>;
+  "hubs"?: Array<ModelCrunchbaseHubReference>;
   "industries"?: Array<string>;
+  "interest_topics"?: Array<ModelCrunchbaseInterestTopic>;
+  "interest_topics_updated_on"?: string;
+  "investments"?: Array<ModelCrunchbaseOrganizationInvestment>;
+  "investors"?: Array<ModelCrunchbaseOrganizationInvestor>;
+  "ipo_status"?: string;
+  "it_spend_usd"?: number;
+  "key_events"?: Array<ModelCrunchbaseOrganizationKeyEvent>;
   "last_funding_type"?: string;
   "legal_name"?: string;
   "location_groups"?: Array<string>;
   "locations"?: Array<string>;
+  "monthly_web_visits"?: number;
+  "monthly_web_visits_change_pct"?: number;
   "name"?: string;
+  "news"?: Array<ModelCrunchbaseNewsReference>;
+  "number_of_acquisitions"?: number;
+  "number_of_current_advisor_positions"?: number;
+  "number_of_current_positions"?: number;
+  "number_of_diversity_investments"?: number;
   "number_of_employees"?: string;
+  "number_of_funding_rounds"?: number;
+  "number_of_funds"?: number;
+  "number_of_investments"?: number;
+  "number_of_investors"?: number;
+  "number_of_lead_investments"?: number;
+  "number_of_lead_investors"?: number;
+  "number_of_news"?: number;
+  "number_of_patents"?: number;
+  "number_of_portfolio_organizations"?: number;
+  "number_of_products_used"?: number;
+  "number_of_sub_organizations"?: number;
+  "number_of_trademarks"?: number;
+  "number_of_website_technologies"?: number;
   "operating_status"?: string;
+  "page_permalink"?: string;
+  "page_uuid"?: string;
   "permalink"?: string;
   "phone_number"?: string;
+  "products_used"?: Array<string>;
+  "short_description"?: string;
+  "similar_organizations"?: Array<ModelCrunchbaseSimilarOrganization>;
   "social_media_links"?: Record<string, string>;
   "state"?: string;
   "stock_symbol"?: string;
+  "sub_organizations"?: Array<ModelCrunchbaseSubOrganization>;
+  "team"?: Array<ModelCrunchbaseOrganizationTeamMember>;
+  "top_patent_class"?: string;
+  "top_trademark_class"?: string;
   "updated_at"?: string;
   "uuid"?: string;
+  "web_visits_updated_on"?: string;
   "website"?: string;
+  "website_technologies"?: Array<string>;
 }
 
 export interface ModelEsCrunchbasePersonRecord {
   "about"?: string;
+  "aliases"?: Array<string>;
   "board_and_advisor_roles"?: Array<ModelEsCrunchbaseJob>;
   "cb_rank"?: number;
   "cb_url"?: string;
@@ -32730,24 +36060,52 @@ export interface ModelEsCrunchbasePersonRecord {
   "created_at"?: string;
   "crunchbase_id"?: string;
   "educations"?: Array<ModelEsCrunchbaseEducation>;
+  "event_appearances"?: Array<ModelCrunchbasePersonEventAppearance>;
+  "exits"?: Array<ModelCrunchbaseDescribedEntity>;
   "experiences"?: Array<ModelEsCrunchbaseJob>;
   "gender"?: string;
+  "hubs"?: Array<ModelCrunchbaseHubReference>;
   "investor_stage"?: string;
   "investor_type"?: string;
   "job_summary"?: string;
   "locations"?: Array<string>;
   "name"?: string;
+  "number_of_event_appearances"?: number;
   "number_of_exits"?: number;
+  "number_of_founded_organizations"?: number;
   "number_of_investments"?: number;
+  "number_of_news"?: number;
+  "number_of_partner_investments"?: number;
+  "number_of_portfolio_organizations"?: number;
+  "page_permalink"?: string;
+  "page_uuid"?: string;
+  "partner_investments"?: Array<ModelCrunchbasePartnerInvestment>;
   "permalink"?: string;
   "personal_investments"?: Array<ModelEsCrunchbaseInvestment>;
   "primary_job_title"?: string;
   "primary_organization_id"?: string;
+  "recent_funding_rounds"?: Array<ModelCrunchbasePersonFundingRound>;
   "regions"?: Array<string>;
   "social_media_links"?: Record<string, string>;
   "state"?: string;
   "updated_at"?: string;
   "uuid"?: string;
+  "website"?: string;
+}
+
+export interface ModelEsCrunchbaseUnicornRecord {
+  "board"?: string;
+  "board_since"?: string;
+  "continent"?: string;
+  "country"?: string;
+  "crawled_at"?: string;
+  "first_seen_on"?: string;
+  "funding_total_usd"?: number;
+  "lead_investors"?: Array<string>;
+  "name"?: string;
+  "permalink"?: string;
+  "previous_board"?: string;
+  "valuation_usd"?: number;
 }
 
 export interface ModelEsDatasetFacetItem {
@@ -33321,6 +36679,7 @@ export interface ModelEsInstagramUserDatasetItem {
   "avatar_url"?: string;
   "biography"?: string;
   "category_name"?: string;
+  "city"?: string;
   "contacts"?: ModelContactProfileContacts;
   "country"?: string;
   "crawled_at"?: string;
@@ -33338,6 +36697,8 @@ export interface ModelEsInstagramUserDatasetItem {
   "posts"?: number;
   "schema_version"?: number;
   "source_tier"?: string;
+  "state"?: string;
+  "unavailable_since"?: string;
   "username"?: string;
 }
 
@@ -33345,6 +36706,7 @@ export interface ModelEsInstagramUserRecord {
   "avatar_url"?: string;
   "biography"?: string;
   "category_name"?: string;
+  "city"?: string;
   "contacts"?: ModelContactProfileContacts;
   "country"?: string;
   "crawled_at"?: string;
@@ -33362,6 +36724,8 @@ export interface ModelEsInstagramUserRecord {
   "posts"?: number;
   "schema_version"?: number;
   "source_tier"?: string;
+  "state"?: string;
+  "unavailable_since"?: string;
   "username"?: string;
 }
 
@@ -33372,6 +36736,7 @@ export interface ModelEsJobPostingFacets {
   "by_department"?: Array<ModelEsFacetItem>;
   "by_education_level"?: Array<ModelEsFacetItem>;
   "by_employment_type"?: Array<ModelEsFacetItem>;
+  "by_industry"?: Array<ModelEsFacetItem>;
   "by_job_family"?: Array<ModelEsFacetItem>;
   "by_location"?: Array<ModelEsFacetItem>;
   "by_provider"?: Array<ModelEsFacetItem>;
@@ -33413,6 +36778,30 @@ export interface ModelEsJournalistRecord {
 export interface ModelEsJournalistsFacetItem {
   "count"?: number;
   "value"?: string;
+}
+
+export interface ModelEsLcaannualWage {
+  "filings"?: number;
+  "median"?: number;
+  "p25"?: number;
+  "p75"?: number;
+}
+
+export interface ModelEsLcacity {
+  "city"?: string;
+  "filings"?: number;
+  "state"?: string;
+}
+
+export interface ModelEsLcacount {
+  "filings"?: number;
+  "name"?: string;
+}
+
+export interface ModelEsLcaoccupation {
+  "code"?: string;
+  "filings"?: number;
+  "title"?: string;
 }
 
 export interface ModelEsLinkedinPageFacetItem {
@@ -33990,11 +37379,52 @@ export interface ModelEsSecFinancialsHistoryPoint {
   "fiscal_period"?: string;
   "fiscal_year"?: number;
   "form"?: string;
+  "line_currencies"?: Record<string, string>;
   "lines"?: Record<string, number>;
   "period"?: string;
   "ratios"?: Record<string, number>;
   "statement"?: string;
   "synced_at"?: string;
+}
+
+export interface ModelEsSecInsiderOwner {
+  "cik"?: number;
+  "name"?: string;
+}
+
+export interface ModelEsSecInsiderTrade {
+  "accession_number"?: string;
+  "acquired_or_disposed"?: string;
+  "code"?: string;
+  "company_cik"?: number;
+  "company_name"?: string;
+  "direct_or_indirect"?: string;
+  "filing_date"?: string;
+  "filing_url"?: string;
+  "first_seen_at"?: string;
+  "form"?: string;
+  "id"?: string;
+  "is_amendment"?: boolean;
+  "is_director"?: boolean;
+  "is_officer"?: boolean;
+  "is_ten_percent_owner"?: boolean;
+  "nature_of_ownership"?: string;
+  "owner_cik"?: number;
+  "owner_name"?: string;
+  "owner_title"?: string;
+  "owners"?: Array<ModelEsSecInsiderOwner>;
+  "planned_sale_rule"?: boolean;
+  "price_check"?: string;
+  "price_per_share"?: number;
+  "schema_version"?: number;
+  "security_title"?: string;
+  "shares"?: number;
+  "shares_owned_after"?: number;
+  "source"?: string;
+  "ticker"?: string;
+  "tickers"?: Array<string>;
+  "trade_value"?: number;
+  "transaction_date"?: string;
 }
 
 export interface ModelEsSecInsiderTransactionRecord {
@@ -34038,6 +37468,47 @@ export interface ModelEsSecInstitutionalPositionRecord {
 export interface ModelEsSecInstitutionalPositionsFacetItem {
   "count"?: number;
   "value"?: string;
+}
+
+export interface ModelEsSofascoreMatchChoice {
+  "last"?: number;
+  "name"?: string;
+  "opening"?: number;
+  "winning"?: boolean;
+}
+
+export interface ModelEsSofascoreMatchMarket {
+  "choices"?: Array<ModelEsSofascoreMatchChoice>;
+  "group"?: string;
+  "name"?: string;
+  "period"?: string;
+}
+
+export interface ModelEsSofascoreMatchOdds {
+  "away"?: ModelEsSofascoreMatchPrice;
+  "draw"?: ModelEsSofascoreMatchPrice;
+  "home"?: ModelEsSofascoreMatchPrice;
+}
+
+export interface ModelEsSofascoreMatchPrice {
+  "last"?: number;
+  "opening"?: number;
+}
+
+export interface ModelEsSofascoreMatchStatistic {
+  "away"?: string;
+  "away_value"?: number;
+  "group"?: string;
+  "home"?: string;
+  "home_value"?: number;
+  "key"?: string;
+  "name"?: string;
+  "period"?: string;
+}
+
+export interface ModelEsSofascoreMatchTeam {
+  "id"?: number;
+  "name"?: string;
 }
 
 export interface ModelEsStarbucksStoreDatasetFacetItem {
@@ -34261,6 +37732,20 @@ export interface ModelEsSteamReviewRecord {
   "written_during_early_access"?: boolean;
 }
 
+export interface ModelEsStoredFacetItem {
+  "count"?: number;
+  "value"?: string;
+}
+
+export interface ModelEsStoredPriceWeek {
+  "average"?: number;
+  "high"?: number;
+  "low"?: number;
+  "median"?: number;
+  "sales"?: number;
+  "week_start"?: string;
+}
+
 export interface ModelEsSubstackDatasetFacetItem {
   "count"?: number;
   "value"?: string;
@@ -34365,6 +37850,7 @@ export interface ModelEsTechstackRecord {
 export interface ModelEsTechstackSecondaryPage {
   "category"?: string;
   "fetched"?: boolean;
+  "technologies"?: Array<string>;
   "url"?: string;
 }
 
@@ -34611,6 +38097,7 @@ export interface ModelEsXuserDatasetItem {
   "posts"?: number;
   "schema_version"?: number;
   "source_tier"?: string;
+  "unavailable_since"?: string;
   "username"?: string;
   "verified_type"?: string;
 }
@@ -34644,6 +38131,7 @@ export interface ModelEsXuserRecord {
   "posts"?: number;
   "schema_version"?: number;
   "source_tier"?: string;
+  "unavailable_since"?: string;
   "username"?: string;
   "verified_type"?: string;
 }
@@ -34680,6 +38168,70 @@ export interface ModelEsXboxCatalogRecord {
   "schema_version"?: number;
   "short_description"?: string;
   "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelEsYelpBusinessDatasetFacetItem {
+  "count"?: number;
+  "key"?: string;
+}
+
+export interface ModelEsYelpBusinessDatasetItem {
+  "address"?: string;
+  "address1"?: string;
+  "address2"?: string;
+  "alias"?: string;
+  "categories"?: Array<string>;
+  "category_aliases"?: Array<string>;
+  "city"?: string;
+  "country_code"?: string;
+  "distance_m"?: number;
+  "first_seen_at"?: string;
+  "has_location"?: boolean;
+  "id"?: string;
+  "is_closed"?: boolean;
+  "last_seen_at"?: string;
+  "latitude"?: number;
+  "location"?: ModelEsGeoPoint;
+  "longitude"?: number;
+  "name"?: string;
+  "neighborhoods"?: Array<string>;
+  "phone"?: string;
+  "photo_url"?: string;
+  "postal_code"?: string;
+  "price"?: string;
+  "rating"?: number;
+  "review_count"?: number;
+  "state"?: string;
+  "url"?: string;
+}
+
+export interface ModelEsYelpBusinessDatasetRecord {
+  "address"?: string;
+  "address1"?: string;
+  "address2"?: string;
+  "alias"?: string;
+  "categories"?: Array<string>;
+  "category_aliases"?: Array<string>;
+  "city"?: string;
+  "country_code"?: string;
+  "first_seen_at"?: string;
+  "has_location"?: boolean;
+  "id"?: string;
+  "is_closed"?: boolean;
+  "last_seen_at"?: string;
+  "latitude"?: number;
+  "location"?: ModelEsGeoPoint;
+  "longitude"?: number;
+  "name"?: string;
+  "neighborhoods"?: Array<string>;
+  "phone"?: string;
+  "photo_url"?: string;
+  "postal_code"?: string;
+  "price"?: string;
+  "rating"?: number;
+  "review_count"?: number;
+  "state"?: string;
   "url"?: string;
 }
 
@@ -37533,6 +41085,10 @@ export interface ModelFanaticscollectAuction {
   "urn"?: string;
 }
 
+export interface ModelFanaticscollectAuctionCalendarResponse {
+  "auctions"?: Array<ModelFanaticscollectCalendarAuction>;
+}
+
 export interface ModelFanaticscollectAuctionTimer {
   "auction_ends_at"?: string;
   "auction_starts_at"?: string;
@@ -37545,10 +41101,75 @@ export interface ModelFanaticscollectAuctionsResponse {
   "auctions"?: Array<ModelFanaticscollectAuction>;
 }
 
+export interface ModelFanaticscollectCalendarAuction {
+  "ends_at"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "marketplace"?: string;
+  "marketplace_label"?: string;
+  "name"?: string;
+  "starts_at"?: string;
+  "status"?: string;
+  "urn"?: string;
+}
+
+export interface ModelFanaticscollectCardCatalogItem {
+  "brand"?: string;
+  "card_number"?: string;
+  "grading"?: ModelFanaticscollectCatalogGrading;
+  "grading_status"?: string;
+  "images"?: Array<string>;
+  "parallel"?: ModelFanaticscollectCatalogParallel;
+  "parallels"?: Array<ModelFanaticscollectCatalogParallel>;
+  "pricing"?: ModelFanaticscollectCatalogPricing;
+  "set_name"?: string;
+  "subject"?: string;
+  "team"?: string;
+  "title"?: string;
+  "variant_id"?: string;
+  "year"?: string;
+}
+
+export interface ModelFanaticscollectCardCatalogSearchResponse {
+  "cards"?: Array<ModelFanaticscollectCatalogCard>;
+  "limit"?: number;
+  "query"?: string;
+}
+
 export interface ModelFanaticscollectCardLadderEstimate {
   "estimated_max"?: ModelFanaticscollectMoney;
   "estimated_min"?: ModelFanaticscollectMoney;
   "estimated_value"?: ModelFanaticscollectMoney;
+}
+
+export interface ModelFanaticscollectCatalogCard {
+  "grading"?: ModelFanaticscollectCatalogGrading;
+  "grading_status"?: string;
+  "images"?: Array<string>;
+  "product_id"?: string;
+  "title"?: string;
+  "variant_id"?: string;
+}
+
+export interface ModelFanaticscollectCatalogGrading {
+  "cert_number"?: string;
+  "grade"?: string;
+  "grader"?: string;
+  "grader_url"?: string;
+  "population"?: number;
+}
+
+export interface ModelFanaticscollectCatalogParallel {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelFanaticscollectCatalogPricing {
+  "guide_price"?: ModelFanaticscollectMoney;
+  "high"?: number;
+  "low"?: number;
+  "source"?: string;
+  "updated_at"?: string;
 }
 
 export interface ModelFanaticscollectCategories {
@@ -37808,6 +41429,25 @@ export interface ModelFanaticscollectSearchResult {
   "year"?: number;
 }
 
+export interface ModelFanaticscollectSearchSuggestion {
+  "categories"?: Array<ModelFanaticscollectSuggestionCategory>;
+  "extras"?: Record<string, unknown>;
+  "listing_count"?: number;
+  "popularity"?: number;
+  "query"?: string;
+  "searched_categories"?: Array<ModelFanaticscollectSuggestionCategory>;
+  "word_count"?: number;
+}
+
+export interface ModelFanaticscollectSearchSuggestionsResponse {
+  "page"?: number;
+  "per_page"?: number;
+  "query"?: string;
+  "suggestions"?: Array<ModelFanaticscollectSearchSuggestion>;
+  "total"?: number;
+  "total_pages"?: number;
+}
+
 export interface ModelFanaticscollectSoldItem {
   "category"?: string;
   "eye_appeal_grade"?: string;
@@ -37846,6 +41486,11 @@ export interface ModelFanaticscollectSubCategory {
   "path"?: string;
 }
 
+export interface ModelFanaticscollectSuggestionCategory {
+  "count"?: number;
+  "path"?: string;
+}
+
 export interface ModelFanaticscollectTrendingSearchesResponse {
   "terms"?: Array<string>;
 }
@@ -37862,9 +41507,27 @@ export interface ModelFanaticscollectVaultItem {
   "video_url"?: string;
 }
 
+export interface ModelFanaticscollectAuctionCalendarResponseDoc {
+  "code"?: number;
+  "data"?: ModelFanaticscollectAuctionCalendarResponse;
+  "msg"?: string;
+}
+
 export interface ModelFanaticscollectAuctionsResponseDoc {
   "code"?: number;
   "data"?: ModelFanaticscollectAuctionsResponse;
+  "msg"?: string;
+}
+
+export interface ModelFanaticscollectCardCatalogItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelFanaticscollectCardCatalogItem;
+  "msg"?: string;
+}
+
+export interface ModelFanaticscollectCardCatalogSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelFanaticscollectCardCatalogSearchResponse;
   "msg"?: string;
 }
 
@@ -37889,6 +41552,12 @@ export interface ModelFanaticscollectListingResponseDoc {
 export interface ModelFanaticscollectSearchResponseDoc {
   "code"?: number;
   "data"?: ModelFanaticscollectSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelFanaticscollectSearchSuggestionsResponseDoc {
+  "code"?: number;
+  "data"?: ModelFanaticscollectSearchSuggestionsResponse;
   "msg"?: string;
 }
 
@@ -42764,49 +46433,65 @@ export interface ModelFiveguysWeeklyHours {
 export interface ModelFiveguysDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysFaqCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysFaqcategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysFaqResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysFaqresponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysMenuResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysNutritionResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysNutritionGuideResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysOrderingLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysOrderingLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysOrderingMenuResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysOrderingMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysPagination {
@@ -42819,13 +46504,17 @@ export interface ModelFiveguysPagination {
 export interface ModelFiveguysSearchResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiveguysStoreResponseDoc {
   "code"?: number;
   "data"?: ModelFiveguysStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFiverrGigPackage {
@@ -43047,6 +46736,44 @@ export interface ModelFlashscoreEventSide {
   "slug"?: string;
 }
 
+export interface ModelFlashscoreH2Hcompetition {
+  "country"?: string;
+  "name"?: string;
+  "short_name"?: string;
+}
+
+export interface ModelFlashscoreH2Hmatch {
+  "away"?: ModelFlashscoreEventSide;
+  "away_score"?: number;
+  "competition"?: ModelFlashscoreH2Hcompetition;
+  "focus_result"?: string;
+  "focus_side"?: "home" | "away";
+  "home"?: ModelFlashscoreEventSide;
+  "home_score"?: number;
+  "id"?: string;
+  "penalty_away_score"?: number;
+  "penalty_home_score"?: number;
+  "regulation_away_score"?: number;
+  "regulation_home_score"?: number;
+  "start_time"?: number;
+  "start_time_iso"?: string;
+  "status"?: string;
+  "status_code"?: number;
+  "summary"?: string;
+  "surface"?: string;
+  "winner"?: "home" | "away" | "draw";
+}
+
+export interface ModelFlashscoreH2Hsection {
+  "matches"?: Array<ModelFlashscoreH2Hmatch>;
+  "name"?: string;
+}
+
+export interface ModelFlashscoreH2Htab {
+  "name"?: string;
+  "sections"?: Array<ModelFlashscoreH2Hsection>;
+}
+
 export interface ModelFlashscoreIncidentAction {
   "away_score"?: number;
   "home_score"?: number;
@@ -43064,6 +46791,28 @@ export interface ModelFlashscoreMatchCommentaryResponse {
   "source_url"?: string;
 }
 
+export interface ModelFlashscoreMatchH2Hresponse {
+  "data"?: string;
+  "source_url"?: string;
+  "tabs"?: Array<ModelFlashscoreH2Htab>;
+}
+
+export interface ModelFlashscoreMatchHighlight {
+  "embed_url"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "provider"?: string;
+  "thumbnail_url"?: string;
+  "title"?: string;
+  "watch_url"?: string;
+}
+
+export interface ModelFlashscoreMatchHighlightsResponse {
+  "data"?: string;
+  "highlights"?: Array<ModelFlashscoreMatchHighlight>;
+  "source_url"?: string;
+}
+
 export interface ModelFlashscoreMatchIncident {
   "actions"?: Array<ModelFlashscoreIncidentAction>;
   "id"?: string;
@@ -43075,6 +46824,63 @@ export interface ModelFlashscoreMatchIncident {
 export interface ModelFlashscoreMatchIncidentsResponse {
   "incidents"?: Array<ModelFlashscoreMatchIncident>;
   "match_id"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelFlashscoreMatchInfoPeriod {
+  "away_score"?: number;
+  "away_tiebreak"?: number;
+  "home_score"?: number;
+  "home_tiebreak"?: number;
+  "name"?: string;
+}
+
+export interface ModelFlashscoreMatchInfoResponse {
+  "attendance"?: number;
+  "best_of"?: number;
+  "capacity"?: number;
+  "city"?: string;
+  "data"?: string;
+  "periods"?: Array<ModelFlashscoreMatchInfoPeriod>;
+  "referees"?: Array<ModelFlashscoreMatchReferee>;
+  "source_url"?: string;
+  "venue"?: string;
+}
+
+export interface ModelFlashscoreMatchReferee {
+  "country_code"?: string;
+  "name"?: string;
+}
+
+export interface ModelFlashscoreMatchStandingsResponse {
+  "data"?: string;
+  "legend"?: Array<ModelFlashscoreStandingsLegend>;
+  "notes"?: Array<string>;
+  "source_url"?: string;
+  "tables"?: Array<ModelFlashscoreStandingsTable>;
+  "top_scorers"?: Array<ModelFlashscoreStandingsTopScore>;
+}
+
+export interface ModelFlashscoreMatchStat {
+  "away"?: string;
+  "home"?: string;
+  "id"?: number;
+  "name"?: string;
+}
+
+export interface ModelFlashscoreMatchStatsGroup {
+  "name"?: string;
+  "stats"?: Array<ModelFlashscoreMatchStat>;
+}
+
+export interface ModelFlashscoreMatchStatsPeriod {
+  "groups"?: Array<ModelFlashscoreMatchStatsGroup>;
+  "name"?: string;
+}
+
+export interface ModelFlashscoreMatchStatsResponse {
+  "data"?: string;
+  "periods"?: Array<ModelFlashscoreMatchStatsPeriod>;
   "source_url"?: string;
 }
 
@@ -43375,9 +47181,98 @@ export interface ModelFlashscorePrematchScorersResponse {
   "teams"?: Array<ModelFlashscorePrematchScorerTeam>;
 }
 
+export interface ModelFlashscoreRankingCategory {
+  "key"?: string;
+  "live"?: boolean;
+  "name"?: string;
+  "path"?: string;
+  "sport"?: string;
+}
+
+export interface ModelFlashscoreRankingEntry {
+  "average_points"?: string;
+  "current_tournament"?: string;
+  "current_tournament_path"?: string;
+  "participants"?: Array<ModelFlashscoreRankingParticipant>;
+  "points"?: string;
+  "points_if_winner"?: string;
+  "points_next_round"?: string;
+  "previous_rank"?: number;
+  "prize_money"?: string;
+  "rank"?: number;
+  "team_name"?: string;
+  "tournaments_played"?: number;
+}
+
+export interface ModelFlashscoreRankingPage {
+  "data"?: string;
+  "entries"?: Array<ModelFlashscoreRankingEntry>;
+  "feed_url"?: string;
+  "page"?: number;
+  "rows"?: number;
+}
+
+export interface ModelFlashscoreRankingParticipant {
+  "country"?: string;
+  "id"?: string;
+  "name"?: string;
+  "path"?: string;
+}
+
+export interface ModelFlashscoreRankingResponse {
+  "category"?: ModelFlashscoreRankingCategory;
+  "pages"?: Array<ModelFlashscoreRankingPage>;
+  "source_url"?: string;
+}
+
+export interface ModelFlashscoreScoreEvent {
+  "away"?: ModelFlashscoreEventSide;
+  "away_game_points"?: string;
+  "away_red_cards"?: number;
+  "away_score"?: number;
+  "competition"?: ModelFlashscoreEventCompetition;
+  "game_time"?: number;
+  "home"?: ModelFlashscoreEventSide;
+  "home_game_points"?: string;
+  "home_red_cards"?: number;
+  "home_score"?: number;
+  "id"?: string;
+  "participant"?: ModelFlashscoreEventSide;
+  "period_start_time"?: number;
+  "periods"?: Array<ModelFlashscoreScorePeriod>;
+  "rank"?: number;
+  "regulation_away_score"?: number;
+  "regulation_home_score"?: number;
+  "result"?: string;
+  "round"?: string;
+  "serving"?: "home" | "away";
+  "stage"?: string;
+  "stage_code"?: number;
+  "start_time"?: number;
+  "start_time_iso"?: string;
+  "status"?: string;
+  "status_code"?: number;
+  "winner"?: "home" | "away" | "draw";
+}
+
+export interface ModelFlashscoreScorePeriod {
+  "away_score"?: number;
+  "away_tiebreak"?: number;
+  "home_score"?: number;
+  "home_tiebreak"?: number;
+  "number"?: number;
+}
+
 export interface ModelFlashscoreScorerStatType {
   "id"?: string;
   "label"?: string;
+}
+
+export interface ModelFlashscoreScoresResponse {
+  "data"?: string;
+  "event_count"?: number;
+  "events"?: Array<ModelFlashscoreScoreEvent>;
+  "source_url"?: string;
 }
 
 export interface ModelFlashscoreSquadColumn {
@@ -43407,6 +47302,95 @@ export interface ModelFlashscoreSquadPlayer {
 export interface ModelFlashscoreSquadScope {
   "key"?: string;
   "name"?: string;
+}
+
+export interface ModelFlashscoreStandingsFormMatch {
+  "away_score"?: number;
+  "away_team"?: string;
+  "away_team_id"?: string;
+  "date"?: string;
+  "home_score"?: number;
+  "home_team"?: string;
+  "home_team_id"?: string;
+  "match_id"?: string;
+  "result"?: string;
+}
+
+export interface ModelFlashscoreStandingsHalfTimeFullTime {
+  "draw_draw"?: number;
+  "draw_loss"?: number;
+  "draw_win"?: number;
+  "loss_draw"?: number;
+  "loss_loss"?: number;
+  "loss_win"?: number;
+  "win_draw"?: number;
+  "win_loss"?: number;
+  "win_win"?: number;
+}
+
+export interface ModelFlashscoreStandingsLegend {
+  "color"?: string;
+  "key"?: string;
+  "label"?: string;
+}
+
+export interface ModelFlashscoreStandingsLive {
+  "match_id"?: string;
+  "played"?: number;
+  "points"?: number;
+  "score_difference"?: number;
+}
+
+export interface ModelFlashscoreStandingsRow {
+  "draws"?: number;
+  "form"?: Array<ModelFlashscoreStandingsFormMatch>;
+  "goals_per_match"?: number;
+  "half_time_full_time"?: ModelFlashscoreStandingsHalfTimeFullTime;
+  "in_match"?: boolean;
+  "legend_key"?: string;
+  "live"?: ModelFlashscoreStandingsLive;
+  "losses"?: number;
+  "losses_overtime"?: number;
+  "losses_penalties"?: number;
+  "losses_regulation"?: number;
+  "no_result"?: number;
+  "over"?: number;
+  "played"?: number;
+  "points"?: number;
+  "position_change"?: number;
+  "rank"?: number;
+  "score_against"?: number;
+  "score_difference"?: number;
+  "score_for"?: number;
+  "team"?: ModelFlashscoreEventSide;
+  "under"?: number;
+  "win_percentage"?: number;
+  "wins"?: number;
+  "wins_overtime"?: number;
+  "wins_penalties"?: number;
+  "wins_regulation"?: number;
+}
+
+export interface ModelFlashscoreStandingsTable {
+  "goal_line"?: number;
+  "group"?: string;
+  "group_type"?: string;
+  "last_matches"?: number;
+  "round"?: string;
+  "rows"?: Array<ModelFlashscoreStandingsRow>;
+}
+
+export interface ModelFlashscoreStandingsTopScore {
+  "assists"?: number;
+  "country"?: string;
+  "goals"?: number;
+  "player"?: string;
+  "player_id"?: string;
+  "player_path"?: string;
+  "points"?: number;
+  "position"?: string;
+  "rank"?: number;
+  "team"?: ModelFlashscoreEventSide;
 }
 
 export interface ModelFlashscoreTeamCompetition {
@@ -43579,6 +47563,17 @@ export interface ModelFlashscoreTournamentDrawSlot {
   "winner_side"?: "home" | "away";
 }
 
+export interface ModelFlashscoreTournamentEventsResponse {
+  "data"?: string;
+  "event_count"?: number;
+  "events"?: Array<ModelFlashscoreScoreEvent>;
+  "page"?: number;
+  "path"?: string;
+  "section"?: string;
+  "source_url"?: string;
+  "total_events"?: number;
+}
+
 export interface ModelFlashscoreTournamentOutrightOddsResponse {
   "bookmakers"?: Array<ModelFlashscoreOddsBookmaker>;
   "extras"?: Record<string, unknown>;
@@ -43588,6 +47583,17 @@ export interface ModelFlashscoreTournamentOutrightOddsResponse {
   "source_url"?: string;
   "subdivision"?: string;
   "tournament_id"?: string;
+}
+
+export interface ModelFlashscoreTournamentStandingsResponse {
+  "data"?: string;
+  "legend"?: Array<ModelFlashscoreStandingsLegend>;
+  "notes"?: Array<string>;
+  "path"?: string;
+  "source_url"?: string;
+  "tables"?: Array<ModelFlashscoreStandingsTable>;
+  "top_scorers"?: Array<ModelFlashscoreStandingsTopScore>;
+  "view"?: string;
 }
 
 export interface ModelFlashscoreTransferPlayer {
@@ -44355,25 +48361,6 @@ export interface ModelFlashscoreRankingCategoryDoc {
   "sport"?: string;
 }
 
-export interface ModelFlashscoreRankingDataDoc {
-  "category"?: ModelFlashscoreRankingCategoryDoc;
-  "pages"?: Array<ModelFlashscoreRankingPageDoc>;
-  "source_url"?: string;
-}
-
-export interface ModelFlashscoreRankingPageDoc {
-  "data"?: string;
-  "feed_url"?: string;
-  "page"?: number;
-  "rows"?: number;
-}
-
-export interface ModelFlashscoreRankingResponseDoc {
-  "code"?: number;
-  "data"?: ModelFlashscoreRankingDataDoc;
-  "msg"?: string;
-}
-
 export interface ModelFlashscoreReportBlockDoc {
   "alt"?: string;
   "bold"?: boolean;
@@ -44398,12 +48385,6 @@ export interface ModelFlashscoreReportLinkDoc {
   "text"?: string;
   "type"?: "team" | "player" | "competition" | "page";
   "url"?: string;
-}
-
-export interface ModelFlashscoreResponseDoc {
-  "code"?: number;
-  "data"?: ModelFlashscoreSourceDataDoc;
-  "msg"?: string;
 }
 
 export interface ModelFlashscoreSearchDataDoc {
@@ -44444,11 +48425,6 @@ export interface ModelFlashscoreSearchResultDoc {
   "url"?: string;
 }
 
-export interface ModelFlashscoreSourceDataDoc {
-  "data"?: string;
-  "source_url"?: string;
-}
-
 export interface ModelFlashscoreSportItemDoc {
   "event_count"?: number;
   "id"?: number;
@@ -44480,22 +48456,6 @@ export interface ModelFlashscoreTopSearchResponseDoc {
   "msg"?: string;
 }
 
-export interface ModelFlashscoreTournamentEventsDataDoc {
-  "data"?: string;
-  "event_count"?: number;
-  "page"?: number;
-  "path"?: string;
-  "section"?: string;
-  "source_url"?: string;
-  "total_events"?: number;
-}
-
-export interface ModelFlashscoreTournamentEventsResponseDoc {
-  "code"?: number;
-  "data"?: ModelFlashscoreTournamentEventsDataDoc;
-  "msg"?: string;
-}
-
 export interface ModelFlashscoreTournamentSeasonDoc {
   "fixtures_path"?: string;
   "name"?: string;
@@ -44522,13 +48482,6 @@ export interface ModelFlashscoreTournamentSeasonsResponseDoc {
   "code"?: number;
   "data"?: ModelFlashscoreTournamentSeasonsDataDoc;
   "msg"?: string;
-}
-
-export interface ModelFlashscoreTournamentStandingsResponseDoc {
-  "data"?: string;
-  "path"?: string;
-  "source_url"?: string;
-  "view"?: string;
 }
 
 export interface ModelFlashscoreTournamentStandingsViewsResponseDoc {
@@ -44822,31 +48775,41 @@ export interface ModelFoodpandaTag {
 export interface ModelFoodpandaCuisinesResponseDoc {
   "code"?: number;
   "data"?: ModelFoodpandaCuisinesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFoodpandaMenuResponseDoc {
   "code"?: number;
   "data"?: ModelFoodpandaMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFoodpandaRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelFoodpandaRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFoodpandaReviewsResponseDoc {
   "code"?: number;
   "data"?: ModelFoodpandaReviewsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelFoodpandaSearchResponseDoc {
   "code"?: number;
   "data"?: ModelFoodpandaSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelForbesArticleEmbed {
@@ -47908,16 +51871,8 @@ export interface ModelGdeltSearchResponse {
   "source_url"?: string;
 }
 
-export interface ModelGdeltTvcapNlpEntityDetailsResponse {
-  "entities"?: Array<ModelGdeltTvconceptEntity>;
-  "extras"?: Record<string, unknown>;
-  "fetched_at"?: string;
-  "source_url"?: string;
-}
-
 export interface ModelGdeltTvclip {
   "caption"?: string;
-  "caption_concepts"?: string;
   "clip_url"?: string;
   "extras"?: Record<string, unknown>;
   "matched_at"?: string;
@@ -47927,7 +51882,6 @@ export interface ModelGdeltTvclip {
   "station"?: string;
   "thumbnail_url"?: string;
   "transcript"?: string;
-  "visual_entities"?: Array<string>;
 }
 
 export interface ModelGdeltTvclipSearchResponse {
@@ -47942,31 +51896,15 @@ export interface ModelGdeltTvclipSearchResponse {
   "station"?: string;
 }
 
-export interface ModelGdeltTvconceptEntity {
-  "extras"?: Record<string, unknown>;
-  "label"?: string;
-  "mid"?: string;
-}
-
-export interface ModelGdeltTvshowChartResponse {
-  "extras"?: Record<string, unknown>;
-  "fetched_at"?: string;
-  "query"?: string;
-  "shows"?: Array<ModelGdeltTvshowCount>;
-  "source_url"?: string;
-}
-
-export interface ModelGdeltTvshowCount {
-  "count"?: number;
-  "extras"?: Record<string, unknown>;
-  "show"?: string;
-}
-
 export interface ModelGdeltTvstation {
+  "country"?: string;
+  "country_code"?: string;
+  "end_date"?: string;
   "extras"?: Record<string, unknown>;
   "id"?: string;
   "label"?: string;
   "label_long"?: string;
+  "start_date"?: string;
 }
 
 export interface ModelGdeltTvstationChartResponse {
@@ -47978,7 +51916,9 @@ export interface ModelGdeltTvstationChartResponse {
 }
 
 export interface ModelGdeltTvstationCount {
+  "capped"?: boolean;
   "count"?: number;
+  "cutoff_day"?: string;
   "extras"?: Record<string, unknown>;
   "station"?: string;
 }
@@ -47986,44 +51926,21 @@ export interface ModelGdeltTvstationCount {
 export interface ModelGdeltTvstationDetailsResponse {
   "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
+  "match_channel"?: string;
   "source_url"?: string;
   "stations"?: Array<ModelGdeltTvstation>;
 }
 
 export interface ModelGdeltTvtimelineResponse {
+  "capped"?: boolean;
+  "cutoff_day"?: string;
   "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "query"?: string;
   "series"?: Array<ModelGdeltTimelineSeries>;
   "source_url"?: string;
   "station"?: string;
-}
-
-export interface ModelGdeltTvvisualEntity {
-  "extras"?: Record<string, unknown>;
-  "label"?: string;
-}
-
-export interface ModelGdeltTvvisualEntityDetailsResponse {
-  "entities"?: Array<ModelGdeltTvvisualEntity>;
-  "extras"?: Record<string, unknown>;
-  "fetched_at"?: string;
-  "source_url"?: string;
-}
-
-export interface ModelGdeltTvwordCloudEntry {
-  "count"?: number;
-  "extras"?: Record<string, unknown>;
-  "label"?: string;
-}
-
-export interface ModelGdeltTvwordCloudResponse {
-  "channel"?: string;
-  "extras"?: Record<string, unknown>;
-  "fetched_at"?: string;
-  "query"?: string;
-  "source_url"?: string;
-  "words"?: Array<ModelGdeltTvwordCloudEntry>;
+  "total"?: number;
 }
 
 export interface ModelGdeltTimelinePoint {
@@ -48090,21 +52007,9 @@ export interface ModelGdeltToneChartResponseDoc {
   "msg"?: string;
 }
 
-export interface ModelGdeltTvCapNlpEntityDetailsResponseDoc {
-  "code"?: number;
-  "data"?: ModelGdeltTvcapNlpEntityDetailsResponse;
-  "msg"?: string;
-}
-
 export interface ModelGdeltTvSearchResponseDoc {
   "code"?: number;
   "data"?: ModelGdeltTvclipSearchResponse;
-  "msg"?: string;
-}
-
-export interface ModelGdeltTvShowChartResponseDoc {
-  "code"?: number;
-  "data"?: ModelGdeltTvshowChartResponse;
   "msg"?: string;
 }
 
@@ -48123,18 +52028,6 @@ export interface ModelGdeltTvStationDetailsResponseDoc {
 export interface ModelGdeltTvTimelineResponseDoc {
   "code"?: number;
   "data"?: ModelGdeltTvtimelineResponse;
-  "msg"?: string;
-}
-
-export interface ModelGdeltTvVisualEntityDetailsResponseDoc {
-  "code"?: number;
-  "data"?: ModelGdeltTvvisualEntityDetailsResponse;
-  "msg"?: string;
-}
-
-export interface ModelGdeltTvWordCloudResponseDoc {
-  "code"?: number;
-  "data"?: ModelGdeltTvwordCloudResponse;
   "msg"?: string;
 }
 
@@ -49074,61 +52967,81 @@ export interface ModelGlovoStoresResponse {
 export interface ModelGlovoCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoCitiesResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoCitiesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoCityResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoCityResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoFiltersResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoFiltersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoMenuResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoProductsResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoProductsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoStoreFeesResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoStoreFeesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoStoreResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoStoreSearchResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoStoreSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGlovoStoresResponseDoc {
   "code"?: number;
   "data"?: ModelGlovoStoresResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGoatCollectionProduct {
@@ -51146,10 +55059,26 @@ export interface ModelGoogleLensTranslationParagraph {
   "translated_text"?: string;
 }
 
+export interface ModelGoogleMapAutocompleteResponse {
+  "query"?: string;
+  "suggestions"?: Array<ModelGoogleMapSuggestion>;
+}
+
 export interface ModelGoogleMapSearchOption {
   "country"?: string;
   "keyword"?: string;
   "language"?: string;
+}
+
+export interface ModelGoogleMapSuggestion {
+  "country_code"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "main_text"?: string;
+  "place_id"?: string;
+  "secondary_text"?: string;
+  "text"?: string;
+  "type"?: "place" | "chain" | "query";
 }
 
 export interface ModelGoogleNewsResponse {
@@ -51247,18 +55176,50 @@ export interface ModelGooglePlace {
   "locations"?: Array<string>;
   "longitude"?: number;
   "name"?: string;
+  "opening_hours"?: ModelGooglePlaceOpeningHours;
   "phone"?: string;
   "place_id"?: string;
   "rating"?: number | null;
+  "rating_histogram"?: ModelGooglePlaceRatingHistogram;
   "review_count"?: number;
   "url"?: string;
   "website"?: string;
+}
+
+export interface ModelGooglePlaceOpeningDay {
+  "closed"?: boolean;
+  "date"?: string;
+  "day"?: string;
+  "holiday"?: string;
+  "open_24_hours"?: boolean;
+  "periods"?: Array<ModelGooglePlaceOpeningPeriod>;
+  "special"?: boolean;
+  "text"?: Array<string>;
+}
+
+export interface ModelGooglePlaceOpeningHours {
+  "days"?: Array<ModelGooglePlaceOpeningDay>;
+  "status"?: string;
+  "time_zone"?: string;
+}
+
+export interface ModelGooglePlaceOpeningPeriod {
+  "close"?: string;
+  "open"?: string;
 }
 
 export interface ModelGooglePlacePhoto {
   "height"?: number;
   "url"?: string;
   "width"?: number;
+}
+
+export interface ModelGooglePlaceRatingHistogram {
+  "five"?: number;
+  "four"?: number;
+  "one"?: number;
+  "three"?: number;
+  "two"?: number;
 }
 
 export interface ModelGooglePlaceReview {
@@ -51274,6 +55235,7 @@ export interface ModelGooglePlaceReview {
   "relative_time"?: string;
   "source"?: string;
   "text"?: string;
+  "updated_at"?: string;
 }
 
 export interface ModelGoogleScholarAuthor {
@@ -51388,6 +55350,7 @@ export interface ModelGoogleSearchItem {
   "Snippet"?: string;
   "icon"?: string;
   "link"?: string;
+  "link_source"?: string;
   "position"?: number;
   "redirect_link"?: string;
   "time"?: string;
@@ -51758,6 +55721,12 @@ export interface ModelGoogleLensTranslateResponseDoc {
 export interface ModelGoogleLensVisualResponseDoc {
   "code"?: number;
   "data"?: ModelGoogleLensResponse;
+  "msg"?: string;
+}
+
+export interface ModelGoogleMapAutocompleteResponseDoc {
+  "code"?: number;
+  "data"?: ModelGoogleMapAutocompleteResponse;
   "msg"?: string;
 }
 
@@ -53180,43 +57149,57 @@ export interface ModelGrabfoodStore {
 export interface ModelGrabfoodCategoryResponseDoc {
   "code"?: number;
   "data"?: ModelGrabfoodCategoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabfoodChainResponseDoc {
   "code"?: number;
   "data"?: ModelGrabfoodChainResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabfoodCollectionsResponseDoc {
   "code"?: number;
   "data"?: ModelGrabfoodCollectionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabfoodCountryResponseDoc {
   "code"?: number;
   "data"?: ModelGrabfoodCountryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabfoodCuisinesResponseDoc {
   "code"?: number;
   "data"?: ModelGrabfoodCuisinesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabfoodMerchantResponseDoc {
   "code"?: number;
   "data"?: ModelGrabfoodMerchantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabfoodSearchResponseDoc {
   "code"?: number;
   "data"?: ModelGrabfoodSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartAddress {
@@ -53705,61 +57688,81 @@ export interface ModelGrabmartSideLabels {
 export interface ModelGrabmartCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartCategoryResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartCategoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartCitiesResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartCitiesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartHomeResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartHomeResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartLocalesResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartLocalesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartMerchantResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartMerchantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartProductsResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartProductsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartSearchResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartShopResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartShopResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrabmartShopsResponseDoc {
   "code"?: number;
   "data"?: ModelGrabmartShopsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrailedCategoriesResponse {
@@ -55037,43 +59040,57 @@ export interface ModelGrubhubTimepickerResponse {
 export interface ModelGrubhubAvailabilityResponseDoc {
   "code"?: number;
   "data"?: ModelGrubhubAvailabilityResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrubhubMenuResponseDoc {
   "code"?: number;
   "data"?: ModelGrubhubMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrubhubOffersResponseDoc {
   "code"?: number;
   "data"?: ModelGrubhubOffersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrubhubRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelGrubhubRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrubhubReviewsResponseDoc {
   "code"?: number;
   "data"?: ModelGrubhubReviewsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrubhubSearchResponseDoc {
   "code"?: number;
   "data"?: ModelGrubhubSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGrubhubTimepickerResponseDoc {
   "code"?: number;
   "data"?: ModelGrubhubTimepickerResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelGtabaseComparisonOption {
@@ -55799,6 +59816,148 @@ export interface ModelGulfnewsAuthorResponse {
   "name"?: string;
   "slug"?: string;
   "url"?: string;
+}
+
+export interface ModelHackernewsItem {
+  "by"?: string;
+  "dead"?: boolean;
+  "deleted"?: boolean;
+  "descendants"?: number;
+  "extra"?: Record<string, unknown>;
+  "id"?: number;
+  "kids"?: Array<number>;
+  "parent"?: number;
+  "parts"?: Array<number>;
+  "poll"?: number;
+  "score"?: number;
+  "text"?: string;
+  "time"?: number;
+  "title"?: string;
+  "type"?: "job" | "story" | "comment" | "poll" | "pollopt";
+  "url"?: string;
+}
+
+export interface ModelHackernewsItemResponse {
+  "documentation_url"?: string;
+  "fetched_at"?: string;
+  "item"?: ModelHackernewsItem;
+  "source"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelHackernewsItemTreeResponse {
+  "documentation_url"?: string;
+  "fetched_at"?: string;
+  "source"?: string;
+  "source_url"?: string;
+  "tree"?: Record<string, unknown>;
+}
+
+export interface ModelHackernewsMaxItemResponse {
+  "documentation_url"?: string;
+  "fetched_at"?: string;
+  "maxitem"?: number;
+  "source"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelHackernewsSearchResponse {
+  "documentation_url"?: string;
+  "exhaustive"?: Record<string, unknown>;
+  "exhaustiveNbHits"?: boolean;
+  "exhaustiveTypo"?: boolean;
+  "extra"?: Record<string, unknown>;
+  "fetched_at"?: string;
+  "hits"?: Array<Record<string, unknown>>;
+  "hitsPerPage"?: number;
+  "message"?: string;
+  "nbHits"?: number;
+  "nbPages"?: number;
+  "page"?: number;
+  "params"?: string;
+  "processingTimeMS"?: number;
+  "query"?: string;
+  "source"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelHackernewsStoriesResponse {
+  "documentation_url"?: string;
+  "fetched_at"?: string;
+  "ids"?: Array<number>;
+  "source"?: string;
+  "source_url"?: string;
+  "type"?: "top" | "new" | "best" | "ask" | "show" | "job";
+}
+
+export interface ModelHackernewsUpdatesResponse {
+  "documentation_url"?: string;
+  "extra"?: Record<string, unknown>;
+  "fetched_at"?: string;
+  "items"?: Array<number>;
+  "profiles"?: Array<string>;
+  "source"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelHackernewsUser {
+  "about"?: string;
+  "created"?: number;
+  "delay"?: number;
+  "extra"?: Record<string, unknown>;
+  "id"?: string;
+  "karma"?: number;
+  "submitted"?: Array<number>;
+}
+
+export interface ModelHackernewsUserResponse {
+  "documentation_url"?: string;
+  "fetched_at"?: string;
+  "source"?: string;
+  "source_url"?: string;
+  "user"?: ModelHackernewsUser;
+}
+
+export interface ModelHackernewsItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelHackernewsItemResponse;
+  "msg"?: string;
+}
+
+export interface ModelHackernewsItemTreeResponseDoc {
+  "code"?: number;
+  "data"?: ModelHackernewsItemTreeResponse;
+  "msg"?: string;
+}
+
+export interface ModelHackernewsMaxItemResponseDoc {
+  "code"?: number;
+  "data"?: ModelHackernewsMaxItemResponse;
+  "msg"?: string;
+}
+
+export interface ModelHackernewsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelHackernewsSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelHackernewsStoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelHackernewsStoriesResponse;
+  "msg"?: string;
+}
+
+export interface ModelHackernewsUpdatesResponseDoc {
+  "code"?: number;
+  "data"?: ModelHackernewsUpdatesResponse;
+  "msg"?: string;
+}
+
+export interface ModelHackernewsUserResponseDoc {
+  "code"?: number;
+  "data"?: ModelHackernewsUserResponse;
+  "msg"?: string;
 }
 
 export interface ModelHbrArticleResponse {
@@ -62466,31 +66625,41 @@ export interface ModelJimmyjohnsStoreResponse {
 export interface ModelJimmyjohnsMenuResponseDoc {
   "code"?: number;
   "data"?: ModelJimmyjohnsMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJimmyjohnsModifiersResponseDoc {
   "code"?: number;
   "data"?: ModelJimmyjohnsModifiersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJimmyjohnsNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelJimmyjohnsNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJimmyjohnsSitemapResponseDoc {
   "code"?: number;
   "data"?: ModelJimmyjohnsSitemapResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJimmyjohnsStoreResponseDoc {
   "code"?: number;
   "data"?: ModelJimmyjohnsStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJobbankAddress {
@@ -63615,25 +67784,33 @@ export interface ModelJusteatSearchRestaurant {
 export interface ModelJusteatFiltersResponseDoc {
   "code"?: number;
   "data"?: ModelJusteatFiltersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJusteatMenuResponseDoc {
   "code"?: number;
   "data"?: ModelJusteatMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJusteatRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelJusteatRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJusteatSearchResponseDoc {
   "code"?: number;
   "data"?: ModelJusteatSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelJustwatchAgeCertification {
@@ -65272,43 +69449,57 @@ export interface ModelKfcTimeWindow {
 export interface ModelKfcDeliveryEstimateResponseDoc {
   "code"?: number;
   "data"?: ModelKfcDeliveryEstimateResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelKfcMenuResponseDoc {
   "code"?: number;
   "data"?: ModelKfcMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelKfcNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelKfcNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelKfcPromotionResponseDoc {
   "code"?: number;
   "data"?: ModelKfcPromotionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelKfcPromotionsResponseDoc {
   "code"?: number;
   "data"?: ModelKfcPromotionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelKfcStoreResponseDoc {
   "code"?: number;
   "data"?: ModelKfcStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelKfcStoresResponseDoc {
   "code"?: number;
   "data"?: ModelKfcStoresResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelKhaleejtimesAuthorResponse {
@@ -67291,6 +71482,7 @@ export interface ModelKreamFiltersResponse {
   "benefits"?: Array<ModelKreamChoice>;
   "chart_spans"?: Array<string>;
   "clothing_sizes"?: Array<string>;
+  "collections"?: Array<ModelKreamChoice>;
   "colors"?: Array<ModelKreamChoice>;
   "currency"?: string;
   "delivery_methods"?: Array<ModelKreamChoice>;
@@ -67946,6 +72138,162 @@ export interface ModelKrogerStoreResponseDoc {
 export interface ModelKrogerSuggestResponseDoc {
   "code"?: number;
   "data"?: ModelKrogerSuggestResponse;
+  "msg"?: string;
+}
+
+export interface ModelKworbArtist {
+  "id"?: string;
+  "name"?: string;
+}
+
+export interface ModelKworbChartEntry {
+  "artist"?: ModelKworbArtist;
+  "featured"?: Array<ModelKworbArtist>;
+  "movement"?: string;
+  "peak_position"?: number;
+  "periods_at_peak"?: number;
+  "periods_on_chart"?: number;
+  "position"?: number;
+  "position_change"?: number;
+  "seven_day_streams"?: number;
+  "seven_day_streams_change"?: number;
+  "streams"?: number;
+  "streams_change"?: number;
+  "title"?: string;
+  "total_streams"?: number;
+  "track_id"?: string;
+}
+
+export interface ModelKworbChartResult {
+  "count"?: number;
+  "country"?: string;
+  "country_name"?: string;
+  "date"?: string;
+  "items"?: Array<ModelKworbChartEntry>;
+  "period"?: string;
+  "url"?: string;
+}
+
+export interface ModelKworbCountriesResult {
+  "count"?: number;
+  "countries"?: Array<ModelKworbCountry>;
+  "periods"?: Array<string>;
+  "url"?: string;
+}
+
+export interface ModelKworbCountry {
+  "code"?: string;
+  "name"?: string;
+}
+
+export interface ModelKworbRadioResult {
+  "count"?: number;
+  "date"?: string;
+  "items"?: Array<ModelKworbRadioSong>;
+  "url"?: string;
+}
+
+export interface ModelKworbRadioSong {
+  "apple_music_positions"?: Array<number>;
+  "artist"?: string;
+  "artist_title"?: string;
+  "audience_change_millions"?: number;
+  "audience_millions"?: number;
+  "days_at_peak"?: number;
+  "days_on_chart"?: number;
+  "formats"?: number;
+  "formats_change"?: number;
+  "itunes_positions"?: Array<number>;
+  "movement"?: string;
+  "peak_audience_millions"?: number;
+  "peak_position"?: number;
+  "position"?: number;
+  "position_change"?: number;
+  "shazam_positions"?: Array<number>;
+  "spotify_positions"?: Array<number>;
+  "title"?: string;
+}
+
+export interface ModelKworbTotalEntry {
+  "artist"?: ModelKworbArtist;
+  "featured"?: Array<ModelKworbArtist>;
+  "peak_position"?: number;
+  "peak_streams"?: number;
+  "periods_at_peak"?: number;
+  "periods_in_top_10"?: number;
+  "periods_on_chart"?: number;
+  "title"?: string;
+  "total_streams"?: number;
+  "track_id"?: string;
+}
+
+export interface ModelKworbTotalsResult {
+  "count"?: number;
+  "country"?: string;
+  "country_name"?: string;
+  "covers_from"?: string;
+  "covers_to"?: string;
+  "has_next"?: boolean;
+  "items"?: Array<ModelKworbTotalEntry>;
+  "page"?: number;
+  "per_page"?: number;
+  "period"?: string;
+  "total_tracks"?: number;
+  "url"?: string;
+}
+
+export interface ModelKworbTrackCountry {
+  "country"?: string;
+  "history"?: Array<ModelKworbTrackPoint>;
+  "history_count"?: number;
+  "peak_position"?: number;
+  "peak_streams"?: number;
+  "total_streams"?: number;
+}
+
+export interface ModelKworbTrackPoint {
+  "date"?: string;
+  "position"?: number;
+  "streams"?: number;
+}
+
+export interface ModelKworbTrackResult {
+  "artist"?: ModelKworbArtist;
+  "count"?: number;
+  "countries"?: Array<ModelKworbTrackCountry>;
+  "period"?: string;
+  "title"?: string;
+  "track_id"?: string;
+  "url"?: string;
+}
+
+export interface ModelKworbChartResponseDoc {
+  "code"?: number;
+  "data"?: ModelKworbChartResult;
+  "msg"?: string;
+}
+
+export interface ModelKworbCountriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelKworbCountriesResult;
+  "msg"?: string;
+}
+
+export interface ModelKworbRadioResponseDoc {
+  "code"?: number;
+  "data"?: ModelKworbRadioResult;
+  "msg"?: string;
+}
+
+export interface ModelKworbTotalsResponseDoc {
+  "code"?: number;
+  "data"?: ModelKworbTotalsResult;
+  "msg"?: string;
+}
+
+export interface ModelKworbTrackResponseDoc {
+  "code"?: number;
+  "data"?: ModelKworbTrackResult;
   "msg"?: string;
 }
 
@@ -69261,115 +73609,153 @@ export interface ModelLevelsfyiTopCompany {
 export interface ModelLevelsfyiCitiesResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCitiesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCommunitiesResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCommunitiesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCommunityCommentsResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCommunityCommentsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCommunityFeedResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCommunityFeedResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCommunityThreadResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCommunityThread;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCompaniesByLevelResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCompaniesByLevelResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCompanyDefaultCountryResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCompanyDefaultCountry;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCompanyResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCompanyProfile;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCompanySearchResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCompanySearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiCurrenciesResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiCurrenciesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiFocusTagsResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiFocusTagsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiHistogramResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiHistogramResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiJobFamiliesResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiJobFamiliesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiJobTitlesResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiJobTitlesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiNewsStoriesResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiNewsStoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiSalarySearchResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiSalarySearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiSitemapResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiSitemapResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLevelsfyiTopCompaniesResponseDoc {
   "code"?: number;
   "data"?: ModelLevelsfyiTopCompaniesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelLichessEnumRange {
@@ -70712,6 +75098,362 @@ export interface ModelLinkedinProductsSearchResponseDoc {
 export interface ModelLinkedinShowcaseResponseDoc {
   "code"?: number;
   "data"?: ModelLinkedinLinkedinCompanyResponse;
+  "msg"?: string;
+}
+
+export interface ModelLinkinbioLinkmeLink {
+  "baseUrl"?: string;
+  "extras"?: Record<string, unknown>;
+  "faceValue"?: string;
+  "followerCount"?: unknown;
+  "isAdult"?: unknown;
+  "isCustom"?: unknown;
+  "linkImage"?: string;
+  "linkMaskImage"?: string;
+  "linkValue"?: string;
+  "profileImage"?: string;
+  "webLinkId"?: unknown;
+}
+
+export interface ModelLinkinbioLinkmeLinkSet {
+  "extras"?: Record<string, unknown>;
+  "isCustom"?: unknown;
+  "linkId"?: unknown;
+  "links"?: Array<ModelLinkinbioLinkmeLink>;
+  "title"?: string;
+}
+
+export interface ModelLinkinbioLinkmeMetadata {
+  "canonical"?: string;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "image"?: string;
+  "keywords"?: string;
+  "title"?: string;
+}
+
+export interface ModelLinkinbioLinkmePageResponse {
+  "cache_tags"?: Array<string>;
+  "custom_theme_css"?: string;
+  "extras"?: Record<string, unknown>;
+  "initial_data"?: Record<string, unknown>;
+  "json_ld"?: Record<string, unknown>;
+  "metadata"?: ModelLinkinbioLinkmeMetadata;
+  "profile"?: ModelLinkinbioLinkmeProfile;
+  "profile_feature_flags"?: Record<string, unknown>;
+  "url"?: string;
+  "username"?: string;
+  "video_poster_url"?: string;
+}
+
+export interface ModelLinkinbioLinkmeProfile {
+  "QRCode"?: string;
+  "bio"?: string;
+  "businessInfo"?: unknown;
+  "cover"?: string;
+  "createdAt"?: string;
+  "customDomain"?: unknown;
+  "customisedTheme"?: Record<string, unknown>;
+  "deeplink"?: string;
+  "displayNameOption"?: string;
+  "extras"?: Record<string, unknown>;
+  "firstName"?: string;
+  "id"?: string;
+  "infoLinks"?: Array<ModelLinkinbioLinkmeLinkSet>;
+  "isAdult"?: unknown;
+  "isAmbassador"?: unknown;
+  "isPrivate"?: unknown;
+  "lastName"?: string;
+  "logo"?: string;
+  "profileImage"?: string;
+  "profileImageWebp"?: string;
+  "profileVisitCount"?: unknown;
+  "referralLink"?: string;
+  "sectionSettings"?: Record<string, unknown>;
+  "sectionVisibility"?: Array<unknown>;
+  "stripeStatus"?: ModelLinkinbioLinkmeStripe;
+  "subscriptionFeature"?: string;
+  "subscriptionType"?: unknown;
+  "totalFollowers"?: unknown;
+  "totalLinks"?: unknown;
+  "trackingPixels"?: Array<unknown>;
+  "updatedAt"?: string;
+  "username"?: string;
+  "verifiedAccount"?: unknown;
+  "webLinks"?: Array<ModelLinkinbioLinkmeLinkSet>;
+  "webTheme"?: string;
+}
+
+export interface ModelLinkinbioLinkmeStripe {
+  "extras"?: Record<string, unknown>;
+  "stripeEnabled"?: unknown;
+  "tipsEnabled"?: unknown;
+}
+
+export interface ModelLinkinbioPillarBanner {
+  "customizations"?: Record<string, unknown>;
+  "extras"?: Record<string, unknown>;
+  "influencer"?: ModelLinkinbioPillarInfluencer;
+  "influencer_id"?: string;
+  "is_dark"?: boolean;
+  "time_created"?: string;
+  "url_key"?: string;
+  "video"?: unknown;
+}
+
+export interface ModelLinkinbioPillarInfluencer {
+  "alias"?: string;
+  "contact_email"?: string;
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "is_paypal_connected"?: boolean;
+  "is_stripe_connected"?: boolean;
+  "mediakit_settings"?: Record<string, unknown>;
+  "settings"?: unknown;
+  "socials"?: Array<ModelLinkinbioPillarSocial>;
+  "terms"?: Array<unknown>;
+  "tip_enabled"?: boolean;
+  "user"?: ModelLinkinbioPillarUser;
+}
+
+export interface ModelLinkinbioPillarLink {
+  "clicks"?: unknown;
+  "created_at"?: string;
+  "data"?: ModelLinkinbioPillarLinkData;
+  "extras"?: Record<string, unknown>;
+  "influencer_id"?: string;
+  "link_id"?: string;
+  "order"?: unknown;
+  "updated_at"?: string;
+}
+
+export interface ModelLinkinbioPillarLinkData {
+  "extras"?: Record<string, unknown>;
+  "tagline"?: string;
+  "thumbnail_icon"?: string;
+  "thumbnail_image"?: string;
+  "url"?: string;
+}
+
+export interface ModelLinkinbioPillarPageResponse {
+  "banner"?: Array<ModelLinkinbioPillarBanner>;
+  "builderFunnels"?: Array<Record<string, unknown>>;
+  "builderItemUrlSlugs"?: Array<unknown>;
+  "builderItems"?: Array<Record<string, unknown>>;
+  "digitalCourses"?: Array<Record<string, unknown>>;
+  "digitalProducts"?: Array<Record<string, unknown>>;
+  "experiences"?: Array<Record<string, unknown>>;
+  "extras"?: Record<string, unknown>;
+  "fanRequests"?: Array<Record<string, unknown>>;
+  "key"?: string;
+  "links"?: Array<ModelLinkinbioPillarLink>;
+  "products"?: Array<ModelLinkinbioPillarProduct>;
+  "recurringMemberships"?: Array<Record<string, unknown>>;
+  "url"?: string;
+  "videos"?: Array<Record<string, unknown>>;
+}
+
+export interface ModelLinkinbioPillarProduct {
+  "brand_description"?: string;
+  "brand_name"?: string;
+  "brand_url"?: string;
+  "created_at"?: string;
+  "data"?: Record<string, unknown>;
+  "deal_id"?: unknown;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "image"?: string;
+  "influencer_id"?: string;
+  "name"?: string;
+  "order"?: unknown;
+  "price"?: unknown;
+  "product_id"?: string;
+  "reviews_aggregate"?: Record<string, unknown>;
+  "show_price"?: boolean;
+  "updated_at"?: string;
+  "url"?: string;
+}
+
+export interface ModelLinkinbioPillarSocial {
+  "channel"?: string;
+  "channel_name"?: string;
+  "extras"?: Record<string, unknown>;
+  "url"?: string;
+}
+
+export interface ModelLinkinbioPillarUser {
+  "claim_type"?: string;
+  "claimed"?: boolean;
+  "extras"?: Record<string, unknown>;
+  "first_name"?: string;
+  "full_name"?: string;
+  "is_agency"?: boolean;
+  "pro_subscription_tier"?: string;
+  "profile_image"?: string;
+  "settings_public"?: unknown;
+  "time_created"?: string;
+  "verified"?: boolean;
+}
+
+export interface ModelLinkinbioStanPage {
+  "data"?: Record<string, unknown>;
+  "extras"?: Record<string, unknown>;
+  "order"?: unknown;
+  "page_id"?: unknown;
+  "slug"?: string;
+  "status"?: unknown;
+  "store_id"?: unknown;
+  "type"?: string;
+}
+
+export interface ModelLinkinbioStanPageResponse {
+  "extras"?: Record<string, unknown>;
+  "store"?: ModelLinkinbioStanStore;
+  "url"?: string;
+  "user"?: ModelLinkinbioStanUser;
+  "username"?: string;
+}
+
+export interface ModelLinkinbioStanSection {
+  "data"?: Record<string, unknown>;
+  "extras"?: Record<string, unknown>;
+  "order"?: unknown;
+  "page_ids"?: Array<unknown>;
+  "section_id"?: unknown;
+  "status"?: unknown;
+  "store_id"?: unknown;
+  "type"?: string;
+}
+
+export interface ModelLinkinbioStanStore {
+  "data"?: Record<string, unknown>;
+  "extras"?: Record<string, unknown>;
+  "pages"?: Array<ModelLinkinbioStanPage>;
+  "sections"?: Array<ModelLinkinbioStanSection>;
+  "slug"?: string;
+  "status"?: unknown;
+  "store_id"?: unknown;
+  "type"?: string;
+}
+
+export interface ModelLinkinbioStanUser {
+  "bio"?: string;
+  "color_code"?: string;
+  "connected_payment_methods"?: Record<string, unknown>;
+  "data"?: Record<string, unknown>;
+  "experiments"?: Record<string, unknown>;
+  "extras"?: Record<string, unknown>;
+  "full_name"?: string;
+  "payment_restricted"?: Record<string, unknown>;
+  "referral_trial_days"?: unknown;
+  "user_image"?: string;
+  "username"?: string;
+}
+
+export interface ModelLinkinbioTaplinkAccount {
+  "account_id"?: unknown;
+  "addons"?: Record<string, unknown>;
+  "avatar"?: ModelLinkinbioTaplinkAvatar;
+  "currency"?: ModelLinkinbioTaplinkCurrency;
+  "currency_id"?: unknown;
+  "current_page_id"?: unknown;
+  "custom_domain"?: unknown;
+  "domain"?: string;
+  "extras"?: Record<string, unknown>;
+  "has_nickname"?: unknown;
+  "is_full_trial"?: unknown;
+  "is_hidelink"?: unknown;
+  "is_plus"?: unknown;
+  "is_trial"?: unknown;
+  "language_code"?: string;
+  "language_code_account"?: string;
+  "language_id"?: unknown;
+  "locales"?: Record<string, unknown>;
+  "main_page_id"?: unknown;
+  "menu"?: unknown;
+  "menu_items"?: unknown;
+  "nickname"?: string;
+  "plan_until"?: unknown;
+  "products"?: Array<unknown>;
+  "profile_id"?: unknown;
+  "profile_link"?: string;
+  "tariff_current"?: string;
+  "theme"?: Record<string, unknown>;
+  "username"?: string;
+  "utc_timezone"?: unknown;
+  "widgets"?: Array<unknown>;
+}
+
+export interface ModelLinkinbioTaplinkAvatar {
+  "a"?: string;
+  "bio"?: string;
+  "extras"?: Record<string, unknown>;
+  "is_hide_text"?: unknown;
+  "path"?: string;
+  "title"?: string;
+}
+
+export interface ModelLinkinbioTaplinkBlock {
+  "addon_target"?: unknown;
+  "block_id"?: string;
+  "block_type_id"?: unknown;
+  "block_type_name"?: string;
+  "extras"?: Record<string, unknown>;
+  "options"?: unknown;
+  "stat"?: unknown;
+}
+
+export interface ModelLinkinbioTaplinkCurrency {
+  "code"?: string;
+  "extras"?: Record<string, unknown>;
+  "format"?: string;
+  "precision"?: unknown;
+  "title"?: string;
+}
+
+export interface ModelLinkinbioTaplinkData {
+  "extras"?: Record<string, unknown>;
+  "fields"?: Array<ModelLinkinbioTaplinkField>;
+  "options"?: unknown;
+  "page_id"?: unknown;
+  "stat"?: string;
+}
+
+export interface ModelLinkinbioTaplinkField {
+  "extras"?: Record<string, unknown>;
+  "items"?: Array<ModelLinkinbioTaplinkBlock>;
+  "section"?: unknown;
+}
+
+export interface ModelLinkinbioTaplinkPageResponse {
+  "account"?: ModelLinkinbioTaplinkAccount;
+  "data"?: ModelLinkinbioTaplinkData;
+  "extras"?: Record<string, unknown>;
+  "nickname"?: string;
+  "url"?: string;
+}
+
+export interface ModelLinkinbioLinkmePageResponseDoc {
+  "code"?: number;
+  "data"?: ModelLinkinbioLinkmePageResponse;
+  "msg"?: string;
+}
+
+export interface ModelLinkinbioPillarPageResponseDoc {
+  "code"?: number;
+  "data"?: ModelLinkinbioPillarPageResponse;
+  "msg"?: string;
+}
+
+export interface ModelLinkinbioStanPageResponseDoc {
+  "code"?: number;
+  "data"?: ModelLinkinbioStanPageResponse;
+  "msg"?: string;
+}
+
+export interface ModelLinkinbioTaplinkPageResponseDoc {
+  "code"?: number;
+  "data"?: ModelLinkinbioTaplinkPageResponse;
   "msg"?: string;
 }
 
@@ -73596,37 +78338,49 @@ export interface ModelMcdonaldsRestaurantsResponse {
 export interface ModelMcdonaldsCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelMcdonaldsCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelMcdonaldsItemListResponseDoc {
   "code"?: number;
   "data"?: ModelMcdonaldsItemListResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelMcdonaldsItemResponseDoc {
   "code"?: number;
   "data"?: ModelMcdonaldsItemResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelMcdonaldsMenuResponseDoc {
   "code"?: number;
   "data"?: ModelMcdonaldsMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelMcdonaldsRestaurantMenuResponseDoc {
   "code"?: number;
   "data"?: ModelMcdonaldsRestaurantMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelMcdonaldsRestaurantsResponseDoc {
   "code"?: number;
   "data"?: ModelMcdonaldsRestaurantsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelMcmasterBreadcrumb {
@@ -83821,37 +88575,49 @@ export interface ModelPandamartTag {
 export interface ModelPandamartCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelPandamartCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPandamartProductDetailResponseDoc {
   "code"?: number;
   "data"?: ModelPandamartProductDetailResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPandamartProductsResponseDoc {
   "code"?: number;
   "data"?: ModelPandamartProductsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPandamartSearchResponseDoc {
   "code"?: number;
   "data"?: ModelPandamartSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPandamartStoreResponseDoc {
   "code"?: number;
   "data"?: ModelPandamartStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPandamartStoreSearchResponseDoc {
   "code"?: number;
   "data"?: ModelPandamartStoreSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraAtWorkDropOff {
@@ -84222,79 +88988,105 @@ export interface ModelPaneraUpsellSuggestionsResponse {
 export interface ModelPaneraAtWorkLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraAtWorkLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraCafeResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraCafeResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraCateringDeliveryInfoResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraCateringDeliveryInfoResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraCateringMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraCateringMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraGeocodeResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraGeocodeResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraItemDetailResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraItemDetailResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraItemOptionsResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraItemOptionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraQuantityRulesResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraQuantityRulesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraRetiredProductsResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraRetiredProductsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraTimeSlotsResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraTimeSlotsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPaneraUpsellSuggestionsResponseDoc {
   "code"?: number;
   "data"?: ModelPaneraUpsellSuggestionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsAllergenFlags {
@@ -85058,121 +89850,161 @@ export interface ModelPapajohnsStorefrontVariant {
 export interface ModelPapajohnsAllergensResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsAllergensResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsDealsResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsDealsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIndiaDealResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIndiaDealResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIndiaMenuItemResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIndiaMenuItemResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIndiaMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIndiaMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIndiaStoresResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIndiaStoresResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIntlDealsResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIntlDealsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIntlIngredientsResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIntlIngredientsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIntlMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIntlMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIntlOfferResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIntlOfferResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIntlProductResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIntlProductResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsIntlStoresResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsIntlStoresResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsLatamMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsLatamMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsMenuItemResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsMenuItemResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsNutritionResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsNutritionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsStoreResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPapajohnsStorefrontMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPapajohnsStorefrontMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPartifulCityFacetsResponse {
@@ -86067,37 +90899,49 @@ export interface ModelPetsmartVariation {
 export interface ModelPetsmartCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelPetsmartCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPetsmartFiltersResponseDoc {
   "code"?: number;
   "data"?: ModelPetsmartFiltersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPetsmartInventoryResponseDoc {
   "code"?: number;
   "data"?: ModelPetsmartInventoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPetsmartProductResponseDoc {
   "code"?: number;
   "data"?: ModelPetsmartProductDetail;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPetsmartSearchResponseDoc {
   "code"?: number;
   "data"?: ModelPetsmartSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPetsmartSuggestResponseDoc {
   "code"?: number;
   "data"?: ModelPetsmartSuggestResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPgatourResponseDoc {
@@ -86828,37 +91672,49 @@ export interface ModelPizzahutTimeWindow {
 export interface ModelPizzahutBundleChoicesResponseDoc {
   "code"?: number;
   "data"?: ModelPizzahutBundleChoicesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPizzahutDeliveryEstimateResponseDoc {
   "code"?: number;
   "data"?: ModelPizzahutDeliveryEstimateResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPizzahutMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPizzahutMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPizzahutModifiersResponseDoc {
   "code"?: number;
   "data"?: ModelPizzahutModifiersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPizzahutStoreResponseDoc {
   "code"?: number;
   "data"?: ModelPizzahutStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPizzahutStoresResponseDoc {
   "code"?: number;
   "data"?: ModelPizzahutStoresResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPlaystationAddOn {
@@ -88926,49 +93782,65 @@ export interface ModelPopeyesRewardsResponse {
 export interface ModelPopeyesFaqResponseDoc {
   "code"?: number;
   "data"?: ModelPopeyesFaqresponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPopeyesLocationResponseDoc {
   "code"?: number;
   "data"?: ModelPopeyesLocationResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPopeyesLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelPopeyesLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPopeyesMenuResponseDoc {
   "code"?: number;
   "data"?: ModelPopeyesMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPopeyesOffersResponseDoc {
   "code"?: number;
   "data"?: ModelPopeyesOffersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPopeyesPromotionsResponseDoc {
   "code"?: number;
   "data"?: ModelPopeyesPromotionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPopeyesQuestsResponseDoc {
   "code"?: number;
   "data"?: ModelPopeyesQuestsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPopeyesRewardsResponseDoc {
   "code"?: number;
   "data"?: ModelPopeyesRewardsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelPopularTrendCountryIndustryMeta {
@@ -93219,37 +98091,49 @@ export interface ModelRaisingcanesStoreResponse {
 export interface ModelRaisingcanesDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelRaisingcanesDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelRaisingcanesMenuResponseDoc {
   "code"?: number;
   "data"?: ModelRaisingcanesMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelRaisingcanesNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelRaisingcanesNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelRaisingcanesPromotionResponseDoc {
   "code"?: number;
   "data"?: ModelRaisingcanesPromotionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelRaisingcanesPromotionsResponseDoc {
   "code"?: number;
   "data"?: ModelRaisingcanesPromotionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelRaisingcanesStoreResponseDoc {
   "code"?: number;
   "data"?: ModelRaisingcanesStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelRakutenDirectoryChild {
@@ -98693,6 +103577,7 @@ export interface ModelSecCompanyIntelligenceResponse {
   "news"?: Array<ModelSecNewsItem>;
   "profile"?: ModelSecCompanyProfile;
   "recent_events"?: Array<ModelSecEventFiling>;
+  "snapshot_currency"?: string;
   "snapshot_fiscal_year"?: number;
   "snapshot_period_end"?: string;
   "source_urls"?: Array<string>;
@@ -98799,6 +103684,7 @@ export interface ModelSecFinancialPeriod {
   "fiscal_period"?: string;
   "fiscal_year"?: number;
   "form"?: string;
+  "line_currencies"?: Record<string, string>;
   "lines"?: Record<string, number>;
   "ratios"?: Record<string, number>;
   "sources"?: Record<string, ModelSecFinancialSource>;
@@ -100362,79 +105248,105 @@ export interface ModelSevennowSuggestResponse {
 export interface ModelSevennowCatalogResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowCatalogResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowCategoryResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowCategoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowComboResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowComboResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowCombosResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowCombosResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowDealsResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowDealsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowOffersResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowOffersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowPopularResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowPopularResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowProductResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowProductResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowPromotionResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowPromotionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowSearchResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowStoresResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowStoresResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSevennowSuggestResponseDoc {
   "code"?: number;
   "data"?: ModelSevennowSuggestResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSfchronicleArchiveItem {
@@ -100643,25 +105555,33 @@ export interface ModelShakeshackStoreResponse {
 export interface ModelShakeshackLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelShakeshackLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelShakeshackMenuResponseDoc {
   "code"?: number;
   "data"?: ModelShakeshackMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelShakeshackNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelShakeshackNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelShakeshackStoreResponseDoc {
   "code"?: number;
   "data"?: ModelShakeshackStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSheinAggregationFilters {
@@ -104104,67 +109024,89 @@ export interface ModelSlickdealsUserProfile {
 export interface ModelSlickdealsCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsCategoryResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsCategoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsCommentsResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsCommentsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsDealResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsDeal;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsDealTypesResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsDealTypesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsForumsResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsForumsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsFrontpageResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsFrontpageResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsPrimaryCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsPrimaryCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsPrimaryCategoryResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsPrimaryCategoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsSearchAdvancedResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsSearchAdvancedResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSlickdealsSearchResponseDoc {
   "code"?: number;
   "data"?: ModelSlickdealsSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSloanreviewArticleIndexItem {
@@ -104566,6 +109508,8 @@ export interface ModelSnkrdunkSale {
   "quantity"?: number;
   "size"?: string;
   "sold_date"?: string;
+  "sold_date_approximate"?: boolean;
+  "sold_date_earliest"?: string;
   "sold_text"?: string;
   "used"?: boolean;
 }
@@ -104921,6 +109865,12 @@ export interface ModelSofascoreBestPlayer {
   "team"?: ModelSofascoreTeamRef;
   "value"?: number;
   "value_text"?: string;
+}
+
+export interface ModelSofascoreBundledMatch {
+  "match"?: ModelSofascoreSeasonEvent;
+  "parts"?: Record<string, ModelSofascoreMatchPart>;
+  "skipped"?: string;
 }
 
 export interface ModelSofascoreCategoriesResponse {
@@ -105783,6 +110733,21 @@ export interface ModelSofascoreManagerResponse {
   "extras"?: Record<string, unknown>;
   "fetched_at"?: string;
   "manager"?: ModelSofascoreManagerDetail;
+  "source_url"?: string;
+}
+
+export interface ModelSofascoreMatchPart {
+  "data"?: Record<string, unknown>;
+  "error"?: string;
+  "status"?: number;
+}
+
+export interface ModelSofascoreMatchesResponse {
+  "count"?: number;
+  "credits"?: number;
+  "fetched_at"?: string;
+  "matches"?: Array<ModelSofascoreBundledMatch>;
+  "next_cursor"?: string;
   "source_url"?: string;
 }
 
@@ -107908,6 +112873,12 @@ export interface ModelSofascoreManagerResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSofascoreMatchesResponseDoc {
+  "code"?: number;
+  "data"?: ModelSofascoreMatchesResponse;
+  "msg"?: string;
+}
+
 export interface ModelSofascoreMmaCardResponseDoc {
   "code"?: number;
   "data"?: ModelSofascoreMmacardResponse;
@@ -108979,73 +113950,97 @@ export interface ModelSonicStoreServiceHours {
 export interface ModelSonicAvailabilityResponseDoc {
   "code"?: number;
   "data"?: ModelSonicAvailabilityResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelSonicCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicDealsResponseDoc {
   "code"?: number;
   "data"?: ModelSonicDealsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelSonicDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicItemResponseDoc {
   "code"?: number;
   "data"?: ModelSonicItemResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicLocationSuggestResponseDoc {
   "code"?: number;
   "data"?: ModelSonicLocationSuggestResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicLocationsResponseDoc {
   "code"?: number;
   "data"?: ModelSonicLocationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicMenuResponseDoc {
   "code"?: number;
   "data"?: ModelSonicMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelSonicNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicNutritionDocumentsResponseDoc {
   "code"?: number;
   "data"?: ModelSonicNutritionDocumentsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicSitemapResponseDoc {
   "code"?: number;
   "data"?: ModelSonicSitemapResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSonicStoreResponseDoc {
   "code"?: number;
   "data"?: ModelSonicStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSoundcloudPlaylist {
@@ -111525,151 +116520,201 @@ export interface ModelSpotifyUserProfileTopArtists {
 export interface ModelSpotifyAlbumResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyAlbumResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyArtistAlbumsResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyArtistAlbumsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyArtistCollectionResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyArtistCollectionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyArtistResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyArtistResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyAudiobookChaptersResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyAudiobookChaptersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyAudiobookResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyAudiobookResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyBrowsePageResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyBrowsePageResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyBrowseSectionResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyBrowseSectionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyChartsResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyChartResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyCountryHubContentResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyCountryHubContentResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyCountryHubResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyCountryHubResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyEpisodeResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyPodcastEpisodeResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyHomeResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyHomeResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyPlaylistResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyPlaylistResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifySearchCatalogResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifySearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifySearchResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifySearchPodcastsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyShowEpisodesResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyPodcastEpisodesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyShowRecommendationsResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyShowRecommendationsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyShowResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyShowMetadataResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyTrackRecommendedResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyTrackRecommendedResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyTrackResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyTrackResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyTrackSimilarAlbumsResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyTrackSimilarAlbumsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyUserProfileFollowersResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyUserProfileFollowersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyUserProfilePlaylistsResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyUserProfilePlaylistsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSpotifyUserProfileResponseDoc {
   "code"?: number;
   "data"?: ModelSpotifyUserProfileResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelStandardAuthorArticle {
@@ -111690,10 +116735,251 @@ export interface ModelStandardAuthorResponse {
   "url"?: string;
 }
 
-export interface ModelStaplesStaplesResponseDoc {
+export interface ModelStaplesAppliedFilter {
+  "filter_hash"?: string;
+  "name"?: string;
+  "value"?: string;
+}
+
+export interface ModelStaplesAvailability {
+  "auto_restock_eligible"?: boolean;
+  "delivery_from"?: string;
+  "delivery_in_stock"?: boolean;
+  "delivery_message"?: string;
+  "delivery_to"?: string;
+  "in_stock"?: boolean;
+  "in_store_only"?: boolean;
+  "max_lead_time_days"?: number;
+  "pickup_eligible"?: boolean;
+  "pickup_message"?: string;
+  "quantity"?: number;
+  "ship_to_store_eligible"?: boolean;
+}
+
+export interface ModelStaplesBundle {
+  "coupon_codes"?: Array<string>;
+  "price"?: string;
+  "products"?: Array<ModelStaplesProduct>;
+  "promotion"?: Record<string, unknown>;
+  "regular_price"?: string;
+}
+
+export interface ModelStaplesCategory {
+  "id"?: string;
+  "image_url"?: string;
+  "level"?: "supercategory" | "category" | "department" | "class";
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelStaplesCategoryResponse {
+  "applied_filters"?: Array<ModelStaplesAppliedFilter>;
+  "category_id"?: string;
+  "category_path"?: Array<ModelStaplesCategory>;
+  "count"?: number;
+  "description"?: string;
+  "facets"?: Array<ModelStaplesFacet>;
+  "featured_links"?: Array<ModelStaplesLink>;
+  "featured_products"?: Array<ModelStaplesProduct>;
+  "name"?: string;
+  "page"?: number;
+  "page_size"?: number;
+  "page_type"?: "listing" | "landing";
+  "products"?: Array<ModelStaplesProduct>;
+  "subcategories"?: Array<ModelStaplesCategory>;
+  "title"?: string;
+  "total"?: number;
+  "total_pages"?: number;
+  "url"?: string;
+}
+
+export interface ModelStaplesCategoryResponseDoc {
   "code"?: number;
-  "data"?: Record<string, unknown>;
+  "data"?: ModelStaplesCategoryResponse;
   "msg"?: string;
+}
+
+export interface ModelStaplesFacet {
+  "name"?: string;
+  "values"?: Array<ModelStaplesFacetValue>;
+}
+
+export interface ModelStaplesFacetValue {
+  "count"?: number;
+  "filter_hash"?: string;
+  "max"?: string;
+  "min"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelStaplesLink {
+  "image_url"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelStaplesPrice {
+  "auto_restock"?: number;
+  "currency"?: string;
+  "current"?: number;
+  "per_unit"?: string;
+  "price_not_available"?: boolean;
+  "regular"?: number;
+  "savings"?: Array<ModelStaplesSaving>;
+  "savings_percent"?: number;
+  "see_price_in_cart"?: boolean;
+}
+
+export interface ModelStaplesProduct {
+  "availability"?: ModelStaplesAvailability;
+  "badges"?: Array<string>;
+  "brand"?: string;
+  "category_path"?: Array<ModelStaplesCategory>;
+  "description"?: Array<string>;
+  "description_html"?: Array<string>;
+  "eco_friendly"?: boolean;
+  "extras"?: Record<string, unknown>;
+  "headline"?: string;
+  "highlights"?: Array<string>;
+  "image_url"?: string;
+  "images"?: Array<string>;
+  "made_in_america"?: boolean;
+  "manufacturer"?: string;
+  "model"?: string;
+  "name"?: string;
+  "price"?: ModelStaplesPrice;
+  "product_id"?: string;
+  "product_set_id"?: string;
+  "rating"?: number;
+  "rating_breakdown"?: Array<ModelStaplesRatingBucket>;
+  "review_count"?: number;
+  "specifications"?: Array<ModelStaplesSpecification>;
+  "sponsored"?: boolean;
+  "unit"?: string;
+  "url"?: string;
+}
+
+export interface ModelStaplesProductResponse {
+  "availability"?: ModelStaplesAvailability;
+  "badges"?: Array<string>;
+  "brand"?: string;
+  "brand_id"?: string;
+  "bundle"?: ModelStaplesBundle;
+  "category_path"?: Array<ModelStaplesCategory>;
+  "description"?: Array<string>;
+  "description_html"?: Array<string>;
+  "details"?: Record<string, unknown>;
+  "eco_friendly"?: boolean;
+  "extras"?: Record<string, unknown>;
+  "headline"?: string;
+  "highlights"?: Array<string>;
+  "image_url"?: string;
+  "images"?: Array<string>;
+  "listed_at"?: string;
+  "made_in_america"?: boolean;
+  "manufacturer"?: string;
+  "model"?: string;
+  "name"?: string;
+  "pickup_price"?: number;
+  "price"?: ModelStaplesPrice;
+  "product_id"?: string;
+  "product_set"?: ModelStaplesProductSet;
+  "product_set_id"?: string;
+  "promotions"?: Array<ModelStaplesPromotion>;
+  "purchase_options"?: Array<ModelStaplesPurchaseOption>;
+  "question_count"?: number;
+  "rating"?: number;
+  "rating_breakdown"?: Array<ModelStaplesRatingBucket>;
+  "related"?: Array<ModelStaplesRelatedGroup>;
+  "review_count"?: number;
+  "review_summary"?: string;
+  "specifications"?: Array<ModelStaplesSpecification>;
+  "sponsored"?: boolean;
+  "unit"?: string;
+  "url"?: string;
+  "zip_code"?: string;
+}
+
+export interface ModelStaplesProductResponseDoc {
+  "code"?: number;
+  "data"?: ModelStaplesProductResponse;
+  "msg"?: string;
+}
+
+export interface ModelStaplesProductSet {
+  "extras"?: Record<string, unknown>;
+  "id"?: string;
+  "name"?: string;
+  "options"?: Array<ModelStaplesVariantOption>;
+  "rating"?: number;
+  "review_count"?: number;
+  "url"?: string;
+  "variants"?: Array<ModelStaplesVariant>;
+}
+
+export interface ModelStaplesPromotion {
+  "name"?: string;
+  "text"?: string;
+  "type"?: string;
+}
+
+export interface ModelStaplesPurchaseOption {
+  "on_promotion"?: boolean;
+  "price"?: number;
+  "quantity_limit"?: number;
+  "regular_price"?: number;
+  "savings"?: number;
+  "savings_percent"?: number;
+  "type"?: "ONE_TIME_PURCHASE" | "AUTO_RESTOCK";
+  "unit_price"?: number;
+  "unit_price_unit"?: string;
+}
+
+export interface ModelStaplesRatingBucket {
+  "count"?: number;
+  "percent"?: number;
+  "stars"?: number;
+}
+
+export interface ModelStaplesRelatedGroup {
+  "product_ids"?: Array<string>;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelStaplesSaving {
+  "amount"?: string;
+  "description"?: string;
+  "type"?: string;
+}
+
+export interface ModelStaplesSpecification {
+  "description"?: string;
+  "group"?: string;
+  "name"?: string;
+  "value"?: string;
+}
+
+export interface ModelStaplesVariant {
+  "image_url"?: string;
+  "name"?: string;
+  "options"?: Record<string, string>;
+  "price"?: string;
+  "product_id"?: string;
+  "selected"?: boolean;
+  "url"?: string;
+}
+
+export interface ModelStaplesVariantOption {
+  "name"?: string;
+  "values"?: Array<ModelStaplesVariantValue>;
+}
+
+export interface ModelStaplesVariantValue {
+  "available"?: boolean;
+  "product_ids"?: Array<string>;
+  "value"?: string;
 }
 
 export interface ModelStarbucksAmenity {
@@ -111773,9 +117059,9 @@ export interface ModelStarbucksNutritionModifier {
 export interface ModelStarbucksNutritionOption {
   "form"?: string;
   "market"?: string;
-  "modifiers"?: Array<ModelStarbucksNutritionModifier>;
+  "modifiers": Array<ModelStarbucksNutritionModifier>;
   "product_number"?: string;
-  "size_sku"?: string;
+  "size_sku": string;
 }
 
 export interface ModelStarbucksNutritionResponse {
@@ -111934,6 +117220,16 @@ export interface ModelSteamAchievementsResponse {
   "source_url"?: string;
 }
 
+export interface ModelSteamAppBranch {
+  "build_created_at"?: string;
+  "build_id"?: number;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "name"?: string;
+  "password_required"?: boolean;
+  "updated_at"?: string;
+}
+
 export interface ModelSteamAppDlcresponse {
   "appid"?: string;
   "count"?: number;
@@ -111942,6 +117238,34 @@ export interface ModelSteamAppDlcresponse {
   "extras"?: Record<string, unknown>;
   "source_url"?: string;
   "unavailable"?: Array<number>;
+}
+
+export interface ModelSteamAppDepot {
+  "depot_id"?: number;
+  "dlc_appid"?: number;
+  "extras"?: Record<string, unknown>;
+  "from_appid"?: number;
+  "language"?: string;
+  "low_violence"?: boolean;
+  "manifests"?: Array<ModelSteamDepotManifest>;
+  "name"?: string;
+  "os"?: Array<string>;
+  "os_arch"?: string;
+  "shared_install"?: boolean;
+}
+
+export interface ModelSteamAppDepotsResponse {
+  "appid"?: number;
+  "base_languages"?: Array<string>;
+  "branches"?: Array<ModelSteamAppBranch>;
+  "branches_count"?: number;
+  "change_number"?: number;
+  "depots"?: Array<ModelSteamAppDepot>;
+  "depots_count"?: number;
+  "extras"?: Record<string, unknown>;
+  "has_private_branches"?: boolean;
+  "name"?: string;
+  "workshop_depot_id"?: number;
 }
 
 export interface ModelSteamAppDetails {
@@ -111974,6 +117298,80 @@ export interface ModelSteamAppDetails {
   "supported_languages"?: string;
   "type"?: string;
   "website"?: string;
+}
+
+export interface ModelSteamAppEvent {
+  "body"?: string;
+  "body_truncated"?: boolean;
+  "build_branch"?: string;
+  "build_id"?: number;
+  "category"?: "news" | "events" | "streaming" | "updates" | "releases" | "sales";
+  "comment_count"?: number;
+  "date"?: number;
+  "event_type"?: number;
+  "extras"?: Record<string, unknown>;
+  "gid"?: string;
+  "language"?: string;
+  "tags"?: Array<string>;
+  "title"?: string;
+  "updated_at"?: number;
+  "url"?: string;
+  "votes_down"?: number;
+  "votes_up"?: number;
+}
+
+export interface ModelSteamAppEventsResponse {
+  "appid"?: string;
+  "count"?: number;
+  "items"?: Array<ModelSteamAppEvent>;
+  "next_cursor"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelSteamAppFollowersResponse {
+  "appid"?: string;
+  "avatar_icon_url"?: string;
+  "avatar_medium_url"?: string;
+  "avatar_url"?: string;
+  "followers"?: number;
+  "group_id"?: string;
+  "group_name"?: string;
+  "group_url"?: string;
+  "headline"?: string;
+  "in_chat"?: number;
+  "in_game"?: number;
+  "online"?: number;
+  "source_url"?: string;
+  "summary"?: string;
+  "summary_members"?: number;
+}
+
+export interface ModelSteamAppInfoResponse {
+  "appid"?: number;
+  "category_ids"?: Array<number>;
+  "change_number"?: number;
+  "content_descriptor_ids"?: Array<number>;
+  "controller_support"?: string;
+  "developers"?: Array<string>;
+  "dlc_appids"?: Array<number>;
+  "franchises"?: Array<string>;
+  "genre_ids"?: Array<number>;
+  "install_dir"?: string;
+  "launch_options"?: Array<ModelSteamLaunchOption>;
+  "metacritic_score"?: number;
+  "name"?: string;
+  "original_release_date"?: string;
+  "os"?: Array<string>;
+  "parent_appid"?: number;
+  "partial"?: boolean;
+  "publishers"?: Array<string>;
+  "record"?: Record<string, unknown>;
+  "release_state"?: string;
+  "review_percentage"?: number;
+  "review_score"?: number;
+  "steam_release_date"?: string;
+  "tag_ids"?: Array<number>;
+  "type"?: string;
 }
 
 export interface ModelSteamAppMediaDiscoveryResponse {
@@ -112011,6 +117409,56 @@ export interface ModelSteamAppRelease {
   "date"?: string;
 }
 
+export interface ModelSteamAppUpdate {
+  "body"?: string;
+  "body_truncated"?: boolean;
+  "build_branch"?: string;
+  "build_id"?: number;
+  "comment_count"?: number;
+  "date"?: number;
+  "event_type"?: number;
+  "extras"?: Record<string, unknown>;
+  "gid"?: string;
+  "language"?: string;
+  "tags"?: Array<string>;
+  "title"?: string;
+  "type"?: "small" | "regular" | "major";
+  "updated_at"?: number;
+  "url"?: string;
+  "votes_down"?: number;
+  "votes_up"?: number;
+}
+
+export interface ModelSteamAppUpdatesResponse {
+  "appid"?: string;
+  "count"?: number;
+  "items"?: Array<ModelSteamAppUpdate>;
+  "next_cursor"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelSteamBandwidthPoint {
+  "gbps"?: number;
+  "time"?: string;
+}
+
+export interface ModelSteamBandwidthRegion {
+  "current_gbps"?: number;
+  "peak_gbps"?: number;
+  "points"?: Array<ModelSteamBandwidthPoint>;
+  "region"?: string;
+}
+
+export interface ModelSteamBandwidthResponse {
+  "count"?: number;
+  "current_gbps"?: number;
+  "from"?: string;
+  "peak_gbps"?: number;
+  "regions"?: Array<ModelSteamBandwidthRegion>;
+  "source_url"?: string;
+  "to"?: string;
+}
+
 export interface ModelSteamBestOfYearPage {
   "banner_url"?: Array<string>;
   "banner_url_mobile"?: Array<string>;
@@ -112024,6 +117472,41 @@ export interface ModelSteamBestOfYearResponse {
   "count"?: number;
   "extras"?: Record<string, unknown>;
   "pages"?: Array<ModelSteamBestOfYearPage>;
+  "source_url"?: string;
+}
+
+export interface ModelSteamBundleResponse {
+  "apps"?: Array<ModelSteamCategoryItem>;
+  "apps_count"?: number;
+  "bundle_discount_percent"?: number;
+  "bundleid"?: number;
+  "combined_discount_percent"?: number;
+  "developers"?: Array<string>;
+  "extras"?: Record<string, unknown>;
+  "must_purchase_as_set"?: boolean;
+  "name"?: string;
+  "platforms"?: ModelSteamPlatforms;
+  "price_before_bundle_discount"?: number;
+  "price_overview"?: ModelSteamPrice;
+  "publishers"?: Array<string>;
+  "source_url"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamCatalogResponse {
+  "count"?: number;
+  "extras"?: Record<string, unknown>;
+  "items"?: Array<ModelSteamCategoryItem>;
+  "sort"?: string;
+  "source_url"?: string;
+  "start"?: number;
+  "total"?: number;
+}
+
+export interface ModelSteamCategoriesResponse {
+  "categories"?: Array<ModelSteamStoreCategory>;
+  "count"?: number;
+  "language"?: string;
   "source_url"?: string;
 }
 
@@ -112055,6 +117538,17 @@ export interface ModelSteamCategoryItem {
   "tags"?: Array<ModelSteamWeightedTag>;
   "type"?: number;
   "url"?: string;
+}
+
+export interface ModelSteamChangesResponse {
+  "apps_complete"?: boolean;
+  "apps_count"?: number;
+  "change_number"?: number;
+  "changes"?: Array<ModelSteamSteamChange>;
+  "count"?: number;
+  "packages_complete"?: boolean;
+  "packages_count"?: number;
+  "since"?: number;
 }
 
 export interface ModelSteamChartRank {
@@ -112189,6 +117683,132 @@ export interface ModelSteamCreatorWorkshopResponse {
   "view"?: string;
 }
 
+export interface ModelSteamCurator {
+  "avatar_url"?: string;
+  "curator_id"?: number;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "followers"?: number;
+  "group_url"?: string;
+  "informational_count"?: number;
+  "last_review_at"?: string;
+  "name"?: string;
+  "not_recommended_count"?: number;
+  "recent_reviews"?: Array<ModelSteamCuratorPick>;
+  "recommended_count"?: number;
+  "reviews_count"?: number;
+  "url"?: string;
+}
+
+export interface ModelSteamCuratorLink {
+  "label"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamCuratorList {
+  "apps"?: Array<ModelSteamCuratorPick>;
+  "apps_count"?: number;
+  "created_at"?: string;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "list_id"?: number;
+  "title"?: string;
+  "updated_at"?: string;
+}
+
+export interface ModelSteamCuratorListsResponse {
+  "count"?: number;
+  "curator_id"?: number;
+  "lists"?: Array<ModelSteamCuratorList>;
+  "source_url"?: string;
+  "start"?: number;
+  "total"?: number;
+}
+
+export interface ModelSteamCuratorPick {
+  "appid"?: number;
+  "author_account_id"?: number;
+  "comments_count"?: number;
+  "posted_at"?: string;
+  "received_compensation"?: boolean;
+  "received_for_free"?: boolean;
+  "review_url"?: string;
+  "text"?: string;
+  "upvotes_count"?: number;
+  "verdict"?: string;
+}
+
+export interface ModelSteamCuratorResponse {
+  "avatar_url"?: string;
+  "curator_id"?: number;
+  "description"?: string;
+  "followers"?: number;
+  "group_founded"?: string;
+  "group_url"?: string;
+  "links"?: Array<ModelSteamCuratorLink>;
+  "name"?: string;
+  "reviews_count"?: number;
+  "source_url"?: string;
+  "tags"?: Array<string>;
+  "url"?: string;
+}
+
+export interface ModelSteamCuratorReview {
+  "appid"?: number;
+  "date"?: string;
+  "discount_percent"?: number;
+  "image_url"?: string;
+  "name"?: string;
+  "original_price"?: string;
+  "platforms"?: ModelSteamPlatforms;
+  "price"?: string;
+  "received_compensation"?: boolean;
+  "received_for_free"?: boolean;
+  "release_date"?: string;
+  "review_url"?: string;
+  "tag_ids"?: Array<number>;
+  "text"?: string;
+  "url"?: string;
+  "verdict"?: string;
+}
+
+export interface ModelSteamCuratorReviewsResponse {
+  "count"?: number;
+  "curator_id"?: number;
+  "reviews"?: Array<ModelSteamCuratorReview>;
+  "source_url"?: string;
+  "start"?: number;
+  "tag_counts"?: Array<ModelSteamCuratorTagCount>;
+  "total"?: number;
+  "verdict_counts"?: ModelSteamCuratorVerdictCounts;
+}
+
+export interface ModelSteamCuratorTagCount {
+  "count"?: number;
+  "tag_id"?: number;
+}
+
+export interface ModelSteamCuratorVerdictCounts {
+  "informational"?: number;
+  "not_recommended"?: number;
+  "recommended"?: number;
+}
+
+export interface ModelSteamCuratorsResponse {
+  "count"?: number;
+  "curators"?: Array<ModelSteamCurator>;
+  "source_url"?: string;
+  "start"?: number;
+  "total"?: number;
+}
+
+export interface ModelSteamDepotManifest {
+  "branch"?: string;
+  "download_bytes"?: number;
+  "manifest_id"?: string;
+  "size_bytes"?: number;
+}
+
 export interface ModelSteamDiscussionBoard {
   "id"?: string;
   "name"?: string;
@@ -112258,6 +117878,35 @@ export interface ModelSteamDiscussionTopic {
   "title"?: string;
   "tooltip_html"?: string;
   "url"?: string;
+}
+
+export interface ModelSteamDownloadNetwork {
+  "average_mbps"?: number;
+  "name"?: string;
+  "total_bytes"?: number;
+}
+
+export interface ModelSteamDownloadNetworksResponse {
+  "count"?: number;
+  "country"?: string;
+  "networks"?: Array<ModelSteamDownloadNetwork>;
+  "source_url"?: string;
+}
+
+export interface ModelSteamDownloadRegion {
+  "average_mbps"?: number;
+  "code"?: string;
+  "total_bytes"?: number;
+}
+
+export interface ModelSteamDownloadStatsResponse {
+  "countries"?: Array<ModelSteamDownloadRegion>;
+  "countries_count"?: number;
+  "period"?: string;
+  "source_url"?: string;
+  "total_bytes"?: number;
+  "us_states"?: Array<ModelSteamDownloadRegion>;
+  "us_states_count"?: number;
 }
 
 export interface ModelSteamFeaturedBucket {
@@ -112497,6 +118146,17 @@ export interface ModelSteamItemsResponse {
   "source_url"?: string;
 }
 
+export interface ModelSteamLaunchOption {
+  "arguments"?: string;
+  "branch"?: string;
+  "description"?: string;
+  "executable"?: string;
+  "extras"?: Record<string, unknown>;
+  "os"?: Array<string>;
+  "os_arch"?: string;
+  "type"?: string;
+}
+
 export interface ModelSteamMarketAppearance {
   "mime_type"?: string;
   "url"?: string;
@@ -112724,6 +118384,19 @@ export interface ModelSteamNewsResponse {
   "source_url"?: string;
 }
 
+export interface ModelSteamPackageContentsResponse {
+  "appids"?: Array<number>;
+  "apps_count"?: number;
+  "billing_type"?: number;
+  "change_number"?: number;
+  "depot_ids"?: Array<number>;
+  "depots_count"?: number;
+  "extras"?: Record<string, unknown>;
+  "license_type"?: number;
+  "packageid"?: number;
+  "status"?: number;
+}
+
 export interface ModelSteamPackageDetails {
   "apps"?: Array<ModelSteamIdname>;
   "extras"?: Record<string, unknown>;
@@ -112756,6 +118429,52 @@ export interface ModelSteamPlayersResponse {
   "source_url"?: string;
 }
 
+export interface ModelSteamPointsShopApp {
+  "anyone_can_purchase"?: boolean;
+  "appid"?: number;
+  "event"?: boolean;
+  "hero_image_url"?: string;
+}
+
+export interface ModelSteamPointsShopAppsResponse {
+  "apps"?: Array<ModelSteamPointsShopApp>;
+  "count"?: number;
+  "source_url"?: string;
+  "start"?: number;
+  "total"?: number;
+}
+
+export interface ModelSteamPointsShopItem {
+  "active"?: boolean;
+  "animated"?: boolean;
+  "appid"?: number;
+  "available_at"?: string;
+  "available_until"?: string;
+  "bundle_defids"?: Array<number>;
+  "bundle_discount_percent"?: number;
+  "created_at"?: string;
+  "defid"?: number;
+  "description"?: string;
+  "extras"?: Record<string, unknown>;
+  "image_url"?: string;
+  "mp4_url"?: string;
+  "point_cost"?: number;
+  "small_image_url"?: string;
+  "tiled"?: boolean;
+  "title"?: string;
+  "type"?: string;
+  "updated_at"?: string;
+  "webm_url"?: string;
+}
+
+export interface ModelSteamPointsShopItemsResponse {
+  "count"?: number;
+  "items"?: Array<ModelSteamPointsShopItem>;
+  "next_cursor"?: string;
+  "source_url"?: string;
+  "total"?: number;
+}
+
 export interface ModelSteamPrice {
   "currency"?: string;
   "discount_percent"?: number;
@@ -112763,6 +118482,27 @@ export interface ModelSteamPrice {
   "final_formatted"?: string;
   "initial"?: number;
   "initial_formatted"?: string;
+}
+
+export interface ModelSteamPromotion {
+  "content"?: Record<string, unknown>;
+  "ends_at"?: string;
+  "extras"?: Record<string, unknown>;
+  "gid"?: string;
+  "link_url"?: string;
+  "starts_at"?: string;
+  "subject_id"?: number;
+  "subject_name"?: string;
+  "subject_type"?: string;
+  "title"?: string;
+  "type"?: string;
+}
+
+export interface ModelSteamPromotionsResponse {
+  "count"?: number;
+  "country"?: string;
+  "promotions"?: Array<ModelSteamPromotion>;
+  "source_url"?: string;
 }
 
 export interface ModelSteamReview {
@@ -112823,6 +118563,24 @@ export interface ModelSteamReviewsResponse {
   "source_url"?: string;
 }
 
+export interface ModelSteamSearchFilter {
+  "count"?: number;
+  "param"?: string;
+  "values"?: Array<ModelSteamSearchFilterValue>;
+}
+
+export interface ModelSteamSearchFilterValue {
+  "label"?: string;
+  "value"?: string;
+}
+
+export interface ModelSteamSearchFiltersResponse {
+  "count"?: number;
+  "filters"?: Array<ModelSteamSearchFilter>;
+  "language"?: string;
+  "source_url"?: string;
+}
+
 export interface ModelSteamSearchItem {
   "controller_support"?: string;
   "id"?: number;
@@ -112867,6 +118625,14 @@ export interface ModelSteamSearchResultsResponse {
   "total"?: number;
 }
 
+export interface ModelSteamSteamChange {
+  "appids"?: Array<number>;
+  "change_number"?: number;
+  "packageids"?: Array<number>;
+  "restricted_appids"?: Array<number>;
+  "restricted_packageids"?: Array<number>;
+}
+
 export interface ModelSteamSteamDeckChartRank {
   "appid"?: number;
   "last_period_rank"?: number;
@@ -112908,6 +118674,14 @@ export interface ModelSteamSteamSpyResponse {
   "source_url"?: string;
   "tags"?: Record<string, number>;
   "userscore"?: number;
+}
+
+export interface ModelSteamStoreCategory {
+  "category_id"?: number;
+  "icon_url"?: string;
+  "internal_name"?: string;
+  "kind"?: string;
+  "name"?: string;
 }
 
 export interface ModelSteamTagEntry {
@@ -112962,6 +118736,21 @@ export interface ModelSteamTopSellersResponse {
   "ranks"?: Array<ModelSteamTopSellerRank>;
   "source_url"?: string;
   "start_date_unix"?: number;
+}
+
+export interface ModelSteamUsersOnlinePoint {
+  "time"?: string;
+  "users"?: number;
+}
+
+export interface ModelSteamUsersOnlineResponse {
+  "count"?: number;
+  "current"?: number;
+  "from"?: string;
+  "label"?: string;
+  "points"?: Array<ModelSteamUsersOnlinePoint>;
+  "source_url"?: string;
+  "to"?: string;
 }
 
 export interface ModelSteamWeightedTag {
@@ -113112,6 +118901,30 @@ export interface ModelSteamAppDlcresponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSteamAppDepotsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamAppDepotsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamAppEventsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamAppEventsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamAppFollowersResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamAppFollowersResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamAppInfoResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamAppInfoResponse;
+  "msg"?: string;
+}
+
 export interface ModelSteamAppMediaDiscoveryResponseDoc {
   "code"?: number;
   "data"?: ModelSteamAppMediaDiscoveryResponse;
@@ -113130,15 +118943,51 @@ export interface ModelSteamAppResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSteamAppUpdatesResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamAppUpdatesResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamBandwidthResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamBandwidthResponse;
+  "msg"?: string;
+}
+
 export interface ModelSteamBestOfYearResponseDoc {
   "code"?: number;
   "data"?: ModelSteamBestOfYearResponse;
   "msg"?: string;
 }
 
+export interface ModelSteamBundleResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamBundleResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamCatalogResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamCatalogResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamCategoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamCategoriesResponse;
+  "msg"?: string;
+}
+
 export interface ModelSteamCategoryBrowseResponseDoc {
   "code"?: number;
   "data"?: ModelSteamCategoryBrowseResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamChangesResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamChangesResponse;
   "msg"?: string;
 }
 
@@ -113184,6 +119033,30 @@ export interface ModelSteamCreatorWorkshopResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSteamCuratorListsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamCuratorListsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamCuratorResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamCuratorResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamCuratorReviewsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamCuratorReviewsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamCuratorsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamCuratorsResponse;
+  "msg"?: string;
+}
+
 export interface ModelSteamDiscussionBoardTopicsResponseDoc {
   "code"?: number;
   "data"?: ModelSteamDiscussionBoardTopicsResponse;
@@ -113205,6 +119078,18 @@ export interface ModelSteamDiscussionSearchResponseDoc {
 export interface ModelSteamDiscussionThreadResponseDoc {
   "code"?: number;
   "data"?: ModelSteamDiscussionThreadResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamDownloadNetworksResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamDownloadNetworksResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamDownloadStatsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamDownloadStatsResponse;
   "msg"?: string;
 }
 
@@ -113310,6 +119195,12 @@ export interface ModelSteamNewsResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSteamPackageContentsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamPackageContentsResponse;
+  "msg"?: string;
+}
+
 export interface ModelSteamPackageResponseDoc {
   "code"?: number;
   "data"?: ModelSteamPackageDetails;
@@ -113322,9 +119213,33 @@ export interface ModelSteamPlayersResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSteamPointsShopAppsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamPointsShopAppsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamPointsShopItemsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamPointsShopItemsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamPromotionsResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamPromotionsResponse;
+  "msg"?: string;
+}
+
 export interface ModelSteamReviewsResponseDoc {
   "code"?: number;
   "data"?: ModelSteamReviewsResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamSearchFiltersResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamSearchFiltersResponse;
   "msg"?: string;
 }
 
@@ -113376,6 +119291,12 @@ export interface ModelSteamTopSellersResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelSteamUsersOnlineResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamUsersOnlineResponse;
+  "msg"?: string;
+}
+
 export interface ModelSteamWorkshopBrowseResponseDoc {
   "code"?: number;
   "data"?: ModelSteamWorkshopBrowseResponse;
@@ -113403,6 +119324,154 @@ export interface ModelSteamWorkshopItemResponseDoc {
 export interface ModelSteamYearlyTopReleasesResponseDoc {
   "code"?: number;
   "data"?: ModelSteamYearlyTopReleasesResponse;
+  "msg"?: string;
+}
+
+export interface ModelSteamchartsAppResult {
+  "app_id"?: number;
+  "current_players"?: number;
+  "image_url"?: string;
+  "last_30_days"?: ModelSteamchartsStats;
+  "months"?: Array<ModelSteamchartsMonth>;
+  "months_count"?: number;
+  "name"?: string;
+  "peak_24h"?: number;
+  "peak_all_time"?: number;
+  "sampled_at"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsDailyHours {
+  "date"?: string;
+  "hours"?: number;
+}
+
+export interface ModelSteamchartsHistoryPoint {
+  "players"?: number;
+  "resolution"?: "month" | "day" | "hour";
+  "time"?: string;
+}
+
+export interface ModelSteamchartsHistoryResult {
+  "app_id"?: number;
+  "count"?: number;
+  "from"?: string;
+  "points"?: Array<ModelSteamchartsHistoryPoint>;
+  "resolutions"?: Record<string, number>;
+  "to"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsMonth {
+  "average_players"?: number;
+  "gain"?: number;
+  "gain_percent"?: number;
+  "month"?: string;
+  "peak_players"?: number;
+}
+
+export interface ModelSteamchartsRecordGame {
+  "app_id"?: number;
+  "last_48_hours"?: Array<ModelSteamchartsSample>;
+  "name"?: string;
+  "peak_month"?: string;
+  "peak_players"?: number;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsSample {
+  "players"?: number;
+  "time"?: string;
+}
+
+export interface ModelSteamchartsSearchGame {
+  "app_id"?: number;
+  "average_players_30d"?: number;
+  "current_players"?: number;
+  "gain_30d"?: number;
+  "gain_30d_percent"?: number;
+  "image_url"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsSearchResult {
+  "count"?: number;
+  "items"?: Array<ModelSteamchartsSearchGame>;
+  "query"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsStats {
+  "average_players"?: number;
+  "gain"?: number;
+  "gain_percent"?: number;
+  "peak_players"?: number;
+}
+
+export interface ModelSteamchartsTopGame {
+  "app_id"?: number;
+  "current_players"?: number;
+  "daily_hours_played"?: Array<ModelSteamchartsDailyHours>;
+  "hours_played_30d"?: number;
+  "name"?: string;
+  "peak_players_30d"?: number;
+  "rank"?: number;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsTopResult {
+  "count"?: number;
+  "has_next"?: boolean;
+  "items"?: Array<ModelSteamchartsTopGame>;
+  "page"?: number;
+  "updated_at"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsTrendingGame {
+  "app_id"?: number;
+  "change_24h_percent"?: number;
+  "current_players"?: number;
+  "last_48_hours"?: Array<ModelSteamchartsSample>;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsTrendingResult {
+  "top_records"?: Array<ModelSteamchartsRecordGame>;
+  "trending"?: Array<ModelSteamchartsTrendingGame>;
+  "updated_at"?: string;
+  "url"?: string;
+}
+
+export interface ModelSteamchartsAppResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamchartsAppResult;
+  "msg"?: string;
+}
+
+export interface ModelSteamchartsHistoryResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamchartsHistoryResult;
+  "msg"?: string;
+}
+
+export interface ModelSteamchartsSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamchartsSearchResult;
+  "msg"?: string;
+}
+
+export interface ModelSteamchartsTopResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamchartsTopResult;
+  "msg"?: string;
+}
+
+export interface ModelSteamchartsTrendingResponseDoc {
+  "code"?: number;
+  "data"?: ModelSteamchartsTrendingResult;
   "msg"?: string;
 }
 
@@ -114984,37 +121053,49 @@ export interface ModelSubwayTimeSegment {
 export interface ModelSubwayAvailableTimesResponseDoc {
   "code"?: number;
   "data"?: ModelSubwayAvailableTimesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSubwayCombosResponseDoc {
   "code"?: number;
   "data"?: ModelSubwayComboResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSubwayMenuResponseDoc {
   "code"?: number;
   "data"?: ModelSubwayMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSubwayNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelSubwayNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSubwaySitemapResponseDoc {
   "code"?: number;
   "data"?: ModelSubwaySitemapResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSubwayStoreResponseDoc {
   "code"?: number;
   "data"?: ModelSubwayStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSuggestResponse {
@@ -115389,25 +121470,33 @@ export interface ModelSwiggySearchResponse {
 export interface ModelSwiggyCollectionsResponseDoc {
   "code"?: number;
   "data"?: ModelSwiggyCollectionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSwiggyMenuResponseDoc {
   "code"?: number;
   "data"?: ModelSwiggyMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSwiggyRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelSwiggyRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelSwiggySearchResponseDoc {
   "code"?: number;
   "data"?: ModelSwiggySearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTabelogAddress {
@@ -116005,49 +122094,65 @@ export interface ModelTacobellTimeWindow {
 export interface ModelTacobellAppMenuResponseDoc {
   "code"?: number;
   "data"?: ModelTacobellAppMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTacobellCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelTacobellCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTacobellMenuResponseDoc {
   "code"?: number;
   "data"?: ModelTacobellMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTacobellNutritionResponseDoc {
   "code"?: number;
   "data"?: ModelTacobellNutritionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTacobellProductResponseDoc {
   "code"?: number;
   "data"?: ModelTacobellProductResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTacobellStoreDetailResponseDoc {
   "code"?: number;
   "data"?: ModelTacobellStoreDetailResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTacobellStoreMenuResponseDoc {
   "code"?: number;
   "data"?: ModelTacobellStoreMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTacobellStoresResponseDoc {
   "code"?: number;
   "data"?: ModelTacobellStoresResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelTaiwanjobsChoice {
@@ -116571,6 +122676,870 @@ export interface ModelTargetSearchResponseDoc {
 export interface ModelTargetStoresResponseDoc {
   "code"?: number;
   "data"?: ModelTargetStoresResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbBirthdaysResponse {
+  "day"?: number;
+  "fetched_at"?: string;
+  "label"?: string;
+  "month"?: number;
+  "people"?: Array<ModelTcdbPersonRef>;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+}
+
+export interface ModelTcdbCardList {
+  "card_id"?: string;
+  "image_urls"?: Array<string>;
+  "name"?: string;
+  "number"?: string;
+  "path"?: string;
+  "person_urls"?: Array<string>;
+  "set_id"?: string;
+  "team"?: string;
+  "team_url"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbCardOfTheDayResponse {
+  "cards"?: Array<ModelTcdbDailyCard>;
+  "fetched_at"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+}
+
+export interface ModelTcdbCardPrice {
+  "card_id"?: string;
+  "detail"?: string;
+  "graded_price"?: string;
+  "name"?: string;
+  "notes"?: Array<string>;
+  "number"?: string;
+  "price"?: string;
+  "set_id"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbCardPricesResponse {
+  "card_id"?: string;
+  "fetched_at"?: string;
+  "public_page_derived"?: boolean;
+  "sections"?: Array<ModelTcdbPriceSection>;
+  "set_id"?: string;
+  "set_title"?: string;
+  "source_url"?: string;
+  "title"?: string;
+}
+
+export interface ModelTcdbCardRankingsResponse {
+  "cards"?: Array<ModelTcdbRankedCard>;
+  "fetched_at"?: string;
+  "page"?: number;
+  "person_id"?: string;
+  "public_page_derived"?: boolean;
+  "set_id"?: string;
+  "source_url"?: string;
+  "total_pages"?: number;
+}
+
+export interface ModelTcdbCardResponse {
+  "back_image_url"?: string;
+  "card_id"?: string;
+  "category"?: string;
+  "fetched_at"?: string;
+  "front_image_url"?: string;
+  "image_urls"?: Array<string>;
+  "name"?: string;
+  "number"?: string;
+  "public_page_derived"?: boolean;
+  "set_id"?: string;
+  "set_path"?: string;
+  "set_title"?: string;
+  "set_url"?: string;
+  "source_url"?: string;
+  "tags"?: Array<string>;
+  "team"?: string;
+  "title"?: string;
+  "year"?: string;
+}
+
+export interface ModelTcdbCardSearchResponse {
+  "cards"?: Array<ModelTcdbEntityCard>;
+  "fetched_at"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "sport"?: string;
+  "total_pages"?: number;
+  "total_results"?: number;
+}
+
+export interface ModelTcdbCardShowResponse {
+  "address"?: Array<string>;
+  "date"?: string;
+  "fetched_at"?: string;
+  "hours"?: string;
+  "id"?: string;
+  "name"?: string;
+  "notes"?: string;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "submitted_by"?: string;
+  "website"?: string;
+}
+
+export interface ModelTcdbCardShowsResponse {
+  "country"?: string;
+  "fetched_at"?: string;
+  "public_page_derived"?: boolean;
+  "regions"?: Array<ModelTcdbShowRegion>;
+  "shows"?: Array<ModelTcdbShowListing>;
+  "source_url"?: string;
+  "state"?: string;
+  "total"?: number;
+}
+
+export interface ModelTcdbChecklistCard {
+  "card_id"?: string;
+  "detail"?: string;
+  "image_urls"?: Array<string>;
+  "name"?: string;
+  "notes"?: Array<string>;
+  "number"?: string;
+  "people"?: Array<ModelTcdbNamedRef>;
+  "set_id"?: string;
+  "team"?: string;
+  "teams"?: Array<ModelTcdbNamedRef>;
+  "url"?: string;
+  "variations"?: Array<ModelTcdbVariation>;
+}
+
+export interface ModelTcdbChecklistResponse {
+  "cards"?: Array<ModelTcdbChecklistCard>;
+  "fetched_at"?: string;
+  "note"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "set_id"?: string;
+  "set_title"?: string;
+  "source_url"?: string;
+  "team_id"?: string;
+  "total_cards"?: number;
+  "total_pages"?: number;
+  "total_records"?: number;
+  "view"?: string;
+}
+
+export interface ModelTcdbCodeLabel {
+  "code"?: string;
+  "label"?: string;
+}
+
+export interface ModelTcdbCollector {
+  "completion_percent"?: number;
+  "rank"?: number;
+  "unique_cards"?: number;
+  "url"?: string;
+  "username"?: string;
+}
+
+export interface ModelTcdbCompaniesResponse {
+  "companies"?: Array<ModelTcdbCompany>;
+  "fetched_at"?: string;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+}
+
+export interface ModelTcdbCompany {
+  "links"?: Array<ModelTcdbCompanyLink>;
+  "name"?: string;
+}
+
+export interface ModelTcdbCompanyLink {
+  "label"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbDailyCard {
+  "card_id"?: string;
+  "comment"?: string;
+  "date"?: string;
+  "image_url"?: string;
+  "path"?: string;
+  "set_id"?: string;
+  "set_path"?: string;
+  "set_title"?: string;
+  "set_url"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbEntityCard {
+  "card_id"?: string;
+  "image_urls"?: Array<string>;
+  "path"?: string;
+  "set_id"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbFilterOptionsResponse {
+  "brands"?: Array<string>;
+  "card_types"?: Array<ModelTcdbCodeLabel>;
+  "fetched_at"?: string;
+  "notes"?: Array<string>;
+  "person_id"?: string;
+  "public_page_derived"?: boolean;
+  "set_names"?: Array<string>;
+  "source_url"?: string;
+  "team_id"?: string;
+  "teams"?: Array<ModelTcdbCodeLabel>;
+  "years"?: Array<string>;
+}
+
+export interface ModelTcdbGlossaryEntry {
+  "code"?: string;
+  "meanings"?: Array<string>;
+}
+
+export interface ModelTcdbGlossaryResponse {
+  "entries"?: Array<ModelTcdbGlossaryEntry>;
+  "fetched_at"?: string;
+  "letter"?: string;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+}
+
+export interface ModelTcdbHallOfFameResponse {
+  "classes"?: Array<ModelTcdbNamedGroup>;
+  "fetched_at"?: string;
+  "hall"?: string;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "total"?: number;
+}
+
+export interface ModelTcdbInMemoriamResponse {
+  "fetched_at"?: string;
+  "page"?: number;
+  "people"?: Array<ModelTcdbMemorialEntry>;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "sport"?: string;
+  "total_pages"?: number;
+  "year"?: number;
+}
+
+export interface ModelTcdbInsertSet {
+  "detail"?: string;
+  "image_url"?: string;
+  "set_id"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbInsertsResponse {
+  "fetched_at"?: string;
+  "public_page_derived"?: boolean;
+  "set_id"?: string;
+  "sets"?: Array<ModelTcdbInsertSet>;
+  "source_url"?: string;
+}
+
+export interface ModelTcdbMemorialEntry {
+  "age"?: number;
+  "birth_year"?: number;
+  "date"?: string;
+  "death_year"?: number;
+  "hall_of_fame"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "name"?: string;
+  "sport"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbNamedGroup {
+  "items"?: Array<ModelTcdbNamedRef>;
+  "name"?: string;
+}
+
+export interface ModelTcdbNamedRef {
+  "id"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbNamesResponse {
+  "fetched_at"?: string;
+  "group_by"?: string;
+  "groups"?: Array<ModelTcdbNamedGroup>;
+  "letter"?: string;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "sport"?: string;
+  "total"?: number;
+}
+
+export interface ModelTcdbNoteCode {
+  "code"?: string;
+  "description"?: string;
+}
+
+export interface ModelTcdbPersonRef {
+  "id"?: string;
+  "name"?: string;
+  "path"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbPersonResponse {
+  "cards"?: Array<ModelTcdbEntityCard>;
+  "category"?: string;
+  "fetched_at"?: string;
+  "id"?: string;
+  "name"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "total_cards"?: number;
+  "total_pages"?: number;
+}
+
+export interface ModelTcdbPriceReport {
+  "condition"?: string;
+  "date"?: string;
+  "grade"?: string;
+  "price"?: string;
+  "source"?: string;
+  "submitted_by"?: string;
+}
+
+export interface ModelTcdbPriceSection {
+  "kind"?: "non_graded" | "graded" | "autographed";
+  "median_price"?: string;
+  "reports"?: Array<ModelTcdbPriceReport>;
+}
+
+export interface ModelTcdbPublicationIssue {
+  "date"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbPublicationResponse {
+  "date"?: string;
+  "fetched_at"?: string;
+  "id"?: string;
+  "image_url"?: string;
+  "people"?: Array<ModelTcdbNamedRef>;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "sport"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbPublicationsResponse {
+  "fetched_at"?: string;
+  "issues"?: Array<ModelTcdbPublicationIssue>;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "sport"?: string;
+  "titles"?: Array<string>;
+  "years"?: Array<string>;
+}
+
+export interface ModelTcdbRankedCard {
+  "battles"?: number;
+  "card_id"?: string;
+  "image_urls"?: Array<string>;
+  "rank"?: number;
+  "set_id"?: string;
+  "title"?: string;
+  "url"?: string;
+  "win_percent"?: number;
+  "wins"?: number;
+}
+
+export interface ModelTcdbReleaseEntry {
+  "date"?: string;
+  "month"?: string;
+  "path"?: string;
+  "set_id"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbReleasesResponse {
+  "fetched_at"?: string;
+  "public_page_derived"?: boolean;
+  "releases"?: Array<ModelTcdbReleaseEntry>;
+  "source_url"?: string;
+}
+
+export interface ModelTcdbSearchGroup {
+  "kind"?: string;
+  "label"?: string;
+  "results"?: Array<ModelTcdbSearchResult>;
+  "total_count"?: number;
+}
+
+export interface ModelTcdbSearchResponse {
+  "category"?: string;
+  "fetched_at"?: string;
+  "groups"?: Array<ModelTcdbSearchGroup>;
+  "limit"?: number;
+  "public_page_derived"?: boolean;
+  "query"?: string;
+  "source_url"?: string;
+  "top_match"?: ModelTcdbSearchResult;
+}
+
+export interface ModelTcdbSearchResult {
+  "id"?: string;
+  "kind"?: string;
+  "path"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbSetFiltersResponse {
+  "fetched_at"?: string;
+  "notes"?: Array<ModelTcdbNoteCode>;
+  "public_page_derived"?: boolean;
+  "set_id"?: string;
+  "source_url"?: string;
+  "teams"?: Array<ModelTcdbNamedRef>;
+}
+
+export interface ModelTcdbSetImage {
+  "kind"?: "packaging" | "sell_sheet";
+  "submitted_by"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbSetImagesResponse {
+  "fetched_at"?: string;
+  "images"?: Array<ModelTcdbSetImage>;
+  "public_page_derived"?: boolean;
+  "set_id"?: string;
+  "source_url"?: string;
+}
+
+export interface ModelTcdbSetIndexResponse {
+  "brands"?: Array<string>;
+  "fetched_at"?: string;
+  "letter"?: string;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "sport"?: string;
+  "years"?: Array<ModelTcdbYearRef>;
+}
+
+export interface ModelTcdbSetPricesResponse {
+  "cards"?: Array<ModelTcdbCardPrice>;
+  "fetched_at"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "set_id"?: string;
+  "set_title"?: string;
+  "source_url"?: string;
+  "total_pages"?: number;
+}
+
+export interface ModelTcdbSetResponse {
+  "cards"?: Array<ModelTcdbCardList>;
+  "category"?: string;
+  "fetched_at"?: string;
+  "id"?: string;
+  "notes"?: string;
+  "public_page_derived"?: boolean;
+  "rating"?: string;
+  "size"?: string;
+  "source_url"?: string;
+  "title"?: string;
+  "total_cards"?: number;
+  "year"?: string;
+}
+
+export interface ModelTcdbSetTypesResponse {
+  "card_types"?: Array<ModelTcdbCodeLabel>;
+  "set_types"?: Array<ModelTcdbCodeLabel>;
+  "sport"?: string;
+}
+
+export interface ModelTcdbSetsListing {
+  "group"?: string;
+  "id"?: string;
+  "path"?: string;
+  "title"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbSetsResponse {
+  "brand"?: string;
+  "fetched_at"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "sets"?: Array<ModelTcdbSetsListing>;
+  "source_url"?: string;
+  "sport"?: string;
+  "total"?: number;
+  "total_pages"?: number;
+  "year"?: string;
+}
+
+export interface ModelTcdbShowListing {
+  "city"?: string;
+  "date"?: string;
+  "hours"?: string;
+  "id"?: string;
+  "name"?: string;
+  "url"?: string;
+  "venue"?: string;
+}
+
+export interface ModelTcdbShowRegion {
+  "country"?: string;
+  "name"?: string;
+  "state"?: string;
+}
+
+export interface ModelTcdbTag {
+  "id"?: string;
+  "name"?: string;
+  "url"?: string;
+}
+
+export interface ModelTcdbTaggedResponse {
+  "cards"?: Array<ModelTcdbEntityCard>;
+  "fetched_at"?: string;
+  "id"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "sport"?: string;
+  "tag"?: string;
+  "total_pages"?: number;
+}
+
+export interface ModelTcdbTagsResponse {
+  "fetched_at"?: string;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "tags"?: Array<ModelTcdbTag>;
+  "total"?: number;
+}
+
+export interface ModelTcdbTeamPeopleResponse {
+  "fetched_at"?: string;
+  "people"?: Array<ModelTcdbNamedRef>;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "team_id"?: string;
+  "total"?: number;
+  "view"?: string;
+  "year"?: string;
+}
+
+export interface ModelTcdbTeamResponse {
+  "cards"?: Array<ModelTcdbEntityCard>;
+  "category"?: string;
+  "fetched_at"?: string;
+  "id"?: string;
+  "name"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "total_cards"?: number;
+  "total_pages"?: number;
+}
+
+export interface ModelTcdbTeamsResponse {
+  "fetched_at"?: string;
+  "leagues"?: Array<ModelTcdbNamedGroup>;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "sport"?: string;
+  "total"?: number;
+}
+
+export interface ModelTcdbTopCollectorsResponse {
+  "collectors"?: Array<ModelTcdbCollector>;
+  "fetched_at"?: string;
+  "person_id"?: string;
+  "public_page_derived"?: boolean;
+  "source_url"?: string;
+  "team_id"?: string;
+}
+
+export interface ModelTcdbTopSearch {
+  "rank"?: number;
+  "term"?: string;
+}
+
+export interface ModelTcdbTopSearchesResponse {
+  "fetched_at"?: string;
+  "period"?: string;
+  "public_page_derived"?: boolean;
+  "searches"?: Array<ModelTcdbTopSearch>;
+  "source_url"?: string;
+}
+
+export interface ModelTcdbTopSetEntry {
+  "path"?: string;
+  "rank"?: number;
+  "rating"?: string;
+  "set_id"?: string;
+  "title"?: string;
+  "url"?: string;
+  "votes"?: number;
+}
+
+export interface ModelTcdbTopSetsResponse {
+  "brand"?: string;
+  "brands"?: Array<string>;
+  "fetched_at"?: string;
+  "page"?: number;
+  "public_page_derived"?: boolean;
+  "sets"?: Array<ModelTcdbTopSetEntry>;
+  "source_url"?: string;
+  "sport"?: string;
+  "total_pages"?: number;
+}
+
+export interface ModelTcdbVariation {
+  "card_id"?: string;
+  "code"?: string;
+  "detail"?: string;
+  "image_urls"?: Array<string>;
+  "url"?: string;
+}
+
+export interface ModelTcdbYearRef {
+  "label"?: string;
+  "year"?: string;
+}
+
+export interface ModelTcdbBirthdaysResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbBirthdaysResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbCardOfTheDayResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbCardOfTheDayResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbCardPricesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbCardPricesResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbCardRankingsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbCardRankingsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbCardResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbCardResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbCardSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbCardSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbCardShowResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbCardShowResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbCardShowsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbCardShowsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbChecklistResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbChecklistResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbCompaniesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbCompaniesResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbFilterOptionsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbFilterOptionsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbGlossaryResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbGlossaryResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbHallOfFameResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbHallOfFameResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbInMemoriamResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbInMemoriamResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbInsertsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbInsertsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbNamesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbNamesResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbPersonResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbPersonResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbPublicationResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbPublicationResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbPublicationsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbPublicationsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbReleasesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbReleasesResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbSearchResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbSearchResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbSetFiltersResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbSetFiltersResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbSetImagesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbSetImagesResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbSetIndexResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbSetIndexResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbSetPricesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbSetPricesResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbSetResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbSetResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbSetTypesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbSetTypesResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbSetsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbSetsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbTaggedResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbTaggedResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbTagsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbTagsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbTeamPeopleResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbTeamPeopleResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbTeamResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbTeamResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbTeamsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbTeamsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbTopCollectorsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbTopCollectorsResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbTopSearchesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbTopSearchesResponse;
+  "msg"?: string;
+}
+
+export interface ModelTcdbTopSetsResponseDoc {
+  "code"?: number;
+  "data"?: ModelTcdbTopSetsResponse;
   "msg"?: string;
 }
 
@@ -119001,6 +125970,18 @@ export interface ModelTiktokExploreResp {
   "status_msg"?: string;
 }
 
+export interface ModelTiktokLiveCategoriesResp {
+  "data"?: Array<Record<string, unknown>>;
+  "extra"?: Record<string, unknown>;
+  "status_code"?: number;
+}
+
+export interface ModelTiktokLiveFeedResp {
+  "data"?: Array<Record<string, unknown>>;
+  "extra"?: Record<string, unknown>;
+  "status_code"?: number;
+}
+
 export interface ModelTiktokProfile {
   "stats"?: ModelTiktokProfileStats;
   "statsV2"?: ModelTiktokProfileStatsV2;
@@ -119075,6 +126056,49 @@ export interface ModelTiktokSearchUserResp {
   "status_msg"?: string;
   "type"?: number;
   "user_list"?: Array<unknown>;
+}
+
+export interface ModelTiktokShortDramaCategoriesResp {
+  "dramaCategoryLists"?: Array<ModelTiktokShortDramaCategoryRow>;
+  "extra"?: Record<string, unknown>;
+  "statusCode"?: number;
+}
+
+export interface ModelTiktokShortDramaCategory {
+  "categoryFilterType"?: number;
+  "categoryID"?: string;
+  "name"?: string;
+  "recentDays"?: number;
+  "starlingKey"?: string;
+}
+
+export interface ModelTiktokShortDramaCategoryRow {
+  "dramaCategories"?: Array<ModelTiktokShortDramaCategory>;
+}
+
+export interface ModelTiktokShortDramaDetailResp {
+  "dramaInfo"?: Record<string, unknown>;
+  "extra"?: Record<string, unknown>;
+  "statusCode"?: number;
+}
+
+export interface ModelTiktokShortDramaEpisodesResp {
+  "cursor"?: string;
+  "extra"?: Record<string, unknown>;
+  "hasMore"?: boolean;
+  "itemList"?: Array<Record<string, unknown>>;
+  "statusCode"?: number;
+  "totalEpisodeCount"?: string;
+}
+
+export interface ModelTiktokShortDramaPageResp {
+  "cursor"?: string;
+  "dramaList"?: Array<Record<string, unknown>>;
+  "extra"?: Record<string, unknown>;
+  "hasMore"?: boolean;
+  "rankingUpdateTsp"?: string;
+  "reload"?: boolean;
+  "statusCode"?: number;
 }
 
 export interface ModelTiktokTrendingResp {
@@ -119176,6 +126200,18 @@ export interface ModelTiktokExploreResponseDoc {
   "msg"?: string;
 }
 
+export interface ModelTiktokLiveCategoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTiktokLiveCategoriesResp;
+  "msg"?: string;
+}
+
+export interface ModelTiktokLiveFeedResponseDoc {
+  "code"?: number;
+  "data"?: ModelTiktokLiveFeedResp;
+  "msg"?: string;
+}
+
 export interface ModelTiktokPostResponseDoc {
   "code"?: number;
   "data"?: ModelTiktokVideoDetailResp;
@@ -119209,6 +126245,30 @@ export interface ModelTiktokSearchResponseDoc {
 export interface ModelTiktokSearchUserResponseDoc {
   "code"?: number;
   "data"?: ModelTiktokSearchUserResp;
+  "msg"?: string;
+}
+
+export interface ModelTiktokShortDramaCategoriesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTiktokShortDramaCategoriesResp;
+  "msg"?: string;
+}
+
+export interface ModelTiktokShortDramaDetailResponseDoc {
+  "code"?: number;
+  "data"?: ModelTiktokShortDramaDetailResp;
+  "msg"?: string;
+}
+
+export interface ModelTiktokShortDramaEpisodesResponseDoc {
+  "code"?: number;
+  "data"?: ModelTiktokShortDramaEpisodesResp;
+  "msg"?: string;
+}
+
+export interface ModelTiktokShortDramaPageResponseDoc {
+  "code"?: number;
+  "data"?: ModelTiktokShortDramaPageResp;
   "msg"?: string;
 }
 
@@ -128099,61 +135159,81 @@ export interface ModelWendysTimeSlotsResponse {
 export interface ModelWendysCategoriesResponseDoc {
   "code"?: number;
   "data"?: ModelWendysCategoriesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelWendysDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysItemResponseDoc {
   "code"?: number;
   "data"?: ModelWendysItemResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysMenuResponseDoc {
   "code"?: number;
   "data"?: ModelWendysMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelWendysNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysNutritionResponseDoc {
   "code"?: number;
   "data"?: ModelWendysNutritionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelWendysRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysStoreMenuResponseDoc {
   "code"?: number;
   "data"?: ModelWendysStoreMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysStoreResponseDoc {
   "code"?: number;
   "data"?: ModelWendysStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWendysTimeSlotsResponseDoc {
   "code"?: number;
   "data"?: ModelWendysTimeSlotsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWhataburgerSitemapEntry {
@@ -128216,17 +135296,35 @@ export interface ModelWhataburgerStoreServiceHours {
 export interface ModelWhataburgerSitemapResponseDoc {
   "code"?: number;
   "data"?: ModelWhataburgerSitemapResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWhataburgerStoreResponseDoc {
   "code"?: number;
   "data"?: ModelWhataburgerStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
+}
+
+export interface ModelWhatnotBreakSpot {
+  "currency"?: string;
+  "id"?: string;
+  "listing_id"?: string;
+  "listing_status"?: string;
+  "price_cents"?: number;
+  "status"?: "ACTIVE" | "SOLD";
+  "title"?: string;
+  "transaction_type"?: "AUCTION" | "BUY_IT_NOW";
 }
 
 export interface ModelWhatnotBrowseResponse {
   "category"?: string;
+  "country"?: string;
+  "has_more"?: boolean;
+  "next_cursor"?: string;
   "shows"?: Array<ModelWhatnotLiveShow>;
 }
 
@@ -128238,6 +135336,21 @@ export interface ModelWhatnotCategory {
   "id"?: string;
   "name"?: string;
   "slug"?: string;
+}
+
+export interface ModelWhatnotLiveBreak {
+  "currency"?: string;
+  "format"?: string;
+  "id"?: string;
+  "listing_id"?: string;
+  "price_cents"?: number;
+  "sold_spots"?: number;
+  "spot_type"?: string;
+  "spots"?: Array<ModelWhatnotBreakSpot>;
+  "status"?: string;
+  "title"?: string;
+  "total_spots"?: number;
+  "transaction_type"?: string;
 }
 
 export interface ModelWhatnotLiveProduct {
@@ -128255,9 +135368,20 @@ export interface ModelWhatnotLiveProduct {
 }
 
 export interface ModelWhatnotLiveResponse {
+  "breaks"?: Array<ModelWhatnotLiveBreak>;
+  "breaks_total"?: number;
+  "country"?: string;
+  "currency"?: string;
+  "has_more"?: boolean;
   "id"?: string;
+  "next_cursor"?: string;
   "products"?: Array<ModelWhatnotLiveProduct>;
+  "seller_username"?: string;
+  "start_time_ms"?: number;
+  "status"?: string;
+  "title"?: string;
   "url"?: string;
+  "viewer_count"?: number;
 }
 
 export interface ModelWhatnotLiveSeller {
@@ -128267,6 +135391,9 @@ export interface ModelWhatnotLiveSeller {
 }
 
 export interface ModelWhatnotLiveShow {
+  "categories"?: Array<string>;
+  "country"?: string;
+  "currency"?: string;
   "extras"?: Record<string, unknown>;
   "id"?: string;
   "seller_username"?: string;
@@ -128276,6 +135403,7 @@ export interface ModelWhatnotLiveShow {
   "thumbnail_url"?: string;
   "title"?: string;
   "url"?: string;
+  "viewer_count"?: number;
 }
 
 export interface ModelWhatnotSellerProfile {
@@ -128517,37 +135645,49 @@ export interface ModelWingstopStoreServiceHours {
 export interface ModelWingstopDeliveryStoreResponseDoc {
   "code"?: number;
   "data"?: ModelWingstopDeliveryStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWingstopDirectoryResponseDoc {
   "code"?: number;
   "data"?: ModelWingstopDirectoryResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWingstopFlavorsResponseDoc {
   "code"?: number;
   "data"?: ModelWingstopFlavorsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWingstopMenuResponseDoc {
   "code"?: number;
   "data"?: ModelWingstopMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWingstopNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelWingstopNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWingstopStoreResponseDoc {
   "code"?: number;
   "data"?: ModelWingstopStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWiredArticleResponse {
@@ -128826,49 +135966,65 @@ export interface ModelWoltVenueCategory {
 export interface ModelWoltAvailabilityResponseDoc {
   "code"?: number;
   "data"?: ModelWoltAvailabilityResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWoltCitiesResponseDoc {
   "code"?: number;
   "data"?: ModelWoltCitiesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWoltCollectionsResponseDoc {
   "code"?: number;
   "data"?: ModelWoltCollectionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWoltFiltersResponseDoc {
   "code"?: number;
   "data"?: ModelWoltFiltersResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWoltMenuResponseDoc {
   "code"?: number;
   "data"?: ModelWoltMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWoltMenuSearchResponseDoc {
   "code"?: number;
   "data"?: ModelWoltMenuSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWoltRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelWoltRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWoltSearchResponseDoc {
   "code"?: number;
   "data"?: ModelWoltSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelWork24Code {
@@ -135655,19 +142811,25 @@ export interface ModelZaxbysStoreServices {
 export interface ModelZaxbysMenuResponseDoc {
   "code"?: number;
   "data"?: ModelZaxbysMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZaxbysNearbyResponseDoc {
   "code"?: number;
   "data"?: ModelZaxbysNearbyResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZaxbysStoreResponseDoc {
   "code"?: number;
   "data"?: ModelZaxbysStoreResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZdnetAuthorResponse {
@@ -136330,43 +143492,57 @@ export interface ModelZomatoSplitRating {
 export interface ModelZomatoCitiesResponseDoc {
   "code"?: number;
   "data"?: ModelZomatoCitiesResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZomatoCollectionResponseDoc {
   "code"?: number;
   "data"?: ModelZomatoCollectionResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZomatoCollectionsResponseDoc {
   "code"?: number;
   "data"?: ModelZomatoCollectionsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZomatoMenuResponseDoc {
   "code"?: number;
   "data"?: ModelZomatoMenuResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZomatoRestaurantResponseDoc {
   "code"?: number;
   "data"?: ModelZomatoRestaurantResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZomatoReviewsResponseDoc {
   "code"?: number;
   "data"?: ModelZomatoReviewsResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export interface ModelZomatoSearchResponseDoc {
   "code"?: number;
   "data"?: ModelZomatoSearchResponse;
+  "error_code"?: string;
   "msg"?: unknown;
+  "retryable"?: boolean;
 }
 
 export type FirstDibsCategoriesResponse = CrawloraResponse<ModelFirstdibsCategoriesDoc>;
@@ -137019,13 +144195,21 @@ export interface AllRecipesAllrecipesTaxonomyParams {
 export type AltAssetResponse = CrawloraResponse<ModelAltAssetResponseDoc>;
 export interface AltAssetParams {
   "asset_id": string;
+  "grading_company"?: "PSA" | "CGC" | "BGS" | "CSG" | "SGC" | "PSA/DNA" | "BVG" | "BCCG" | "Factory Sealed" | "BAS" | "AUTHENTIC" | "TAG" | "RELABEL" | "RECASE" | "JSA/BVG" | "REVIEW" | "INTERNAL" | "NEW/" | "BULK" | "OTHERS" | "UNGRADED" | "Raw" | "MBA";
+  "grade"?: string;
+  "max_sales_per_grade"?: number;
+}
+
+export type AltAuctionBidsResponse = CrawloraResponse<ModelAltAuctionBidsResponseDoc>;
+export interface AltAuctionBidsParams {
+  "listing_id": string;
 }
 
 export type AltAuctionsResponse = CrawloraResponse<ModelAltAuctionsResponseDoc>;
 export interface AltAuctionsParams {
   "q"?: string;
   "category"?: "BASEBALL_CARDS" | "POKEMON_CARDS" | "FOOTBALL_CARDS" | "BASKETBALL_CARDS" | "POP-CULTURE_CARDS" | "HOCKEY_CARDS" | "SOCCER_CARDS" | "ONE_PIECE_CARDS" | "OTHER_CARDS" | "TCG_CARDS" | "COMBAT_SPORTS_CARDS" | "RACING_CARDS" | "MAGIC_CARDS" | "YUGIOH_CARDS" | "GOLF_CARDS" | "TENNIS_CARDS";
-  "grading_company"?: "PSA" | "CGC" | "BGS" | "CSG" | "SGC" | "PSA/DNA" | "BVG" | "BCCG" | "Factory Sealed" | "BAS" | "AUTHENTIC" | "TAG" | "RELABEL" | "RECASE" | "JSA/BVG" | "REVIEW" | "INTERNAL" | "NEW/" | "BULK" | "OTHERS" | "UNGRADED";
+  "grading_company"?: "PSA" | "CGC" | "BGS" | "CSG" | "SGC" | "PSA/DNA" | "BVG" | "BCCG" | "Factory Sealed" | "BAS" | "AUTHENTIC" | "TAG" | "RELABEL" | "RECASE" | "JSA/BVG" | "REVIEW" | "INTERNAL" | "NEW/" | "BULK" | "OTHERS" | "UNGRADED" | "Raw" | "MBA";
   "sort"?: "recommended" | "alt_value_desc" | "alt_value_asc" | "price_desc" | "price_asc" | "watched_desc" | "ending_soonest_asc" | "timestamp_desc";
   "page"?: number;
   "per_page"?: number;
@@ -137040,6 +144224,11 @@ export interface AltCardSearchParams {
 
 export type AltCategoriesResponse = CrawloraResponse<ModelAltCategoriesResponseDoc>;
 export interface AltCategoriesParams {
+}
+
+export type AltCertResponse = CrawloraResponse<ModelAltCertResponseDoc>;
+export interface AltCertParams {
+  "cert_number": string;
 }
 
 export type AltListingResponse = CrawloraResponse<ModelAltListingResponseDoc>;
@@ -137057,8 +144246,8 @@ export type AltSearchResponse = CrawloraResponse<ModelAltSearchResponseDoc>;
 export interface AltSearchParams {
   "q"?: string;
   "category"?: "BASEBALL_CARDS" | "POKEMON_CARDS" | "FOOTBALL_CARDS" | "BASKETBALL_CARDS" | "POP-CULTURE_CARDS" | "HOCKEY_CARDS" | "SOCCER_CARDS" | "ONE_PIECE_CARDS" | "OTHER_CARDS" | "TCG_CARDS" | "COMBAT_SPORTS_CARDS" | "RACING_CARDS" | "MAGIC_CARDS" | "YUGIOH_CARDS" | "GOLF_CARDS" | "TENNIS_CARDS";
-  "auction_house"?: "eBay" | "Fanatics Collect" | "Alt" | "Pristine Auction" | "Goldin" | "CardHobby" | "Memory Lane";
-  "grading_company"?: "PSA" | "CGC" | "BGS" | "CSG" | "SGC" | "PSA/DNA" | "BVG" | "BCCG" | "Factory Sealed" | "BAS" | "AUTHENTIC" | "TAG" | "RELABEL" | "RECASE" | "JSA/BVG" | "REVIEW" | "INTERNAL" | "NEW/" | "BULK" | "OTHERS" | "UNGRADED";
+  "auction_house"?: "eBay" | "Fanatics Collect" | "Alt" | "Pristine Auction" | "Goldin" | "CardHobby" | "Memory Lane" | "Heritage" | "MySlabs" | "Veriswap";
+  "grading_company"?: "PSA" | "CGC" | "BGS" | "CSG" | "SGC" | "PSA/DNA" | "BVG" | "BCCG" | "Factory Sealed" | "BAS" | "AUTHENTIC" | "TAG" | "RELABEL" | "RECASE" | "JSA/BVG" | "REVIEW" | "INTERNAL" | "NEW/" | "BULK" | "OTHERS" | "UNGRADED" | "Raw" | "MBA";
   "listing_type"?: "AUCTION" | "FIXED_PRICE" | "EXTERNAL_AUCTION" | "EXTERNAL_FIXED_PRICE";
   "sort"?: "recommended" | "alt_value_desc" | "alt_value_asc" | "price_desc" | "price_asc" | "watched_desc" | "ending_soonest_asc" | "timestamp_desc";
   "page"?: number;
@@ -137069,8 +144258,8 @@ export type AltSoldListingsResponse = CrawloraResponse<ModelAltSoldListingsRespo
 export interface AltSoldListingsParams {
   "q"?: string;
   "category"?: "BASEBALL_CARDS" | "POKEMON_CARDS" | "FOOTBALL_CARDS" | "BASKETBALL_CARDS" | "POP-CULTURE_CARDS" | "HOCKEY_CARDS" | "SOCCER_CARDS" | "ONE_PIECE_CARDS" | "OTHER_CARDS" | "TCG_CARDS" | "COMBAT_SPORTS_CARDS" | "RACING_CARDS" | "MAGIC_CARDS" | "YUGIOH_CARDS" | "GOLF_CARDS" | "TENNIS_CARDS";
-  "auction_house"?: "eBay" | "Fanatics Collect" | "Alt" | "Pristine Auction" | "Goldin" | "CardHobby" | "Memory Lane";
-  "grading_company"?: "PSA" | "CGC" | "BGS" | "CSG" | "SGC" | "PSA/DNA" | "BVG" | "BCCG" | "Factory Sealed" | "BAS" | "AUTHENTIC" | "TAG" | "RELABEL" | "RECASE" | "JSA/BVG" | "REVIEW" | "INTERNAL" | "NEW/" | "BULK" | "OTHERS" | "UNGRADED";
+  "auction_house"?: "eBay" | "Fanatics Collect" | "Alt" | "Pristine Auction" | "Goldin" | "CardHobby" | "Memory Lane" | "Heritage" | "MySlabs" | "Veriswap";
+  "grading_company"?: "PSA" | "CGC" | "BGS" | "CSG" | "SGC" | "PSA/DNA" | "BVG" | "BCCG" | "Factory Sealed" | "BAS" | "AUTHENTIC" | "TAG" | "RELABEL" | "RECASE" | "JSA/BVG" | "REVIEW" | "INTERNAL" | "NEW/" | "BULK" | "OTHERS" | "UNGRADED" | "Raw" | "MBA";
   "listing_type"?: "AUCTION" | "FIXED_PRICE" | "EXTERNAL_AUCTION" | "EXTERNAL_FIXED_PRICE";
   "grade"?: "1" | "1.5" | "2" | "2.5" | "3" | "3.5" | "4" | "4.5" | "5" | "5.5" | "6" | "6.5" | "7" | "7.5" | "8" | "8.5" | "9" | "9.5" | "10" | "Auth" | "PRI" | "BL";
   "subject"?: string;
@@ -137101,6 +144290,14 @@ export interface AltTopMoversParams {
   "limit"?: number;
 }
 
+export type AltValueHistoryResponse = CrawloraResponse<ModelAltValueHistoryResponseDoc>;
+export interface AltValueHistoryParams {
+  "asset_id": string;
+  "grading_company": "PSA" | "BGS" | "CGC" | "SGC" | "CSG" | "MBA";
+  "grade": string;
+  "autograph"?: string;
+}
+
 export type AmazonJobsCategoriesResponse = CrawloraResponse<ModelAmazonjobsCategoriesResponseDoc>;
 export interface AmazonJobsCategoriesParams {
 }
@@ -137126,6 +144323,7 @@ export interface AmazonChartsParams {
   "department": string;
   "node"?: string;
   "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AmazonChartsCategoriesResponse = CrawloraResponse<ModelAmazonChartCategoriesResponseDoc>;
@@ -137133,25 +144331,93 @@ export interface AmazonChartsCategoriesParams {
   "chart": "best_sellers" | "new_releases" | "most_wished_for";
   "department"?: string;
   "node"?: string;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonDealsResponse = CrawloraResponse<ModelAmazonDealsResponseDoc>;
+export interface AmazonDealsParams {
+  "department"?: string;
+  "brands"?: string;
+  "min_price"?: number;
+  "max_price"?: number;
+  "min_discount"?: number;
+  "max_discount"?: number;
+  "min_rating"?: "4";
+  "prime"?: "exclusive" | "early_access";
+  "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AmazonProductResponse = CrawloraResponse<ModelAmazonProductResponseDoc>;
 export interface AmazonProductParams {
   "asin": string;
-  "language"?: "en_US";
-  "currency"?: "USD";
+  "language"?: "en_US" | "en_CA" | "es_MX" | "pt_BR" | "en_GB" | "en_IE" | "pl_PL" | "tr_TR" | "en_AE" | "en_IN" | "en_SG" | "en_AU" | "en_ZA";
+  "currency"?: "USD" | "CAD" | "MXN" | "BRL" | "GBP" | "EUR" | "SEK" | "PLN" | "TRY" | "AED" | "SAR" | "EGP" | "INR" | "JPY" | "SGD" | "AUD" | "ZAR";
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonProductOffersResponse = CrawloraResponse<ModelAmazonProductOffersResponseDoc>;
+export interface AmazonProductOffersParams {
+  "asin": string;
+  "condition"?: "new" | "used" | "used_like_new" | "used_very_good" | "used_good" | "used_acceptable" | "collectible";
+  "prime"?: boolean;
+  "free_shipping"?: boolean;
+  "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AmazonSearchResponse = CrawloraResponse<ModelAmazonSearchResponseDoc>;
 export interface AmazonSearchParams {
-  "k": string;
-  "s"?: string;
+  "k"?: string;
+  "department"?: string;
+  "node"?: string;
+  "refinements"?: string;
+  "min_price"?: number;
+  "max_price"?: number;
+  "seller_id"?: string;
+  "s"?: "relevanceblender" | "relevancerank" | "featured-rank" | "price-asc-rank" | "price-desc-rank" | "review-rank" | "date-desc-rank" | "exact-aware-popularity-rank";
   "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonSearchDepartmentsResponse = CrawloraResponse<ModelAmazonSearchDepartmentsResponseDoc>;
+export interface AmazonSearchDepartmentsParams {
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonSearchFiltersResponse = CrawloraResponse<ModelAmazonSearchFiltersResponseDoc>;
+export interface AmazonSearchFiltersParams {
+  "k"?: string;
+  "department"?: string;
+  "node"?: string;
+  "refinements"?: string;
+  "min_price"?: number;
+  "max_price"?: number;
+  "seller_id"?: string;
+  "s"?: "relevanceblender" | "relevancerank" | "featured-rank" | "price-asc-rank" | "price-desc-rank" | "review-rank" | "date-desc-rank" | "exact-aware-popularity-rank";
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonSellerResponse = CrawloraResponse<ModelAmazonSellerResponseDoc>;
+export interface AmazonSellerParams {
+  "seller_id": string;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
+}
+
+export type AmazonSellerFeedbackResponse = CrawloraResponse<ModelAmazonSellerFeedbackResponseDoc>;
+export interface AmazonSellerFeedbackParams {
+  "seller_id": string;
+  "rating"?: "all" | "5" | "4" | "3" | "2" | "1" | "positive" | "critical";
+  "period"?: "lifetime" | "365d" | "90d" | "30d";
+  "page"?: number;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AmazonSuggestResponse = CrawloraResponse<ModelAmazonSuggestResponseDoc>;
 export interface AmazonSuggestParams {
   "keyword": string;
+  "department"?: string;
+  "marketplace"?: "us" | "ca" | "mx" | "br" | "uk" | "ie" | "de" | "fr" | "it" | "es" | "nl" | "be" | "se" | "pl" | "tr" | "ae" | "sa" | "eg" | "in" | "jp" | "sg" | "au" | "za";
 }
 
 export type AndroidAuthorityAndroidauthorityArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
@@ -138837,47 +146103,6 @@ export interface BbcSearchParams {
   "page"?: number;
 }
 
-export type BeckettPopReportCardResponse = CrawloraResponse<ModelBeckettCardResponseDoc>;
-export interface BeckettPopReportCardParams {
-  "master_item_id": number;
-  "grade_value": string;
-}
-
-export type BeckettPopReportCardsResponse = CrawloraResponse<ModelBeckettCardsResponseDoc>;
-export interface BeckettPopReportCardsParams {
-  "q": string;
-  "type": "player" | "set" | "card" | "item";
-  "page"?: number;
-  "page_size"?: number;
-  "sport"?: Array<string>;
-  "sort"?: "NAME_ASC" | "NAME_DESC" | "HIGHEST_GRADE_DESC" | "LOWEST_GRADE_ASC";
-  "player"?: Array<string>;
-  "year"?: Array<string>;
-  "manufacturer"?: Array<string>;
-  "set"?: Array<string>;
-  "set_type"?: Array<string>;
-  "brand"?: Array<string>;
-  "team"?: Array<string>;
-  "player_college"?: Array<string>;
-}
-
-export type BeckettPopReportSearchResponse = CrawloraResponse<ModelBeckettSearchResponseDoc>;
-export interface BeckettPopReportSearchParams {
-  "q"?: string;
-  "type"?: "ALL" | "PLAYER" | "SET" | "CARD";
-  "page"?: number;
-  "limit"?: number;
-  "sport"?: Array<string>;
-  "player"?: Array<string>;
-  "year"?: Array<string>;
-  "manufacturer"?: Array<string>;
-  "set"?: Array<string>;
-  "set_type"?: Array<string>;
-  "brand"?: Array<string>;
-  "team"?: Array<string>;
-  "player_college"?: Array<string>;
-}
-
 export type BenzingaArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
 export interface BenzingaArticleParams {
   "url": string;
@@ -138978,9 +146203,76 @@ export type BilibiliAnimeHomeResponse = CrawloraResponse<ModelBilibiliAnimeHomeR
 export interface BilibiliAnimeHomeParams {
 }
 
+export type BilibiliArticleResponse = CrawloraResponse<ModelBilibiliArticleDoc>;
+export interface BilibiliArticleParams {
+  "id": string;
+}
+
+export type BilibiliArticleCategoriesResponse = CrawloraResponse<ModelBilibiliArticleCategoriesDoc>;
+export interface BilibiliArticleCategoriesParams {
+}
+
+export type BilibiliArticleRankingResponse = CrawloraResponse<ModelBilibiliArticleRankingDoc>;
+export interface BilibiliArticleRankingParams {
+}
+
+export type BilibiliArticlesResponse = CrawloraResponse<ModelBilibiliArticlesDoc>;
+export interface BilibiliArticlesParams {
+  "category_id"?: number;
+  "order"?: "newest" | "likes" | "comments" | "favorites" | "views";
+  "page"?: number;
+}
+
 export type BilibiliAutocompleteResponse = CrawloraResponse<ModelBilibiliAutocompleteResponseDoc>;
 export interface BilibiliAutocompleteParams {
   "q": string;
+}
+
+export type BilibiliCategoriesResponse = CrawloraResponse<ModelBilibiliCategoriesDoc>;
+export interface BilibiliCategoriesParams {
+}
+
+export type BilibiliCategoryRankingResponse = CrawloraResponse<ModelBilibiliCategoryRankingDoc>;
+export interface BilibiliCategoryRankingParams {
+  "category_id"?: number;
+}
+
+export type BilibiliCategoryTagsResponse = CrawloraResponse<ModelBilibiliCategoryTagsDoc>;
+export interface BilibiliCategoryTagsParams {
+  "category_id": number;
+}
+
+export type BilibiliCategoryVideosResponse = CrawloraResponse<ModelBilibiliCategoryListingDoc>;
+export interface BilibiliCategoryVideosParams {
+  "category_id": number;
+  "order"?: "plays" | "comments" | "favorites" | "coins" | "danmaku" | "newest";
+  "from"?: string;
+  "to"?: string;
+  "q"?: string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BilibiliComicRankingResponse = CrawloraResponse<ModelBilibiliComicRankingDoc>;
+export interface BilibiliComicRankingParams {
+  "ranking"?: "new" | "chinese" | "korean" | "tipped" | "monthly_tickets" | "treasure" | "rising" | "free" | "male" | "female" | "finished";
+}
+
+export type BilibiliCommentRepliesResponse = CrawloraResponse<ModelBilibiliCommentRepliesDoc>;
+export interface BilibiliCommentRepliesParams {
+  "content_type"?: "video" | "article";
+  "id": string;
+  "comment_id": string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BilibiliCommentsResponse = CrawloraResponse<ModelBilibiliCommentsDoc>;
+export interface BilibiliCommentsParams {
+  "content_type"?: "video" | "article";
+  "id": string;
+  "sort"?: "hot" | "newest";
+  "cursor"?: string;
 }
 
 export type BilibiliCreatorResponse = CrawloraResponse<ModelBilibiliCreatorResponseDoc>;
@@ -138988,13 +146280,184 @@ export interface BilibiliCreatorParams {
   "mid": string;
 }
 
+export type BilibiliCreatorArticlesResponse = CrawloraResponse<ModelBilibiliCreatorArticlesDoc>;
+export interface BilibiliCreatorArticlesParams {
+  "mid": string;
+  "order"?: "newest" | "views" | "favorites";
+  "page"?: number;
+}
+
+export type BilibiliCreatorCollectionVideosResponse = CrawloraResponse<ModelBilibiliCollectionVideosDoc>;
+export interface BilibiliCreatorCollectionVideosParams {
+  "mid": string;
+  "id": string;
+  "kind"?: "season" | "series";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BilibiliCreatorCollectionsResponse = CrawloraResponse<ModelBilibiliCreatorCollectionsDoc>;
+export interface BilibiliCreatorCollectionsParams {
+  "mid": string;
+  "page"?: number;
+}
+
+export type BilibiliCreatorStatsResponse = CrawloraResponse<ModelBilibiliCreatorStatsDoc>;
+export interface BilibiliCreatorStatsParams {
+  "mids": string;
+}
+
 export type BilibiliCreatorTopVideoResponse = CrawloraResponse<ModelBilibiliCreatorTopVideoResponseDoc>;
 export interface BilibiliCreatorTopVideoParams {
   "mid": string;
 }
 
+export type BilibiliCreatorVideosResponse = CrawloraResponse<ModelBilibiliCreatorVideosDoc>;
+export interface BilibiliCreatorVideosParams {
+  "mid": string;
+  "q"?: string;
+  "order"?: "newest" | "plays";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BilibiliEsportsFiltersResponse = CrawloraResponse<ModelBilibiliEsportsFiltersDoc>;
+export interface BilibiliEsportsFiltersParams {
+}
+
+export type BilibiliEsportsMatchesResponse = CrawloraResponse<ModelBilibiliEsportsMatchesDoc>;
+export interface BilibiliEsportsMatchesParams {
+  "game_id"?: number;
+  "tournament_id"?: number;
+  "team_id"?: number;
+  "status"?: "any" | "upcoming" | "live" | "finished";
+  "from"?: string;
+  "to"?: string;
+  "sort"?: "oldest" | "newest";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BilibiliEventCitiesResponse = CrawloraResponse<ModelBilibiliEventCitiesDoc>;
+export interface BilibiliEventCitiesParams {
+}
+
+export type BilibiliEventsResponse = CrawloraResponse<ModelBilibiliEventsDoc>;
+export interface BilibiliEventsParams {
+  "city_id"?: number;
+  "type"?: "all" | "performance" | "exhibition" | "local";
+  "page"?: number;
+}
+
 export type BilibiliGuochuangHomeResponse = CrawloraResponse<ModelBilibiliGuochuangHomeResponseDoc>;
 export interface BilibiliGuochuangHomeParams {
+}
+
+export type BilibiliLiveAreasResponse = CrawloraResponse<ModelBilibiliLiveAreasDoc>;
+export interface BilibiliLiveAreasParams {
+}
+
+export type BilibiliLiveRoomResponse = CrawloraResponse<ModelBilibiliLiveRoomDoc>;
+export interface BilibiliLiveRoomParams {
+  "room_id": string;
+}
+
+export type BilibiliLiveRoomsResponse = CrawloraResponse<ModelBilibiliLiveRoomsDoc>;
+export interface BilibiliLiveRoomsParams {
+  "main_area_id"?: number;
+  "area_id"?: number;
+  "sort"?: "popular" | "newest" | "income";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BilibiliLiveStatusResponse = CrawloraResponse<ModelBilibiliLiveStatusDoc>;
+export interface BilibiliLiveStatusParams {
+  "mids": string;
+}
+
+export type BilibiliLiveSupportersResponse = CrawloraResponse<ModelBilibiliLiveSupportersDoc>;
+export interface BilibiliLiveSupportersParams {
+  "room_id": string;
+  "mid": string;
+  "kind"?: "members" | "contributors";
+  "page"?: number;
+}
+
+export type BilibiliMediaFiltersResponse = CrawloraResponse<ModelBilibiliMediaFiltersDoc>;
+export interface BilibiliMediaFiltersParams {
+  "type"?: "anime" | "movie" | "documentary" | "guochuang" | "tv" | "variety" | "short_drama";
+}
+
+export type BilibiliMediaIndexResponse = CrawloraResponse<ModelBilibiliMediaIndexDoc>;
+export interface BilibiliMediaIndexParams {
+  "type"?: "anime" | "movie" | "documentary" | "guochuang" | "tv" | "variety" | "short_drama";
+  "order"?: "updated" | "danmaku" | "plays" | "followers" | "score" | "started" | "released" | "overall";
+  "direction"?: "desc" | "asc";
+  "style_id"?: string;
+  "area"?: string;
+  "year"?: string;
+  "season_month"?: string;
+  "release_date"?: string;
+  "is_finish"?: string;
+  "season_status"?: string;
+  "copyright"?: string;
+  "season_version"?: string;
+  "spoken_language_type"?: string;
+  "producer_id"?: string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BilibiliMediaRankingResponse = CrawloraResponse<ModelBilibiliMediaRankingDoc>;
+export interface BilibiliMediaRankingParams {
+  "type"?: "anime" | "movie" | "documentary" | "guochuang" | "tv" | "variety";
+}
+
+export type BilibiliMediaRecommendationsResponse = CrawloraResponse<ModelBilibiliMediaRecommendationsDoc>;
+export interface BilibiliMediaRecommendationsParams {
+  "season_id": string;
+}
+
+export type BilibiliMediaReviewsResponse = CrawloraResponse<ModelBilibiliMediaReviewsDoc>;
+export interface BilibiliMediaReviewsParams {
+  "media_id": string;
+  "kind"?: "short" | "long";
+  "sort"?: "default" | "newest";
+  "cursor"?: string;
+}
+
+export type BilibiliMediaScheduleResponse = CrawloraResponse<ModelBilibiliMediaScheduleDoc>;
+export interface BilibiliMediaScheduleParams {
+  "type"?: "anime" | "movie" | "guochuang";
+  "days_before"?: number;
+  "days_after"?: number;
+}
+
+export type BilibiliMediaSeasonResponse = CrawloraResponse<ModelBilibiliMediaSeasonDoc>;
+export interface BilibiliMediaSeasonParams {
+  "season_id"?: string;
+  "episode_id"?: string;
+}
+
+export type BilibiliMusicChartResponse = CrawloraResponse<ModelBilibiliMusicChartDoc>;
+export interface BilibiliMusicChartParams {
+  "id": string;
+}
+
+export type BilibiliMusicChartsResponse = CrawloraResponse<ModelBilibiliMusicChartsDoc>;
+export interface BilibiliMusicChartsParams {
+  "chart"?: "hot" | "fan_made" | "original";
+}
+
+export type BilibiliMusicTrackResponse = CrawloraResponse<ModelBilibiliMusicTrackDoc>;
+export interface BilibiliMusicTrackParams {
+  "id": string;
+}
+
+export type BilibiliMusicVideosResponse = CrawloraResponse<ModelBilibiliMusicVideosDoc>;
+export interface BilibiliMusicVideosParams {
+  "id": string;
 }
 
 export type BilibiliMustWatchResponse = CrawloraResponse<ModelBilibiliMustWatchResponseDoc>;
@@ -139010,9 +146473,112 @@ export type BilibiliRankingResponse = CrawloraResponse<ModelBilibiliRankingRespo
 export interface BilibiliRankingParams {
 }
 
+export type BilibiliRelatedVideosResponse = CrawloraResponse<ModelBilibiliRelatedVideosDoc>;
+export interface BilibiliRelatedVideosParams {
+  "id": string;
+}
+
+export type BilibiliSearchArticlesResponse = CrawloraResponse<ModelBilibiliSearchArticlesDoc>;
+export interface BilibiliSearchArticlesParams {
+  "q": string;
+  "order"?: "relevance" | "newest" | "views" | "likes" | "comments";
+  "category"?: "all" | "animation" | "games" | "film" | "life" | "hobbies" | "light_novels" | "technology" | "notes";
+  "page"?: number;
+}
+
+export type BilibiliSearchCreatorsResponse = CrawloraResponse<ModelBilibiliSearchCreatorsDoc>;
+export interface BilibiliSearchCreatorsParams {
+  "q": string;
+  "order"?: "relevance" | "most_fans" | "fewest_fans" | "highest_level" | "lowest_level";
+  "user_type"?: "any" | "uploader" | "ordinary" | "verified";
+  "page"?: number;
+}
+
+export type BilibiliSearchLiveResponse = CrawloraResponse<ModelBilibiliSearchLiveDoc>;
+export interface BilibiliSearchLiveParams {
+  "q": string;
+  "kind"?: "rooms" | "streamers";
+  "order"?: "popular" | "newest";
+  "page"?: number;
+}
+
+export type BilibiliSearchMediaResponse = CrawloraResponse<ModelBilibiliSearchMediaDoc>;
+export interface BilibiliSearchMediaParams {
+  "q": string;
+  "kind"?: "anime" | "film";
+  "page"?: number;
+}
+
+export type BilibiliSearchTopicsResponse = CrawloraResponse<ModelBilibiliSearchTopicsDoc>;
+export interface BilibiliSearchTopicsParams {
+  "q": string;
+  "cursor"?: number;
+}
+
+export type BilibiliSearchVideosResponse = CrawloraResponse<ModelBilibiliSearchVideosDoc>;
+export interface BilibiliSearchVideosParams {
+  "q": string;
+  "order"?: "relevance" | "plays" | "newest" | "danmaku" | "favorites" | "comments";
+  "duration"?: "any" | "under_10" | "10_to_30" | "30_to_60" | "over_60";
+  "category_id"?: number;
+  "from"?: string;
+  "to"?: string;
+  "page"?: number;
+}
+
+export type BilibiliTagResponse = CrawloraResponse<ModelBilibiliTagDoc>;
+export interface BilibiliTagParams {
+  "id"?: string;
+  "name"?: string;
+}
+
+export type BilibiliTagVideosResponse = CrawloraResponse<ModelBilibiliTagVideosDoc>;
+export interface BilibiliTagVideosParams {
+  "id": string;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type BilibiliTopicResponse = CrawloraResponse<ModelBilibiliTopicDoc>;
+export interface BilibiliTopicParams {
+  "id": string;
+}
+
+export type BilibiliTopicPostsResponse = CrawloraResponse<ModelBilibiliTopicPostsDoc>;
+export interface BilibiliTopicPostsParams {
+  "id": string;
+  "sort"?: "hot" | "newest";
+  "cursor"?: string;
+}
+
+export type BilibiliTrendingSearchesResponse = CrawloraResponse<ModelBilibiliTrendingSearchesDoc>;
+export interface BilibiliTrendingSearchesParams {
+  "limit"?: number;
+}
+
 export type BilibiliVerticalHomeResponse = CrawloraResponse<ModelBilibiliVerticalHomeResponseDoc>;
 export interface BilibiliVerticalHomeParams {
   "category": "documentary" | "movie" | "tv" | "variety";
+}
+
+export type BilibiliVideoDanmakuResponse = CrawloraResponse<ModelBilibiliVideoDanmakuDoc>;
+export interface BilibiliVideoDanmakuParams {
+  "cid": string;
+}
+
+export type BilibiliVideoPartsResponse = CrawloraResponse<ModelBilibiliVideoPartsDoc>;
+export interface BilibiliVideoPartsParams {
+  "id": string;
+}
+
+export type BilibiliVideoTagsResponse = CrawloraResponse<ModelBilibiliVideoTagsDoc>;
+export interface BilibiliVideoTagsParams {
+  "id": string;
+}
+
+export type BilibiliVideosResponse = CrawloraResponse<ModelBilibiliVideosDoc>;
+export interface BilibiliVideosParams {
+  "ids": string;
 }
 
 export type BilibiliWeeklyResponse = CrawloraResponse<ModelBilibiliWeeklyResponseDoc>;
@@ -143113,6 +150679,40 @@ export interface CricinfoVideosParams {
   "limit"?: number;
 }
 
+export type CrunchbaseAcquisitionResponse = CrawloraResponse<ModelCrunchbaseAcquisitionResponseDoc>;
+export interface CrunchbaseAcquisitionParams {
+  "id": string;
+}
+
+export type CrunchbaseEventResponse = CrawloraResponse<ModelCrunchbaseEventResponseDoc>;
+export interface CrunchbaseEventParams {
+  "id": string;
+}
+
+export type CrunchbaseFiltersResponse = CrawloraResponse<ModelCrunchbaseFiltersResponseDoc>;
+export interface CrunchbaseFiltersParams {
+}
+
+export type CrunchbaseFundingRoundResponse = CrawloraResponse<ModelCrunchbaseFundingRoundResponseDoc>;
+export interface CrunchbaseFundingRoundParams {
+  "id": string;
+}
+
+export type CrunchbaseHubResponse = CrawloraResponse<ModelCrunchbaseHubResponseDoc>;
+export interface CrunchbaseHubParams {
+  "id": string;
+}
+
+export type CrunchbaseOrganizationResponse = CrawloraResponse<ModelCrunchbaseOrganizationResponseDoc>;
+export interface CrunchbaseOrganizationParams {
+  "id": string;
+}
+
+export type CrunchbasePersonResponse = CrawloraResponse<ModelCrunchbasePersonResponseDoc>;
+export interface CrunchbasePersonParams {
+  "id": string;
+}
+
 export type CrunchyrollBrowseResponse = CrawloraResponse<ModelCrunchyrollBrowseResponseDoc>;
 export interface CrunchyrollBrowseParams {
   "sort_by"?: "popularity" | "newly_added" | "alphabetical";
@@ -143707,6 +151307,82 @@ export interface DatasetsAirbnbMarketsSearchParams {
   "page_size"?: number;
 }
 
+export type DatasetsAltCardSalesFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsAltCardSalesFacetsParams {
+  "facet": "category" | "auction_house" | "auction_type" | "grading_company" | "grade_key" | "brand" | "subject" | "year";
+  "q"?: string;
+  "asset_id"?: string;
+  "subject"?: string;
+  "brand"?: string;
+  "card_number"?: string;
+  "category"?: "POKEMON_CARDS" | "BASEBALL_CARDS" | "BASKETBALL_CARDS" | "FOOTBALL_CARDS" | "SOCCER_CARDS" | "ONE_PIECE_CARDS" | "POP-CULTURE_CARDS" | "HOCKEY_CARDS" | "OTHER_CARDS" | "TCG_CARDS" | "COMBAT_SPORTS_CARDS" | "RACING_CARDS" | "YUGIOH_CARDS" | "MAGIC_CARDS" | "TENNIS_CARDS" | "GOLF_CARDS";
+  "auction_house"?: string;
+  "auction_type"?: "AUCTION" | "BEST_OFFER" | "BUY_IT_NOW";
+  "listing_type"?: "AUCTION" | "FIXED_PRICE" | "EXTERNAL_AUCTION" | "EXTERNAL_FIXED_PRICE";
+  "grading_company"?: string;
+  "grade"?: string;
+  "has_serial"?: boolean;
+  "has_print_run"?: boolean;
+  "min_pop"?: number;
+  "max_pop"?: number;
+  "rookie_year_card"?: boolean;
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_price"?: number;
+  "max_price"?: number;
+  "sold_from"?: string;
+  "sold_to"?: string;
+  "added_from"?: string;
+  "added_to"?: string;
+  "status"?: "active" | "removed" | "all";
+}
+
+export type DatasetsAltCardSalesHistoryResponse = CrawloraResponse<ModelDatasetsAltCardSalesHistoryResponseDoc>;
+export interface DatasetsAltCardSalesHistoryParams {
+  "asset_id": string;
+  "grading_company"?: string;
+  "grade"?: string;
+  "sold_from"?: string;
+  "sold_to"?: string;
+}
+
+export type DatasetsAltCardSalesItemResponse = CrawloraResponse<ModelDatasetsAltCardSalesItemResponseDoc>;
+export interface DatasetsAltCardSalesItemParams {
+  "id": string;
+}
+
+export type DatasetsAltCardSalesSearchResponse = CrawloraResponse<ModelDatasetsAltCardSalesSearchResponseDoc>;
+export interface DatasetsAltCardSalesSearchParams {
+  "q"?: string;
+  "asset_id"?: string;
+  "subject"?: string;
+  "brand"?: string;
+  "card_number"?: string;
+  "category"?: "POKEMON_CARDS" | "BASEBALL_CARDS" | "BASKETBALL_CARDS" | "FOOTBALL_CARDS" | "SOCCER_CARDS" | "ONE_PIECE_CARDS" | "POP-CULTURE_CARDS" | "HOCKEY_CARDS" | "OTHER_CARDS" | "TCG_CARDS" | "COMBAT_SPORTS_CARDS" | "RACING_CARDS" | "YUGIOH_CARDS" | "MAGIC_CARDS" | "TENNIS_CARDS" | "GOLF_CARDS";
+  "auction_house"?: string;
+  "auction_type"?: "AUCTION" | "BEST_OFFER" | "BUY_IT_NOW";
+  "listing_type"?: "AUCTION" | "FIXED_PRICE" | "EXTERNAL_AUCTION" | "EXTERNAL_FIXED_PRICE";
+  "grading_company"?: string;
+  "grade"?: string;
+  "has_serial"?: boolean;
+  "has_print_run"?: boolean;
+  "min_pop"?: number;
+  "max_pop"?: number;
+  "rookie_year_card"?: boolean;
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_price"?: number;
+  "max_price"?: number;
+  "sold_from"?: string;
+  "sold_to"?: string;
+  "added_from"?: string;
+  "added_to"?: string;
+  "status"?: "active" | "removed" | "all";
+  "sort"?: "relevance" | "sold_desc" | "sold_asc" | "added_desc" | "added_asc" | "price_desc" | "price_asc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type DatasetsAntibotDomainsFacetsResponse = CrawloraResponse<ModelDatasetsAntibotDomainsFacetResponseDoc>;
 export interface DatasetsAntibotDomainsFacetsParams {
   "facet": "vendor" | "kind" | "category" | "confidence" | "enforcement" | "block_reason" | "primary_vendor" | "difficulty_band" | "captcha_types" | "vm_vendor" | "page_type" | "run_id";
@@ -143928,6 +151604,47 @@ export interface DatasetsAppsChartsSearchParams {
   "page_size"?: number;
 }
 
+export type DatasetsAppsEditorialFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsAppsEditorialFacetsParams {
+  "facet": "country" | "device" | "section" | "kind" | "shelf_title" | "category_title" | "category_id" | "developer" | "app_id" | "snapshot_date";
+  "q"?: string;
+  "app_id"?: string;
+  "bundle_id"?: string;
+  "developer"?: string;
+  "shelf"?: string;
+  "country"?: "au" | "br" | "ca" | "cn" | "de" | "es" | "fr" | "gb" | "in" | "it" | "jp" | "kr" | "mx" | "ru" | "us";
+  "device"?: "iphone" | "ipad" | "mac" | "vision" | "watch" | "tv";
+  "section"?: "main" | "arcade" | "category";
+  "category_id"?: string;
+  "kind"?: string;
+  "date_from"?: string;
+  "date_to"?: string;
+}
+
+export type DatasetsAppsEditorialItemResponse = CrawloraResponse<ModelDatasetsAppsEditorialItemResponseDoc>;
+export interface DatasetsAppsEditorialItemParams {
+  "id": string;
+}
+
+export type DatasetsAppsEditorialSearchResponse = CrawloraResponse<ModelDatasetsAppsEditorialSearchResponseDoc>;
+export interface DatasetsAppsEditorialSearchParams {
+  "q"?: string;
+  "app_id"?: string;
+  "bundle_id"?: string;
+  "developer"?: string;
+  "shelf"?: string;
+  "country"?: "au" | "br" | "ca" | "cn" | "de" | "es" | "fr" | "gb" | "in" | "it" | "jp" | "kr" | "mx" | "ru" | "us";
+  "device"?: "iphone" | "ipad" | "mac" | "vision" | "watch" | "tv";
+  "section"?: "main" | "arcade" | "category";
+  "category_id"?: string;
+  "kind"?: string;
+  "date_from"?: string;
+  "date_to"?: string;
+  "sort"?: "relevance" | "date_desc" | "date_asc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type DatasetsAppsReviewsFacetsResponse = CrawloraResponse<ModelDatasetsDatasetFacetResponseDoc>;
 export interface DatasetsAppsReviewsFacetsParams {
   "facet": "store" | "app_id" | "country" | "score";
@@ -143992,6 +151709,57 @@ export interface DatasetsAppsSearchParams {
   "min_rating"?: number;
   "min_reviews"?: number;
   "sort"?: "relevance" | "rating_desc" | "reviews_desc" | "installs_desc" | "updated_at_desc" | "popularity_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsAudibleAudiobooksFacetsResponse = CrawloraResponse<ModelDatasetsAudibleAudiobookFacetResponseDoc>;
+export interface DatasetsAudibleAudiobooksFacetsParams {
+  "facet": "category" | "language" | "format" | "availability" | "publisher" | "author" | "narrator";
+  "q"?: string;
+  "author"?: string;
+  "narrator"?: string;
+  "series"?: string;
+  "publisher"?: string;
+  "category"?: string;
+  "language"?: string;
+  "format"?: string;
+  "availability"?: "available" | "preorder" | "unavailable";
+  "min_rating"?: number;
+  "min_ratings"?: number;
+  "min_runtime_minutes"?: number;
+  "max_runtime_minutes"?: number;
+  "min_price"?: number;
+  "max_price"?: number;
+  "released_from"?: string;
+  "released_to"?: string;
+}
+
+export type DatasetsAudibleAudiobooksItemResponse = CrawloraResponse<ModelDatasetsAudibleAudiobookResponseDoc>;
+export interface DatasetsAudibleAudiobooksItemParams {
+  "asin": string;
+}
+
+export type DatasetsAudibleAudiobooksSearchResponse = CrawloraResponse<ModelDatasetsAudibleAudiobookSearchResponseDoc>;
+export interface DatasetsAudibleAudiobooksSearchParams {
+  "q"?: string;
+  "author"?: string;
+  "narrator"?: string;
+  "series"?: string;
+  "publisher"?: string;
+  "category"?: string;
+  "language"?: string;
+  "format"?: string;
+  "availability"?: "available" | "preorder" | "unavailable";
+  "min_rating"?: number;
+  "min_ratings"?: number;
+  "min_runtime_minutes"?: number;
+  "max_runtime_minutes"?: number;
+  "min_price"?: number;
+  "max_price"?: number;
+  "released_from"?: string;
+  "released_to"?: string;
+  "sort"?: "relevance" | "ratings_desc" | "rating_desc" | "release_date_desc" | "release_date_asc" | "runtime_desc" | "runtime_asc" | "price_desc" | "price_asc" | "last_seen_desc";
   "page"?: number;
   "page_size"?: number;
 }
@@ -144109,6 +151877,49 @@ export interface DatasetsBilibiliCreatorsSearchParams {
   "min_level"?: number;
   "uploaded_within_days"?: number;
   "sort"?: "relevance" | "followers_desc" | "followers_asc" | "likes_desc" | "views_desc" | "last_video_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsBoxofficemojoWeekendsFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsBoxofficemojoWeekendsFacetsParams {
+  "facet": "distributor" | "year" | "release" | "estimated";
+  "q"?: string;
+  "release_id"?: string;
+  "distributor"?: string;
+  "min_year"?: number;
+  "max_year"?: number;
+  "week"?: number;
+  "weekend_from"?: string;
+  "weekend_to"?: string;
+  "max_rank"?: number;
+  "min_gross"?: number;
+  "min_theaters"?: number;
+  "new_this_week"?: boolean;
+  "estimated"?: boolean;
+}
+
+export type DatasetsBoxofficemojoWeekendsItemResponse = CrawloraResponse<ModelDatasetsBoxOfficeMojoWeekendsItemResponseDoc>;
+export interface DatasetsBoxofficemojoWeekendsItemParams {
+  "id": string;
+}
+
+export type DatasetsBoxofficemojoWeekendsSearchResponse = CrawloraResponse<ModelDatasetsBoxOfficeMojoWeekendsSearchResponseDoc>;
+export interface DatasetsBoxofficemojoWeekendsSearchParams {
+  "q"?: string;
+  "release_id"?: string;
+  "distributor"?: string;
+  "min_year"?: number;
+  "max_year"?: number;
+  "week"?: number;
+  "weekend_from"?: string;
+  "weekend_to"?: string;
+  "max_rank"?: number;
+  "min_gross"?: number;
+  "min_theaters"?: number;
+  "new_this_week"?: boolean;
+  "estimated"?: boolean;
+  "sort"?: "relevance" | "date_desc" | "date_asc" | "gross_desc" | "average_desc" | "theaters_desc";
   "page"?: number;
   "page_size"?: number;
 }
@@ -144396,7 +152207,7 @@ export interface DatasetsCreatorsFacetsParams {
   "max_followers"?: number;
   "has_email"?: boolean;
   "user_id"?: string;
-  "country_source"?: "profile" | "posts" | "follower_graph" | "commented_video" | "bio" | "third_party";
+  "country_source"?: "profile" | "posts" | "follower_graph" | "ranked_video" | "commented_video" | "bio" | "third_party";
   "has_instagram"?: boolean;
   "has_youtube"?: boolean;
   "has_twitter"?: boolean;
@@ -144429,7 +152240,7 @@ export interface DatasetsCreatorsSearchParams {
   "max_followers"?: number;
   "has_email"?: boolean;
   "user_id"?: string;
-  "country_source"?: "profile" | "posts" | "follower_graph" | "commented_video" | "bio" | "third_party";
+  "country_source"?: "profile" | "posts" | "follower_graph" | "ranked_video" | "commented_video" | "bio" | "third_party";
   "has_instagram"?: boolean;
   "has_youtube"?: boolean;
   "has_twitter"?: boolean;
@@ -144445,9 +152256,228 @@ export interface DatasetsCreatorsSearchParams {
   "page_size"?: number;
 }
 
+export type DatasetsCrunchbaseAcquisitionsFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbaseAcquisitionsFacetResponseDoc>;
+export interface DatasetsCrunchbaseAcquisitionsFacetsParams {
+  "facet": "acquirer" | "acquisition_type" | "disposition_of_acquired" | "status" | "terms";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
+  "q"?: string;
+  "acquirer"?: string;
+  "acquiree"?: string;
+  "acquisition_type"?: "acquisition" | "merge" | "lbo" | "acquihire" | "management_buyout";
+  "disposition_of_acquired"?: "subsidiary" | "separate_entity" | "combined" | "division" | "product";
+  "status"?: "complete" | "pending";
+  "terms"?: "cash" | "stock" | "cash_and_stock";
+}
+
+export type DatasetsCrunchbaseAcquisitionsItemResponse = CrawloraResponse<ModelDatasetsCrunchbaseAcquisitionsItemResponseDoc>;
+export interface DatasetsCrunchbaseAcquisitionsItemParams {
+  "permalink": string;
+}
+
+export type DatasetsCrunchbaseAcquisitionsSearchResponse = CrawloraResponse<ModelDatasetsCrunchbaseAcquisitionsSearchResponseDoc>;
+export interface DatasetsCrunchbaseAcquisitionsSearchParams {
+  "q"?: string;
+  "acquirer"?: string;
+  "acquiree"?: string;
+  "acquisition_type"?: "acquisition" | "merge" | "lbo" | "acquihire" | "management_buyout";
+  "disposition_of_acquired"?: "subsidiary" | "separate_entity" | "combined" | "division" | "product";
+  "status"?: "complete" | "pending";
+  "terms"?: "cash" | "stock" | "cash_and_stock";
+  "sort"?: "relevance" | "name_asc" | "recently_crawled_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsCrunchbaseChangesFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbaseChangesFacetResponseDoc>;
+export interface DatasetsCrunchbaseChangesFacetsParams {
+  "facet": "entity_type" | "field" | "country" | "new_value";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
+  "q"?: string;
+  "entity_type"?: "organization" | "person";
+  "entity"?: string;
+  "field"?: "acquired_by" | "city" | "country" | "domain_key" | "hub_tags" | "ipo_status" | "last_funding_type" | "name" | "number_of_acquisitions" | "number_of_employees" | "number_of_founded_organizations" | "number_of_funding_rounds" | "number_of_funds" | "number_of_investments" | "number_of_investors" | "number_of_partner_investments" | "operating_status" | "primary_job_title" | "primary_organization_id" | "stock_symbol";
+  "new_value"?: string;
+  "country"?: string;
+  "detected_after"?: string;
+  "detected_before"?: string;
+}
+
+export type DatasetsCrunchbaseChangesItemResponse = CrawloraResponse<ModelDatasetsCrunchbaseChangesItemResponseDoc>;
+export interface DatasetsCrunchbaseChangesItemParams {
+  "id": string;
+}
+
+export type DatasetsCrunchbaseChangesSearchResponse = CrawloraResponse<ModelDatasetsCrunchbaseChangesSearchResponseDoc>;
+export interface DatasetsCrunchbaseChangesSearchParams {
+  "q"?: string;
+  "entity_type"?: "organization" | "person";
+  "entity"?: string;
+  "field"?: "acquired_by" | "city" | "country" | "domain_key" | "hub_tags" | "ipo_status" | "last_funding_type" | "name" | "number_of_acquisitions" | "number_of_employees" | "number_of_founded_organizations" | "number_of_funding_rounds" | "number_of_funds" | "number_of_investments" | "number_of_investors" | "number_of_partner_investments" | "operating_status" | "primary_job_title" | "primary_organization_id" | "stock_symbol";
+  "new_value"?: string;
+  "country"?: string;
+  "detected_after"?: string;
+  "detected_before"?: string;
+  "sort"?: "relevance" | "detected_desc" | "name_asc" | "recently_crawled_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsCrunchbaseEventsFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbaseEventsFacetResponseDoc>;
+export interface DatasetsCrunchbaseEventsFacetsParams {
+  "facet": "event_type" | "category" | "country" | "state" | "city" | "location_group";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
+  "q"?: string;
+  "event_type"?: "conference" | "meetup" | "demo_day" | "networking" | "hackathon" | "seminar" | "expo" | "competition" | "festival" | "webinar" | "virtual" | "class" | "other";
+  "category"?: string;
+  "country"?: string;
+  "state"?: string;
+  "city"?: string;
+  "location_group"?: string;
+  "organizer"?: string;
+  "starts_after"?: string;
+  "starts_before"?: string;
+}
+
+export type DatasetsCrunchbaseEventsItemResponse = CrawloraResponse<ModelDatasetsCrunchbaseEventsItemResponseDoc>;
+export interface DatasetsCrunchbaseEventsItemParams {
+  "permalink": string;
+}
+
+export type DatasetsCrunchbaseEventsSearchResponse = CrawloraResponse<ModelDatasetsCrunchbaseEventsSearchResponseDoc>;
+export interface DatasetsCrunchbaseEventsSearchParams {
+  "q"?: string;
+  "event_type"?: "conference" | "meetup" | "demo_day" | "networking" | "hackathon" | "seminar" | "expo" | "competition" | "festival" | "webinar" | "virtual" | "class" | "other";
+  "category"?: string;
+  "country"?: string;
+  "state"?: string;
+  "city"?: string;
+  "location_group"?: string;
+  "organizer"?: string;
+  "starts_after"?: string;
+  "starts_before"?: string;
+  "sort"?: "relevance" | "speakers_desc" | "starts_on_asc" | "starts_on_desc" | "name_asc" | "recently_crawled_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsCrunchbaseFundingRoundsFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbaseFundingRoundsFacetResponseDoc>;
+export interface DatasetsCrunchbaseFundingRoundsFacetsParams {
+  "facet": "investment_type" | "investment_stage" | "investor" | "lead_investor";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
+  "q"?: string;
+  "investment_type"?: "pre_seed" | "seed" | "series_a" | "series_b" | "series_c" | "series_d" | "series_e" | "series_f" | "series_g" | "series_h" | "series_i" | "series_j" | "series_unknown" | "angel" | "private_equity" | "debt_financing" | "convertible_note" | "grant" | "corporate_round" | "equity_crowdfunding" | "product_crowdfunding" | "secondary_market" | "post_ipo_equity" | "post_ipo_debt" | "post_ipo_secondary" | "non_equity_assistance" | "initial_coin_offering" | "undisclosed";
+  "investment_stage"?: "seed" | "early_stage_venture" | "late_stage_venture" | "private_equity";
+  "organization"?: string;
+  "investor"?: string;
+  "lead_investor"?: string;
+  "announced_after"?: string;
+  "announced_before"?: string;
+}
+
+export type DatasetsCrunchbaseFundingRoundsItemResponse = CrawloraResponse<ModelDatasetsCrunchbaseFundingRoundsItemResponseDoc>;
+export interface DatasetsCrunchbaseFundingRoundsItemParams {
+  "permalink": string;
+}
+
+export type DatasetsCrunchbaseFundingRoundsSearchResponse = CrawloraResponse<ModelDatasetsCrunchbaseFundingRoundsSearchResponseDoc>;
+export interface DatasetsCrunchbaseFundingRoundsSearchParams {
+  "q"?: string;
+  "investment_type"?: "pre_seed" | "seed" | "series_a" | "series_b" | "series_c" | "series_d" | "series_e" | "series_f" | "series_g" | "series_h" | "series_i" | "series_j" | "series_unknown" | "angel" | "private_equity" | "debt_financing" | "convertible_note" | "grant" | "corporate_round" | "equity_crowdfunding" | "product_crowdfunding" | "secondary_market" | "post_ipo_equity" | "post_ipo_debt" | "post_ipo_secondary" | "non_equity_assistance" | "initial_coin_offering" | "undisclosed";
+  "investment_stage"?: "seed" | "early_stage_venture" | "late_stage_venture" | "private_equity";
+  "organization"?: string;
+  "investor"?: string;
+  "lead_investor"?: string;
+  "announced_after"?: string;
+  "announced_before"?: string;
+  "sort"?: "relevance" | "announced_desc" | "investors_desc" | "name_asc" | "recently_crawled_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsCrunchbaseHubsFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbaseHubsFacetResponseDoc>;
+export interface DatasetsCrunchbaseHubsFacetsParams {
+  "facet": "hub_type" | "category" | "category_group" | "location";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
+  "q"?: string;
+  "hub_type"?: "company" | "investor";
+  "category"?: string;
+  "category_group"?: string;
+  "location"?: string;
+  "organization"?: string;
+  "min_organizations"?: number;
+}
+
+export type DatasetsCrunchbaseHubsItemResponse = CrawloraResponse<ModelDatasetsCrunchbaseHubsItemResponseDoc>;
+export interface DatasetsCrunchbaseHubsItemParams {
+  "permalink": string;
+}
+
+export type DatasetsCrunchbaseHubsSearchResponse = CrawloraResponse<ModelDatasetsCrunchbaseHubsSearchResponseDoc>;
+export interface DatasetsCrunchbaseHubsSearchParams {
+  "q"?: string;
+  "hub_type"?: "company" | "investor";
+  "category"?: string;
+  "category_group"?: string;
+  "location"?: string;
+  "organization"?: string;
+  "min_organizations"?: number;
+  "sort"?: "relevance" | "funding_total_desc" | "organizations_desc" | "rank_asc" | "name_asc" | "recently_crawled_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsCrunchbaseNewsFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbaseNewsFacetResponseDoc>;
+export interface DatasetsCrunchbaseNewsFacetsParams {
+  "facet": "category" | "tag" | "author" | "organization" | "person";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
+  "q"?: string;
+  "category"?: string;
+  "tag"?: string;
+  "author"?: string;
+  "organization"?: string;
+  "person"?: string;
+  "published_after"?: string;
+  "published_before"?: string;
+}
+
+export type DatasetsCrunchbaseNewsItemResponse = CrawloraResponse<ModelDatasetsCrunchbaseNewsItemResponseDoc>;
+export interface DatasetsCrunchbaseNewsItemParams {
+  "permalink": string;
+}
+
+export type DatasetsCrunchbaseNewsSearchResponse = CrawloraResponse<ModelDatasetsCrunchbaseNewsSearchResponseDoc>;
+export interface DatasetsCrunchbaseNewsSearchParams {
+  "q"?: string;
+  "category"?: string;
+  "tag"?: string;
+  "author"?: string;
+  "organization"?: string;
+  "person"?: string;
+  "published_after"?: string;
+  "published_before"?: string;
+  "sort"?: "relevance" | "published_desc" | "name_asc" | "recently_crawled_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type DatasetsCrunchbaseOrganizationsFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbaseOrganizationsFacetResponseDoc>;
 export interface DatasetsCrunchbaseOrganizationsFacetsParams {
-  "facet": "country" | "state" | "city" | "industry" | "location_group" | "number_of_employees" | "last_funding_type" | "operating_status" | "company_type";
+  "facet": "country" | "state" | "city" | "industry" | "location_group" | "number_of_employees" | "last_funding_type" | "operating_status" | "company_type" | "ipo_status" | "hub_tag" | "investor" | "hub";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
   "q"?: string;
   "country"?: string;
   "state"?: string;
@@ -144455,10 +152485,15 @@ export interface DatasetsCrunchbaseOrganizationsFacetsParams {
   "industry"?: string;
   "location_group"?: string;
   "number_of_employees"?: "1-10" | "11-50" | "51-100" | "101-250" | "251-500" | "501-1000" | "1001-5000" | "5001-10000" | "10001+";
-  "last_funding_type"?: string;
+  "last_funding_type"?: "Pre-Seed" | "Seed" | "Series A" | "Series B" | "Series C" | "Series D" | "Series E" | "Series F" | "Series G" | "Series H" | "Series I" | "Series J" | "Venture - Series Unknown" | "Angel" | "Private Equity" | "Debt Financing" | "Convertible Note" | "Grant" | "Corporate Round" | "Equity Crowdfunding" | "Product Crowdfunding" | "Secondary Market" | "Post-IPO Equity" | "Post-IPO Debt" | "Post-IPO Secondary" | "Non-equity Assistance" | "Initial Coin Offering" | "Undisclosed";
   "operating_status"?: "Active" | "Closed";
-  "company_type"?: string;
+  "company_type"?: "For-profit" | "Non-profit";
   "founder"?: string;
+  "ipo_status"?: "public" | "delisted" | "private";
+  "hub_tag"?: "cbvp" | "pledge_one_percent" | "unicorn" | "emerging_unicorn" | "exited_unicorn";
+  "investor"?: string;
+  "hub"?: string;
+  "acquirer"?: string;
 }
 
 export type DatasetsCrunchbaseOrganizationsItemResponse = CrawloraResponse<ModelDatasetsCrunchbaseOrganizationsItemResponseDoc>;
@@ -144475,10 +152510,15 @@ export interface DatasetsCrunchbaseOrganizationsSearchParams {
   "industry"?: string;
   "location_group"?: string;
   "number_of_employees"?: "1-10" | "11-50" | "51-100" | "101-250" | "251-500" | "501-1000" | "1001-5000" | "5001-10000" | "10001+";
-  "last_funding_type"?: string;
+  "last_funding_type"?: "Pre-Seed" | "Seed" | "Series A" | "Series B" | "Series C" | "Series D" | "Series E" | "Series F" | "Series G" | "Series H" | "Series I" | "Series J" | "Venture - Series Unknown" | "Angel" | "Private Equity" | "Debt Financing" | "Convertible Note" | "Grant" | "Corporate Round" | "Equity Crowdfunding" | "Product Crowdfunding" | "Secondary Market" | "Post-IPO Equity" | "Post-IPO Debt" | "Post-IPO Secondary" | "Non-equity Assistance" | "Initial Coin Offering" | "Undisclosed";
   "operating_status"?: "Active" | "Closed";
-  "company_type"?: string;
+  "company_type"?: "For-profit" | "Non-profit";
   "founder"?: string;
+  "ipo_status"?: "public" | "delisted" | "private";
+  "hub_tag"?: "cbvp" | "pledge_one_percent" | "unicorn" | "emerging_unicorn" | "exited_unicorn";
+  "investor"?: string;
+  "hub"?: string;
+  "acquirer"?: string;
   "sort"?: "relevance" | "rank_asc" | "name_asc" | "recently_crawled_desc";
   "page"?: number;
   "page_size"?: number;
@@ -144486,7 +152526,10 @@ export interface DatasetsCrunchbaseOrganizationsSearchParams {
 
 export type DatasetsCrunchbasePeopleFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbasePeopleFacetResponseDoc>;
 export interface DatasetsCrunchbasePeopleFacetsParams {
-  "facet": "country" | "state" | "city" | "region" | "gender";
+  "facet": "country" | "state" | "city" | "region" | "gender" | "event" | "hub";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
   "q"?: string;
   "country"?: string;
   "state"?: string;
@@ -144496,6 +152539,10 @@ export interface DatasetsCrunchbasePeopleFacetsParams {
   "primary_organization"?: string;
   "organization"?: string;
   "school"?: string;
+  "board_organization"?: string;
+  "invested_in"?: string;
+  "event"?: string;
+  "hub"?: string;
   "min_investments"?: number;
 }
 
@@ -144515,8 +152562,42 @@ export interface DatasetsCrunchbasePeopleSearchParams {
   "primary_organization"?: string;
   "organization"?: string;
   "school"?: string;
+  "board_organization"?: string;
+  "invested_in"?: string;
+  "event"?: string;
+  "hub"?: string;
   "min_investments"?: number;
   "sort"?: "relevance" | "rank_asc" | "name_asc" | "investments_desc" | "recently_crawled_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsCrunchbaseUnicornsFacetsResponse = CrawloraResponse<ModelDatasetsCrunchbaseUnicornsFacetResponseDoc>;
+export interface DatasetsCrunchbaseUnicornsFacetsParams {
+  "facet": "board" | "country" | "continent";
+  "limit"?: number;
+  "order"?: "count_desc" | "value_asc";
+  "after"?: string;
+  "q"?: string;
+  "board"?: "unicorn" | "emerging_unicorn" | "left";
+  "country"?: string;
+  "continent"?: string;
+  "min_valuation"?: number;
+}
+
+export type DatasetsCrunchbaseUnicornsItemResponse = CrawloraResponse<ModelDatasetsCrunchbaseUnicornsItemResponseDoc>;
+export interface DatasetsCrunchbaseUnicornsItemParams {
+  "permalink": string;
+}
+
+export type DatasetsCrunchbaseUnicornsSearchResponse = CrawloraResponse<ModelDatasetsCrunchbaseUnicornsSearchResponseDoc>;
+export interface DatasetsCrunchbaseUnicornsSearchParams {
+  "q"?: string;
+  "board"?: "unicorn" | "emerging_unicorn" | "left";
+  "country"?: string;
+  "continent"?: string;
+  "min_valuation"?: number;
+  "sort"?: "relevance" | "board_since_desc" | "funding_total_desc" | "valuation_desc" | "name_asc" | "recently_crawled_desc";
   "page"?: number;
   "page_size"?: number;
 }
@@ -144658,6 +152739,51 @@ export interface DatasetsFacebookPagesSearchParams {
   "hydrated_after"?: string;
   "hydrated_before"?: string;
   "sort"?: "relevance" | "likes_desc" | "likes_asc" | "followers_desc" | "followers_asc" | "hydrated_at_desc" | "hydrated_at_asc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsFanaticscollectCardSalesFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsFanaticscollectCardSalesFacetsParams {
+  "facet": "category" | "marketplace" | "grading_service" | "grade" | "year";
+  "q"?: string;
+  "cert"?: string;
+  "category"?: string;
+  "marketplace"?: "WEEKLY" | "MONTHLY" | "FIXED" | "FLASH" | "PREMIER";
+  "grading_service"?: string;
+  "alt_asset_id"?: string;
+  "min_grade"?: number;
+  "max_grade"?: number;
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_price"?: number;
+  "max_price"?: number;
+  "sold_from"?: string;
+  "sold_to"?: string;
+}
+
+export type DatasetsFanaticscollectCardSalesItemResponse = CrawloraResponse<ModelDatasetsFanaticsCollectCardSalesItemResponseDoc>;
+export interface DatasetsFanaticscollectCardSalesItemParams {
+  "id": string;
+}
+
+export type DatasetsFanaticscollectCardSalesSearchResponse = CrawloraResponse<ModelDatasetsFanaticsCollectCardSalesSearchResponseDoc>;
+export interface DatasetsFanaticscollectCardSalesSearchParams {
+  "q"?: string;
+  "cert"?: string;
+  "category"?: string;
+  "marketplace"?: "WEEKLY" | "MONTHLY" | "FIXED" | "FLASH" | "PREMIER";
+  "grading_service"?: string;
+  "alt_asset_id"?: string;
+  "min_grade"?: number;
+  "max_grade"?: number;
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_price"?: number;
+  "max_price"?: number;
+  "sold_from"?: string;
+  "sold_to"?: string;
+  "sort"?: "relevance" | "sold_desc" | "sold_asc" | "price_desc" | "price_asc";
   "page"?: number;
   "page_size"?: number;
 }
@@ -144974,6 +153100,51 @@ export interface DatasetsGoogleMapBusinessesSearchParams {
   "page_size"?: number;
 }
 
+export type DatasetsH1BsponsorsFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsH1BsponsorsFacetsParams {
+  "facet": "sponsors_visa" | "visa_class" | "state" | "job_category" | "occupation" | "first_quarter" | "last_quarter";
+  "q"?: string;
+  "visa_class"?: "H-1B" | "H-1B1 Chile" | "H-1B1 Singapore" | "E-3 Australian";
+  "state"?: string;
+  "city"?: string;
+  "job_category"?: string;
+  "occupation"?: string;
+  "min_median_wage"?: number;
+  "max_median_wage"?: number;
+  "sponsors_visa"?: boolean;
+  "min_filings"?: number;
+  "max_filings"?: number;
+  "min_denied"?: number;
+  "active_since"?: string;
+  "new_since"?: string;
+}
+
+export type DatasetsH1BsponsorsItemResponse = CrawloraResponse<ModelDatasetsH1BsponsorsItemResponseDoc>;
+export interface DatasetsH1BsponsorsItemParams {
+  "id": string;
+}
+
+export type DatasetsH1BsponsorsSearchResponse = CrawloraResponse<ModelDatasetsH1BsponsorsSearchResponseDoc>;
+export interface DatasetsH1BsponsorsSearchParams {
+  "q"?: string;
+  "visa_class"?: "H-1B" | "H-1B1 Chile" | "H-1B1 Singapore" | "E-3 Australian";
+  "state"?: string;
+  "city"?: string;
+  "job_category"?: string;
+  "occupation"?: string;
+  "min_median_wage"?: number;
+  "max_median_wage"?: number;
+  "sponsors_visa"?: boolean;
+  "min_filings"?: number;
+  "max_filings"?: number;
+  "min_denied"?: number;
+  "active_since"?: string;
+  "new_since"?: string;
+  "sort"?: "filings_desc" | "certified_desc" | "denied_desc" | "active_desc" | "median_wage_desc" | "company_asc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type DatasetsHousingMarketsFacetsResponse = CrawloraResponse<ModelDatasetsHousingMarketsFacetResponseDoc>;
 export interface DatasetsHousingMarketsFacetsParams {
   "facet": "region_type" | "state_code" | "property_type" | "parent_metro" | "parent_metro_code" | "income_vintage" | "is_latest" | "period_begin";
@@ -145039,16 +153210,19 @@ export interface DatasetsHousingMarketsSearchParams {
 
 export type DatasetsInstagramUsersFacetsResponse = CrawloraResponse<ModelDatasetsInstagramUsersFacetResponseDoc>;
 export interface DatasetsInstagramUsersFacetsParams {
-  "facet": "is_verified" | "is_business_account" | "has_bio" | "has_external_url" | "category_name" | "source_tier";
+  "facet": "is_verified" | "is_business_account" | "has_bio" | "has_external_url" | "category_name" | "source_tier" | "country" | "state" | "city";
   "q"?: string;
   "username"?: string;
   "category_name"?: string;
   "source_tier"?: string;
   "country"?: string;
+  "state"?: string;
+  "city"?: string;
   "is_verified"?: boolean;
   "is_business_account"?: boolean;
   "has_bio"?: boolean;
   "has_external_url"?: boolean;
+  "is_unavailable"?: boolean;
   "min_followers"?: number;
   "max_followers"?: number;
   "min_ratio"?: number;
@@ -145074,10 +153248,13 @@ export interface DatasetsInstagramUsersSearchParams {
   "category_name"?: string;
   "source_tier"?: string;
   "country"?: string;
+  "state"?: string;
+  "city"?: string;
   "is_verified"?: boolean;
   "is_business_account"?: boolean;
   "has_bio"?: boolean;
   "has_external_url"?: boolean;
+  "is_unavailable"?: boolean;
   "min_followers"?: number;
   "max_followers"?: number;
   "min_ratio"?: number;
@@ -145094,7 +153271,8 @@ export interface DatasetsInstagramUsersSearchParams {
 export type DatasetsJobsCompaniesResponse = CrawloraResponse<ModelDatasetsJobsCompaniesResponseDoc>;
 export interface DatasetsJobsCompaniesParams {
   "q"?: string;
-  "provider"?: "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "recruitee" | "rippling" | "personio" | "teamtailor" | "oracle" | "ukg" | "icims" | "eightfold" | "gem" | "pinpoint" | "amazon-jobs" | "apple-jobs" | "google-jobs" | "meta-jobs" | "tesla-jobs" | "breezy" | "jazzhr" | "phenom" | "ibm-jobs" | "adp" | "successfactors" | "talentbrew" | "bamboohr" | "ycombinator" | "paylocity" | "jobvite" | "dover" | "avature" | "dayforce" | "gupy" | "jobtech" | "arbeitsagentur" | "usajobs" | "jobbank" | "arbeidsplassen" | "tyomarkkinatori" | "jobroom" | "mycareersfuture" | "workforceaustralia" | "mpsv" | "eures" | "findajob" | "hellowork" | "work24" | "dpsa" | "mymsd" | "buscadordeempleo" | "karirhub" | "ncs" | "taiwanjobs" | "iskur" | "hkies" | "neaims" | "bne" | "inpa" | "computrabajo" | "jobtopgun" | "beisen" | "mcloud" | "mercedes-jobs" | "tencent-jobs" | "baidu-jobs" | "feishu" | "moka" | "attrax" | "talentlink" | "kakao-jobs" | "myjobshop" | "tiktok-jobs" | "alibaba-jobs" | "lanl-jobs" | "workwithindies" | "hrmos" | "mihoyo-jobs" | "gamejob" | "gr8people" | "ttcportals" | "netease-jobs" | "smilegate-jobs" | "netmarble-jobs" | "webtoon-jobs" | "gamesworkshop-jobs" | "herp" | "vng-jobs" | "ravensburger-jobs" | "jobcan" | "cornerstone" | "sea-jobs" | "garena-jobs" | "pageup" | "paycom" | "softgarden" | "dvinci" | "paradox" | "applitrack" | "nelex" | "fountain" | "harri" | "kuaishou-jobs" | "trip-jobs" | "naver-jobs" | "greetinghr" | "taleo" | "taleobe" | "neogov";
+  "provider"?: "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "recruitee" | "rippling" | "personio" | "teamtailor" | "oracle" | "ukg" | "icims" | "eightfold" | "gem" | "pinpoint" | "amazon-jobs" | "apple-jobs" | "google-jobs" | "meta-jobs" | "tesla-jobs" | "breezy" | "jazzhr" | "phenom" | "ibm-jobs" | "adp" | "successfactors" | "talentbrew" | "bamboohr" | "ycombinator" | "paylocity" | "jobvite" | "dover" | "avature" | "dayforce" | "gupy" | "jobtech" | "arbeitsagentur" | "usajobs" | "jobbank" | "arbeidsplassen" | "tyomarkkinatori" | "jobroom" | "mycareersfuture" | "workforceaustralia" | "mpsv" | "eures" | "findajob" | "hellowork" | "work24" | "dpsa" | "mymsd" | "buscadordeempleo" | "karirhub" | "ncs" | "taiwanjobs" | "iskur" | "kariyer" | "isinolsun" | "hkies" | "neaims" | "bne" | "inpa" | "computrabajo" | "jobtopgun" | "youthall" | "secretcv" | "ilangovtr" | "yenibiris" | "beisen" | "mcloud" | "mercedes-jobs" | "tencent-jobs" | "baidu-jobs" | "feishu" | "moka" | "attrax" | "talentlink" | "kakao-jobs" | "myjobshop" | "tiktok-jobs" | "alibaba-jobs" | "lanl-jobs" | "workwithindies" | "hrmos" | "mihoyo-jobs" | "gamejob" | "gr8people" | "ttcportals" | "netease-jobs" | "smilegate-jobs" | "netmarble-jobs" | "webtoon-jobs" | "gamesworkshop-jobs" | "herp" | "vng-jobs" | "ravensburger-jobs" | "tenet-jobs" | "check24-jobs" | "jobcan" | "cornerstone" | "sea-jobs" | "garena-jobs" | "pageup" | "paycom" | "softgarden" | "dvinci" | "paradox" | "brassring" | "applitrack" | "nelex" | "fountain" | "harri" | "kuaishou-jobs" | "trip-jobs" | "naver-jobs" | "greetinghr" | "taleo" | "taleobe" | "neogov" | "eleman";
+  "industry"?: "aerospace_defense" | "automotive" | "business_services" | "construction_engineering" | "consumer_goods" | "consumer_services" | "education" | "electronics" | "energy_utilities" | "finance_insurance" | "food_agriculture" | "government" | "healthcare" | "hospitality_travel" | "industrial_manufacturing" | "media_entertainment" | "nonprofit" | "pharma_medical" | "real_estate" | "retail_wholesale" | "staffing_recruiting" | "technology" | "telecommunications" | "transportation_logistics";
   "status"?: "active" | "empty" | "gone" | "blocked" | "pending" | "invalid";
   "min_open_roles"?: number;
   "sponsors_visa"?: boolean;
@@ -145111,6 +153289,7 @@ export interface DatasetsJobsCompanyItemParams {
 export type DatasetsJobsFacetsResponse = CrawloraResponse<ModelDatasetsJobsFacetResponseDoc>;
 export interface DatasetsJobsFacetsParams {
   "size"?: number;
+  "industry"?: "aerospace_defense" | "automotive" | "business_services" | "construction_engineering" | "consumer_goods" | "consumer_services" | "education" | "electronics" | "energy_utilities" | "finance_insurance" | "food_agriculture" | "government" | "healthcare" | "hospitality_travel" | "industrial_manufacturing" | "media_entertainment" | "nonprofit" | "pharma_medical" | "real_estate" | "retail_wholesale" | "staffing_recruiting" | "technology" | "telecommunications" | "transportation_logistics";
 }
 
 export type DatasetsJobsItemResponse = CrawloraResponse<ModelDatasetsJobsItemResponseDoc>;
@@ -145123,9 +153302,14 @@ export interface DatasetsJobsNearbyParams {
   "lat": number;
   "lon": number;
   "radius_km"?: number;
-  "provider"?: "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "recruitee" | "rippling" | "personio" | "teamtailor" | "oracle" | "ukg" | "icims" | "eightfold" | "gem" | "pinpoint" | "amazon-jobs" | "apple-jobs" | "google-jobs" | "meta-jobs" | "tesla-jobs" | "breezy" | "jazzhr" | "phenom" | "ibm-jobs" | "adp" | "successfactors" | "talentbrew" | "bamboohr" | "ycombinator" | "paylocity" | "jobvite" | "dover" | "avature" | "dayforce" | "gupy" | "jobtech" | "arbeitsagentur" | "usajobs" | "jobbank" | "arbeidsplassen" | "tyomarkkinatori" | "jobroom" | "mycareersfuture" | "workforceaustralia" | "mpsv" | "eures" | "findajob" | "hellowork" | "work24" | "dpsa" | "mymsd" | "buscadordeempleo" | "karirhub" | "ncs" | "taiwanjobs" | "iskur" | "hkies" | "neaims" | "bne" | "inpa" | "computrabajo" | "jobtopgun" | "beisen" | "mcloud" | "mercedes-jobs" | "tencent-jobs" | "baidu-jobs" | "feishu" | "moka" | "attrax" | "talentlink" | "kakao-jobs" | "myjobshop" | "tiktok-jobs" | "alibaba-jobs" | "lanl-jobs" | "workwithindies" | "hrmos" | "mihoyo-jobs" | "gamejob" | "gr8people" | "ttcportals" | "netease-jobs" | "smilegate-jobs" | "netmarble-jobs" | "webtoon-jobs" | "gamesworkshop-jobs" | "herp" | "vng-jobs" | "ravensburger-jobs" | "jobcan" | "cornerstone" | "sea-jobs" | "garena-jobs" | "pageup" | "paycom" | "softgarden" | "dvinci" | "paradox" | "applitrack" | "nelex" | "fountain" | "harri" | "kuaishou-jobs" | "trip-jobs" | "naver-jobs" | "greetinghr" | "taleo" | "taleobe" | "neogov";
+  "provider"?: "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "recruitee" | "rippling" | "personio" | "teamtailor" | "oracle" | "ukg" | "icims" | "eightfold" | "gem" | "pinpoint" | "amazon-jobs" | "apple-jobs" | "google-jobs" | "meta-jobs" | "tesla-jobs" | "breezy" | "jazzhr" | "phenom" | "ibm-jobs" | "adp" | "successfactors" | "talentbrew" | "bamboohr" | "ycombinator" | "paylocity" | "jobvite" | "dover" | "avature" | "dayforce" | "gupy" | "jobtech" | "arbeitsagentur" | "usajobs" | "jobbank" | "arbeidsplassen" | "tyomarkkinatori" | "jobroom" | "mycareersfuture" | "workforceaustralia" | "mpsv" | "eures" | "findajob" | "hellowork" | "work24" | "dpsa" | "mymsd" | "buscadordeempleo" | "karirhub" | "ncs" | "taiwanjobs" | "iskur" | "kariyer" | "isinolsun" | "hkies" | "neaims" | "bne" | "inpa" | "computrabajo" | "jobtopgun" | "youthall" | "secretcv" | "ilangovtr" | "yenibiris" | "beisen" | "mcloud" | "mercedes-jobs" | "tencent-jobs" | "baidu-jobs" | "feishu" | "moka" | "attrax" | "talentlink" | "kakao-jobs" | "myjobshop" | "tiktok-jobs" | "alibaba-jobs" | "lanl-jobs" | "workwithindies" | "hrmos" | "mihoyo-jobs" | "gamejob" | "gr8people" | "ttcportals" | "netease-jobs" | "smilegate-jobs" | "netmarble-jobs" | "webtoon-jobs" | "gamesworkshop-jobs" | "herp" | "vng-jobs" | "ravensburger-jobs" | "tenet-jobs" | "check24-jobs" | "jobcan" | "cornerstone" | "sea-jobs" | "garena-jobs" | "pageup" | "paycom" | "softgarden" | "dvinci" | "paradox" | "brassring" | "applitrack" | "nelex" | "fountain" | "harri" | "kuaishou-jobs" | "trip-jobs" | "naver-jobs" | "greetinghr" | "taleo" | "taleobe" | "neogov" | "eleman";
+  "industry"?: "aerospace_defense" | "automotive" | "business_services" | "construction_engineering" | "consumer_goods" | "consumer_services" | "education" | "electronics" | "energy_utilities" | "finance_insurance" | "food_agriculture" | "government" | "healthcare" | "hospitality_travel" | "industrial_manufacturing" | "media_entertainment" | "nonprofit" | "pharma_medical" | "real_estate" | "retail_wholesale" | "staffing_recruiting" | "technology" | "telecommunications" | "transportation_logistics";
   "include_closed"?: boolean;
   "include_duplicates"?: boolean;
+  "first_seen_after"?: string;
+  "first_seen_before"?: string;
+  "last_seen_after"?: string;
+  "last_seen_before"?: string;
   "page"?: number;
   "page_size"?: number;
 }
@@ -145134,7 +153318,7 @@ export type DatasetsJobsSearchResponse = CrawloraResponse<ModelDatasetsJobsSearc
 export interface DatasetsJobsSearchParams {
   "q"?: string;
   "company"?: string;
-  "provider"?: "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "recruitee" | "rippling" | "personio" | "teamtailor" | "oracle" | "ukg" | "icims" | "eightfold" | "gem" | "pinpoint" | "amazon-jobs" | "apple-jobs" | "google-jobs" | "meta-jobs" | "tesla-jobs" | "breezy" | "jazzhr" | "phenom" | "ibm-jobs" | "adp" | "successfactors" | "talentbrew" | "bamboohr" | "ycombinator" | "paylocity" | "jobvite" | "dover" | "avature" | "dayforce" | "gupy" | "jobtech" | "arbeitsagentur" | "usajobs" | "jobbank" | "arbeidsplassen" | "tyomarkkinatori" | "jobroom" | "mycareersfuture" | "workforceaustralia" | "mpsv" | "eures" | "findajob" | "hellowork" | "work24" | "dpsa" | "mymsd" | "buscadordeempleo" | "karirhub" | "ncs" | "taiwanjobs" | "iskur" | "hkies" | "neaims" | "bne" | "inpa" | "computrabajo" | "jobtopgun" | "beisen" | "mcloud" | "mercedes-jobs" | "tencent-jobs" | "baidu-jobs" | "feishu" | "moka" | "attrax" | "talentlink" | "kakao-jobs" | "myjobshop" | "tiktok-jobs" | "alibaba-jobs" | "lanl-jobs" | "workwithindies" | "hrmos" | "mihoyo-jobs" | "gamejob" | "gr8people" | "ttcportals" | "netease-jobs" | "smilegate-jobs" | "netmarble-jobs" | "webtoon-jobs" | "gamesworkshop-jobs" | "herp" | "vng-jobs" | "ravensburger-jobs" | "jobcan" | "cornerstone" | "sea-jobs" | "garena-jobs" | "pageup" | "paycom" | "softgarden" | "dvinci" | "paradox" | "applitrack" | "nelex" | "fountain" | "harri" | "kuaishou-jobs" | "trip-jobs" | "naver-jobs" | "greetinghr" | "taleo" | "taleobe" | "neogov";
+  "provider"?: "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "recruitee" | "rippling" | "personio" | "teamtailor" | "oracle" | "ukg" | "icims" | "eightfold" | "gem" | "pinpoint" | "amazon-jobs" | "apple-jobs" | "google-jobs" | "meta-jobs" | "tesla-jobs" | "breezy" | "jazzhr" | "phenom" | "ibm-jobs" | "adp" | "successfactors" | "talentbrew" | "bamboohr" | "ycombinator" | "paylocity" | "jobvite" | "dover" | "avature" | "dayforce" | "gupy" | "jobtech" | "arbeitsagentur" | "usajobs" | "jobbank" | "arbeidsplassen" | "tyomarkkinatori" | "jobroom" | "mycareersfuture" | "workforceaustralia" | "mpsv" | "eures" | "findajob" | "hellowork" | "work24" | "dpsa" | "mymsd" | "buscadordeempleo" | "karirhub" | "ncs" | "taiwanjobs" | "iskur" | "kariyer" | "isinolsun" | "hkies" | "neaims" | "bne" | "inpa" | "computrabajo" | "jobtopgun" | "youthall" | "secretcv" | "ilangovtr" | "yenibiris" | "beisen" | "mcloud" | "mercedes-jobs" | "tencent-jobs" | "baidu-jobs" | "feishu" | "moka" | "attrax" | "talentlink" | "kakao-jobs" | "myjobshop" | "tiktok-jobs" | "alibaba-jobs" | "lanl-jobs" | "workwithindies" | "hrmos" | "mihoyo-jobs" | "gamejob" | "gr8people" | "ttcportals" | "netease-jobs" | "smilegate-jobs" | "netmarble-jobs" | "webtoon-jobs" | "gamesworkshop-jobs" | "herp" | "vng-jobs" | "ravensburger-jobs" | "tenet-jobs" | "check24-jobs" | "jobcan" | "cornerstone" | "sea-jobs" | "garena-jobs" | "pageup" | "paycom" | "softgarden" | "dvinci" | "paradox" | "brassring" | "applitrack" | "nelex" | "fountain" | "harri" | "kuaishou-jobs" | "trip-jobs" | "naver-jobs" | "greetinghr" | "taleo" | "taleobe" | "neogov" | "eleman";
   "department"?: string;
   "location"?: string;
   "city"?: string;
@@ -145142,10 +153326,15 @@ export interface DatasetsJobsSearchParams {
   "country"?: string;
   "employment_type"?: string;
   "job_family"?: string;
+  "industry"?: "aerospace_defense" | "automotive" | "business_services" | "construction_engineering" | "consumer_goods" | "consumer_services" | "education" | "electronics" | "energy_utilities" | "finance_insurance" | "food_agriculture" | "government" | "healthcare" | "hospitality_travel" | "industrial_manufacturing" | "media_entertainment" | "nonprofit" | "pharma_medical" | "real_estate" | "retail_wholesale" | "staffing_recruiting" | "technology" | "telecommunications" | "transportation_logistics";
   "remote"?: boolean;
   "workplace_type"?: "onsite" | "hybrid" | "remote";
   "include_closed"?: boolean;
   "include_duplicates"?: boolean;
+  "first_seen_after"?: string;
+  "first_seen_before"?: string;
+  "last_seen_after"?: string;
+  "last_seen_before"?: string;
   "min_salary"?: number;
   "max_salary"?: number;
   "salary_currency"?: string;
@@ -145186,6 +153375,43 @@ export interface DatasetsJournalistsSearchParams {
   "email_kind"?: "individual_work" | "individual_personal_public" | "shared_desk" | "tips_or_submissions" | "outlet_generic" | "unknown";
   "min_outreach_readiness"?: number;
   "sort"?: "relevance" | "name_asc" | "outlet_asc" | "crawled_desc" | "readiness_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsJustwatchTitlesFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsJustwatchTitlesFacetsParams {
+  "facet": "type" | "genre" | "content_rating" | "provider" | "offer_type" | "quality";
+  "q"?: string;
+  "type"?: "movie" | "show";
+  "genre"?: string;
+  "content_rating"?: string;
+  "provider"?: string;
+  "offer_type"?: "FLATRATE" | "BUY" | "RENT" | "ADS" | "FREE" | "FAST" | "CINEMA";
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_imdb_score"?: number;
+  "min_imdb_votes"?: number;
+}
+
+export type DatasetsJustwatchTitlesItemResponse = CrawloraResponse<ModelDatasetsJustWatchTitlesItemResponseDoc>;
+export interface DatasetsJustwatchTitlesItemParams {
+  "id": string;
+}
+
+export type DatasetsJustwatchTitlesSearchResponse = CrawloraResponse<ModelDatasetsJustWatchTitlesSearchResponseDoc>;
+export interface DatasetsJustwatchTitlesSearchParams {
+  "q"?: string;
+  "type"?: "movie" | "show";
+  "genre"?: string;
+  "content_rating"?: string;
+  "provider"?: string;
+  "offer_type"?: "FLATRATE" | "BUY" | "RENT" | "ADS" | "FREE" | "FAST" | "CINEMA";
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_imdb_score"?: number;
+  "min_imdb_votes"?: number;
+  "sort"?: "relevance" | "imdb_votes_desc" | "imdb_score_desc" | "release_date_desc" | "release_date_asc" | "last_seen_desc";
   "page"?: number;
   "page_size"?: number;
 }
@@ -145929,6 +154155,55 @@ export interface DatasetsSecCompaniesSearchParams {
   "page_size"?: number;
 }
 
+export type DatasetsSecInsiderTradesFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsSecInsiderTradesFacetsParams {
+  "facet": "code" | "form" | "ticker" | "owner_title" | "is_director" | "is_officer" | "is_ten_percent_owner" | "price_check";
+  "q"?: string;
+  "ticker"?: string;
+  "company_cik"?: number;
+  "owner_cik"?: number;
+  "code"?: string;
+  "type"?: "buy" | "sell";
+  "form"?: "4" | "5" | "4/A" | "5/A";
+  "role"?: "director" | "officer" | "ten_percent_owner";
+  "planned"?: boolean;
+  "min_value"?: number;
+  "max_value"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "filed_from"?: string;
+  "filed_to"?: string;
+  "exclude_amendments"?: boolean;
+}
+
+export type DatasetsSecInsiderTradesItemResponse = CrawloraResponse<ModelDatasetsSecInsiderTradesItemResponseDoc>;
+export interface DatasetsSecInsiderTradesItemParams {
+  "id": string;
+}
+
+export type DatasetsSecInsiderTradesSearchResponse = CrawloraResponse<ModelDatasetsSecInsiderTradesSearchResponseDoc>;
+export interface DatasetsSecInsiderTradesSearchParams {
+  "q"?: string;
+  "ticker"?: string;
+  "company_cik"?: number;
+  "owner_cik"?: number;
+  "code"?: string;
+  "type"?: "buy" | "sell";
+  "form"?: "4" | "5" | "4/A" | "5/A";
+  "role"?: "director" | "officer" | "ten_percent_owner";
+  "planned"?: boolean;
+  "min_value"?: number;
+  "max_value"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "filed_from"?: string;
+  "filed_to"?: string;
+  "exclude_amendments"?: boolean;
+  "sort"?: "filed_desc" | "date_desc" | "value_desc" | "value_asc" | "relevance";
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type DatasetsSecInstitutionalPositionsFacetsResponse = CrawloraResponse<ModelDatasetsSecInstitutionalPositionsFacetResponseDoc>;
 export interface DatasetsSecInstitutionalPositionsFacetsParams {
   "facet": "manager" | "issuer";
@@ -145943,6 +154218,93 @@ export interface DatasetsSecInstitutionalPositionsSearchParams {
   "issuer_name"?: string;
   "cusip"?: string;
   "sort"?: "value_desc" | "value_asc" | "shares_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsSnkrdunkCardSalesFacetsResponse = CrawloraResponse<ModelDatasetsSnkrdunkCardSalesFacetsResponseDoc>;
+export interface DatasetsSnkrdunkCardSalesFacetsParams {
+  "facet": "brand" | "kind" | "condition" | "code";
+  "q"?: string;
+  "code"?: string;
+  "product_number"?: string;
+  "brand"?: "pokemon" | "onepiece";
+  "kind"?: "single" | "sealed";
+  "condition"?: "like_new" | "minor_scratches" | "moderate_scratches" | "significant_damage" | "psa_10" | "psa_9" | "psa_8_below" | "bgs_10_black" | "bgs_10_gold" | "bgs_9_5" | "bgs_9_below" | "ars_10_plus" | "ars_10" | "ars_9" | "ars_8_below" | "other_grading_company";
+  "min_price"?: number;
+  "max_price"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+}
+
+export type DatasetsSnkrdunkCardSalesHistoryResponse = CrawloraResponse<ModelDatasetsSnkrdunkCardSalesHistoryResponseDoc>;
+export interface DatasetsSnkrdunkCardSalesHistoryParams {
+  "code": string;
+  "condition"?: string;
+}
+
+export type DatasetsSnkrdunkCardSalesItemResponse = CrawloraResponse<ModelDatasetsSnkrdunkCardSalesItemResponseDoc>;
+export interface DatasetsSnkrdunkCardSalesItemParams {
+  "id": string;
+}
+
+export type DatasetsSnkrdunkCardSalesSearchResponse = CrawloraResponse<ModelDatasetsSnkrdunkCardSalesSearchResponseDoc>;
+export interface DatasetsSnkrdunkCardSalesSearchParams {
+  "q"?: string;
+  "code"?: string;
+  "product_number"?: string;
+  "brand"?: "pokemon" | "onepiece";
+  "kind"?: "single" | "sealed";
+  "condition"?: "like_new" | "minor_scratches" | "moderate_scratches" | "significant_damage" | "psa_10" | "psa_9" | "psa_8_below" | "bgs_10_black" | "bgs_10_gold" | "bgs_9_5" | "bgs_9_below" | "ars_10_plus" | "ars_10" | "ars_9" | "ars_8_below" | "other_grading_company";
+  "min_price"?: number;
+  "max_price"?: number;
+  "date_from"?: string;
+  "date_to"?: string;
+  "sort"?: "relevance" | "date_desc" | "date_asc" | "price_desc" | "price_asc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsSofascoreMatchesFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsSofascoreMatchesFacetsParams {
+  "facet": "competition" | "season" | "team" | "winner" | "sport";
+  "q"?: string;
+  "competition"?: string;
+  "sport"?: "football" | "basketball";
+  "season"?: string;
+  "date_from"?: string;
+  "date_to"?: string;
+  "winner"?: "home" | "away" | "draw";
+  "min_total"?: number;
+  "max_total"?: number;
+  "min_home_odds"?: number;
+  "max_home_odds"?: number;
+  "min_away_odds"?: number;
+  "max_away_odds"?: number;
+}
+
+export type DatasetsSofascoreMatchesItemResponse = CrawloraResponse<ModelDatasetsSofascoreMatchesItemResponseDoc>;
+export interface DatasetsSofascoreMatchesItemParams {
+  "id": string;
+  "parts"?: string;
+}
+
+export type DatasetsSofascoreMatchesSearchResponse = CrawloraResponse<ModelDatasetsSofascoreMatchesSearchResponseDoc>;
+export interface DatasetsSofascoreMatchesSearchParams {
+  "q"?: string;
+  "competition"?: string;
+  "sport"?: "football" | "basketball";
+  "season"?: string;
+  "date_from"?: string;
+  "date_to"?: string;
+  "winner"?: "home" | "away" | "draw";
+  "min_total"?: number;
+  "max_total"?: number;
+  "min_home_odds"?: number;
+  "max_home_odds"?: number;
+  "min_away_odds"?: number;
+  "max_away_odds"?: number;
+  "sort"?: "date_desc" | "date_asc" | "total_desc";
   "page"?: number;
   "page_size"?: number;
 }
@@ -146330,6 +154692,45 @@ export interface DatasetsThreadsUsersSearchParams {
   "page_size"?: number;
 }
 
+export type DatasetsTmdbTitlesFacetsResponse = CrawloraResponse<ModelDatasetsStoredFacetResponseDoc>;
+export interface DatasetsTmdbTitlesFacetsParams {
+  "facet": "type" | "genre" | "country" | "language" | "status" | "person";
+  "q"?: string;
+  "type"?: "movie" | "tv";
+  "genre"?: string;
+  "country"?: string;
+  "language"?: string;
+  "status"?: "Released" | "Ended" | "Returning Series" | "Canceled" | "In Production" | "Planned" | "Post Production" | "Rumored" | "Pilot";
+  "person"?: string;
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_rating"?: number;
+  "min_votes"?: number;
+}
+
+export type DatasetsTmdbTitlesItemResponse = CrawloraResponse<ModelDatasetsTMdbtitlesItemResponseDoc>;
+export interface DatasetsTmdbTitlesItemParams {
+  "id": string;
+}
+
+export type DatasetsTmdbTitlesSearchResponse = CrawloraResponse<ModelDatasetsTMdbtitlesSearchResponseDoc>;
+export interface DatasetsTmdbTitlesSearchParams {
+  "q"?: string;
+  "type"?: "movie" | "tv";
+  "genre"?: string;
+  "country"?: string;
+  "language"?: string;
+  "status"?: "Released" | "Ended" | "Returning Series" | "Canceled" | "In Production" | "Planned" | "Post Production" | "Rumored" | "Pilot";
+  "person"?: string;
+  "min_year"?: number;
+  "max_year"?: number;
+  "min_rating"?: number;
+  "min_votes"?: number;
+  "sort"?: "relevance" | "votes_desc" | "release_date_desc" | "release_date_asc" | "last_seen_desc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
 export type DatasetsTrustmrrFacetsResponse = CrawloraResponse<ModelDatasetsTrustmrrFacetResponseDoc>;
 export interface DatasetsTrustmrrFacetsParams {
   "facet": "category" | "country" | "payment_provider" | "target_audience" | "business_type" | "tech" | "channels" | "listing_tier" | "status" | "on_sale" | "is_sponsored" | "tags";
@@ -146652,6 +155053,72 @@ export interface DatasetsXboxGamesSearchParams {
   "min_release_year"?: number;
   "max_release_year"?: number;
   "sort"?: "relevance" | "rating_count_desc" | "rating_desc" | "price_asc" | "price_desc" | "discount_desc" | "release_desc" | "release_asc";
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsYelpBusinessesCategoriesResponse = CrawloraResponse<ModelDatasetsYelpBusinessesCategoriesResponseDoc>;
+export interface DatasetsYelpBusinessesCategoriesParams {
+  "parent"?: string;
+  "top_level"?: boolean;
+  "country_code"?: string;
+}
+
+export type DatasetsYelpBusinessesFacetsResponse = CrawloraResponse<ModelDatasetsYelpBusinessesFacetResponseDoc>;
+export interface DatasetsYelpBusinessesFacetsParams {
+  "facet": "category" | "category_title" | "city" | "state" | "postal_code" | "country_code" | "price";
+  "q"?: string;
+  "category"?: string;
+  "city"?: string;
+  "state"?: string;
+  "postal_code"?: string;
+  "country_code"?: string;
+  "price"?: "$" | "$$" | "$$$" | "$$$$" | "1" | "2" | "3" | "4";
+  "min_rating"?: number;
+  "min_review_count"?: number;
+  "is_closed"?: boolean;
+  "last_seen_after"?: string;
+  "lat"?: number;
+  "lon"?: number;
+  "radius_m"?: number;
+}
+
+export type DatasetsYelpBusinessesItemResponse = CrawloraResponse<ModelDatasetsYelpBusinessResponseDoc>;
+export interface DatasetsYelpBusinessesItemParams {
+  "business_id": string;
+}
+
+export type DatasetsYelpBusinessesNearbyResponse = CrawloraResponse<ModelDatasetsYelpBusinessesSearchResponseDoc>;
+export interface DatasetsYelpBusinessesNearbyParams {
+  "lat": number;
+  "lon": number;
+  "radius_m": number;
+  "category"?: string;
+  "price"?: "$" | "$$" | "$$$" | "$$$$" | "1" | "2" | "3" | "4";
+  "min_rating"?: number;
+  "min_review_count"?: number;
+  "is_closed"?: boolean;
+  "page"?: number;
+  "page_size"?: number;
+}
+
+export type DatasetsYelpBusinessesSearchResponse = CrawloraResponse<ModelDatasetsYelpBusinessesSearchResponseDoc>;
+export interface DatasetsYelpBusinessesSearchParams {
+  "q"?: string;
+  "category"?: string;
+  "city"?: string;
+  "state"?: string;
+  "postal_code"?: string;
+  "country_code"?: string;
+  "price"?: "$" | "$$" | "$$$" | "$$$$" | "1" | "2" | "3" | "4";
+  "min_rating"?: number;
+  "min_review_count"?: number;
+  "is_closed"?: boolean;
+  "last_seen_after"?: string;
+  "lat"?: number;
+  "lon"?: number;
+  "radius_m"?: number;
+  "sort"?: "relevance" | "rating_desc" | "review_count_desc" | "updated_at_desc" | "distance_asc";
   "page"?: number;
   "page_size"?: number;
 }
@@ -148162,6 +156629,40 @@ export type DwSectionsResponse = CrawloraResponse<ModelPublicnewsSectionsRespons
 export interface DwSectionsParams {
 }
 
+export type EBayEbayAppDealsResponse = CrawloraResponse<ModelEbayAppDealsResponseDoc>;
+export interface EBayEbayAppDealsParams {
+  "raw"?: boolean;
+}
+
+export type EBayEbayAppItemMediaResponse = CrawloraResponse<ModelEbayAppMediaResponseDoc>;
+export interface EBayEbayAppItemMediaParams {
+  "listing_ids": Array<string>;
+}
+
+export type EBayEbayAppSearchResponse = CrawloraResponse<ModelEbayAppSearchResponseDoc>;
+export interface EBayEbayAppSearchParams {
+  "keyword": string;
+  "page"?: number;
+  "page_size"?: "60" | "120" | "240";
+  "raw"?: boolean;
+}
+
+export type EBayEbayAppStatusResponse = CrawloraResponse<ModelEbayAppStatusResponseDoc>;
+export interface EBayEbayAppStatusParams {
+}
+
+export type EBayEbayAppTaxonomyResponse = CrawloraResponse<ModelEbayAppTaxonomyResponseDoc>;
+export interface EBayEbayAppTaxonomyParams {
+  "node_id"?: number;
+  "raw"?: boolean;
+}
+
+export type EBayEbayAutosuggestResponse = CrawloraResponse<ModelEbayAutosuggestResponseDoc>;
+export interface EBayEbayAutosuggestParams {
+  "keyword": string;
+  "site"?: "us" | "ca" | "uk" | "au" | "at" | "be_fr" | "fr" | "de" | "motors_us" | "it" | "be_nl" | "nl" | "es" | "ch" | "ie" | "ca_fr" | "pl";
+}
+
 export type EBayEbayItemResponse = CrawloraResponse<ModelEbayItemResponseDoc>;
 export interface EBayEbayItemParams {
   "item_id": string;
@@ -148169,7 +156670,8 @@ export interface EBayEbayItemParams {
 
 export type EBayEbayLiveStreamsResponse = CrawloraResponse<ModelEbayLiveStreamsResponseDoc>;
 export interface EBayEbayLiveStreamsParams {
-  "category"?: "explore" | "IPqZx79LNuwFcSVt" | "oHjQFTlZ5cYgWkjB" | "l68DJtBAVZge4x4n" | "2Nk3OYiOJHfXqpWG" | "5quuEnjO3axyz46U" | "nGpMTpm13Q86Eaoo" | "sYRxeaskGmNC6xaB" | "iYaYo88zN2vtQorh" | "GYAbsFw6onSNloAb" | "WJ9zLwYjK8njaBtN" | "rALkRyk8gXHzIBR6" | "DNta0sJ8Y6NXZsC9" | "GU4UfBzZSF4jiteS" | "IO7Oih07PtNJSWhU" | "cF4xtF8z9riubmLh" | "bywKDIdtxhi4hUSO";
+  "site"?: "us" | "uk";
+  "category"?: "explore" | "IPqZx79LNuwFcSVt" | "oHjQFTlZ5cYgWkjB" | "l68DJtBAVZge4x4n" | "2Nk3OYiOJHfXqpWG" | "5quuEnjO3axyz46U" | "nGpMTpm13Q86Eaoo" | "sYRxeaskGmNC6xaB" | "iYaYo88zN2vtQorh" | "GYAbsFw6onSNloAb" | "WJ9zLwYjK8njaBtN" | "rALkRyk8gXHzIBR6" | "DNta0sJ8Y6NXZsC9" | "GU4UfBzZSF4jiteS" | "IO7Oih07PtNJSWhU" | "cF4xtF8z9riubmLh" | "bywKDIdtxhi4hUSO" | "FWmfQGrdorhkCRcS" | "B0V98wGD2SvEETl1" | "4aJGoEhOfnexASJQ" | "GYP4ceSnL12U6XFI" | "xvah1RiN8JzAoBUB" | "7NTMbOoj5MtfowFA" | "zG1UPbiGO0jIyLHC" | "aIZVYv3jvWG7OEQr" | "FPk6xeBZNAf0o2tp" | "X45pku2s5j1iGIHQ" | "DnZMB854u3dOleru" | "rPDSrtU3Cjl2Lekr" | "xzJnUUNDNSiFM7GF" | "q4sTx3JHULTbgnZY" | "yL5f6VSRPcjzJXR6" | "PakqvVk4okSbbQcr" | "orQs6iRA7QeAegK3" | "ggoQmMxosnrqkeCz";
   "request_number"?: number;
   "session_id"?: string;
 }
@@ -149191,8 +157693,25 @@ export interface FanaticsSearchParams {
   "sort"?: string;
 }
 
+export type FanaticsCollectFanaticscollectAuctionCalendarResponse = CrawloraResponse<ModelFanaticscollectAuctionCalendarResponseDoc>;
+export interface FanaticsCollectFanaticscollectAuctionCalendarParams {
+}
+
 export type FanaticsCollectFanaticscollectAuctionsResponse = CrawloraResponse<ModelFanaticscollectAuctionsResponseDoc>;
 export interface FanaticsCollectFanaticscollectAuctionsParams {
+}
+
+export type FanaticsCollectFanaticscollectCardCatalogItemResponse = CrawloraResponse<ModelFanaticscollectCardCatalogItemResponseDoc>;
+export interface FanaticsCollectFanaticscollectCardCatalogItemParams {
+  "variant_id": string;
+  "cert_number"?: string;
+  "parallel_id"?: string;
+}
+
+export type FanaticsCollectFanaticscollectCardCatalogSearchResponse = CrawloraResponse<ModelFanaticscollectCardCatalogSearchResponseDoc>;
+export interface FanaticsCollectFanaticscollectCardCatalogSearchParams {
+  "q": string;
+  "limit"?: number;
 }
 
 export type FanaticsCollectFanaticscollectCategoriesResponse = CrawloraResponse<ModelFanaticscollectCategoriesResponseDoc>;
@@ -149273,6 +157792,13 @@ export interface FanaticsCollectFanaticscollectSearchParams {
   "min_grade"?: number;
   "max_grade"?: number;
   "sort"?: "recommended" | "recently_added" | "best_deals" | "lot_number" | "lowest_price" | "highest_price" | "best_value" | "earliest_year" | "latest_year" | "earliest_sale_date" | "latest_sale_date";
+  "page"?: number;
+  "per_page"?: number;
+}
+
+export type FanaticsCollectFanaticscollectSearchSuggestionsResponse = CrawloraResponse<ModelFanaticscollectSearchSuggestionsResponseDoc>;
+export interface FanaticsCollectFanaticscollectSearchSuggestionsParams {
+  "q"?: string;
   "page"?: number;
   "per_page"?: number;
 }
@@ -150401,12 +158927,12 @@ export interface FlashscoreMatchDartsParams {
   "id": string;
 }
 
-export type FlashscoreMatchH2HResponse = CrawloraResponse<ModelFlashscoreResponseDoc>;
+export type FlashscoreMatchH2HResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreMatchH2Hresponse }>;
 export interface FlashscoreMatchH2HParams {
   "id": string;
 }
 
-export type FlashscoreMatchHighlightsResponse = CrawloraResponse<ModelFlashscoreResponseDoc>;
+export type FlashscoreMatchHighlightsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreMatchHighlightsResponse }>;
 export interface FlashscoreMatchHighlightsParams {
   "id": string;
 }
@@ -150416,7 +158942,7 @@ export interface FlashscoreMatchIncidentsParams {
   "id": string;
 }
 
-export type FlashscoreMatchInfoResponse = CrawloraResponse<ModelFlashscoreResponseDoc>;
+export type FlashscoreMatchInfoResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreMatchInfoResponse }>;
 export interface FlashscoreMatchInfoParams {
   "id": string;
 }
@@ -150477,13 +159003,13 @@ export interface FlashscoreMatchReportParams {
   "id": string;
 }
 
-export type FlashscoreMatchStandingsResponse = CrawloraResponse<ModelFlashscoreResponseDoc>;
+export type FlashscoreMatchStandingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreMatchStandingsResponse }>;
 export interface FlashscoreMatchStandingsParams {
   "id": string;
   "view"?: "overall" | "home" | "away" | "form_overall" | "overunder_overall" | "form_home" | "form_away" | "top_scorers" | "htft_overall" | "htft_home" | "htft_away" | "live_overall" | "overunder_home" | "overunder_away";
 }
 
-export type FlashscoreMatchStatsResponse = CrawloraResponse<ModelFlashscoreResponseDoc>;
+export type FlashscoreMatchStatsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreMatchStatsResponse }>;
 export interface FlashscoreMatchStatsParams {
   "id": string;
 }
@@ -150572,12 +159098,12 @@ export type FlashscoreRankingCategoriesResponse = CrawloraResponse<ModelFlashsco
 export interface FlashscoreRankingCategoriesParams {
 }
 
-export type FlashscoreRankingsResponse = CrawloraResponse<ModelFlashscoreRankingResponseDoc>;
+export type FlashscoreRankingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreRankingResponse }>;
 export interface FlashscoreRankingsParams {
   "category": "fifa" | "tennis-atp" | "tennis-wta" | "tennis-atp-race" | "tennis-wta-race" | "tennis-atp-doubles" | "tennis-wta-doubles" | "tennis-atp-doubles-race" | "tennis-wta-doubles-race" | "badminton-bwf-singles-men" | "badminton-bwf-singles-women" | "badminton-bwf-doubles-men" | "badminton-bwf-doubles-women" | "badminton-bwf-mixed-doubles" | "golf-owgr" | "golf-wwgr" | "golf-pga-fedexcup" | "golf-pga-money" | "golf-dp-world-tour" | "golf-lpga" | "golf-asian-tour" | "golf-japan-tour" | "golf-sunshine-tour" | "golf-korn-ferry" | "golf-champions-tour" | "darts-world-ranking" | "snooker-world-ranking" | "tennis-atp-live" | "tennis-wta-live" | "tennis-atp-race-live" | "tennis-wta-race-live" | "tennis-atp-doubles-live" | "tennis-wta-doubles-live" | "tennis-atp-doubles-race-live" | "tennis-wta-doubles-race-live";
 }
 
-export type FlashscoreScoresResponse = CrawloraResponse<ModelFlashscoreResponseDoc>;
+export type FlashscoreScoresResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreScoresResponse }>;
 export interface FlashscoreScoresParams {
   "sport": "football" | "tennis" | "basketball" | "hockey" | "golf" | "formula-1" | "baseball" | "snooker" | "american-football" | "aussie-rules" | "badminton" | "bandy" | "beach-soccer" | "beach-volleyball" | "boxing" | "cricket" | "cycling" | "darts" | "esports" | "field-hockey" | "floorball" | "futsal" | "handball" | "horse-racing" | "kabaddi" | "mma" | "motorsport" | "netball" | "pesapallo" | "rugby-league" | "rugby-union" | "table-tennis" | "volleyball" | "water-polo" | "winter-sports" | "moto-racing" | "ski-jumping" | "alpine-skiing" | "cross-country-skiing" | "biathlon";
   "day_offset"?: number;
@@ -150650,7 +159176,7 @@ export interface FlashscoreTournamentDrawParams {
   "stage_id": string;
 }
 
-export type FlashscoreTournamentEventsResponse = CrawloraResponse<ModelFlashscoreTournamentEventsResponseDoc>;
+export type FlashscoreTournamentEventsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreTournamentEventsResponse }>;
 export interface FlashscoreTournamentEventsParams {
   "path": string;
   "page"?: number;
@@ -150668,7 +159194,7 @@ export interface FlashscoreTournamentSeasonsParams {
   "path": string;
 }
 
-export type FlashscoreTournamentStandingsResponse = CrawloraResponse<ModelFlashscoreTournamentStandingsResponseDoc>;
+export type FlashscoreTournamentStandingsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelFlashscoreTournamentStandingsResponse }>;
 export interface FlashscoreTournamentStandingsParams {
   "path": string;
   "view"?: "overall" | "home" | "away" | "form_overall" | "form_home" | "form_away" | "overunder_overall" | "overunder_home" | "overunder_away" | "htft_overall" | "htft_home" | "htft_away" | "top_scorers";
@@ -150877,7 +159403,7 @@ export interface Flightradar24AirportsCountryParams {
 
 export type Flightradar24AirportDisruptionsResponse = CrawloraResponse<ModelFlightradar24Flightradar24ResponseDoc>;
 export interface Flightradar24AirportDisruptionsParams {
-  "continent"?: "worldwide" | "europe" | "north-america" | "south-america" | "asia" | "africa" | "oceania" | "antarctica";
+  "continent"?: "worldwide" | "europe" | "north-america" | "south-america" | "asia" | "africa" | "oceania";
   "period"?: "live" | "today" | "yesterday" | "tomorrow";
   "type"?: "arrivals" | "departures" | "both";
   "indices"?: boolean;
@@ -152640,66 +161166,31 @@ export interface GdeltTonechartParams {
   "to"?: string;
 }
 
-export type GdeltTvConceptEntitiesResponse = CrawloraResponse<ModelGdeltTvCapNlpEntityDetailsResponseDoc>;
-export interface GdeltTvConceptEntitiesParams {
-  "limit"?: number;
-}
-
 export type GdeltTvSearchResponse = CrawloraResponse<ModelGdeltTvSearchResponseDoc>;
 export interface GdeltTvSearchParams {
   "transcript"?: Array<string>;
   "caption"?: Array<string>;
-  "concept"?: Array<string>;
   "onscreen_text"?: Array<string>;
-  "visual"?: Array<string>;
   "exclude_transcript"?: Array<string>;
   "exclude_caption"?: Array<string>;
-  "exclude_concept"?: Array<string>;
   "exclude_onscreen_text"?: Array<string>;
-  "exclude_visual"?: Array<string>;
-  "station": "CNN" | "MSNBC" | "FOXNEWS" | "BBCNEWS" | "KGO" | "KPIX" | "KNTV";
-  "show"?: string;
-  "day_of_week"?: number;
+  "station": string;
   "timespan"?: string;
   "from"?: string;
   "to"?: string;
-  "sort"?: "relevance" | "datedesc" | "dateasc";
+  "sort"?: "datedesc";
   "maxrecords"?: number;
-}
-
-export type GdeltTvShowchartResponse = CrawloraResponse<ModelGdeltTvShowChartResponseDoc>;
-export interface GdeltTvShowchartParams {
-  "transcript"?: Array<string>;
-  "caption"?: Array<string>;
-  "concept"?: Array<string>;
-  "onscreen_text"?: Array<string>;
-  "visual"?: Array<string>;
-  "exclude_transcript"?: Array<string>;
-  "exclude_caption"?: Array<string>;
-  "exclude_concept"?: Array<string>;
-  "exclude_onscreen_text"?: Array<string>;
-  "exclude_visual"?: Array<string>;
-  "station": Array<"CNN" | "MSNBC" | "FOXNEWS" | "BBCNEWS" | "KGO" | "KPIX" | "KNTV">;
-  "show"?: string;
-  "timespan"?: string;
-  "from"?: string;
-  "to"?: string;
 }
 
 export type GdeltTvStationchartResponse = CrawloraResponse<ModelGdeltTvStationChartResponseDoc>;
 export interface GdeltTvStationchartParams {
   "transcript"?: Array<string>;
   "caption"?: Array<string>;
-  "concept"?: Array<string>;
   "onscreen_text"?: Array<string>;
-  "visual"?: Array<string>;
   "exclude_transcript"?: Array<string>;
   "exclude_caption"?: Array<string>;
-  "exclude_concept"?: Array<string>;
   "exclude_onscreen_text"?: Array<string>;
-  "exclude_visual"?: Array<string>;
-  "station": Array<"CNN" | "MSNBC" | "FOXNEWS" | "BBCNEWS" | "KGO" | "KPIX" | "KNTV">;
-  "show"?: string;
+  "station": Array<string>;
   "timespan"?: string;
   "from"?: string;
   "to"?: string;
@@ -152707,48 +161198,18 @@ export interface GdeltTvStationchartParams {
 
 export type GdeltTvStationdetailsResponse = CrawloraResponse<ModelGdeltTvStationDetailsResponseDoc>;
 export interface GdeltTvStationdetailsParams {
+  "match_channel"?: "transcript" | "onscreen_text";
 }
 
 export type GdeltTvTimelineResponse = CrawloraResponse<ModelGdeltTvTimelineResponseDoc>;
 export interface GdeltTvTimelineParams {
   "transcript"?: Array<string>;
   "caption"?: Array<string>;
-  "concept"?: Array<string>;
   "onscreen_text"?: Array<string>;
-  "visual"?: Array<string>;
   "exclude_transcript"?: Array<string>;
   "exclude_caption"?: Array<string>;
-  "exclude_concept"?: Array<string>;
   "exclude_onscreen_text"?: Array<string>;
-  "exclude_visual"?: Array<string>;
-  "station": "CNN" | "MSNBC" | "FOXNEWS" | "BBCNEWS" | "KGO" | "KPIX" | "KNTV";
-  "show"?: string;
-  "timespan"?: string;
-  "from"?: string;
-  "to"?: string;
-}
-
-export type GdeltTvVisualEntitiesResponse = CrawloraResponse<ModelGdeltTvVisualEntityDetailsResponseDoc>;
-export interface GdeltTvVisualEntitiesParams {
-  "limit"?: number;
-}
-
-export type GdeltTvWordcloudResponse = CrawloraResponse<ModelGdeltTvWordCloudResponseDoc>;
-export interface GdeltTvWordcloudParams {
-  "channel": "transcript" | "caption" | "concept" | "onscreen_text" | "visual";
-  "transcript"?: Array<string>;
-  "caption"?: Array<string>;
-  "concept"?: Array<string>;
-  "onscreen_text"?: Array<string>;
-  "visual"?: Array<string>;
-  "exclude_transcript"?: Array<string>;
-  "exclude_caption"?: Array<string>;
-  "exclude_concept"?: Array<string>;
-  "exclude_onscreen_text"?: Array<string>;
-  "exclude_visual"?: Array<string>;
-  "station": "CNN" | "MSNBC" | "FOXNEWS" | "BBCNEWS" | "KGO" | "KPIX" | "KNTV";
-  "show"?: string;
-  "day_of_week"?: string;
+  "station": string;
   "timespan"?: string;
   "from"?: string;
   "to"?: string;
@@ -153872,6 +162333,16 @@ export interface GoogleLensVisualParams {
   "lang"?: string;
 }
 
+export type GoogleMapAutocompleteResponse = CrawloraResponse<ModelGoogleMapAutocompleteResponseDoc>;
+export interface GoogleMapAutocompleteParams {
+  "q": string;
+  "country"?: string;
+  "language"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
+  "radius"?: number;
+}
+
 export type GoogleMapPlaceResponse = CrawloraResponse<ModelGoogleMapPlaceResponseDoc>;
 export interface GoogleMapPlaceParams {
   "place_id": string;
@@ -153886,6 +162357,7 @@ export interface GoogleMapPlacePhotosParams {
 export type GoogleMapPlaceReviewsResponse = CrawloraResponse<ModelGoogleMapPlaceReviewsResponseDoc>;
 export interface GoogleMapPlaceReviewsParams {
   "place_id": string;
+  "sort"?: "most_relevant" | "newest" | "highest_rated" | "lowest_rated";
   "limit"?: number;
 }
 
@@ -155033,6 +163505,54 @@ export interface GymsharkSitemapsParams {
 
 export type GymsharkStoreResponse = CrawloraResponse<ModelShopifybrandsStoreResponseDoc>;
 export interface GymsharkStoreParams {
+}
+
+export type HackerNewsHackernewsItemResponse = CrawloraResponse<ModelHackernewsItemResponseDoc>;
+export interface HackerNewsHackernewsItemParams {
+  "id": string;
+}
+
+export type HackerNewsHackernewsItemTreeResponse = CrawloraResponse<ModelHackernewsItemTreeResponseDoc>;
+export interface HackerNewsHackernewsItemTreeParams {
+  "id": string;
+}
+
+export type HackerNewsHackernewsMaxitemResponse = CrawloraResponse<ModelHackernewsMaxItemResponseDoc>;
+export interface HackerNewsHackernewsMaxitemParams {
+}
+
+export type HackerNewsHackernewsSearchResponse = CrawloraResponse<ModelHackernewsSearchResponseDoc>;
+export interface HackerNewsHackernewsSearchParams {
+  "query"?: string;
+  "tags"?: string;
+  "numericFilters"?: string;
+  "page"?: number;
+  "hitsPerPage"?: number;
+  "restrictSearchableAttributes"?: string;
+}
+
+export type HackerNewsHackernewsSearchByDateResponse = CrawloraResponse<ModelHackernewsSearchResponseDoc>;
+export interface HackerNewsHackernewsSearchByDateParams {
+  "query"?: string;
+  "tags"?: string;
+  "numericFilters"?: string;
+  "page"?: number;
+  "hitsPerPage"?: number;
+  "restrictSearchableAttributes"?: string;
+}
+
+export type HackerNewsHackernewsStoriesResponse = CrawloraResponse<ModelHackernewsStoriesResponseDoc>;
+export interface HackerNewsHackernewsStoriesParams {
+  "type": "top" | "new" | "best" | "ask" | "show" | "job";
+}
+
+export type HackerNewsHackernewsUpdatesResponse = CrawloraResponse<ModelHackernewsUpdatesResponseDoc>;
+export interface HackerNewsHackernewsUpdatesParams {
+}
+
+export type HackerNewsHackernewsUserResponse = CrawloraResponse<ModelHackernewsUserResponseDoc>;
+export interface HackerNewsHackernewsUserParams {
+  "id": string;
 }
 
 export type HarvardBusinessReviewHbrArticleResponse = CrawloraResponse<ModelHbrArticleResponseDoc>;
@@ -158578,6 +167098,7 @@ export interface KreamBrandProductsParams {
   "tab"?: string;
   "sort"?: "popular_score" | "male_popularity" | "female_popularity" | "discount_rate" | "pricepremium" | "pricepremium[asc]" | "lowest_ask" | "highest_bid" | "wish" | "style_tags" | "date_released";
   "shop_category_id"?: string;
+  "collection"?: "Luxury" | "Contemporary" | "Vintage";
   "delivery_method"?: string;
   "gender"?: string;
   "sneakers_size"?: string;
@@ -158607,6 +167128,8 @@ export interface KreamCategoryProductsParams {
   "sub"?: string;
   "sort"?: "popular_score" | "male_popularity" | "female_popularity" | "discount_rate" | "pricepremium" | "pricepremium[asc]" | "lowest_ask" | "highest_bid" | "wish" | "style_tags" | "date_released";
   "brand_name"?: string;
+  "brand_filter_id"?: string;
+  "collection"?: "Luxury" | "Contemporary" | "Vintage";
   "delivery_method"?: string;
   "gender"?: string;
   "sneakers_size"?: string;
@@ -158654,10 +167177,12 @@ export interface KreamProductRelatedParams {
 
 export type KreamSearchResponse = CrawloraResponse<ModelKreamListingResponseDoc>;
 export interface KreamSearchParams {
-  "keyword": string;
+  "keyword"?: string;
   "sort"?: "recommend" | "popular_score" | "male_popularity" | "female_popularity" | "discount_rate" | "pricepremium" | "pricepremium[asc]" | "lowest_ask" | "highest_bid" | "wish" | "style_tags" | "date_released";
   "shop_category_id"?: string;
   "brand_name"?: string;
+  "brand_filter_id"?: string;
+  "collection"?: "Luxury" | "Contemporary" | "Vintage";
   "delivery_method"?: string;
   "gender"?: string;
   "sneakers_size"?: string;
@@ -158758,6 +167283,35 @@ export type KrogerSuggestResponse = CrawloraResponse<ModelKrogerSuggestResponseD
 export interface KrogerSuggestParams {
   "query"?: string;
   "location_id"?: string;
+}
+
+export type KworbRadioResponse = CrawloraResponse<ModelKworbRadioResponseDoc>;
+export interface KworbRadioParams {
+  "date"?: string;
+}
+
+export type KworbSpotifyChartResponse = CrawloraResponse<ModelKworbChartResponseDoc>;
+export interface KworbSpotifyChartParams {
+  "country"?: "global" | "us" | "gb" | "ad" | "ae" | "ar" | "at" | "au" | "be" | "bg" | "bo" | "br" | "by" | "ca" | "ch" | "cl" | "co" | "cr" | "cy" | "cz" | "de" | "dk" | "do" | "ec" | "ee" | "eg" | "es" | "fi" | "fr" | "gr" | "gt" | "hk" | "hn" | "hu" | "id" | "ie" | "il" | "in" | "is" | "it" | "jp" | "kr" | "kz" | "lt" | "lu" | "lv" | "ma" | "mt" | "mx" | "my" | "ng" | "ni" | "nl" | "no" | "nz" | "pa" | "pe" | "ph" | "pk" | "pl" | "pt" | "py" | "ro" | "ru" | "sa" | "se" | "sg" | "sk" | "sv" | "th" | "tr" | "tw" | "ua" | "uy" | "ve" | "vn" | "za";
+  "period"?: "daily" | "weekly";
+}
+
+export type KworbSpotifyCountriesResponse = CrawloraResponse<ModelKworbCountriesResponseDoc>;
+export interface KworbSpotifyCountriesParams {
+}
+
+export type KworbSpotifyTotalsResponse = CrawloraResponse<ModelKworbTotalsResponseDoc>;
+export interface KworbSpotifyTotalsParams {
+  "country"?: "global" | "us" | "gb" | "ad" | "ae" | "ar" | "at" | "au" | "be" | "bg" | "bo" | "br" | "by" | "ca" | "ch" | "cl" | "co" | "cr" | "cy" | "cz" | "de" | "dk" | "do" | "ec" | "ee" | "eg" | "es" | "fi" | "fr" | "gr" | "gt" | "hk" | "hn" | "hu" | "id" | "ie" | "il" | "in" | "is" | "it" | "jp" | "kr" | "kz" | "lt" | "lu" | "lv" | "ma" | "mt" | "mx" | "my" | "ng" | "ni" | "nl" | "no" | "nz" | "pa" | "pe" | "ph" | "pk" | "pl" | "pt" | "py" | "ro" | "ru" | "sa" | "se" | "sg" | "sk" | "sv" | "th" | "tr" | "tw" | "ua" | "uy" | "ve" | "vn" | "za";
+  "period"?: "daily" | "weekly";
+  "page"?: number;
+  "per_page"?: number;
+}
+
+export type KworbSpotifyTrackResponse = CrawloraResponse<ModelKworbTrackResponseDoc>;
+export interface KworbSpotifyTrackParams {
+  "track_id": string;
+  "period"?: "daily" | "weekly";
 }
 
 export type KylieCosmeticsKyliecosmeticsCollectionsResponse = CrawloraResponse<ModelShopifybrandsCollectionsResponseDoc>;
@@ -159827,6 +168381,12 @@ export interface LinkedInLinkedinProductsSearchParams {
 export type LinkedInLinkedinShowcaseResponse = CrawloraResponse<ModelLinkedinShowcaseResponseDoc>;
 export interface LinkedInLinkedinShowcaseParams {
   "id": string;
+}
+
+export type LinkmePageResponse = CrawloraResponse<ModelLinkinbioLinkmePageResponseDoc>;
+export interface LinkmePageParams {
+  "url"?: string;
+  "username"?: string;
 }
 
 export type LiquipediaAllPagesResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelLiquipediaResponse }>;
@@ -167239,6 +175799,12 @@ export type PhysOrgPhysorgSectionsResponse = CrawloraResponse<ModelPublicnewsSec
 export interface PhysOrgPhysorgSectionsParams {
 }
 
+export type PillarPageResponse = CrawloraResponse<ModelLinkinbioPillarPageResponseDoc>;
+export interface PillarPageParams {
+  "url"?: string;
+  "username"?: string;
+}
+
 export type PineDramaPinedramaBrowseResponse = CrawloraResponse<ModelPinedramaBrowseResponseDoc>;
 export interface PineDramaPinedramaBrowseParams {
   "cursor"?: string;
@@ -172152,6 +180718,15 @@ export interface SofaScoreSofascoreDailyCategoriesParams {
   "timezone_offset"?: number;
 }
 
+export type SofaScoreSofascoreDayMatchesResponse = CrawloraResponse<ModelSofascoreMatchesResponseDoc>;
+export interface SofaScoreSofascoreDayMatchesParams {
+  "category_id": string;
+  "date": string;
+  "parts"?: string;
+  "cursor"?: string;
+  "page_size"?: number;
+}
+
 export type SofaScoreSofascoreDefaultTournamentsResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelSofascoreRawFeedResponse }>;
 export interface SofaScoreSofascoreDefaultTournamentsParams {
   "country": string;
@@ -172541,6 +181116,15 @@ export interface SofaScoreSofascoreSeasonEventsParams {
   "season": string;
   "direction": "next" | "last";
   "page"?: number;
+}
+
+export type SofaScoreSofascoreSeasonMatchesResponse = CrawloraResponse<ModelSofascoreMatchesResponseDoc>;
+export interface SofaScoreSofascoreSeasonMatchesParams {
+  "id": string;
+  "season": string;
+  "parts"?: string;
+  "cursor"?: string;
+  "page_size"?: number;
 }
 
 export type SofaScoreSofascoreSportsResponse = CrawloraResponse<ModelSofascoreSportsResponseDoc>;
@@ -174250,6 +182834,12 @@ export interface SpotifyTracksSearchParams {
   "include_episode_content_ratings_v2"?: boolean;
 }
 
+export type StanPageResponse = CrawloraResponse<ModelLinkinbioStanPageResponseDoc>;
+export interface StanPageParams {
+  "url"?: string;
+  "username"?: string;
+}
+
 export type EveningStandardStandardArticleResponse = CrawloraResponse<ModelPublicnewsArticleResponseDoc>;
 export interface EveningStandardStandardArticleParams {
   "url": string;
@@ -174274,14 +182864,14 @@ export type EveningStandardStandardSectionsResponse = CrawloraResponse<ModelPubl
 export interface EveningStandardStandardSectionsParams {
 }
 
-export type StaplesCategoryResponse = CrawloraResponse<ModelStaplesStaplesResponseDoc>;
+export type StaplesCategoryResponse = CrawloraResponse<ModelStaplesCategoryResponseDoc>;
 export interface StaplesCategoryParams {
   "category_id": string;
   "filter_hash"?: string;
   "page"?: number;
 }
 
-export type StaplesProductResponse = CrawloraResponse<ModelStaplesStaplesResponseDoc>;
+export type StaplesProductResponse = CrawloraResponse<ModelStaplesProductResponseDoc>;
 export interface StaplesProductParams {
   "product_id": string;
 }
@@ -174346,12 +182936,51 @@ export interface SteamAppParams {
   "filters"?: string;
 }
 
+export type SteamAppDepotsResponse = CrawloraResponse<ModelSteamAppDepotsResponseDoc>;
+export interface SteamAppDepotsParams {
+  "appid": string;
+  "branch"?: string;
+}
+
 export type SteamAppDlcResponse = CrawloraResponse<ModelSteamAppDlcresponseDoc>;
 export interface SteamAppDlcParams {
   "appid": string;
   "count"?: number;
   "cc"?: string;
   "l"?: string;
+}
+
+export type SteamAppEventsResponse = CrawloraResponse<ModelSteamAppEventsResponseDoc>;
+export interface SteamAppEventsParams {
+  "appid": string;
+  "category"?: "all" | "news" | "events" | "streaming" | "updates" | "releases" | "sales";
+  "since"?: string;
+  "count"?: number;
+  "cursor"?: string;
+  "maxlength"?: number;
+  "l"?: "english" | "german" | "french" | "italian" | "koreana" | "spanish" | "schinese" | "tchinese" | "russian" | "thai" | "japanese" | "portuguese" | "polish" | "danish" | "dutch" | "finnish" | "norwegian" | "swedish" | "hungarian" | "czech" | "romanian" | "turkish" | "brazilian" | "bulgarian" | "greek" | "arabic" | "ukrainian" | "latam" | "vietnamese" | "sc_schinese" | "indonesian" | "malay";
+}
+
+export type SteamAppFollowersResponse = CrawloraResponse<ModelSteamAppFollowersResponseDoc>;
+export interface SteamAppFollowersParams {
+  "appid": string;
+}
+
+export type SteamAppInfoResponse = CrawloraResponse<ModelSteamAppInfoResponseDoc>;
+export interface SteamAppInfoParams {
+  "appid": string;
+}
+
+export type SteamAppUpdatesResponse = CrawloraResponse<ModelSteamAppUpdatesResponseDoc>;
+export interface SteamAppUpdatesParams {
+  "appid": string;
+  "type"?: "all" | "small" | "regular" | "major";
+  "patch_notes_only"?: boolean;
+  "since"?: string;
+  "count"?: number;
+  "cursor"?: string;
+  "maxlength"?: number;
+  "l"?: "english" | "german" | "french" | "italian" | "koreana" | "spanish" | "schinese" | "tchinese" | "russian" | "thai" | "japanese" | "portuguese" | "polish" | "danish" | "dutch" | "finnish" | "norwegian" | "swedish" | "hungarian" | "czech" | "romanian" | "turkish" | "brazilian" | "bulgarian" | "greek" | "arabic" | "ukrainian" | "latam" | "vietnamese" | "sc_schinese" | "indonesian" | "malay";
 }
 
 export type SteamAppMediaResponse = CrawloraResponse<ModelSteamAppMediaResponseDoc>;
@@ -174368,6 +182997,45 @@ export interface SteamAppMediaDiscoveryParams {
   "appid": string;
 }
 
+export type SteamBundleResponse = CrawloraResponse<ModelSteamBundleResponseDoc>;
+export interface SteamBundleParams {
+  "bundleid": string;
+  "cc"?: string;
+  "l"?: string;
+}
+
+export type SteamCatalogResponse = CrawloraResponse<ModelSteamCatalogResponseDoc>;
+export interface SteamCatalogParams {
+  "sort"?: "top_sellers" | "global_top_sellers" | "most_wishlisted" | "most_played" | "highest_rated" | "lowest_rated" | "newest" | "name" | "appid";
+  "state"?: "released" | "coming_soon" | "all";
+  "types"?: string;
+  "tags"?: string;
+  "any_tags"?: string;
+  "exclude_tags"?: string;
+  "categories"?: string;
+  "price"?: "any" | "free" | "paid";
+  "min_discount"?: number;
+  "discount_ends_within"?: number;
+  "released_from"?: string;
+  "released_to"?: string;
+  "min_rating"?: "overwhelmingly_negative" | "very_negative" | "negative" | "mostly_negative" | "mixed" | "mostly_positive" | "positive" | "very_positive" | "overwhelmingly_positive";
+  "deck"?: string;
+  "platforms"?: string;
+  "content_descriptors"?: string;
+  "exclude_content_descriptors"?: string;
+  "parent_appid"?: string;
+  "mod_for_appid"?: string;
+  "start"?: number;
+  "count"?: number;
+  "cc"?: string;
+  "l"?: string;
+}
+
+export type SteamCategoriesResponse = CrawloraResponse<ModelSteamCategoriesResponseDoc>;
+export interface SteamCategoriesParams {
+  "l"?: string;
+}
+
 export type SteamCategoryResponse = CrawloraResponse<ModelSteamCategoryBrowseResponseDoc>;
 export interface SteamCategoryParams {
   "slug": string;
@@ -174378,6 +183046,11 @@ export interface SteamCategoryParams {
   "count"?: number;
   "cc"?: string;
   "l"?: string;
+}
+
+export type SteamChangesResponse = CrawloraResponse<ModelSteamChangesResponseDoc>;
+export interface SteamChangesParams {
+  "since"?: number;
 }
 
 export type SteamChartsBestOfYearResponse = CrawloraResponse<ModelSteamBestOfYearResponseDoc>;
@@ -174478,6 +183151,36 @@ export interface SteamCreatorWorkshopDiscoveryParams {
   "profile": string;
   "section"?: "items" | "collections" | "merchandise";
   "appid"?: string;
+}
+
+export type SteamCuratorResponse = CrawloraResponse<ModelSteamCuratorResponseDoc>;
+export interface SteamCuratorParams {
+  "curator_id": string;
+}
+
+export type SteamCuratorListsResponse = CrawloraResponse<ModelSteamCuratorListsResponseDoc>;
+export interface SteamCuratorListsParams {
+  "curator_id": string;
+  "start"?: number;
+  "count"?: number;
+}
+
+export type SteamCuratorReviewsResponse = CrawloraResponse<ModelSteamCuratorReviewsResponseDoc>;
+export interface SteamCuratorReviewsParams {
+  "curator_id": string;
+  "sort"?: "recent" | "topsellers" | "newreleases" | "discounted";
+  "verdict"?: "all" | "recommended" | "not_recommended" | "informational";
+  "tags"?: string;
+  "start"?: number;
+  "count"?: number;
+  "cc"?: string;
+}
+
+export type SteamCuratorsResponse = CrawloraResponse<ModelSteamCuratorsResponseDoc>;
+export interface SteamCuratorsParams {
+  "state"?: "active" | "all";
+  "start"?: number;
+  "count"?: number;
 }
 
 export type SteamDiscussionBoardsResponse = CrawloraResponse<ModelSteamDiscussionBoardsResponseDoc>;
@@ -174623,9 +183326,41 @@ export interface SteamPackageParams {
   "l"?: string;
 }
 
+export type SteamPackageContentsResponse = CrawloraResponse<ModelSteamPackageContentsResponseDoc>;
+export interface SteamPackageContentsParams {
+  "packageid": string;
+}
+
 export type SteamPlayersResponse = CrawloraResponse<ModelSteamPlayersResponseDoc>;
 export interface SteamPlayersParams {
   "appid": string;
+}
+
+export type SteamPointsShopAppsResponse = CrawloraResponse<ModelSteamPointsShopAppsResponseDoc>;
+export interface SteamPointsShopAppsParams {
+  "events_only"?: boolean;
+  "open_only"?: boolean;
+  "start"?: number;
+  "count"?: number;
+}
+
+export type SteamPointsShopItemsResponse = CrawloraResponse<ModelSteamPointsShopItemsResponseDoc>;
+export interface SteamPointsShopItemsParams {
+  "appids"?: string;
+  "type"?: "background" | "emoticon" | "sticker" | "chat_effect" | "mini_profile_background" | "avatar_frame" | "animated_avatar" | "profile" | "keyboard_skin" | "startup_movie" | "badge" | "bundle";
+  "filter"?: "any" | "animated" | "still" | "profile_bundle" | "tiled";
+  "search"?: string;
+  "tags"?: string;
+  "sort"?: "newest" | "popular";
+  "include_unavailable"?: boolean;
+  "count"?: number;
+  "cursor"?: string;
+  "l"?: string;
+}
+
+export type SteamPromotionsResponse = CrawloraResponse<ModelSteamPromotionsResponseDoc>;
+export interface SteamPromotionsParams {
+  "cc"?: string;
 }
 
 export type SteamReviewsResponse = CrawloraResponse<ModelSteamReviewsResponseDoc>;
@@ -174653,14 +183388,37 @@ export interface SteamSearchParams {
   "l"?: string;
 }
 
+export type SteamSearchFiltersResponse = CrawloraResponse<ModelSteamSearchFiltersResponseDoc>;
+export interface SteamSearchFiltersParams {
+  "l"?: string;
+  "cc"?: string;
+}
+
 export type SteamSearchResultsResponse = CrawloraResponse<ModelSteamSearchResultsResponseDoc>;
 export interface SteamSearchResultsParams {
   "term": string;
   "start"?: number;
   "count"?: number;
-  "sort_by"?: "Relevance" | "Released_DESC" | "Name_ASC" | "Price_ASC" | "Price_DESC" | "Reviews_DESC";
+  "sort_by"?: "Relevance" | "Released_DESC" | "Name_ASC" | "Price_ASC" | "Price_DESC" | "Reviews_DESC" | "DeckCompatDate_DESC";
   "cc"?: string;
   "l"?: string;
+}
+
+export type SteamStatsBandwidthResponse = CrawloraResponse<ModelSteamBandwidthResponseDoc>;
+export interface SteamStatsBandwidthParams {
+}
+
+export type SteamStatsDownloadsResponse = CrawloraResponse<ModelSteamDownloadStatsResponseDoc>;
+export interface SteamStatsDownloadsParams {
+}
+
+export type SteamStatsDownloadsNetworksResponse = CrawloraResponse<ModelSteamDownloadNetworksResponseDoc>;
+export interface SteamStatsDownloadsNetworksParams {
+  "country": string;
+}
+
+export type SteamStatsUsersResponse = CrawloraResponse<ModelSteamUsersOnlineResponseDoc>;
+export interface SteamStatsUsersParams {
 }
 
 export type SteamSteamspyResponse = CrawloraResponse<ModelSteamSteamspyResponseDoc>;
@@ -174679,11 +183437,17 @@ export interface SteamTagsParams {
   "maxprice"?: string;
   "specials"?: boolean;
   "hidef2p"?: boolean;
-  "deck_compatibility"?: "1" | "2" | "3";
+  "deck_compatibility"?: string;
   "vrsupport"?: string;
+  "unvrsupport"?: string;
+  "controllersupport"?: string;
+  "accessibility"?: string;
+  "developer"?: string;
+  "publisher"?: string;
+  "franchise"?: string;
   "filter"?: "globaltopsellers" | "topsellers" | "popularnew" | "comingsoon" | "popularwishlist" | "popularcomingsoon" | "weeklongdeals";
   "supportedlang"?: string;
-  "sort_by"?: "Relevance" | "Released_DESC" | "Name_ASC" | "Price_ASC" | "Price_DESC" | "Reviews_DESC";
+  "sort_by"?: "Relevance" | "Released_DESC" | "Name_ASC" | "Price_ASC" | "Price_DESC" | "Reviews_DESC" | "DeckCompatDate_DESC";
   "start"?: number;
   "count"?: number;
   "cc"?: string;
@@ -174737,6 +183501,30 @@ export interface SteamWorkshopCommentsParams {
   "owner_id": string;
   "start"?: number;
   "count"?: number;
+}
+
+export type SteamChartsSteamchartsAppResponse = CrawloraResponse<ModelSteamchartsAppResponseDoc>;
+export interface SteamChartsSteamchartsAppParams {
+  "appid": string;
+}
+
+export type SteamChartsSteamchartsAppHistoryResponse = CrawloraResponse<ModelSteamchartsHistoryResponseDoc>;
+export interface SteamChartsSteamchartsAppHistoryParams {
+  "appid": string;
+}
+
+export type SteamChartsSteamchartsSearchResponse = CrawloraResponse<ModelSteamchartsSearchResponseDoc>;
+export interface SteamChartsSteamchartsSearchParams {
+  "q": string;
+}
+
+export type SteamChartsSteamchartsTopResponse = CrawloraResponse<ModelSteamchartsTopResponseDoc>;
+export interface SteamChartsSteamchartsTopParams {
+  "page"?: number;
+}
+
+export type SteamChartsSteamchartsTrendingResponse = CrawloraResponse<ModelSteamchartsTrendingResponseDoc>;
+export interface SteamChartsSteamchartsTrendingParams {
 }
 
 export type SteveMaddenStevemaddenCollectionsResponse = CrawloraResponse<ModelShopifybrandsCollectionsResponseDoc>;
@@ -175518,6 +184306,12 @@ export interface TaiwanJobsTaiwanjobsSearchParams {
   "page_size"?: number;
 }
 
+export type TaplinkPageResponse = CrawloraResponse<ModelLinkinbioTaplinkPageResponseDoc>;
+export interface TaplinkPageParams {
+  "url"?: string;
+  "nickname"?: string;
+}
+
 export type TapTapTaptapAppResponse = CrawloraResponse<ModelTaptapAppResponse>;
 export interface TapTapTaptapAppParams {
   "id": string;
@@ -175608,6 +184402,260 @@ export interface TargetStoresParams {
   "place": string;
   "limit"?: number;
   "within"?: number;
+}
+
+export type TcdbBirthdaysResponse = CrawloraResponse<ModelTcdbBirthdaysResponseDoc>;
+export interface TcdbBirthdaysParams {
+  "month": number;
+  "day": number;
+  "limit"?: number;
+}
+
+export type TcdbCardResponse = CrawloraResponse<ModelTcdbCardResponseDoc>;
+export interface TcdbCardParams {
+  "path"?: string;
+  "url"?: string;
+  "set_id"?: string;
+  "card_id"?: string;
+}
+
+export type TcdbCardOfTheDayResponse = CrawloraResponse<ModelTcdbCardOfTheDayResponseDoc>;
+export interface TcdbCardOfTheDayParams {
+  "page"?: number;
+  "limit"?: number;
+}
+
+export type TcdbCardRankingsResponse = CrawloraResponse<ModelTcdbCardRankingsResponseDoc>;
+export interface TcdbCardRankingsParams {
+  "person_id"?: string;
+  "set_id"?: string;
+  "page"?: number;
+}
+
+export type TcdbCardSearchResponse = CrawloraResponse<ModelTcdbCardSearchResponseDoc>;
+export interface TcdbCardSearchParams {
+  "sport": "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "name"?: string;
+  "year"?: string;
+  "set_name"?: string;
+  "set_type"?: string;
+  "number"?: string;
+  "team"?: string;
+  "note"?: string;
+  "page"?: number;
+}
+
+export type TcdbCardShowResponse = CrawloraResponse<ModelTcdbCardShowResponseDoc>;
+export interface TcdbCardShowParams {
+  "id": string;
+}
+
+export type TcdbCardShowsResponse = CrawloraResponse<ModelTcdbCardShowsResponseDoc>;
+export interface TcdbCardShowsParams {
+  "state"?: string;
+  "country"?: string;
+}
+
+export type TcdbCardPricesResponse = CrawloraResponse<ModelTcdbCardPricesResponseDoc>;
+export interface TcdbCardPricesParams {
+  "set_id": string;
+  "card_id": string;
+}
+
+export type TcdbCompaniesResponse = CrawloraResponse<ModelTcdbCompaniesResponseDoc>;
+export interface TcdbCompaniesParams {
+  "limit"?: number;
+}
+
+export type TcdbFilterOptionsResponse = CrawloraResponse<ModelTcdbFilterOptionsResponseDoc>;
+export interface TcdbFilterOptionsParams {
+  "person_id"?: string;
+  "team_id"?: string;
+  "set_names"?: boolean;
+}
+
+export type TcdbGlossaryResponse = CrawloraResponse<ModelTcdbGlossaryResponseDoc>;
+export interface TcdbGlossaryParams {
+  "letter": string;
+}
+
+export type TcdbHallOfFameResponse = CrawloraResponse<ModelTcdbHallOfFameResponseDoc>;
+export interface TcdbHallOfFameParams {
+  "hall": "Australian Football Hall of Fame" | "Canadian Football Hall of Fame" | "Hockey Hall of Fame" | "ICC Cricket Hall of Fame" | "International Boxing Hall of Fame" | "International Motorsports Hall of Fame" | "International Professional Wrestling Hall of Fame" | "International Tennis Hall of Fame" | "Japanese Baseball Hall of Fame" | "Motorsports Hall of Fame of America" | "Naismith Memorial Basketball Hall of Fame" | "National Baseball Hall of Fame" | "National Soccer Hall of Fame" | "Pro Football Hall of Fame" | "Professional Wrestling Hall of Fame" | "UFC Hall of Fame" | "World Golf Hall of Fame";
+}
+
+export type TcdbInMemoriamResponse = CrawloraResponse<ModelTcdbInMemoriamResponseDoc>;
+export interface TcdbInMemoriamParams {
+  "sport"?: "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "year"?: number;
+  "page"?: number;
+}
+
+export type TcdbNamesResponse = CrawloraResponse<ModelTcdbNamesResponseDoc>;
+export interface TcdbNamesParams {
+  "sport": "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "letter": string;
+  "group_by"?: "name" | "city" | "country" | "state" | "college";
+}
+
+export type TcdbPersonResponse = CrawloraResponse<ModelTcdbPersonResponseDoc>;
+export interface TcdbPersonParams {
+  "id"?: string;
+  "path"?: string;
+  "url"?: string;
+  "team"?: string;
+  "year"?: string;
+  "card_type"?: string;
+  "number"?: string;
+  "note"?: string;
+  "set_name"?: string;
+  "brand"?: string;
+  "page"?: number;
+  "limit"?: number;
+}
+
+export type TcdbPublicationResponse = CrawloraResponse<ModelTcdbPublicationResponseDoc>;
+export interface TcdbPublicationParams {
+  "id": string;
+}
+
+export type TcdbPublicationsResponse = CrawloraResponse<ModelTcdbPublicationsResponseDoc>;
+export interface TcdbPublicationsParams {
+  "sport": "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "year"?: number;
+  "title"?: string;
+}
+
+export type TcdbReleasesResponse = CrawloraResponse<ModelTcdbReleasesResponseDoc>;
+export interface TcdbReleasesParams {
+  "limit"?: number;
+  "month"?: number;
+  "year"?: number;
+}
+
+export type TcdbSearchResponse = CrawloraResponse<ModelTcdbSearchResponseDoc>;
+export interface TcdbSearchParams {
+  "q": string;
+  "category"?: "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "limit"?: number;
+}
+
+export type TcdbSetResponse = CrawloraResponse<ModelTcdbSetResponseDoc>;
+export interface TcdbSetParams {
+  "id"?: string;
+  "path"?: string;
+  "url"?: string;
+  "limit"?: number;
+}
+
+export type TcdbSetIndexResponse = CrawloraResponse<ModelTcdbSetIndexResponseDoc>;
+export interface TcdbSetIndexParams {
+  "sport": "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "letter"?: string;
+}
+
+export type TcdbSetTypesResponse = CrawloraResponse<ModelTcdbSetTypesResponseDoc>;
+export interface TcdbSetTypesParams {
+  "sport": "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+}
+
+export type TcdbSetChecklistResponse = CrawloraResponse<ModelTcdbChecklistResponseDoc>;
+export interface TcdbSetChecklistParams {
+  "set_id": string;
+  "view"?: "all" | "rookies" | "hall_of_fame" | "errors_variations";
+  "team_id"?: string;
+  "note"?: string;
+  "page"?: number;
+}
+
+export type TcdbSetFiltersResponse = CrawloraResponse<ModelTcdbSetFiltersResponseDoc>;
+export interface TcdbSetFiltersParams {
+  "set_id": string;
+}
+
+export type TcdbSetImagesResponse = CrawloraResponse<ModelTcdbSetImagesResponseDoc>;
+export interface TcdbSetImagesParams {
+  "set_id": string;
+}
+
+export type TcdbSetInsertsResponse = CrawloraResponse<ModelTcdbInsertsResponseDoc>;
+export interface TcdbSetInsertsParams {
+  "set_id": string;
+}
+
+export type TcdbSetPricesResponse = CrawloraResponse<ModelTcdbSetPricesResponseDoc>;
+export interface TcdbSetPricesParams {
+  "set_id": string;
+  "page"?: number;
+}
+
+export type TcdbSetsResponse = CrawloraResponse<ModelTcdbSetsResponseDoc>;
+export interface TcdbSetsParams {
+  "sport": "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "year"?: string;
+  "brand"?: string;
+  "page"?: number;
+  "limit"?: number;
+}
+
+export type TcdbTaggedResponse = CrawloraResponse<ModelTcdbTaggedResponseDoc>;
+export interface TcdbTaggedParams {
+  "id"?: string;
+  "path"?: string;
+  "url"?: string;
+  "sport"?: "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "page"?: number;
+  "limit"?: number;
+}
+
+export type TcdbTagsResponse = CrawloraResponse<ModelTcdbTagsResponseDoc>;
+export interface TcdbTagsParams {
+}
+
+export type TcdbTeamResponse = CrawloraResponse<ModelTcdbTeamResponseDoc>;
+export interface TcdbTeamParams {
+  "id"?: string;
+  "path"?: string;
+  "url"?: string;
+  "year"?: string;
+  "card_type"?: string;
+  "number"?: string;
+  "note"?: string;
+  "set_name"?: string;
+  "brand"?: string;
+  "page"?: number;
+  "limit"?: number;
+}
+
+export type TcdbTeamPeopleResponse = CrawloraResponse<ModelTcdbTeamPeopleResponseDoc>;
+export interface TcdbTeamPeopleParams {
+  "team_id": string;
+  "view"?: "roster" | "all" | "hall_of_fame";
+  "year"?: string;
+}
+
+export type TcdbTeamsResponse = CrawloraResponse<ModelTcdbTeamsResponseDoc>;
+export interface TcdbTeamsParams {
+  "sport": "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+}
+
+export type TcdbTopCollectorsResponse = CrawloraResponse<ModelTcdbTopCollectorsResponseDoc>;
+export interface TcdbTopCollectorsParams {
+  "person_id"?: string;
+  "team_id"?: string;
+}
+
+export type TcdbTopSearchesResponse = CrawloraResponse<ModelTcdbTopSearchesResponseDoc>;
+export interface TcdbTopSearchesParams {
+  "period"?: "24h" | "7d" | "30d" | "6m";
+}
+
+export type TcdbTopSetsResponse = CrawloraResponse<ModelTcdbTopSetsResponseDoc>;
+export interface TcdbTopSetsParams {
+  "sport"?: "Baseball" | "Basketball" | "Boxing" | "Cricket" | "Football" | "Gaming" | "Golf" | "Hockey" | "Misc Sports" | "MMA" | "Multi-Sport" | "Non-Sport" | "Racing" | "Soccer" | "Tennis" | "Wrestling";
+  "brand"?: string;
+  "page"?: number;
+  "limit"?: number;
 }
 
 export type TcgplayerFiltersResponse = CrawloraResponse<ModelTcgplayerFiltersResponseDoc>;
@@ -176707,6 +185755,17 @@ export interface TiktokChallengeListParams {
   "cursor"?: number;
 }
 
+export type TiktokLiveCategoriesResponse = CrawloraResponse<ModelTiktokLiveCategoriesResponseDoc>;
+export interface TiktokLiveCategoriesParams {
+  "scene"?: "0" | "1";
+}
+
+export type TiktokLiveFeedResponse = CrawloraResponse<ModelTiktokLiveFeedResponseDoc>;
+export interface TiktokLiveFeedParams {
+  "tab"?: "for_you" | "recommended" | "gaming" | "lifestyle" | "section";
+  "tag"?: string;
+}
+
 export type TiktokMobileAnchorListResponse = CrawloraResponse<ModelTiktokmobileAnchorListResponseDoc>;
 export interface TiktokMobileAnchorListParams {
 }
@@ -177150,6 +186209,46 @@ export type TiktokSearchUserResponse = CrawloraResponse<ModelTiktokSearchUserRes
 export interface TiktokSearchUserParams {
   "keyword": string;
   "cursor"?: number;
+}
+
+export type TiktokShortdramaCategoriesResponse = CrawloraResponse<ModelTiktokShortDramaCategoriesResponseDoc>;
+export interface TiktokShortdramaCategoriesParams {
+}
+
+export type TiktokShortdramaCreatorResponse = CrawloraResponse<ModelTiktokShortDramaPageResponseDoc>;
+export interface TiktokShortdramaCreatorParams {
+  "sec_uid": string;
+  "cursor"?: string;
+  "count"?: number;
+}
+
+export type TiktokShortdramaDetailResponse = CrawloraResponse<ModelTiktokShortDramaDetailResponseDoc>;
+export interface TiktokShortdramaDetailParams {
+  "drama_id": string;
+}
+
+export type TiktokShortdramaEpisodesResponse = CrawloraResponse<ModelTiktokShortDramaEpisodesResponseDoc>;
+export interface TiktokShortdramaEpisodesParams {
+  "drama_id": string;
+  "cursor"?: string;
+  "count"?: number;
+}
+
+export type TiktokShortdramaListResponse = CrawloraResponse<ModelTiktokShortDramaPageResponseDoc>;
+export interface TiktokShortdramaListParams {
+  "tab"?: "all" | "trending" | "new" | "latest";
+  "genre"?: string;
+  "character"?: string;
+  "story"?: string;
+  "released"?: "7" | "30";
+  "cursor"?: string;
+  "count"?: number;
+}
+
+export type TiktokShortdramaRecommendationsResponse = CrawloraResponse<ModelTiktokShortDramaPageResponseDoc>;
+export interface TiktokShortdramaRecommendationsParams {
+  "drama_id": string;
+  "author_uid": string;
 }
 
 export type TiktokTopAdsAnalysisResponse = CrawloraResponse<ModelPopulartrendTopAdsAnalysisResponseDoc>;
@@ -179722,9 +188821,9 @@ export interface WallapopItemDetailParams {
 
 export type WallapopSearchResponse = CrawloraResponse<ModelWallapopSearchResponseDoc>;
 export interface WallapopSearchParams {
-  "q": string;
-  "latitude": number;
-  "longitude": number;
+  "q"?: string;
+  "latitude"?: number;
+  "longitude"?: number;
   "category_id"?: number;
   "sort"?: "closest" | "most_relevance" | "newest" | "price_low_to_high" | "price_high_to_low";
   "min_price"?: number;
@@ -180179,6 +189278,9 @@ export interface WhataburgerStoreParams {
 export type WhatnotBrowseResponse = CrawloraResponse<ModelWhatnotBrowseResponseDoc>;
 export interface WhatnotBrowseParams {
   "category": string;
+  "country"?: "US" | "GB" | "CA" | "AU" | "DE" | "FR" | "NL" | "AT" | "JP" | "BE";
+  "limit"?: number;
+  "cursor"?: string;
 }
 
 export type WhatnotCategoriesResponse = CrawloraResponse<ModelWhatnotCategoriesResponseDoc>;
@@ -180188,6 +189290,7 @@ export interface WhatnotCategoriesParams {
 export type WhatnotLiveResponse = CrawloraResponse<ModelWhatnotLiveResponseDoc>;
 export interface WhatnotLiveParams {
   "id": string;
+  "cursor"?: string;
 }
 
 export type WhatnotSellerResponse = CrawloraResponse<ModelWhatnotSellerResponseDoc>;
@@ -182627,14 +191730,17 @@ export interface AllRecipesService {
 
 export interface AltService {
   asset<T = AltAssetResponse>(params: AltAssetParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  auctionBids<T = AltAuctionBidsResponse>(params: AltAuctionBidsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   auctions<T = AltAuctionsResponse>(params?: AltAuctionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   cardSearch<T = AltCardSearchResponse>(params?: AltCardSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   categories<T = AltCategoriesResponse>(params?: AltCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cert<T = AltCertResponse>(params: AltCertParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   listing<T = AltListingResponse>(params: AltListingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   marketTrends<T = AltMarketTrendsResponse>(params?: AltMarketTrendsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = AltSearchResponse>(params?: AltSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   soldListings<T = AltSoldListingsResponse>(params?: AltSoldListingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   topMovers<T = AltTopMoversResponse>(params?: AltTopMoversParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  valueHistory<T = AltValueHistoryResponse>(params: AltValueHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface AmazonJobsService {
@@ -182646,8 +191752,14 @@ export interface AmazonJobsService {
 export interface AmazonService {
   charts<T = AmazonChartsResponse>(params: AmazonChartsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chartsCategories<T = AmazonChartsCategoriesResponse>(params: AmazonChartsCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  deals<T = AmazonDealsResponse>(params?: AmazonDealsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   product<T = AmazonProductResponse>(params: AmazonProductParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  search<T = AmazonSearchResponse>(params: AmazonSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  productOffers<T = AmazonProductOffersResponse>(params: AmazonProductOffersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = AmazonSearchResponse>(params?: AmazonSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchDepartments<T = AmazonSearchDepartmentsResponse>(params?: AmazonSearchDepartmentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchFilters<T = AmazonSearchFiltersResponse>(params?: AmazonSearchFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  seller<T = AmazonSellerResponse>(params: AmazonSellerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sellerFeedback<T = AmazonSellerFeedbackResponse>(params: AmazonSellerFeedbackParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   suggest<T = AmazonSuggestResponse>(params: AmazonSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -182953,12 +192065,6 @@ export interface BbcService {
   search<T = BbcSearchResponse>(params: BbcSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
-export interface BeckettService {
-  popReportCard<T = BeckettPopReportCardResponse>(params: BeckettPopReportCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  popReportCards<T = BeckettPopReportCardsResponse>(params: BeckettPopReportCardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  popReportSearch<T = BeckettPopReportSearchResponse>(params?: BeckettPopReportSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-}
-
 export interface BenzingaService {
   article<T = BenzingaArticleResponse>(params: BenzingaArticleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   headlines<T = BenzingaHeadlinesResponse>(params: BenzingaHeadlinesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -182989,14 +192095,66 @@ export interface BigCommerceService {
 
 export interface BilibiliService {
   animeHome<T = BilibiliAnimeHomeResponse>(params?: BilibiliAnimeHomeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  article<T = BilibiliArticleResponse>(params: BilibiliArticleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  articleCategories<T = BilibiliArticleCategoriesResponse>(params?: BilibiliArticleCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  articleRanking<T = BilibiliArticleRankingResponse>(params?: BilibiliArticleRankingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  articles<T = BilibiliArticlesResponse>(params?: BilibiliArticlesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   autocomplete<T = BilibiliAutocompleteResponse>(params: BilibiliAutocompleteParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  categories<T = BilibiliCategoriesResponse>(params?: BilibiliCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  categoryRanking<T = BilibiliCategoryRankingResponse>(params?: BilibiliCategoryRankingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  categoryTags<T = BilibiliCategoryTagsResponse>(params: BilibiliCategoryTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  categoryVideos<T = BilibiliCategoryVideosResponse>(params: BilibiliCategoryVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  comicRanking<T = BilibiliComicRankingResponse>(params?: BilibiliComicRankingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  commentReplies<T = BilibiliCommentRepliesResponse>(params: BilibiliCommentRepliesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  comments<T = BilibiliCommentsResponse>(params: BilibiliCommentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creator<T = BilibiliCreatorResponse>(params: BilibiliCreatorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  creatorArticles<T = BilibiliCreatorArticlesResponse>(params: BilibiliCreatorArticlesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  creatorCollectionVideos<T = BilibiliCreatorCollectionVideosResponse>(params: BilibiliCreatorCollectionVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  creatorCollections<T = BilibiliCreatorCollectionsResponse>(params: BilibiliCreatorCollectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  creatorStats<T = BilibiliCreatorStatsResponse>(params: BilibiliCreatorStatsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creatorTopVideo<T = BilibiliCreatorTopVideoResponse>(params: BilibiliCreatorTopVideoParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  creatorVideos<T = BilibiliCreatorVideosResponse>(params: BilibiliCreatorVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  esportsFilters<T = BilibiliEsportsFiltersResponse>(params?: BilibiliEsportsFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  esportsMatches<T = BilibiliEsportsMatchesResponse>(params?: BilibiliEsportsMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  eventCities<T = BilibiliEventCitiesResponse>(params?: BilibiliEventCitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  events<T = BilibiliEventsResponse>(params?: BilibiliEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   guochuangHome<T = BilibiliGuochuangHomeResponse>(params?: BilibiliGuochuangHomeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  liveAreas<T = BilibiliLiveAreasResponse>(params?: BilibiliLiveAreasParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  liveRoom<T = BilibiliLiveRoomResponse>(params: BilibiliLiveRoomParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  liveRooms<T = BilibiliLiveRoomsResponse>(params?: BilibiliLiveRoomsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  liveStatus<T = BilibiliLiveStatusResponse>(params: BilibiliLiveStatusParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  liveSupporters<T = BilibiliLiveSupportersResponse>(params: BilibiliLiveSupportersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  mediaFilters<T = BilibiliMediaFiltersResponse>(params?: BilibiliMediaFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  mediaIndex<T = BilibiliMediaIndexResponse>(params?: BilibiliMediaIndexParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  mediaRanking<T = BilibiliMediaRankingResponse>(params?: BilibiliMediaRankingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  mediaRecommendations<T = BilibiliMediaRecommendationsResponse>(params: BilibiliMediaRecommendationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  mediaReviews<T = BilibiliMediaReviewsResponse>(params: BilibiliMediaReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  mediaSchedule<T = BilibiliMediaScheduleResponse>(params?: BilibiliMediaScheduleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  mediaSeason<T = BilibiliMediaSeasonResponse>(params?: BilibiliMediaSeasonParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicChart<T = BilibiliMusicChartResponse>(params: BilibiliMusicChartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicCharts<T = BilibiliMusicChartsResponse>(params?: BilibiliMusicChartsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicTrack<T = BilibiliMusicTrackResponse>(params: BilibiliMusicTrackParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  musicVideos<T = BilibiliMusicVideosResponse>(params: BilibiliMusicVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   mustWatch<T = BilibiliMustWatchResponse>(params?: BilibiliMustWatchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   popular<T = BilibiliPopularResponse>(params?: BilibiliPopularParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   ranking<T = BilibiliRankingResponse>(params?: BilibiliRankingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  relatedVideos<T = BilibiliRelatedVideosResponse>(params: BilibiliRelatedVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchArticles<T = BilibiliSearchArticlesResponse>(params: BilibiliSearchArticlesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchCreators<T = BilibiliSearchCreatorsResponse>(params: BilibiliSearchCreatorsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchLive<T = BilibiliSearchLiveResponse>(params: BilibiliSearchLiveParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchMedia<T = BilibiliSearchMediaResponse>(params: BilibiliSearchMediaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchTopics<T = BilibiliSearchTopicsResponse>(params: BilibiliSearchTopicsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchVideos<T = BilibiliSearchVideosResponse>(params: BilibiliSearchVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tag<T = BilibiliTagResponse>(params?: BilibiliTagParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tagVideos<T = BilibiliTagVideosResponse>(params: BilibiliTagVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  topic<T = BilibiliTopicResponse>(params: BilibiliTopicParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  topicPosts<T = BilibiliTopicPostsResponse>(params: BilibiliTopicPostsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  trendingSearches<T = BilibiliTrendingSearchesResponse>(params?: BilibiliTrendingSearchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   verticalHome<T = BilibiliVerticalHomeResponse>(params: BilibiliVerticalHomeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  videoDanmaku<T = BilibiliVideoDanmakuResponse>(params: BilibiliVideoDanmakuParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  videoParts<T = BilibiliVideoPartsResponse>(params: BilibiliVideoPartsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  videoTags<T = BilibiliVideoTagsResponse>(params: BilibiliVideoTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  videos<T = BilibiliVideosResponse>(params: BilibiliVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   weekly<T = BilibiliWeeklyResponse>(params?: BilibiliWeeklyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
@@ -183806,6 +192964,16 @@ export interface CricinfoService {
   videos<T = CricinfoVideosResponse>(params?: CricinfoVideosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface CrunchbaseService {
+  acquisition<T = CrunchbaseAcquisitionResponse>(params: CrunchbaseAcquisitionParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  event<T = CrunchbaseEventResponse>(params: CrunchbaseEventParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  filters<T = CrunchbaseFiltersResponse>(params?: CrunchbaseFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fundingRound<T = CrunchbaseFundingRoundResponse>(params: CrunchbaseFundingRoundParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hub<T = CrunchbaseHubResponse>(params: CrunchbaseHubParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  organization<T = CrunchbaseOrganizationResponse>(params: CrunchbaseOrganizationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  person<T = CrunchbasePersonResponse>(params: CrunchbasePersonParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface CrunchyrollService {
   browse<T = CrunchyrollBrowseResponse>(params?: CrunchyrollBrowseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   browseIndex<T = CrunchyrollBrowseIndexResponse>(params?: CrunchyrollBrowseIndexParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -183938,6 +193106,10 @@ export interface DatasetsService {
   airbnbMarketsItem<T = DatasetsAirbnbMarketsItemResponse>(params: DatasetsAirbnbMarketsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   airbnbMarketsNearby<T = DatasetsAirbnbMarketsNearbyResponse>(params: DatasetsAirbnbMarketsNearbyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   airbnbMarketsSearch<T = DatasetsAirbnbMarketsSearchResponse>(params?: DatasetsAirbnbMarketsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  altCardSalesFacets<T = DatasetsAltCardSalesFacetsResponse>(params: DatasetsAltCardSalesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  altCardSalesHistory<T = DatasetsAltCardSalesHistoryResponse>(params: DatasetsAltCardSalesHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  altCardSalesItem<T = DatasetsAltCardSalesItemResponse>(params: DatasetsAltCardSalesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  altCardSalesSearch<T = DatasetsAltCardSalesSearchResponse>(params?: DatasetsAltCardSalesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   antibotDomainsFacets<T = DatasetsAntibotDomainsFacetsResponse>(params: DatasetsAntibotDomainsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   antibotDomainsItem<T = DatasetsAntibotDomainsItemResponse>(params: DatasetsAntibotDomainsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   antibotDomainsSearch<T = DatasetsAntibotDomainsSearchResponse>(params?: DatasetsAntibotDomainsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -183955,12 +193127,18 @@ export interface DatasetsService {
   appsChartsFacets<T = DatasetsAppsChartsFacetsResponse>(params: DatasetsAppsChartsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appsChartsItem<T = DatasetsAppsChartsItemResponse>(params: DatasetsAppsChartsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appsChartsSearch<T = DatasetsAppsChartsSearchResponse>(params?: DatasetsAppsChartsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appsEditorialFacets<T = DatasetsAppsEditorialFacetsResponse>(params: DatasetsAppsEditorialFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appsEditorialItem<T = DatasetsAppsEditorialItemResponse>(params: DatasetsAppsEditorialItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appsEditorialSearch<T = DatasetsAppsEditorialSearchResponse>(params?: DatasetsAppsEditorialSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appsReviewsFacets<T = DatasetsAppsReviewsFacetsResponse>(params: DatasetsAppsReviewsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appsReviewsItem<T = DatasetsAppsReviewsItemResponse>(params: DatasetsAppsReviewsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appsReviewsSearch<T = DatasetsAppsReviewsSearchResponse>(params?: DatasetsAppsReviewsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appsFacets<T = DatasetsAppsFacetsResponse>(params: DatasetsAppsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appsItem<T = DatasetsAppsItemResponse>(params: DatasetsAppsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appsSearch<T = DatasetsAppsSearchResponse>(params?: DatasetsAppsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  audibleAudiobooksFacets<T = DatasetsAudibleAudiobooksFacetsResponse>(params: DatasetsAudibleAudiobooksFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  audibleAudiobooksItem<T = DatasetsAudibleAudiobooksItemResponse>(params: DatasetsAudibleAudiobooksItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  audibleAudiobooksSearch<T = DatasetsAudibleAudiobooksSearchResponse>(params?: DatasetsAudibleAudiobooksSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   bbbBusinessesFacets<T = DatasetsBbbBusinessesFacetsResponse>(params: DatasetsBbbBusinessesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   bbbBusinessesItem<T = DatasetsBbbBusinessesItemResponse>(params: DatasetsBbbBusinessesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   bbbBusinessesSearch<T = DatasetsBbbBusinessesSearchResponse>(params?: DatasetsBbbBusinessesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -183970,6 +193148,9 @@ export interface DatasetsService {
   bilibiliCreatorsFacets<T = DatasetsBilibiliCreatorsFacetsResponse>(params: DatasetsBilibiliCreatorsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   bilibiliCreatorsItem<T = DatasetsBilibiliCreatorsItemResponse>(params: DatasetsBilibiliCreatorsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   bilibiliCreatorsSearch<T = DatasetsBilibiliCreatorsSearchResponse>(params?: DatasetsBilibiliCreatorsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  boxofficemojoWeekendsFacets<T = DatasetsBoxofficemojoWeekendsFacetsResponse>(params: DatasetsBoxofficemojoWeekendsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  boxofficemojoWeekendsItem<T = DatasetsBoxofficemojoWeekendsItemResponse>(params: DatasetsBoxofficemojoWeekendsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  boxofficemojoWeekendsSearch<T = DatasetsBoxofficemojoWeekendsSearchResponse>(params?: DatasetsBoxofficemojoWeekendsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxofficemojoFacets<T = DatasetsBoxofficemojoFacetsResponse>(params: DatasetsBoxofficemojoFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxofficemojoItem<T = DatasetsBoxofficemojoItemResponse>(params: DatasetsBoxofficemojoItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   boxofficemojoSearch<T = DatasetsBoxofficemojoSearchResponse>(params?: DatasetsBoxofficemojoSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -183991,12 +193172,33 @@ export interface DatasetsService {
   creatorsFacets<T = DatasetsCreatorsFacetsResponse>(params: DatasetsCreatorsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creatorsItem<T = DatasetsCreatorsItemResponse>(params: DatasetsCreatorsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creatorsSearch<T = DatasetsCreatorsSearchResponse>(params?: DatasetsCreatorsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseAcquisitionsFacets<T = DatasetsCrunchbaseAcquisitionsFacetsResponse>(params: DatasetsCrunchbaseAcquisitionsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseAcquisitionsItem<T = DatasetsCrunchbaseAcquisitionsItemResponse>(params: DatasetsCrunchbaseAcquisitionsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseAcquisitionsSearch<T = DatasetsCrunchbaseAcquisitionsSearchResponse>(params?: DatasetsCrunchbaseAcquisitionsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseChangesFacets<T = DatasetsCrunchbaseChangesFacetsResponse>(params: DatasetsCrunchbaseChangesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseChangesItem<T = DatasetsCrunchbaseChangesItemResponse>(params: DatasetsCrunchbaseChangesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseChangesSearch<T = DatasetsCrunchbaseChangesSearchResponse>(params?: DatasetsCrunchbaseChangesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseEventsFacets<T = DatasetsCrunchbaseEventsFacetsResponse>(params: DatasetsCrunchbaseEventsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseEventsItem<T = DatasetsCrunchbaseEventsItemResponse>(params: DatasetsCrunchbaseEventsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseEventsSearch<T = DatasetsCrunchbaseEventsSearchResponse>(params?: DatasetsCrunchbaseEventsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseFundingRoundsFacets<T = DatasetsCrunchbaseFundingRoundsFacetsResponse>(params: DatasetsCrunchbaseFundingRoundsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseFundingRoundsItem<T = DatasetsCrunchbaseFundingRoundsItemResponse>(params: DatasetsCrunchbaseFundingRoundsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseFundingRoundsSearch<T = DatasetsCrunchbaseFundingRoundsSearchResponse>(params?: DatasetsCrunchbaseFundingRoundsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseHubsFacets<T = DatasetsCrunchbaseHubsFacetsResponse>(params: DatasetsCrunchbaseHubsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseHubsItem<T = DatasetsCrunchbaseHubsItemResponse>(params: DatasetsCrunchbaseHubsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseHubsSearch<T = DatasetsCrunchbaseHubsSearchResponse>(params?: DatasetsCrunchbaseHubsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseNewsFacets<T = DatasetsCrunchbaseNewsFacetsResponse>(params: DatasetsCrunchbaseNewsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseNewsItem<T = DatasetsCrunchbaseNewsItemResponse>(params: DatasetsCrunchbaseNewsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseNewsSearch<T = DatasetsCrunchbaseNewsSearchResponse>(params?: DatasetsCrunchbaseNewsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   crunchbaseOrganizationsFacets<T = DatasetsCrunchbaseOrganizationsFacetsResponse>(params: DatasetsCrunchbaseOrganizationsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   crunchbaseOrganizationsItem<T = DatasetsCrunchbaseOrganizationsItemResponse>(params: DatasetsCrunchbaseOrganizationsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   crunchbaseOrganizationsSearch<T = DatasetsCrunchbaseOrganizationsSearchResponse>(params?: DatasetsCrunchbaseOrganizationsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   crunchbasePeopleFacets<T = DatasetsCrunchbasePeopleFacetsResponse>(params: DatasetsCrunchbasePeopleFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   crunchbasePeopleItem<T = DatasetsCrunchbasePeopleItemResponse>(params: DatasetsCrunchbasePeopleItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   crunchbasePeopleSearch<T = DatasetsCrunchbasePeopleSearchResponse>(params?: DatasetsCrunchbasePeopleSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseUnicornsFacets<T = DatasetsCrunchbaseUnicornsFacetsResponse>(params: DatasetsCrunchbaseUnicornsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseUnicornsItem<T = DatasetsCrunchbaseUnicornsItemResponse>(params: DatasetsCrunchbaseUnicornsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  crunchbaseUnicornsSearch<T = DatasetsCrunchbaseUnicornsSearchResponse>(params?: DatasetsCrunchbaseUnicornsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   deadwebDomainsFacets<T = DatasetsDeadwebDomainsFacetsResponse>(params: DatasetsDeadwebDomainsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   deadwebDomainsItem<T = DatasetsDeadwebDomainsItemResponse>(params: DatasetsDeadwebDomainsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   deadwebDomainsSearch<T = DatasetsDeadwebDomainsSearchResponse>(params?: DatasetsDeadwebDomainsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184008,6 +193210,9 @@ export interface DatasetsService {
   facebookPagesFacets<T = DatasetsFacebookPagesFacetsResponse>(params: DatasetsFacebookPagesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   facebookPagesItem<T = DatasetsFacebookPagesItemResponse>(params: DatasetsFacebookPagesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   facebookPagesSearch<T = DatasetsFacebookPagesSearchResponse>(params?: DatasetsFacebookPagesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fanaticscollectCardSalesFacets<T = DatasetsFanaticscollectCardSalesFacetsResponse>(params: DatasetsFanaticscollectCardSalesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fanaticscollectCardSalesItem<T = DatasetsFanaticscollectCardSalesItemResponse>(params: DatasetsFanaticscollectCardSalesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fanaticscollectCardSalesSearch<T = DatasetsFanaticscollectCardSalesSearchResponse>(params?: DatasetsFanaticscollectCardSalesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gabAccountsFacets<T = DatasetsGabAccountsFacetsResponse>(params: DatasetsGabAccountsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gabAccountsItem<T = DatasetsGabAccountsItemResponse>(params: DatasetsGabAccountsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   gabAccountsSearch<T = DatasetsGabAccountsSearchResponse>(params?: DatasetsGabAccountsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184028,6 +193233,9 @@ export interface DatasetsService {
   googleMapBusinessesItem<T = DatasetsGoogleMapBusinessesItemResponse>(params: DatasetsGoogleMapBusinessesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   googleMapBusinessesNearby<T = DatasetsGoogleMapBusinessesNearbyResponse>(params: DatasetsGoogleMapBusinessesNearbyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   googleMapBusinessesSearch<T = DatasetsGoogleMapBusinessesSearchResponse>(params?: DatasetsGoogleMapBusinessesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  h1BSponsorsFacets<T = DatasetsH1BsponsorsFacetsResponse>(params: DatasetsH1BsponsorsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  h1BSponsorsItem<T = DatasetsH1BsponsorsItemResponse>(params: DatasetsH1BsponsorsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  h1BSponsorsSearch<T = DatasetsH1BsponsorsSearchResponse>(params?: DatasetsH1BsponsorsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   housingMarketsFacets<T = DatasetsHousingMarketsFacetsResponse>(params: DatasetsHousingMarketsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   housingMarketsItem<T = DatasetsHousingMarketsItemResponse>(params: DatasetsHousingMarketsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   housingMarketsSearch<T = DatasetsHousingMarketsSearchResponse>(params?: DatasetsHousingMarketsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184043,6 +193251,9 @@ export interface DatasetsService {
   journalistsFacets<T = DatasetsJournalistsFacetsResponse>(params: DatasetsJournalistsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   journalistsItem<T = DatasetsJournalistsItemResponse>(params: DatasetsJournalistsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   journalistsSearch<T = DatasetsJournalistsSearchResponse>(params?: DatasetsJournalistsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  justwatchTitlesFacets<T = DatasetsJustwatchTitlesFacetsResponse>(params: DatasetsJustwatchTitlesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  justwatchTitlesItem<T = DatasetsJustwatchTitlesItemResponse>(params: DatasetsJustwatchTitlesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  justwatchTitlesSearch<T = DatasetsJustwatchTitlesSearchResponse>(params?: DatasetsJustwatchTitlesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   linkedinCompaniesFacets<T = DatasetsLinkedinCompaniesFacetsResponse>(params: DatasetsLinkedinCompaniesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   linkedinCompaniesItem<T = DatasetsLinkedinCompaniesItemResponse>(params: DatasetsLinkedinCompaniesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   linkedinCompaniesSearch<T = DatasetsLinkedinCompaniesSearchResponse>(params?: DatasetsLinkedinCompaniesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184097,8 +193308,18 @@ export interface DatasetsService {
   secCompaniesInsider<T = DatasetsSecCompaniesInsiderResponse>(params: DatasetsSecCompaniesInsiderParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   secCompaniesItem<T = DatasetsSecCompaniesItemResponse>(params: DatasetsSecCompaniesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   secCompaniesSearch<T = DatasetsSecCompaniesSearchResponse>(params?: DatasetsSecCompaniesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  secInsiderTradesFacets<T = DatasetsSecInsiderTradesFacetsResponse>(params: DatasetsSecInsiderTradesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  secInsiderTradesItem<T = DatasetsSecInsiderTradesItemResponse>(params: DatasetsSecInsiderTradesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  secInsiderTradesSearch<T = DatasetsSecInsiderTradesSearchResponse>(params?: DatasetsSecInsiderTradesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   secInstitutionalPositionsFacets<T = DatasetsSecInstitutionalPositionsFacetsResponse>(params: DatasetsSecInstitutionalPositionsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   secInstitutionalPositionsSearch<T = DatasetsSecInstitutionalPositionsSearchResponse>(params?: DatasetsSecInstitutionalPositionsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  snkrdunkCardSalesFacets<T = DatasetsSnkrdunkCardSalesFacetsResponse>(params: DatasetsSnkrdunkCardSalesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  snkrdunkCardSalesHistory<T = DatasetsSnkrdunkCardSalesHistoryResponse>(params: DatasetsSnkrdunkCardSalesHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  snkrdunkCardSalesItem<T = DatasetsSnkrdunkCardSalesItemResponse>(params: DatasetsSnkrdunkCardSalesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  snkrdunkCardSalesSearch<T = DatasetsSnkrdunkCardSalesSearchResponse>(params?: DatasetsSnkrdunkCardSalesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sofascoreMatchesFacets<T = DatasetsSofascoreMatchesFacetsResponse>(params: DatasetsSofascoreMatchesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sofascoreMatchesItem<T = DatasetsSofascoreMatchesItemResponse>(params: DatasetsSofascoreMatchesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sofascoreMatchesSearch<T = DatasetsSofascoreMatchesSearchResponse>(params?: DatasetsSofascoreMatchesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   starbucksStoresFacets<T = DatasetsStarbucksStoresFacetsResponse>(params: DatasetsStarbucksStoresFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   starbucksStoresItem<T = DatasetsStarbucksStoresItemResponse>(params: DatasetsStarbucksStoresItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   starbucksStoresNearby<T = DatasetsStarbucksStoresNearbyResponse>(params: DatasetsStarbucksStoresNearbyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184133,6 +193354,9 @@ export interface DatasetsService {
   threadsUsersFacets<T = DatasetsThreadsUsersFacetsResponse>(params: DatasetsThreadsUsersFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   threadsUsersItem<T = DatasetsThreadsUsersItemResponse>(params: DatasetsThreadsUsersItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   threadsUsersSearch<T = DatasetsThreadsUsersSearchResponse>(params?: DatasetsThreadsUsersSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tmdbTitlesFacets<T = DatasetsTmdbTitlesFacetsResponse>(params: DatasetsTmdbTitlesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tmdbTitlesItem<T = DatasetsTmdbTitlesItemResponse>(params: DatasetsTmdbTitlesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tmdbTitlesSearch<T = DatasetsTmdbTitlesSearchResponse>(params?: DatasetsTmdbTitlesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   trustmrrFacets<T = DatasetsTrustmrrFacetsResponse>(params: DatasetsTrustmrrFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   trustmrrHistory<T = DatasetsTrustmrrHistoryResponse>(params: DatasetsTrustmrrHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   trustmrrItem<T = DatasetsTrustmrrItemResponse>(params: DatasetsTrustmrrItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184156,6 +193380,11 @@ export interface DatasetsService {
   xboxGamesFacets<T = DatasetsXboxGamesFacetsResponse>(params: DatasetsXboxGamesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   xboxGamesItem<T = DatasetsXboxGamesItemResponse>(params: DatasetsXboxGamesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   xboxGamesSearch<T = DatasetsXboxGamesSearchResponse>(params?: DatasetsXboxGamesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  yelpBusinessesCategories<T = DatasetsYelpBusinessesCategoriesResponse>(params?: DatasetsYelpBusinessesCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  yelpBusinessesFacets<T = DatasetsYelpBusinessesFacetsResponse>(params: DatasetsYelpBusinessesFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  yelpBusinessesItem<T = DatasetsYelpBusinessesItemResponse>(params: DatasetsYelpBusinessesItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  yelpBusinessesNearby<T = DatasetsYelpBusinessesNearbyResponse>(params: DatasetsYelpBusinessesNearbyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  yelpBusinessesSearch<T = DatasetsYelpBusinessesSearchResponse>(params?: DatasetsYelpBusinessesSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   youtubeCreatorsFacets<T = DatasetsYoutubeCreatorsFacetsResponse>(params: DatasetsYoutubeCreatorsFacetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   youtubeCreatorsItem<T = DatasetsYoutubeCreatorsItemResponse>(params: DatasetsYoutubeCreatorsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   youtubeCreatorsSearch<T = DatasetsYoutubeCreatorsSearchResponse>(params?: DatasetsYoutubeCreatorsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184472,6 +193701,12 @@ export interface DwService {
 }
 
 export interface EBayService {
+  ebayAppDeals<T = EBayEbayAppDealsResponse>(params?: EBayEbayAppDealsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ebayAppItemMedia<T = EBayEbayAppItemMediaResponse>(params: EBayEbayAppItemMediaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ebayAppSearch<T = EBayEbayAppSearchResponse>(params: EBayEbayAppSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ebayAppStatus<T = EBayEbayAppStatusResponse>(params?: EBayEbayAppStatusParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ebayAppTaxonomy<T = EBayEbayAppTaxonomyResponse>(params?: EBayEbayAppTaxonomyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  ebayAutosuggest<T = EBayEbayAutosuggestResponse>(params: EBayEbayAutosuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   ebayItem<T = EBayEbayItemResponse>(params: EBayEbayItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   ebayLiveStreams<T = EBayEbayLiveStreamsResponse>(params?: EBayEbayLiveStreamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   ebayLiveStreamsBatch<T = EBayEbayLiveStreamsBatchResponse>(params: EBayEbayLiveStreamsBatchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184683,7 +193918,10 @@ export interface FanaticsService {
 }
 
 export interface FanaticsCollectService {
+  fanaticscollectAuctionCalendar<T = FanaticsCollectFanaticscollectAuctionCalendarResponse>(params?: FanaticsCollectFanaticscollectAuctionCalendarParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fanaticscollectAuctions<T = FanaticsCollectFanaticscollectAuctionsResponse>(params?: FanaticsCollectFanaticscollectAuctionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fanaticscollectCardCatalogItem<T = FanaticsCollectFanaticscollectCardCatalogItemResponse>(params: FanaticsCollectFanaticscollectCardCatalogItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fanaticscollectCardCatalogSearch<T = FanaticsCollectFanaticscollectCardCatalogSearchResponse>(params: FanaticsCollectFanaticscollectCardCatalogSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fanaticscollectCategories<T = FanaticsCollectFanaticscollectCategoriesResponse>(params?: FanaticsCollectFanaticscollectCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fanaticscollectInstantPackRelease<T = FanaticsCollectFanaticscollectInstantPackReleaseResponse>(params: FanaticsCollectFanaticscollectInstantPackReleaseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fanaticscollectInstantPackReleases<T = FanaticsCollectFanaticscollectInstantPackReleasesResponse>(params?: FanaticsCollectFanaticscollectInstantPackReleasesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -184696,6 +193934,7 @@ export interface FanaticsCollectService {
   fanaticscollectNewsroom<T = FanaticsCollectFanaticscollectNewsroomResponse>(params?: FanaticsCollectFanaticscollectNewsroomParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fanaticscollectNewsroomFilters<T = FanaticsCollectFanaticscollectNewsroomFiltersResponse>(params?: FanaticsCollectFanaticscollectNewsroomFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fanaticscollectSearch<T = FanaticsCollectFanaticscollectSearchResponse>(params?: FanaticsCollectFanaticscollectSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  fanaticscollectSearchSuggestions<T = FanaticsCollectFanaticscollectSearchSuggestionsResponse>(params?: FanaticsCollectFanaticscollectSearchSuggestionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fanaticscollectSoldItems<T = FanaticsCollectFanaticscollectSoldItemsResponse>(params?: FanaticsCollectFanaticscollectSoldItemsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   fanaticscollectTrendingSearches<T = FanaticsCollectFanaticscollectTrendingSearchesResponse>(params?: FanaticsCollectFanaticscollectTrendingSearchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -185340,14 +194579,10 @@ export interface GdeltService {
   search<T = GdeltSearchResponse>(params: GdeltSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   timeline<T = GdeltTimelineResponse>(params: GdeltTimelineParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tonechart<T = GdeltTonechartResponse>(params: GdeltTonechartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  tvConceptEntities<T = GdeltTvConceptEntitiesResponse>(params?: GdeltTvConceptEntitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tvSearch<T = GdeltTvSearchResponse>(params: GdeltTvSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  tvShowchart<T = GdeltTvShowchartResponse>(params: GdeltTvShowchartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tvStationchart<T = GdeltTvStationchartResponse>(params: GdeltTvStationchartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tvStationdetails<T = GdeltTvStationdetailsResponse>(params?: GdeltTvStationdetailsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tvTimeline<T = GdeltTvTimelineResponse>(params: GdeltTvTimelineParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  tvVisualEntities<T = GdeltTvVisualEntitiesResponse>(params?: GdeltTvVisualEntitiesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  tvWordcloud<T = GdeltTvWordcloudResponse>(params: GdeltTvWordcloudParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface GemRateService {
@@ -185574,6 +194809,7 @@ export interface GoogleService {
   lensOcr<T = GoogleLensOcrResponse>(params: GoogleLensOcrParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   lensTranslate<T = GoogleLensTranslateResponse>(params: GoogleLensTranslateParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   lensVisual<T = GoogleLensVisualResponse>(params: GoogleLensVisualParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  mapAutocomplete<T = GoogleMapAutocompleteResponse>(params: GoogleMapAutocompleteParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   mapPlace<T = GoogleMapPlaceResponse>(params: GoogleMapPlaceParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   mapPlacePhotos<T = GoogleMapPlacePhotosResponse>(params: GoogleMapPlacePhotosParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   mapPlaceReviews<T = GoogleMapPlaceReviewsResponse>(params: GoogleMapPlaceReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -185793,6 +195029,17 @@ export interface GymsharkService {
   sitemapUrls<T = GymsharkSitemapUrlsResponse>(params?: GymsharkSitemapUrlsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sitemaps<T = GymsharkSitemapsResponse>(params?: GymsharkSitemapsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   store<T = GymsharkStoreResponse>(params?: GymsharkStoreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface HackerNewsService {
+  hackernewsItem<T = HackerNewsHackernewsItemResponse>(params: HackerNewsHackernewsItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hackernewsItemTree<T = HackerNewsHackernewsItemTreeResponse>(params: HackerNewsHackernewsItemTreeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hackernewsMaxitem<T = HackerNewsHackernewsMaxitemResponse>(params?: HackerNewsHackernewsMaxitemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hackernewsSearch<T = HackerNewsHackernewsSearchResponse>(params?: HackerNewsHackernewsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hackernewsSearchByDate<T = HackerNewsHackernewsSearchByDateResponse>(params?: HackerNewsHackernewsSearchByDateParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hackernewsStories<T = HackerNewsHackernewsStoriesResponse>(params: HackerNewsHackernewsStoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hackernewsUpdates<T = HackerNewsHackernewsUpdatesResponse>(params?: HackerNewsHackernewsUpdatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hackernewsUser<T = HackerNewsHackernewsUserResponse>(params: HackerNewsHackernewsUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface HarvardBusinessReviewService {
@@ -186498,7 +195745,7 @@ export interface KreamService {
   productMarket<T = KreamProductMarketResponse>(params: KreamProductMarketParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   productOptions<T = KreamProductOptionsResponse>(params: KreamProductOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   productRelated<T = KreamProductRelatedResponse>(params: KreamProductRelatedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  search<T = KreamSearchResponse>(params: KreamSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = KreamSearchResponse>(params?: KreamSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   suggest<T = KreamSuggestResponse>(params: KreamSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   trending<T = KreamTrendingResponse>(params?: KreamTrendingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
@@ -186514,6 +195761,14 @@ export interface KrogerService {
   search<T = KrogerSearchResponse>(params: KrogerSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   store<T = KrogerStoreResponse>(params: KrogerStoreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   suggest<T = KrogerSuggestResponse>(params?: KrogerSuggestParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface KworbService {
+  radio<T = KworbRadioResponse>(params?: KworbRadioParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotifyChart<T = KworbSpotifyChartResponse>(params?: KworbSpotifyChartParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotifyCountries<T = KworbSpotifyCountriesResponse>(params?: KworbSpotifyCountriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotifyTotals<T = KworbSpotifyTotalsResponse>(params?: KworbSpotifyTotalsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  spotifyTrack<T = KworbSpotifyTrackResponse>(params: KworbSpotifyTrackParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface KylieCosmeticsService {
@@ -186698,6 +195953,10 @@ export interface LinkedInService {
   linkedinProduct<T = LinkedInLinkedinProductResponse>(params: LinkedInLinkedinProductParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   linkedinProductsSearch<T = LinkedInLinkedinProductsSearchResponse>(params?: LinkedInLinkedinProductsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   linkedinShowcase<T = LinkedInLinkedinShowcaseResponse>(params: LinkedInLinkedinShowcaseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface LinkmeService {
+  page<T = LinkmePageResponse>(params?: LinkmePageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface LiquipediaService {
@@ -188032,6 +197291,10 @@ export interface PhysOrgService {
   physorgSections<T = PhysOrgPhysorgSectionsResponse>(params?: PhysOrgPhysorgSectionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface PillarService {
+  page<T = PillarPageResponse>(params?: PillarPageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface PineDramaService {
   pinedramaBrowse<T = PineDramaPinedramaBrowseResponse>(params?: PineDramaPinedramaBrowseParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   pinedramaDrama<T = PineDramaPinedramaDramaResponse>(params: PineDramaPinedramaDramaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189047,6 +198310,7 @@ export interface SofaScoreService {
   sofascoreCategories<T = SofaScoreSofascoreCategoriesResponse>(params: SofaScoreSofascoreCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreCategoryTournaments<T = SofaScoreSofascoreCategoryTournamentsResponse>(params: SofaScoreSofascoreCategoryTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreDailyCategories<T = SofaScoreSofascoreDailyCategoriesResponse>(params: SofaScoreSofascoreDailyCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sofascoreDayMatches<T = SofaScoreSofascoreDayMatchesResponse>(params: SofaScoreSofascoreDayMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreDefaultTournaments<T = SofaScoreSofascoreDefaultTournamentsResponse>(params: SofaScoreSofascoreDefaultTournamentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreDraft<T = SofaScoreSofascoreDraftResponse>(params: SofaScoreSofascoreDraftParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreDraftPicks<T = SofaScoreSofascoreDraftPicksResponse>(params: SofaScoreSofascoreDraftPicksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189116,6 +198380,7 @@ export interface SofaScoreService {
   sofascoreSearch<T = SofaScoreSofascoreSearchResponse>(params: SofaScoreSofascoreSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreSearchTyped<T = SofaScoreSofascoreSearchTypedResponse>(params: SofaScoreSofascoreSearchTypedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreSeasonEvents<T = SofaScoreSofascoreSeasonEventsResponse>(params: SofaScoreSofascoreSeasonEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sofascoreSeasonMatches<T = SofaScoreSofascoreSeasonMatchesResponse>(params: SofaScoreSofascoreSeasonMatchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreSports<T = SofaScoreSofascoreSportsResponse>(params?: SofaScoreSofascoreSportsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreStage<T = SofaScoreSofascoreStageResponse>(params: SofaScoreSofascoreStageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sofascoreStageCategories<T = SofaScoreSofascoreStageCategoriesResponse>(params: SofaScoreSofascoreStageCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189401,6 +198666,10 @@ export interface SpotifyService {
   tracksSearch<T = SpotifyTracksSearchResponse>(params: SpotifyTracksSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface StanService {
+  page<T = StanPageResponse>(params?: StanPageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface EveningStandardService {
   standardArticle<T = EveningStandardStandardArticleResponse>(params: EveningStandardStandardArticleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   standardAuthor<T = EveningStandardStandardAuthorResponse>(params?: EveningStandardStandardAuthorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189433,10 +198702,19 @@ export interface MinnesotaStarTribuneService {
 export interface SteamService {
   achievements<T = SteamAchievementsResponse>(params: SteamAchievementsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   app<T = SteamAppResponse>(params: SteamAppParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appDepots<T = SteamAppDepotsResponse>(params: SteamAppDepotsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appDlc<T = SteamAppDlcResponse>(params: SteamAppDlcParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appEvents<T = SteamAppEventsResponse>(params: SteamAppEventsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appFollowers<T = SteamAppFollowersResponse>(params: SteamAppFollowersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appInfo<T = SteamAppInfoResponse>(params: SteamAppInfoParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  appUpdates<T = SteamAppUpdatesResponse>(params: SteamAppUpdatesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appMedia<T = SteamAppMediaResponse>(params: SteamAppMediaParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   appMediaDiscovery<T = SteamAppMediaDiscoveryResponse>(params: SteamAppMediaDiscoveryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  bundle<T = SteamBundleResponse>(params: SteamBundleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  catalog<T = SteamCatalogResponse>(params?: SteamCatalogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  categories<T = SteamCategoriesResponse>(params?: SteamCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   category<T = SteamCategoryResponse>(params: SteamCategoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  changes<T = SteamChangesResponse>(params?: SteamChangesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chartsBestOfYear<T = SteamChartsBestOfYearResponse>(params?: SteamChartsBestOfYearParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chartsConcurrent<T = SteamChartsConcurrentResponse>(params?: SteamChartsConcurrentParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   chartsMonthlyTopReleases<T = SteamChartsMonthlyTopReleasesResponse>(params?: SteamChartsMonthlyTopReleasesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189450,6 +198728,10 @@ export interface SteamService {
   creatorMediaDiscovery<T = SteamCreatorMediaDiscoveryResponse>(params: SteamCreatorMediaDiscoveryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creatorWorkshop<T = SteamCreatorWorkshopResponse>(params: SteamCreatorWorkshopParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   creatorWorkshopDiscovery<T = SteamCreatorWorkshopDiscoveryResponse>(params: SteamCreatorWorkshopDiscoveryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  curator<T = SteamCuratorResponse>(params: SteamCuratorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  curatorLists<T = SteamCuratorListsResponse>(params: SteamCuratorListsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  curatorReviews<T = SteamCuratorReviewsResponse>(params: SteamCuratorReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  curators<T = SteamCuratorsResponse>(params?: SteamCuratorsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   discussionBoards<T = SteamDiscussionBoardsResponse>(params: SteamDiscussionBoardsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   discussionBoardTopics<T = SteamDiscussionBoardTopicsResponse>(params: SteamDiscussionBoardTopicsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   discussionSearch<T = SteamDiscussionSearchResponse>(params: SteamDiscussionSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189470,11 +198752,20 @@ export interface SteamService {
   marketSearch<T = SteamMarketSearchResponse>(params?: SteamMarketSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   news<T = SteamNewsResponse>(params: SteamNewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   package<T = SteamPackageResponse>(params: SteamPackageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  packageContents<T = SteamPackageContentsResponse>(params: SteamPackageContentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   players<T = SteamPlayersResponse>(params: SteamPlayersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pointsShopApps<T = SteamPointsShopAppsResponse>(params?: SteamPointsShopAppsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  pointsShopItems<T = SteamPointsShopItemsResponse>(params?: SteamPointsShopItemsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  promotions<T = SteamPromotionsResponse>(params?: SteamPromotionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   reviews<T = SteamReviewsResponse>(params: SteamReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   reviewsHistogram<T = SteamReviewsHistogramResponse>(params: SteamReviewsHistogramParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = SteamSearchResponse>(params: SteamSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  searchFilters<T = SteamSearchFiltersResponse>(params?: SteamSearchFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchResults<T = SteamSearchResultsResponse>(params: SteamSearchResultsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  statsBandwidth<T = SteamStatsBandwidthResponse>(params?: SteamStatsBandwidthParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  statsDownloads<T = SteamStatsDownloadsResponse>(params?: SteamStatsDownloadsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  statsDownloadsNetworks<T = SteamStatsDownloadsNetworksResponse>(params: SteamStatsDownloadsNetworksParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  statsUsers<T = SteamStatsUsersResponse>(params?: SteamStatsUsersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   steamspy<T = SteamSteamspyResponse>(params: SteamSteamspyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tags<T = SteamTagsResponse>(params?: SteamTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   tagsList<T = SteamTagsListResponse>(params?: SteamTagsListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189484,6 +198775,14 @@ export interface SteamService {
   workshopDiscovery<T = SteamWorkshopDiscoveryResponse>(params: SteamWorkshopDiscoveryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   workshopItem<T = SteamWorkshopItemResponse>(params: SteamWorkshopItemParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   workshopComments<T = SteamWorkshopCommentsResponse>(params: SteamWorkshopCommentsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface SteamChartsService {
+  steamchartsApp<T = SteamChartsSteamchartsAppResponse>(params: SteamChartsSteamchartsAppParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  steamchartsAppHistory<T = SteamChartsSteamchartsAppHistoryResponse>(params: SteamChartsSteamchartsAppHistoryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  steamchartsSearch<T = SteamChartsSteamchartsSearchResponse>(params: SteamChartsSteamchartsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  steamchartsTop<T = SteamChartsSteamchartsTopResponse>(params?: SteamChartsSteamchartsTopParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  steamchartsTrending<T = SteamChartsSteamchartsTrendingResponse>(params?: SteamChartsSteamchartsTrendingParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface SteveMaddenService {
@@ -189643,6 +198942,10 @@ export interface TaiwanJobsService {
   taiwanjobsSearch<T = TaiwanJobsTaiwanjobsSearchResponse>(params?: TaiwanJobsTaiwanjobsSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
+export interface TaplinkService {
+  page<T = TaplinkPageResponse>(params?: TaplinkPageParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
 export interface TapTapService {
   taptapApp<T = TapTapTaptapAppResponse>(params: TapTapTaptapAppParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   taptapAppReviews<T = TapTapTaptapAppReviewsResponse>(params: TapTapTaptapAppReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189662,6 +198965,45 @@ export interface TargetService {
   reviews<T = TargetReviewsResponse>(params: TargetReviewsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   search<T = TargetSearchResponse>(params: TargetSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   stores<T = TargetStoresResponse>(params: TargetStoresParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+}
+
+export interface TcdbService {
+  birthdays<T = TcdbBirthdaysResponse>(params: TcdbBirthdaysParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  card<T = TcdbCardResponse>(params?: TcdbCardParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cardOfTheDay<T = TcdbCardOfTheDayResponse>(params?: TcdbCardOfTheDayParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cardRankings<T = TcdbCardRankingsResponse>(params?: TcdbCardRankingsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cardSearch<T = TcdbCardSearchResponse>(params: TcdbCardSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cardShow<T = TcdbCardShowResponse>(params: TcdbCardShowParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cardShows<T = TcdbCardShowsResponse>(params?: TcdbCardShowsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  cardPrices<T = TcdbCardPricesResponse>(params: TcdbCardPricesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  companies<T = TcdbCompaniesResponse>(params?: TcdbCompaniesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  filterOptions<T = TcdbFilterOptionsResponse>(params?: TcdbFilterOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  glossary<T = TcdbGlossaryResponse>(params: TcdbGlossaryParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  hallOfFame<T = TcdbHallOfFameResponse>(params: TcdbHallOfFameParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  inMemoriam<T = TcdbInMemoriamResponse>(params?: TcdbInMemoriamParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  names<T = TcdbNamesResponse>(params: TcdbNamesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  person<T = TcdbPersonResponse>(params?: TcdbPersonParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  publication<T = TcdbPublicationResponse>(params: TcdbPublicationParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  publications<T = TcdbPublicationsResponse>(params: TcdbPublicationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  releases<T = TcdbReleasesResponse>(params?: TcdbReleasesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = TcdbSearchResponse>(params: TcdbSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  set<T = TcdbSetResponse>(params?: TcdbSetParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  setIndex<T = TcdbSetIndexResponse>(params: TcdbSetIndexParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  setTypes<T = TcdbSetTypesResponse>(params: TcdbSetTypesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  setChecklist<T = TcdbSetChecklistResponse>(params: TcdbSetChecklistParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  setFilters<T = TcdbSetFiltersResponse>(params: TcdbSetFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  setImages<T = TcdbSetImagesResponse>(params: TcdbSetImagesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  setInserts<T = TcdbSetInsertsResponse>(params: TcdbSetInsertsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  setPrices<T = TcdbSetPricesResponse>(params: TcdbSetPricesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  sets<T = TcdbSetsResponse>(params: TcdbSetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tagged<T = TcdbTaggedResponse>(params?: TcdbTaggedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  tags<T = TcdbTagsResponse>(params?: TcdbTagsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  team<T = TcdbTeamResponse>(params?: TcdbTeamParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teamPeople<T = TcdbTeamPeopleResponse>(params: TcdbTeamPeopleParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  teams<T = TcdbTeamsResponse>(params: TcdbTeamsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  topCollectors<T = TcdbTopCollectorsResponse>(params?: TcdbTopCollectorsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  topSearches<T = TcdbTopSearchesResponse>(params?: TcdbTopSearchesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  topSets<T = TcdbTopSetsResponse>(params?: TcdbTopSetsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface TcgplayerService {
@@ -189929,6 +199271,8 @@ export interface TiktokService {
   explore<T = TiktokExploreResponse>(params: TiktokExploreParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   challenge<T = TiktokChallengeResponse>(params: TiktokChallengeParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   challengeList<T = TiktokChallengeListResponse>(params: TiktokChallengeListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  liveCategories<T = TiktokLiveCategoriesResponse>(params?: TiktokLiveCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  liveFeed<T = TiktokLiveFeedResponse>(params?: TiktokLiveFeedParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   mobileAnchorList<T = TiktokMobileAnchorListResponse>(params?: TiktokMobileAnchorListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   mobileCollectionDetail<T = TiktokMobileCollectionDetailResponse>(params: TiktokMobileCollectionDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   mobileCollectionList<T = TiktokMobileCollectionListResponse>(params: TiktokMobileCollectionListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -189999,6 +199343,12 @@ export interface TiktokService {
   search<T = TiktokSearchResponse>(params: TiktokSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchHashtag<T = TiktokSearchHashtagResponse>(params: TiktokSearchHashtagParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   searchUser<T = TiktokSearchUserResponse>(params: TiktokSearchUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  shortdramaCategories<T = TiktokShortdramaCategoriesResponse>(params?: TiktokShortdramaCategoriesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  shortdramaCreator<T = TiktokShortdramaCreatorResponse>(params: TiktokShortdramaCreatorParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  shortdramaDetail<T = TiktokShortdramaDetailResponse>(params: TiktokShortdramaDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  shortdramaEpisodes<T = TiktokShortdramaEpisodesResponse>(params: TiktokShortdramaEpisodesParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  shortdramaList<T = TiktokShortdramaListResponse>(params?: TiktokShortdramaListParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  shortdramaRecommendations<T = TiktokShortdramaRecommendationsResponse>(params: TiktokShortdramaRecommendationsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   topAdsAnalysis<T = TiktokTopAdsAnalysisResponse>(params: TiktokTopAdsAnalysisParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   topAdsDetail<T = TiktokTopAdsDetailResponse>(params: TiktokTopAdsDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   topAdsFilters<T = TiktokTopAdsFiltersResponse>(params?: TiktokTopAdsFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -190543,7 +199893,7 @@ export interface WallapopService {
   filterOptions<T = WallapopFilterOptionsResponse>(params: WallapopFilterOptionsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   filters<T = WallapopFiltersResponse>(params?: WallapopFiltersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   itemDetail<T = WallapopItemDetailResponse>(params: WallapopItemDetailParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
-  search<T = WallapopSearchResponse>(params: WallapopSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  search<T = WallapopSearchResponse>(params?: WallapopSearchParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   seller<T = WallapopSellerResponse>(params: WallapopSellerParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sellerExtraInfo<T = WallapopSellerExtraInfoResponse>(params: WallapopSellerExtraInfoParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   sellerItems<T = WallapopSellerItemsResponse>(params: WallapopSellerItemsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -191154,7 +200504,6 @@ export interface CrawloraGeneratedGroups {
   barrons: BarronsService;
   bbb: BbbService;
   bbc: BbcService;
-  beckett: BeckettService;
   benzinga: BenzingaService;
   bestBuy: BestBuyService;
   bigCommerce: BigCommerceService;
@@ -191225,6 +200574,7 @@ export interface CrawloraGeneratedGroups {
   craigslist: CraigslistService;
   cricbuzz: CricbuzzService;
   cricinfo: CricinfoService;
+  crunchbase: CrunchbaseService;
   crunchyroll: CrunchyrollService;
   ctvNews: CtvNewsService;
   culvers: CulversService;
@@ -191353,6 +200703,7 @@ export interface CrawloraGeneratedGroups {
   gucci: GucciService;
   gulfNews: GulfNewsService;
   gymshark: GymsharkService;
+  hackerNews: HackerNewsService;
   harvardBusinessReview: HarvardBusinessReviewService;
   healthgrades: HealthgradesService;
   hearthstone: HearthstoneService;
@@ -191415,6 +200766,7 @@ export interface CrawloraGeneratedGroups {
   kotaku: KotakuService;
   kream: KreamService;
   kroger: KrogerService;
+  kworb: KworbService;
   kylieCosmetics: KylieCosmeticsService;
   losAngelesTimes: LosAngelesTimesService;
   lazada: LazadaService;
@@ -191424,6 +200776,7 @@ export interface CrawloraGeneratedGroups {
   lichess: LichessService;
   limitlessTcg: LimitlessTcgService;
   linkedIn: LinkedInService;
+  linkme: LinkmeService;
   liquipedia: LiquipediaService;
   mint: MintService;
   liverpoolEcho: LiverpoolEchoService;
@@ -191521,6 +200874,7 @@ export interface CrawloraGeneratedGroups {
   philstar: PhilstarService;
   phoneArena: PhoneArenaService;
   physOrg: PhysOrgService;
+  pillar: PillarService;
   pineDrama: PineDramaService;
   meta: MetaService;
   pinterest: PinterestService;
@@ -191615,12 +200969,14 @@ export interface CrawloraGeneratedGroups {
   spotHero: SpotHeroService;
   spotifyPodcasts: SpotifyPodcastsService;
   spotify: SpotifyService;
+  stan: StanService;
   eveningStandard: EveningStandardService;
   staples: StaplesService;
   starbucks: StarbucksService;
   startpage: StartpageService;
   minnesotaStarTribune: MinnesotaStarTribuneService;
   steam: SteamService;
+  steamCharts: SteamChartsService;
   steveMadden: SteveMaddenService;
   stockX: StockXService;
   theStraitsTimes: TheStraitsTimesService;
@@ -191636,8 +200992,10 @@ export interface CrawloraGeneratedGroups {
   tabelog: TabelogService;
   tacoBell: TacoBellService;
   taiwanJobs: TaiwanJobsService;
+  taplink: TaplinkService;
   tapTap: TapTapService;
   target: TargetService;
+  tcdb: TcdbService;
   tcgplayer: TcgplayerService;
   techCrunch: TechCrunchService;
   techRadar: TechRadarService;
@@ -191866,21 +201224,30 @@ export interface OperationParamsMap {
   "allrecipes-search": AllRecipesAllrecipesSearchParams;
   "allrecipes-taxonomy": AllRecipesAllrecipesTaxonomyParams;
   "alt-asset": AltAssetParams;
+  "alt-auction-bids": AltAuctionBidsParams;
   "alt-auctions": AltAuctionsParams;
   "alt-card-search": AltCardSearchParams;
   "alt-categories": AltCategoriesParams;
+  "alt-cert": AltCertParams;
   "alt-listing": AltListingParams;
   "alt-market-trends": AltMarketTrendsParams;
   "alt-search": AltSearchParams;
   "alt-sold-listings": AltSoldListingsParams;
   "alt-top-movers": AltTopMoversParams;
+  "alt-value-history": AltValueHistoryParams;
   "amazon-jobs-categories": AmazonJobsCategoriesParams;
   "amazon-jobs-job": AmazonJobsJobParams;
   "amazon-jobs-search": AmazonJobsSearchParams;
   "amazon-charts": AmazonChartsParams;
   "amazon-charts-categories": AmazonChartsCategoriesParams;
+  "amazon-deals": AmazonDealsParams;
   "amazon-product": AmazonProductParams;
+  "amazon-product-offers": AmazonProductOffersParams;
   "amazon-search": AmazonSearchParams;
+  "amazon-search-departments": AmazonSearchDepartmentsParams;
+  "amazon-search-filters": AmazonSearchFiltersParams;
+  "amazon-seller": AmazonSellerParams;
+  "amazon-seller-feedback": AmazonSellerFeedbackParams;
   "amazon-suggest": AmazonSuggestParams;
   "androidauthority-article": AndroidAuthorityAndroidauthorityArticleParams;
   "androidauthority-headlines": AndroidAuthorityAndroidauthorityHeadlinesParams;
@@ -192100,9 +201467,6 @@ export interface OperationParamsMap {
   "bbc-headlines": BbcHeadlinesParams;
   "bbc-live": BbcLiveParams;
   "bbc-search": BbcSearchParams;
-  "beckett-pop-report-card": BeckettPopReportCardParams;
-  "beckett-pop-report-cards": BeckettPopReportCardsParams;
-  "beckett-pop-report-search": BeckettPopReportSearchParams;
   "benzinga-article": BenzingaArticleParams;
   "benzinga-headlines": BenzingaHeadlinesParams;
   "benzinga-news": BenzingaNewsParams;
@@ -192123,14 +201487,66 @@ export interface OperationParamsMap {
   "bigcommerce-product": BigCommerceBigcommerceProductParams;
   "bigcommerce-search": BigCommerceBigcommerceSearchParams;
   "bilibili-anime-home": BilibiliAnimeHomeParams;
+  "bilibili-article": BilibiliArticleParams;
+  "bilibili-article-categories": BilibiliArticleCategoriesParams;
+  "bilibili-article-ranking": BilibiliArticleRankingParams;
+  "bilibili-articles": BilibiliArticlesParams;
   "bilibili-autocomplete": BilibiliAutocompleteParams;
+  "bilibili-categories": BilibiliCategoriesParams;
+  "bilibili-category-ranking": BilibiliCategoryRankingParams;
+  "bilibili-category-tags": BilibiliCategoryTagsParams;
+  "bilibili-category-videos": BilibiliCategoryVideosParams;
+  "bilibili-comic-ranking": BilibiliComicRankingParams;
+  "bilibili-comment-replies": BilibiliCommentRepliesParams;
+  "bilibili-comments": BilibiliCommentsParams;
   "bilibili-creator": BilibiliCreatorParams;
+  "bilibili-creator-articles": BilibiliCreatorArticlesParams;
+  "bilibili-creator-collection-videos": BilibiliCreatorCollectionVideosParams;
+  "bilibili-creator-collections": BilibiliCreatorCollectionsParams;
+  "bilibili-creator-stats": BilibiliCreatorStatsParams;
   "bilibili-creator-top-video": BilibiliCreatorTopVideoParams;
+  "bilibili-creator-videos": BilibiliCreatorVideosParams;
+  "bilibili-esports-filters": BilibiliEsportsFiltersParams;
+  "bilibili-esports-matches": BilibiliEsportsMatchesParams;
+  "bilibili-event-cities": BilibiliEventCitiesParams;
+  "bilibili-events": BilibiliEventsParams;
   "bilibili-guochuang-home": BilibiliGuochuangHomeParams;
+  "bilibili-live-areas": BilibiliLiveAreasParams;
+  "bilibili-live-room": BilibiliLiveRoomParams;
+  "bilibili-live-rooms": BilibiliLiveRoomsParams;
+  "bilibili-live-status": BilibiliLiveStatusParams;
+  "bilibili-live-supporters": BilibiliLiveSupportersParams;
+  "bilibili-media-filters": BilibiliMediaFiltersParams;
+  "bilibili-media-index": BilibiliMediaIndexParams;
+  "bilibili-media-ranking": BilibiliMediaRankingParams;
+  "bilibili-media-recommendations": BilibiliMediaRecommendationsParams;
+  "bilibili-media-reviews": BilibiliMediaReviewsParams;
+  "bilibili-media-schedule": BilibiliMediaScheduleParams;
+  "bilibili-media-season": BilibiliMediaSeasonParams;
+  "bilibili-music-chart": BilibiliMusicChartParams;
+  "bilibili-music-charts": BilibiliMusicChartsParams;
+  "bilibili-music-track": BilibiliMusicTrackParams;
+  "bilibili-music-videos": BilibiliMusicVideosParams;
   "bilibili-must-watch": BilibiliMustWatchParams;
   "bilibili-popular": BilibiliPopularParams;
   "bilibili-ranking": BilibiliRankingParams;
+  "bilibili-related-videos": BilibiliRelatedVideosParams;
+  "bilibili-search-articles": BilibiliSearchArticlesParams;
+  "bilibili-search-creators": BilibiliSearchCreatorsParams;
+  "bilibili-search-live": BilibiliSearchLiveParams;
+  "bilibili-search-media": BilibiliSearchMediaParams;
+  "bilibili-search-topics": BilibiliSearchTopicsParams;
+  "bilibili-search-videos": BilibiliSearchVideosParams;
+  "bilibili-tag": BilibiliTagParams;
+  "bilibili-tag-videos": BilibiliTagVideosParams;
+  "bilibili-topic": BilibiliTopicParams;
+  "bilibili-topic-posts": BilibiliTopicPostsParams;
+  "bilibili-trending-searches": BilibiliTrendingSearchesParams;
   "bilibili-vertical-home": BilibiliVerticalHomeParams;
+  "bilibili-video-danmaku": BilibiliVideoDanmakuParams;
+  "bilibili-video-parts": BilibiliVideoPartsParams;
+  "bilibili-video-tags": BilibiliVideoTagsParams;
+  "bilibili-videos": BilibiliVideosParams;
   "bilibili-weekly": BilibiliWeeklyParams;
   "billboard-article": BillboardArticleParams;
   "billboard-author": BillboardAuthorParams;
@@ -192735,6 +202151,13 @@ export interface OperationParamsMap {
   "cricinfo-venue": CricinfoVenueParams;
   "cricinfo-venue-matches": CricinfoVenueMatchesParams;
   "cricinfo-videos": CricinfoVideosParams;
+  "crunchbase-acquisition": CrunchbaseAcquisitionParams;
+  "crunchbase-event": CrunchbaseEventParams;
+  "crunchbase-filters": CrunchbaseFiltersParams;
+  "crunchbase-funding-round": CrunchbaseFundingRoundParams;
+  "crunchbase-hub": CrunchbaseHubParams;
+  "crunchbase-organization": CrunchbaseOrganizationParams;
+  "crunchbase-person": CrunchbasePersonParams;
   "crunchyroll-browse": CrunchyrollBrowseParams;
   "crunchyroll-browse-index": CrunchyrollBrowseIndexParams;
   "crunchyroll-categories": CrunchyrollCategoriesParams;
@@ -192830,6 +202253,10 @@ export interface OperationParamsMap {
   "datasets-airbnb-markets-item": DatasetsAirbnbMarketsItemParams;
   "datasets-airbnb-markets-nearby": DatasetsAirbnbMarketsNearbyParams;
   "datasets-airbnb-markets-search": DatasetsAirbnbMarketsSearchParams;
+  "datasets-alt-card-sales-facets": DatasetsAltCardSalesFacetsParams;
+  "datasets-alt-card-sales-history": DatasetsAltCardSalesHistoryParams;
+  "datasets-alt-card-sales-item": DatasetsAltCardSalesItemParams;
+  "datasets-alt-card-sales-search": DatasetsAltCardSalesSearchParams;
   "datasets-antibot-domains-facets": DatasetsAntibotDomainsFacetsParams;
   "datasets-antibot-domains-item": DatasetsAntibotDomainsItemParams;
   "datasets-antibot-domains-search": DatasetsAntibotDomainsSearchParams;
@@ -192847,12 +202274,18 @@ export interface OperationParamsMap {
   "datasets-apps-charts-facets": DatasetsAppsChartsFacetsParams;
   "datasets-apps-charts-item": DatasetsAppsChartsItemParams;
   "datasets-apps-charts-search": DatasetsAppsChartsSearchParams;
+  "datasets-apps-editorial-facets": DatasetsAppsEditorialFacetsParams;
+  "datasets-apps-editorial-item": DatasetsAppsEditorialItemParams;
+  "datasets-apps-editorial-search": DatasetsAppsEditorialSearchParams;
   "datasets-apps-reviews-facets": DatasetsAppsReviewsFacetsParams;
   "datasets-apps-reviews-item": DatasetsAppsReviewsItemParams;
   "datasets-apps-reviews-search": DatasetsAppsReviewsSearchParams;
   "datasets-apps-facets": DatasetsAppsFacetsParams;
   "datasets-apps-item": DatasetsAppsItemParams;
   "datasets-apps-search": DatasetsAppsSearchParams;
+  "datasets-audible-audiobooks-facets": DatasetsAudibleAudiobooksFacetsParams;
+  "datasets-audible-audiobooks-item": DatasetsAudibleAudiobooksItemParams;
+  "datasets-audible-audiobooks-search": DatasetsAudibleAudiobooksSearchParams;
   "datasets-bbb-businesses-facets": DatasetsBbbBusinessesFacetsParams;
   "datasets-bbb-businesses-item": DatasetsBbbBusinessesItemParams;
   "datasets-bbb-businesses-search": DatasetsBbbBusinessesSearchParams;
@@ -192862,6 +202295,9 @@ export interface OperationParamsMap {
   "datasets-bilibili-creators-facets": DatasetsBilibiliCreatorsFacetsParams;
   "datasets-bilibili-creators-item": DatasetsBilibiliCreatorsItemParams;
   "datasets-bilibili-creators-search": DatasetsBilibiliCreatorsSearchParams;
+  "datasets-boxofficemojo-weekends-facets": DatasetsBoxofficemojoWeekendsFacetsParams;
+  "datasets-boxofficemojo-weekends-item": DatasetsBoxofficemojoWeekendsItemParams;
+  "datasets-boxofficemojo-weekends-search": DatasetsBoxofficemojoWeekendsSearchParams;
   "datasets-boxofficemojo-facets": DatasetsBoxofficemojoFacetsParams;
   "datasets-boxofficemojo-item": DatasetsBoxofficemojoItemParams;
   "datasets-boxofficemojo-search": DatasetsBoxofficemojoSearchParams;
@@ -192883,12 +202319,33 @@ export interface OperationParamsMap {
   "datasets-creators-facets": DatasetsCreatorsFacetsParams;
   "datasets-creators-item": DatasetsCreatorsItemParams;
   "datasets-creators-search": DatasetsCreatorsSearchParams;
+  "datasets-crunchbase-acquisitions-facets": DatasetsCrunchbaseAcquisitionsFacetsParams;
+  "datasets-crunchbase-acquisitions-item": DatasetsCrunchbaseAcquisitionsItemParams;
+  "datasets-crunchbase-acquisitions-search": DatasetsCrunchbaseAcquisitionsSearchParams;
+  "datasets-crunchbase-changes-facets": DatasetsCrunchbaseChangesFacetsParams;
+  "datasets-crunchbase-changes-item": DatasetsCrunchbaseChangesItemParams;
+  "datasets-crunchbase-changes-search": DatasetsCrunchbaseChangesSearchParams;
+  "datasets-crunchbase-events-facets": DatasetsCrunchbaseEventsFacetsParams;
+  "datasets-crunchbase-events-item": DatasetsCrunchbaseEventsItemParams;
+  "datasets-crunchbase-events-search": DatasetsCrunchbaseEventsSearchParams;
+  "datasets-crunchbase-funding-rounds-facets": DatasetsCrunchbaseFundingRoundsFacetsParams;
+  "datasets-crunchbase-funding-rounds-item": DatasetsCrunchbaseFundingRoundsItemParams;
+  "datasets-crunchbase-funding-rounds-search": DatasetsCrunchbaseFundingRoundsSearchParams;
+  "datasets-crunchbase-hubs-facets": DatasetsCrunchbaseHubsFacetsParams;
+  "datasets-crunchbase-hubs-item": DatasetsCrunchbaseHubsItemParams;
+  "datasets-crunchbase-hubs-search": DatasetsCrunchbaseHubsSearchParams;
+  "datasets-crunchbase-news-facets": DatasetsCrunchbaseNewsFacetsParams;
+  "datasets-crunchbase-news-item": DatasetsCrunchbaseNewsItemParams;
+  "datasets-crunchbase-news-search": DatasetsCrunchbaseNewsSearchParams;
   "datasets-crunchbase-organizations-facets": DatasetsCrunchbaseOrganizationsFacetsParams;
   "datasets-crunchbase-organizations-item": DatasetsCrunchbaseOrganizationsItemParams;
   "datasets-crunchbase-organizations-search": DatasetsCrunchbaseOrganizationsSearchParams;
   "datasets-crunchbase-people-facets": DatasetsCrunchbasePeopleFacetsParams;
   "datasets-crunchbase-people-item": DatasetsCrunchbasePeopleItemParams;
   "datasets-crunchbase-people-search": DatasetsCrunchbasePeopleSearchParams;
+  "datasets-crunchbase-unicorns-facets": DatasetsCrunchbaseUnicornsFacetsParams;
+  "datasets-crunchbase-unicorns-item": DatasetsCrunchbaseUnicornsItemParams;
+  "datasets-crunchbase-unicorns-search": DatasetsCrunchbaseUnicornsSearchParams;
   "datasets-deadweb-domains-facets": DatasetsDeadwebDomainsFacetsParams;
   "datasets-deadweb-domains-item": DatasetsDeadwebDomainsItemParams;
   "datasets-deadweb-domains-search": DatasetsDeadwebDomainsSearchParams;
@@ -192900,6 +202357,9 @@ export interface OperationParamsMap {
   "datasets-facebook-pages-facets": DatasetsFacebookPagesFacetsParams;
   "datasets-facebook-pages-item": DatasetsFacebookPagesItemParams;
   "datasets-facebook-pages-search": DatasetsFacebookPagesSearchParams;
+  "datasets-fanaticscollect-card-sales-facets": DatasetsFanaticscollectCardSalesFacetsParams;
+  "datasets-fanaticscollect-card-sales-item": DatasetsFanaticscollectCardSalesItemParams;
+  "datasets-fanaticscollect-card-sales-search": DatasetsFanaticscollectCardSalesSearchParams;
   "datasets-gab-accounts-facets": DatasetsGabAccountsFacetsParams;
   "datasets-gab-accounts-item": DatasetsGabAccountsItemParams;
   "datasets-gab-accounts-search": DatasetsGabAccountsSearchParams;
@@ -192920,6 +202380,9 @@ export interface OperationParamsMap {
   "datasets-google-map-businesses-item": DatasetsGoogleMapBusinessesItemParams;
   "datasets-google-map-businesses-nearby": DatasetsGoogleMapBusinessesNearbyParams;
   "datasets-google-map-businesses-search": DatasetsGoogleMapBusinessesSearchParams;
+  "datasets-h1b-sponsors-facets": DatasetsH1BsponsorsFacetsParams;
+  "datasets-h1b-sponsors-item": DatasetsH1BsponsorsItemParams;
+  "datasets-h1b-sponsors-search": DatasetsH1BsponsorsSearchParams;
   "datasets-housing-markets-facets": DatasetsHousingMarketsFacetsParams;
   "datasets-housing-markets-item": DatasetsHousingMarketsItemParams;
   "datasets-housing-markets-search": DatasetsHousingMarketsSearchParams;
@@ -192935,6 +202398,9 @@ export interface OperationParamsMap {
   "datasets-journalists-facets": DatasetsJournalistsFacetsParams;
   "datasets-journalists-item": DatasetsJournalistsItemParams;
   "datasets-journalists-search": DatasetsJournalistsSearchParams;
+  "datasets-justwatch-titles-facets": DatasetsJustwatchTitlesFacetsParams;
+  "datasets-justwatch-titles-item": DatasetsJustwatchTitlesItemParams;
+  "datasets-justwatch-titles-search": DatasetsJustwatchTitlesSearchParams;
   "datasets-linkedin-companies-facets": DatasetsLinkedinCompaniesFacetsParams;
   "datasets-linkedin-companies-item": DatasetsLinkedinCompaniesItemParams;
   "datasets-linkedin-companies-search": DatasetsLinkedinCompaniesSearchParams;
@@ -192989,8 +202455,18 @@ export interface OperationParamsMap {
   "datasets-sec-companies-insider": DatasetsSecCompaniesInsiderParams;
   "datasets-sec-companies-item": DatasetsSecCompaniesItemParams;
   "datasets-sec-companies-search": DatasetsSecCompaniesSearchParams;
+  "datasets-sec-insider-trades-facets": DatasetsSecInsiderTradesFacetsParams;
+  "datasets-sec-insider-trades-item": DatasetsSecInsiderTradesItemParams;
+  "datasets-sec-insider-trades-search": DatasetsSecInsiderTradesSearchParams;
   "datasets-sec-institutional-positions-facets": DatasetsSecInstitutionalPositionsFacetsParams;
   "datasets-sec-institutional-positions-search": DatasetsSecInstitutionalPositionsSearchParams;
+  "datasets-snkrdunk-card-sales-facets": DatasetsSnkrdunkCardSalesFacetsParams;
+  "datasets-snkrdunk-card-sales-history": DatasetsSnkrdunkCardSalesHistoryParams;
+  "datasets-snkrdunk-card-sales-item": DatasetsSnkrdunkCardSalesItemParams;
+  "datasets-snkrdunk-card-sales-search": DatasetsSnkrdunkCardSalesSearchParams;
+  "datasets-sofascore-matches-facets": DatasetsSofascoreMatchesFacetsParams;
+  "datasets-sofascore-matches-item": DatasetsSofascoreMatchesItemParams;
+  "datasets-sofascore-matches-search": DatasetsSofascoreMatchesSearchParams;
   "datasets-starbucks-stores-facets": DatasetsStarbucksStoresFacetsParams;
   "datasets-starbucks-stores-item": DatasetsStarbucksStoresItemParams;
   "datasets-starbucks-stores-nearby": DatasetsStarbucksStoresNearbyParams;
@@ -193025,6 +202501,9 @@ export interface OperationParamsMap {
   "datasets-threads-users-facets": DatasetsThreadsUsersFacetsParams;
   "datasets-threads-users-item": DatasetsThreadsUsersItemParams;
   "datasets-threads-users-search": DatasetsThreadsUsersSearchParams;
+  "datasets-tmdb-titles-facets": DatasetsTmdbTitlesFacetsParams;
+  "datasets-tmdb-titles-item": DatasetsTmdbTitlesItemParams;
+  "datasets-tmdb-titles-search": DatasetsTmdbTitlesSearchParams;
   "datasets-trustmrr-facets": DatasetsTrustmrrFacetsParams;
   "datasets-trustmrr-history": DatasetsTrustmrrHistoryParams;
   "datasets-trustmrr-item": DatasetsTrustmrrItemParams;
@@ -193048,6 +202527,11 @@ export interface OperationParamsMap {
   "datasets-xbox-games-facets": DatasetsXboxGamesFacetsParams;
   "datasets-xbox-games-item": DatasetsXboxGamesItemParams;
   "datasets-xbox-games-search": DatasetsXboxGamesSearchParams;
+  "datasets-yelp-businesses-categories": DatasetsYelpBusinessesCategoriesParams;
+  "datasets-yelp-businesses-facets": DatasetsYelpBusinessesFacetsParams;
+  "datasets-yelp-businesses-item": DatasetsYelpBusinessesItemParams;
+  "datasets-yelp-businesses-nearby": DatasetsYelpBusinessesNearbyParams;
+  "datasets-yelp-businesses-search": DatasetsYelpBusinessesSearchParams;
   "datasets-youtube-creators-facets": DatasetsYoutubeCreatorsFacetsParams;
   "datasets-youtube-creators-item": DatasetsYoutubeCreatorsItemParams;
   "datasets-youtube-creators-search": DatasetsYoutubeCreatorsSearchParams;
@@ -193274,6 +202758,12 @@ export interface OperationParamsMap {
   "dw-headlines": DwHeadlinesParams;
   "dw-news": DwNewsParams;
   "dw-sections": DwSectionsParams;
+  "ebay-app-deals": EBayEbayAppDealsParams;
+  "ebay-app-item-media": EBayEbayAppItemMediaParams;
+  "ebay-app-search": EBayEbayAppSearchParams;
+  "ebay-app-status": EBayEbayAppStatusParams;
+  "ebay-app-taxonomy": EBayEbayAppTaxonomyParams;
+  "ebay-autosuggest": EBayEbayAutosuggestParams;
   "ebay-item": EBayEbayItemParams;
   "ebay-live-streams": EBayEbayLiveStreamsParams;
   "ebay-live-streams-batch": EBayEbayLiveStreamsBatchParams;
@@ -193436,7 +202926,10 @@ export interface OperationParamsMap {
   "fanatics-category": FanaticsCategoryParams;
   "fanatics-product": FanaticsProductParams;
   "fanatics-search": FanaticsSearchParams;
+  "fanaticscollect-auction-calendar": FanaticsCollectFanaticscollectAuctionCalendarParams;
   "fanaticscollect-auctions": FanaticsCollectFanaticscollectAuctionsParams;
+  "fanaticscollect-card-catalog-item": FanaticsCollectFanaticscollectCardCatalogItemParams;
+  "fanaticscollect-card-catalog-search": FanaticsCollectFanaticscollectCardCatalogSearchParams;
   "fanaticscollect-categories": FanaticsCollectFanaticscollectCategoriesParams;
   "fanaticscollect-instant-pack-release": FanaticsCollectFanaticscollectInstantPackReleaseParams;
   "fanaticscollect-instant-pack-releases": FanaticsCollectFanaticscollectInstantPackReleasesParams;
@@ -193449,6 +202942,7 @@ export interface OperationParamsMap {
   "fanaticscollect-newsroom": FanaticsCollectFanaticscollectNewsroomParams;
   "fanaticscollect-newsroom-filters": FanaticsCollectFanaticscollectNewsroomFiltersParams;
   "fanaticscollect-search": FanaticsCollectFanaticscollectSearchParams;
+  "fanaticscollect-search-suggestions": FanaticsCollectFanaticscollectSearchSuggestionsParams;
   "fanaticscollect-sold-items": FanaticsCollectFanaticscollectSoldItemsParams;
   "fanaticscollect-trending-searches": FanaticsCollectFanaticscollectTrendingSearchesParams;
   "fanaticslive-break": FanaticsLiveFanaticsliveBreakParams;
@@ -193979,14 +203473,10 @@ export interface OperationParamsMap {
   "gdelt-search": GdeltSearchParams;
   "gdelt-timeline": GdeltTimelineParams;
   "gdelt-tonechart": GdeltTonechartParams;
-  "gdelt-tv-concept-entities": GdeltTvConceptEntitiesParams;
   "gdelt-tv-search": GdeltTvSearchParams;
-  "gdelt-tv-showchart": GdeltTvShowchartParams;
   "gdelt-tv-stationchart": GdeltTvStationchartParams;
   "gdelt-tv-stationdetails": GdeltTvStationdetailsParams;
   "gdelt-tv-timeline": GdeltTvTimelineParams;
-  "gdelt-tv-visual-entities": GdeltTvVisualEntitiesParams;
-  "gdelt-tv-wordcloud": GdeltTvWordcloudParams;
   "gemrate-card": GemRateGemrateCardParams;
   "gemrate-categories": GemRateGemrateCategoriesParams;
   "gemrate-grading-trends": GemRateGemrateGradingTrendsParams;
@@ -194162,6 +203652,7 @@ export interface OperationParamsMap {
   "google-lens-ocr": GoogleLensOcrParams;
   "google-lens-translate": GoogleLensTranslateParams;
   "google-lens-visual": GoogleLensVisualParams;
+  "google-map-autocomplete": GoogleMapAutocompleteParams;
   "google-map-place": GoogleMapPlaceParams;
   "google-map-place-photos": GoogleMapPlacePhotosParams;
   "google-map-place-reviews": GoogleMapPlaceReviewsParams;
@@ -194336,6 +203827,14 @@ export interface OperationParamsMap {
   "gymshark-sitemap-urls": GymsharkSitemapUrlsParams;
   "gymshark-sitemaps": GymsharkSitemapsParams;
   "gymshark-store": GymsharkStoreParams;
+  "hackernews-item": HackerNewsHackernewsItemParams;
+  "hackernews-item-tree": HackerNewsHackernewsItemTreeParams;
+  "hackernews-maxitem": HackerNewsHackernewsMaxitemParams;
+  "hackernews-search": HackerNewsHackernewsSearchParams;
+  "hackernews-search-by-date": HackerNewsHackernewsSearchByDateParams;
+  "hackernews-stories": HackerNewsHackernewsStoriesParams;
+  "hackernews-updates": HackerNewsHackernewsUpdatesParams;
+  "hackernews-user": HackerNewsHackernewsUserParams;
   "hbr-article": HarvardBusinessReviewHbrArticleParams;
   "hbr-categories": HarvardBusinessReviewHbrCategoriesParams;
   "hbr-headlines": HarvardBusinessReviewHbrHeadlinesParams;
@@ -194871,6 +204370,11 @@ export interface OperationParamsMap {
   "kroger-search": KrogerSearchParams;
   "kroger-store": KrogerStoreParams;
   "kroger-suggest": KrogerSuggestParams;
+  "kworb-radio": KworbRadioParams;
+  "kworb-spotify-chart": KworbSpotifyChartParams;
+  "kworb-spotify-countries": KworbSpotifyCountriesParams;
+  "kworb-spotify-totals": KworbSpotifyTotalsParams;
+  "kworb-spotify-track": KworbSpotifyTrackParams;
   "kyliecosmetics-collections": KylieCosmeticsKyliecosmeticsCollectionsParams;
   "kyliecosmetics-collection-products": KylieCosmeticsKyliecosmeticsCollectionProductsParams;
   "kyliecosmetics-pages": KylieCosmeticsKyliecosmeticsPagesParams;
@@ -195028,6 +204532,7 @@ export interface OperationParamsMap {
   "linkedin-product": LinkedInLinkedinProductParams;
   "linkedin-products-search": LinkedInLinkedinProductsSearchParams;
   "linkedin-showcase": LinkedInLinkedinShowcaseParams;
+  "linkme-page": LinkmePageParams;
   "liquipedia-all-pages": LiquipediaAllPagesParams;
   "liquipedia-backlinks": LiquipediaBacklinksParams;
   "liquipedia-categories": LiquipediaCategoriesParams;
@@ -196069,6 +205574,7 @@ export interface OperationParamsMap {
   "physorg-headlines": PhysOrgPhysorgHeadlinesParams;
   "physorg-news": PhysOrgPhysorgNewsParams;
   "physorg-sections": PhysOrgPhysorgSectionsParams;
+  "pillar-page": PillarPageParams;
   "pinedrama-browse": PineDramaPinedramaBrowseParams;
   "pinedrama-drama": PineDramaPinedramaDramaParams;
   "pinedrama-filters": PineDramaPinedramaFiltersParams;
@@ -196840,6 +206346,7 @@ export interface OperationParamsMap {
   "sofascore-categories": SofaScoreSofascoreCategoriesParams;
   "sofascore-category-tournaments": SofaScoreSofascoreCategoryTournamentsParams;
   "sofascore-daily-categories": SofaScoreSofascoreDailyCategoriesParams;
+  "sofascore-day-matches": SofaScoreSofascoreDayMatchesParams;
   "sofascore-default-tournaments": SofaScoreSofascoreDefaultTournamentsParams;
   "sofascore-draft": SofaScoreSofascoreDraftParams;
   "sofascore-draft-picks": SofaScoreSofascoreDraftPicksParams;
@@ -196909,6 +206416,7 @@ export interface OperationParamsMap {
   "sofascore-search": SofaScoreSofascoreSearchParams;
   "sofascore-search-typed": SofaScoreSofascoreSearchTypedParams;
   "sofascore-season-events": SofaScoreSofascoreSeasonEventsParams;
+  "sofascore-season-matches": SofaScoreSofascoreSeasonMatchesParams;
   "sofascore-sports": SofaScoreSofascoreSportsParams;
   "sofascore-stage": SofaScoreSofascoreStageParams;
   "sofascore-stage-categories": SofaScoreSofascoreStageCategoriesParams;
@@ -197156,6 +206664,7 @@ export interface OperationParamsMap {
   "spotify-track-recommended": SpotifyTrackRecommendedParams;
   "spotify-track-similar-albums": SpotifyTrackSimilarAlbumsParams;
   "spotify-tracks-search": SpotifyTracksSearchParams;
+  "stan-page": StanPageParams;
   "standard-article": EveningStandardStandardArticleParams;
   "standard-author": EveningStandardStandardAuthorParams;
   "standard-headlines": EveningStandardStandardHeadlinesParams;
@@ -197172,10 +206681,19 @@ export interface OperationParamsMap {
   "startribune-news": MinnesotaStarTribuneStartribuneNewsParams;
   "steam-achievements": SteamAchievementsParams;
   "steam-app": SteamAppParams;
+  "steam-app-depots": SteamAppDepotsParams;
   "steam-app-dlc": SteamAppDlcParams;
+  "steam-app-events": SteamAppEventsParams;
+  "steam-app-followers": SteamAppFollowersParams;
+  "steam-app-info": SteamAppInfoParams;
+  "steam-app-updates": SteamAppUpdatesParams;
   "steam-app-media": SteamAppMediaParams;
   "steam-app-media-discovery": SteamAppMediaDiscoveryParams;
+  "steam-bundle": SteamBundleParams;
+  "steam-catalog": SteamCatalogParams;
+  "steam-categories": SteamCategoriesParams;
   "steam-category": SteamCategoryParams;
+  "steam-changes": SteamChangesParams;
   "steam-charts-best-of-year": SteamChartsBestOfYearParams;
   "steam-charts-concurrent": SteamChartsConcurrentParams;
   "steam-charts-monthly-top-releases": SteamChartsMonthlyTopReleasesParams;
@@ -197189,6 +206707,10 @@ export interface OperationParamsMap {
   "steam-creator-media-discovery": SteamCreatorMediaDiscoveryParams;
   "steam-creator-workshop": SteamCreatorWorkshopParams;
   "steam-creator-workshop-discovery": SteamCreatorWorkshopDiscoveryParams;
+  "steam-curator": SteamCuratorParams;
+  "steam-curator-lists": SteamCuratorListsParams;
+  "steam-curator-reviews": SteamCuratorReviewsParams;
+  "steam-curators": SteamCuratorsParams;
   "steam-discussion-boards": SteamDiscussionBoardsParams;
   "steam-discussion-board-topics": SteamDiscussionBoardTopicsParams;
   "steam-discussion-search": SteamDiscussionSearchParams;
@@ -197209,11 +206731,20 @@ export interface OperationParamsMap {
   "steam-market-search": SteamMarketSearchParams;
   "steam-news": SteamNewsParams;
   "steam-package": SteamPackageParams;
+  "steam-package-contents": SteamPackageContentsParams;
   "steam-players": SteamPlayersParams;
+  "steam-points-shop-apps": SteamPointsShopAppsParams;
+  "steam-points-shop-items": SteamPointsShopItemsParams;
+  "steam-promotions": SteamPromotionsParams;
   "steam-reviews": SteamReviewsParams;
   "steam-reviews-histogram": SteamReviewsHistogramParams;
   "steam-search": SteamSearchParams;
+  "steam-search-filters": SteamSearchFiltersParams;
   "steam-search-results": SteamSearchResultsParams;
+  "steam-stats-bandwidth": SteamStatsBandwidthParams;
+  "steam-stats-downloads": SteamStatsDownloadsParams;
+  "steam-stats-downloads-networks": SteamStatsDownloadsNetworksParams;
+  "steam-stats-users": SteamStatsUsersParams;
   "steam-steamspy": SteamSteamspyParams;
   "steam-tags": SteamTagsParams;
   "steam-tags-list": SteamTagsListParams;
@@ -197223,6 +206754,11 @@ export interface OperationParamsMap {
   "steam-workshop-discovery": SteamWorkshopDiscoveryParams;
   "steam-workshop-item": SteamWorkshopItemParams;
   "steam-workshop-comments": SteamWorkshopCommentsParams;
+  "steamcharts-app": SteamChartsSteamchartsAppParams;
+  "steamcharts-app-history": SteamChartsSteamchartsAppHistoryParams;
+  "steamcharts-search": SteamChartsSteamchartsSearchParams;
+  "steamcharts-top": SteamChartsSteamchartsTopParams;
+  "steamcharts-trending": SteamChartsSteamchartsTrendingParams;
   "stevemadden-collections": SteveMaddenStevemaddenCollectionsParams;
   "stevemadden-collection-products": SteveMaddenStevemaddenCollectionProductsParams;
   "stevemadden-pages": SteveMaddenStevemaddenPagesParams;
@@ -197335,6 +206871,7 @@ export interface OperationParamsMap {
   "taiwanjobs-filters": TaiwanJobsTaiwanjobsFiltersParams;
   "taiwanjobs-job": TaiwanJobsTaiwanjobsJobParams;
   "taiwanjobs-search": TaiwanJobsTaiwanjobsSearchParams;
+  "taplink-page": TaplinkPageParams;
   "taptap-app": TapTapTaptapAppParams;
   "taptap-app-reviews": TapTapTaptapAppReviewsParams;
   "taptap-genres": TapTapTaptapGenresParams;
@@ -197350,6 +206887,42 @@ export interface OperationParamsMap {
   "target-reviews": TargetReviewsParams;
   "target-search": TargetSearchParams;
   "target-stores": TargetStoresParams;
+  "tcdb-birthdays": TcdbBirthdaysParams;
+  "tcdb-card": TcdbCardParams;
+  "tcdb-card-of-the-day": TcdbCardOfTheDayParams;
+  "tcdb-card-rankings": TcdbCardRankingsParams;
+  "tcdb-card-search": TcdbCardSearchParams;
+  "tcdb-card-show": TcdbCardShowParams;
+  "tcdb-card-shows": TcdbCardShowsParams;
+  "tcdb-card-prices": TcdbCardPricesParams;
+  "tcdb-companies": TcdbCompaniesParams;
+  "tcdb-filter-options": TcdbFilterOptionsParams;
+  "tcdb-glossary": TcdbGlossaryParams;
+  "tcdb-hall-of-fame": TcdbHallOfFameParams;
+  "tcdb-in-memoriam": TcdbInMemoriamParams;
+  "tcdb-names": TcdbNamesParams;
+  "tcdb-person": TcdbPersonParams;
+  "tcdb-publication": TcdbPublicationParams;
+  "tcdb-publications": TcdbPublicationsParams;
+  "tcdb-releases": TcdbReleasesParams;
+  "tcdb-search": TcdbSearchParams;
+  "tcdb-set": TcdbSetParams;
+  "tcdb-set-index": TcdbSetIndexParams;
+  "tcdb-set-types": TcdbSetTypesParams;
+  "tcdb-set-checklist": TcdbSetChecklistParams;
+  "tcdb-set-filters": TcdbSetFiltersParams;
+  "tcdb-set-images": TcdbSetImagesParams;
+  "tcdb-set-inserts": TcdbSetInsertsParams;
+  "tcdb-set-prices": TcdbSetPricesParams;
+  "tcdb-sets": TcdbSetsParams;
+  "tcdb-tagged": TcdbTaggedParams;
+  "tcdb-tags": TcdbTagsParams;
+  "tcdb-team": TcdbTeamParams;
+  "tcdb-team-people": TcdbTeamPeopleParams;
+  "tcdb-teams": TcdbTeamsParams;
+  "tcdb-top-collectors": TcdbTopCollectorsParams;
+  "tcdb-top-searches": TcdbTopSearchesParams;
+  "tcdb-top-sets": TcdbTopSetsParams;
   "tcgplayer-filters": TcgplayerFiltersParams;
   "tcgplayer-listings": TcgplayerListingsParams;
   "tcgplayer-price-guide": TcgplayerPriceGuideParams;
@@ -197536,6 +207109,8 @@ export interface OperationParamsMap {
   "tiktok-explore": TiktokExploreParams;
   "tiktok-challenge": TiktokChallengeParams;
   "tiktok-challenge-list": TiktokChallengeListParams;
+  "tiktok-live-categories": TiktokLiveCategoriesParams;
+  "tiktok-live-feed": TiktokLiveFeedParams;
   "tiktok-mobile-anchor-list": TiktokMobileAnchorListParams;
   "tiktok-mobile-collection-detail": TiktokMobileCollectionDetailParams;
   "tiktok-mobile-collection-list": TiktokMobileCollectionListParams;
@@ -197606,6 +207181,12 @@ export interface OperationParamsMap {
   "tiktok-search": TiktokSearchParams;
   "tiktok-search-hashtag": TiktokSearchHashtagParams;
   "tiktok-search-user": TiktokSearchUserParams;
+  "tiktok-shortdrama-categories": TiktokShortdramaCategoriesParams;
+  "tiktok-shortdrama-creator": TiktokShortdramaCreatorParams;
+  "tiktok-shortdrama-detail": TiktokShortdramaDetailParams;
+  "tiktok-shortdrama-episodes": TiktokShortdramaEpisodesParams;
+  "tiktok-shortdrama-list": TiktokShortdramaListParams;
+  "tiktok-shortdrama-recommendations": TiktokShortdramaRecommendationsParams;
   "tiktok-top-ads-analysis": TiktokTopAdsAnalysisParams;
   "tiktok-top-ads-detail": TiktokTopAdsDetailParams;
   "tiktok-top-ads-filters": TiktokTopAdsFiltersParams;
@@ -198535,21 +208116,30 @@ export interface OperationResponseMap {
   "allrecipes-search": AllRecipesAllrecipesSearchResponse;
   "allrecipes-taxonomy": AllRecipesAllrecipesTaxonomyResponse;
   "alt-asset": AltAssetResponse;
+  "alt-auction-bids": AltAuctionBidsResponse;
   "alt-auctions": AltAuctionsResponse;
   "alt-card-search": AltCardSearchResponse;
   "alt-categories": AltCategoriesResponse;
+  "alt-cert": AltCertResponse;
   "alt-listing": AltListingResponse;
   "alt-market-trends": AltMarketTrendsResponse;
   "alt-search": AltSearchResponse;
   "alt-sold-listings": AltSoldListingsResponse;
   "alt-top-movers": AltTopMoversResponse;
+  "alt-value-history": AltValueHistoryResponse;
   "amazon-jobs-categories": AmazonJobsCategoriesResponse;
   "amazon-jobs-job": AmazonJobsJobResponse;
   "amazon-jobs-search": AmazonJobsSearchResponse;
   "amazon-charts": AmazonChartsResponse;
   "amazon-charts-categories": AmazonChartsCategoriesResponse;
+  "amazon-deals": AmazonDealsResponse;
   "amazon-product": AmazonProductResponse;
+  "amazon-product-offers": AmazonProductOffersResponse;
   "amazon-search": AmazonSearchResponse;
+  "amazon-search-departments": AmazonSearchDepartmentsResponse;
+  "amazon-search-filters": AmazonSearchFiltersResponse;
+  "amazon-seller": AmazonSellerResponse;
+  "amazon-seller-feedback": AmazonSellerFeedbackResponse;
   "amazon-suggest": AmazonSuggestResponse;
   "androidauthority-article": AndroidAuthorityAndroidauthorityArticleResponse;
   "androidauthority-headlines": AndroidAuthorityAndroidauthorityHeadlinesResponse;
@@ -198769,9 +208359,6 @@ export interface OperationResponseMap {
   "bbc-headlines": BbcHeadlinesResponse;
   "bbc-live": BbcLiveResponse;
   "bbc-search": BbcSearchResponse;
-  "beckett-pop-report-card": BeckettPopReportCardResponse;
-  "beckett-pop-report-cards": BeckettPopReportCardsResponse;
-  "beckett-pop-report-search": BeckettPopReportSearchResponse;
   "benzinga-article": BenzingaArticleResponse;
   "benzinga-headlines": BenzingaHeadlinesResponse;
   "benzinga-news": BenzingaNewsResponse;
@@ -198792,14 +208379,66 @@ export interface OperationResponseMap {
   "bigcommerce-product": BigCommerceBigcommerceProductResponse;
   "bigcommerce-search": BigCommerceBigcommerceSearchResponse;
   "bilibili-anime-home": BilibiliAnimeHomeResponse;
+  "bilibili-article": BilibiliArticleResponse;
+  "bilibili-article-categories": BilibiliArticleCategoriesResponse;
+  "bilibili-article-ranking": BilibiliArticleRankingResponse;
+  "bilibili-articles": BilibiliArticlesResponse;
   "bilibili-autocomplete": BilibiliAutocompleteResponse;
+  "bilibili-categories": BilibiliCategoriesResponse;
+  "bilibili-category-ranking": BilibiliCategoryRankingResponse;
+  "bilibili-category-tags": BilibiliCategoryTagsResponse;
+  "bilibili-category-videos": BilibiliCategoryVideosResponse;
+  "bilibili-comic-ranking": BilibiliComicRankingResponse;
+  "bilibili-comment-replies": BilibiliCommentRepliesResponse;
+  "bilibili-comments": BilibiliCommentsResponse;
   "bilibili-creator": BilibiliCreatorResponse;
+  "bilibili-creator-articles": BilibiliCreatorArticlesResponse;
+  "bilibili-creator-collection-videos": BilibiliCreatorCollectionVideosResponse;
+  "bilibili-creator-collections": BilibiliCreatorCollectionsResponse;
+  "bilibili-creator-stats": BilibiliCreatorStatsResponse;
   "bilibili-creator-top-video": BilibiliCreatorTopVideoResponse;
+  "bilibili-creator-videos": BilibiliCreatorVideosResponse;
+  "bilibili-esports-filters": BilibiliEsportsFiltersResponse;
+  "bilibili-esports-matches": BilibiliEsportsMatchesResponse;
+  "bilibili-event-cities": BilibiliEventCitiesResponse;
+  "bilibili-events": BilibiliEventsResponse;
   "bilibili-guochuang-home": BilibiliGuochuangHomeResponse;
+  "bilibili-live-areas": BilibiliLiveAreasResponse;
+  "bilibili-live-room": BilibiliLiveRoomResponse;
+  "bilibili-live-rooms": BilibiliLiveRoomsResponse;
+  "bilibili-live-status": BilibiliLiveStatusResponse;
+  "bilibili-live-supporters": BilibiliLiveSupportersResponse;
+  "bilibili-media-filters": BilibiliMediaFiltersResponse;
+  "bilibili-media-index": BilibiliMediaIndexResponse;
+  "bilibili-media-ranking": BilibiliMediaRankingResponse;
+  "bilibili-media-recommendations": BilibiliMediaRecommendationsResponse;
+  "bilibili-media-reviews": BilibiliMediaReviewsResponse;
+  "bilibili-media-schedule": BilibiliMediaScheduleResponse;
+  "bilibili-media-season": BilibiliMediaSeasonResponse;
+  "bilibili-music-chart": BilibiliMusicChartResponse;
+  "bilibili-music-charts": BilibiliMusicChartsResponse;
+  "bilibili-music-track": BilibiliMusicTrackResponse;
+  "bilibili-music-videos": BilibiliMusicVideosResponse;
   "bilibili-must-watch": BilibiliMustWatchResponse;
   "bilibili-popular": BilibiliPopularResponse;
   "bilibili-ranking": BilibiliRankingResponse;
+  "bilibili-related-videos": BilibiliRelatedVideosResponse;
+  "bilibili-search-articles": BilibiliSearchArticlesResponse;
+  "bilibili-search-creators": BilibiliSearchCreatorsResponse;
+  "bilibili-search-live": BilibiliSearchLiveResponse;
+  "bilibili-search-media": BilibiliSearchMediaResponse;
+  "bilibili-search-topics": BilibiliSearchTopicsResponse;
+  "bilibili-search-videos": BilibiliSearchVideosResponse;
+  "bilibili-tag": BilibiliTagResponse;
+  "bilibili-tag-videos": BilibiliTagVideosResponse;
+  "bilibili-topic": BilibiliTopicResponse;
+  "bilibili-topic-posts": BilibiliTopicPostsResponse;
+  "bilibili-trending-searches": BilibiliTrendingSearchesResponse;
   "bilibili-vertical-home": BilibiliVerticalHomeResponse;
+  "bilibili-video-danmaku": BilibiliVideoDanmakuResponse;
+  "bilibili-video-parts": BilibiliVideoPartsResponse;
+  "bilibili-video-tags": BilibiliVideoTagsResponse;
+  "bilibili-videos": BilibiliVideosResponse;
   "bilibili-weekly": BilibiliWeeklyResponse;
   "billboard-article": BillboardArticleResponse;
   "billboard-author": BillboardAuthorResponse;
@@ -199404,6 +209043,13 @@ export interface OperationResponseMap {
   "cricinfo-venue": CricinfoVenueResponse;
   "cricinfo-venue-matches": CricinfoVenueMatchesResponse;
   "cricinfo-videos": CricinfoVideosResponse;
+  "crunchbase-acquisition": CrunchbaseAcquisitionResponse;
+  "crunchbase-event": CrunchbaseEventResponse;
+  "crunchbase-filters": CrunchbaseFiltersResponse;
+  "crunchbase-funding-round": CrunchbaseFundingRoundResponse;
+  "crunchbase-hub": CrunchbaseHubResponse;
+  "crunchbase-organization": CrunchbaseOrganizationResponse;
+  "crunchbase-person": CrunchbasePersonResponse;
   "crunchyroll-browse": CrunchyrollBrowseResponse;
   "crunchyroll-browse-index": CrunchyrollBrowseIndexResponse;
   "crunchyroll-categories": CrunchyrollCategoriesResponse;
@@ -199499,6 +209145,10 @@ export interface OperationResponseMap {
   "datasets-airbnb-markets-item": DatasetsAirbnbMarketsItemResponse;
   "datasets-airbnb-markets-nearby": DatasetsAirbnbMarketsNearbyResponse;
   "datasets-airbnb-markets-search": DatasetsAirbnbMarketsSearchResponse;
+  "datasets-alt-card-sales-facets": DatasetsAltCardSalesFacetsResponse;
+  "datasets-alt-card-sales-history": DatasetsAltCardSalesHistoryResponse;
+  "datasets-alt-card-sales-item": DatasetsAltCardSalesItemResponse;
+  "datasets-alt-card-sales-search": DatasetsAltCardSalesSearchResponse;
   "datasets-antibot-domains-facets": DatasetsAntibotDomainsFacetsResponse;
   "datasets-antibot-domains-item": DatasetsAntibotDomainsItemResponse;
   "datasets-antibot-domains-search": DatasetsAntibotDomainsSearchResponse;
@@ -199516,12 +209166,18 @@ export interface OperationResponseMap {
   "datasets-apps-charts-facets": DatasetsAppsChartsFacetsResponse;
   "datasets-apps-charts-item": DatasetsAppsChartsItemResponse;
   "datasets-apps-charts-search": DatasetsAppsChartsSearchResponse;
+  "datasets-apps-editorial-facets": DatasetsAppsEditorialFacetsResponse;
+  "datasets-apps-editorial-item": DatasetsAppsEditorialItemResponse;
+  "datasets-apps-editorial-search": DatasetsAppsEditorialSearchResponse;
   "datasets-apps-reviews-facets": DatasetsAppsReviewsFacetsResponse;
   "datasets-apps-reviews-item": DatasetsAppsReviewsItemResponse;
   "datasets-apps-reviews-search": DatasetsAppsReviewsSearchResponse;
   "datasets-apps-facets": DatasetsAppsFacetsResponse;
   "datasets-apps-item": DatasetsAppsItemResponse;
   "datasets-apps-search": DatasetsAppsSearchResponse;
+  "datasets-audible-audiobooks-facets": DatasetsAudibleAudiobooksFacetsResponse;
+  "datasets-audible-audiobooks-item": DatasetsAudibleAudiobooksItemResponse;
+  "datasets-audible-audiobooks-search": DatasetsAudibleAudiobooksSearchResponse;
   "datasets-bbb-businesses-facets": DatasetsBbbBusinessesFacetsResponse;
   "datasets-bbb-businesses-item": DatasetsBbbBusinessesItemResponse;
   "datasets-bbb-businesses-search": DatasetsBbbBusinessesSearchResponse;
@@ -199531,6 +209187,9 @@ export interface OperationResponseMap {
   "datasets-bilibili-creators-facets": DatasetsBilibiliCreatorsFacetsResponse;
   "datasets-bilibili-creators-item": DatasetsBilibiliCreatorsItemResponse;
   "datasets-bilibili-creators-search": DatasetsBilibiliCreatorsSearchResponse;
+  "datasets-boxofficemojo-weekends-facets": DatasetsBoxofficemojoWeekendsFacetsResponse;
+  "datasets-boxofficemojo-weekends-item": DatasetsBoxofficemojoWeekendsItemResponse;
+  "datasets-boxofficemojo-weekends-search": DatasetsBoxofficemojoWeekendsSearchResponse;
   "datasets-boxofficemojo-facets": DatasetsBoxofficemojoFacetsResponse;
   "datasets-boxofficemojo-item": DatasetsBoxofficemojoItemResponse;
   "datasets-boxofficemojo-search": DatasetsBoxofficemojoSearchResponse;
@@ -199552,12 +209211,33 @@ export interface OperationResponseMap {
   "datasets-creators-facets": DatasetsCreatorsFacetsResponse;
   "datasets-creators-item": DatasetsCreatorsItemResponse;
   "datasets-creators-search": DatasetsCreatorsSearchResponse;
+  "datasets-crunchbase-acquisitions-facets": DatasetsCrunchbaseAcquisitionsFacetsResponse;
+  "datasets-crunchbase-acquisitions-item": DatasetsCrunchbaseAcquisitionsItemResponse;
+  "datasets-crunchbase-acquisitions-search": DatasetsCrunchbaseAcquisitionsSearchResponse;
+  "datasets-crunchbase-changes-facets": DatasetsCrunchbaseChangesFacetsResponse;
+  "datasets-crunchbase-changes-item": DatasetsCrunchbaseChangesItemResponse;
+  "datasets-crunchbase-changes-search": DatasetsCrunchbaseChangesSearchResponse;
+  "datasets-crunchbase-events-facets": DatasetsCrunchbaseEventsFacetsResponse;
+  "datasets-crunchbase-events-item": DatasetsCrunchbaseEventsItemResponse;
+  "datasets-crunchbase-events-search": DatasetsCrunchbaseEventsSearchResponse;
+  "datasets-crunchbase-funding-rounds-facets": DatasetsCrunchbaseFundingRoundsFacetsResponse;
+  "datasets-crunchbase-funding-rounds-item": DatasetsCrunchbaseFundingRoundsItemResponse;
+  "datasets-crunchbase-funding-rounds-search": DatasetsCrunchbaseFundingRoundsSearchResponse;
+  "datasets-crunchbase-hubs-facets": DatasetsCrunchbaseHubsFacetsResponse;
+  "datasets-crunchbase-hubs-item": DatasetsCrunchbaseHubsItemResponse;
+  "datasets-crunchbase-hubs-search": DatasetsCrunchbaseHubsSearchResponse;
+  "datasets-crunchbase-news-facets": DatasetsCrunchbaseNewsFacetsResponse;
+  "datasets-crunchbase-news-item": DatasetsCrunchbaseNewsItemResponse;
+  "datasets-crunchbase-news-search": DatasetsCrunchbaseNewsSearchResponse;
   "datasets-crunchbase-organizations-facets": DatasetsCrunchbaseOrganizationsFacetsResponse;
   "datasets-crunchbase-organizations-item": DatasetsCrunchbaseOrganizationsItemResponse;
   "datasets-crunchbase-organizations-search": DatasetsCrunchbaseOrganizationsSearchResponse;
   "datasets-crunchbase-people-facets": DatasetsCrunchbasePeopleFacetsResponse;
   "datasets-crunchbase-people-item": DatasetsCrunchbasePeopleItemResponse;
   "datasets-crunchbase-people-search": DatasetsCrunchbasePeopleSearchResponse;
+  "datasets-crunchbase-unicorns-facets": DatasetsCrunchbaseUnicornsFacetsResponse;
+  "datasets-crunchbase-unicorns-item": DatasetsCrunchbaseUnicornsItemResponse;
+  "datasets-crunchbase-unicorns-search": DatasetsCrunchbaseUnicornsSearchResponse;
   "datasets-deadweb-domains-facets": DatasetsDeadwebDomainsFacetsResponse;
   "datasets-deadweb-domains-item": DatasetsDeadwebDomainsItemResponse;
   "datasets-deadweb-domains-search": DatasetsDeadwebDomainsSearchResponse;
@@ -199569,6 +209249,9 @@ export interface OperationResponseMap {
   "datasets-facebook-pages-facets": DatasetsFacebookPagesFacetsResponse;
   "datasets-facebook-pages-item": DatasetsFacebookPagesItemResponse;
   "datasets-facebook-pages-search": DatasetsFacebookPagesSearchResponse;
+  "datasets-fanaticscollect-card-sales-facets": DatasetsFanaticscollectCardSalesFacetsResponse;
+  "datasets-fanaticscollect-card-sales-item": DatasetsFanaticscollectCardSalesItemResponse;
+  "datasets-fanaticscollect-card-sales-search": DatasetsFanaticscollectCardSalesSearchResponse;
   "datasets-gab-accounts-facets": DatasetsGabAccountsFacetsResponse;
   "datasets-gab-accounts-item": DatasetsGabAccountsItemResponse;
   "datasets-gab-accounts-search": DatasetsGabAccountsSearchResponse;
@@ -199589,6 +209272,9 @@ export interface OperationResponseMap {
   "datasets-google-map-businesses-item": DatasetsGoogleMapBusinessesItemResponse;
   "datasets-google-map-businesses-nearby": DatasetsGoogleMapBusinessesNearbyResponse;
   "datasets-google-map-businesses-search": DatasetsGoogleMapBusinessesSearchResponse;
+  "datasets-h1b-sponsors-facets": DatasetsH1BsponsorsFacetsResponse;
+  "datasets-h1b-sponsors-item": DatasetsH1BsponsorsItemResponse;
+  "datasets-h1b-sponsors-search": DatasetsH1BsponsorsSearchResponse;
   "datasets-housing-markets-facets": DatasetsHousingMarketsFacetsResponse;
   "datasets-housing-markets-item": DatasetsHousingMarketsItemResponse;
   "datasets-housing-markets-search": DatasetsHousingMarketsSearchResponse;
@@ -199604,6 +209290,9 @@ export interface OperationResponseMap {
   "datasets-journalists-facets": DatasetsJournalistsFacetsResponse;
   "datasets-journalists-item": DatasetsJournalistsItemResponse;
   "datasets-journalists-search": DatasetsJournalistsSearchResponse;
+  "datasets-justwatch-titles-facets": DatasetsJustwatchTitlesFacetsResponse;
+  "datasets-justwatch-titles-item": DatasetsJustwatchTitlesItemResponse;
+  "datasets-justwatch-titles-search": DatasetsJustwatchTitlesSearchResponse;
   "datasets-linkedin-companies-facets": DatasetsLinkedinCompaniesFacetsResponse;
   "datasets-linkedin-companies-item": DatasetsLinkedinCompaniesItemResponse;
   "datasets-linkedin-companies-search": DatasetsLinkedinCompaniesSearchResponse;
@@ -199658,8 +209347,18 @@ export interface OperationResponseMap {
   "datasets-sec-companies-insider": DatasetsSecCompaniesInsiderResponse;
   "datasets-sec-companies-item": DatasetsSecCompaniesItemResponse;
   "datasets-sec-companies-search": DatasetsSecCompaniesSearchResponse;
+  "datasets-sec-insider-trades-facets": DatasetsSecInsiderTradesFacetsResponse;
+  "datasets-sec-insider-trades-item": DatasetsSecInsiderTradesItemResponse;
+  "datasets-sec-insider-trades-search": DatasetsSecInsiderTradesSearchResponse;
   "datasets-sec-institutional-positions-facets": DatasetsSecInstitutionalPositionsFacetsResponse;
   "datasets-sec-institutional-positions-search": DatasetsSecInstitutionalPositionsSearchResponse;
+  "datasets-snkrdunk-card-sales-facets": DatasetsSnkrdunkCardSalesFacetsResponse;
+  "datasets-snkrdunk-card-sales-history": DatasetsSnkrdunkCardSalesHistoryResponse;
+  "datasets-snkrdunk-card-sales-item": DatasetsSnkrdunkCardSalesItemResponse;
+  "datasets-snkrdunk-card-sales-search": DatasetsSnkrdunkCardSalesSearchResponse;
+  "datasets-sofascore-matches-facets": DatasetsSofascoreMatchesFacetsResponse;
+  "datasets-sofascore-matches-item": DatasetsSofascoreMatchesItemResponse;
+  "datasets-sofascore-matches-search": DatasetsSofascoreMatchesSearchResponse;
   "datasets-starbucks-stores-facets": DatasetsStarbucksStoresFacetsResponse;
   "datasets-starbucks-stores-item": DatasetsStarbucksStoresItemResponse;
   "datasets-starbucks-stores-nearby": DatasetsStarbucksStoresNearbyResponse;
@@ -199694,6 +209393,9 @@ export interface OperationResponseMap {
   "datasets-threads-users-facets": DatasetsThreadsUsersFacetsResponse;
   "datasets-threads-users-item": DatasetsThreadsUsersItemResponse;
   "datasets-threads-users-search": DatasetsThreadsUsersSearchResponse;
+  "datasets-tmdb-titles-facets": DatasetsTmdbTitlesFacetsResponse;
+  "datasets-tmdb-titles-item": DatasetsTmdbTitlesItemResponse;
+  "datasets-tmdb-titles-search": DatasetsTmdbTitlesSearchResponse;
   "datasets-trustmrr-facets": DatasetsTrustmrrFacetsResponse;
   "datasets-trustmrr-history": DatasetsTrustmrrHistoryResponse;
   "datasets-trustmrr-item": DatasetsTrustmrrItemResponse;
@@ -199717,6 +209419,11 @@ export interface OperationResponseMap {
   "datasets-xbox-games-facets": DatasetsXboxGamesFacetsResponse;
   "datasets-xbox-games-item": DatasetsXboxGamesItemResponse;
   "datasets-xbox-games-search": DatasetsXboxGamesSearchResponse;
+  "datasets-yelp-businesses-categories": DatasetsYelpBusinessesCategoriesResponse;
+  "datasets-yelp-businesses-facets": DatasetsYelpBusinessesFacetsResponse;
+  "datasets-yelp-businesses-item": DatasetsYelpBusinessesItemResponse;
+  "datasets-yelp-businesses-nearby": DatasetsYelpBusinessesNearbyResponse;
+  "datasets-yelp-businesses-search": DatasetsYelpBusinessesSearchResponse;
   "datasets-youtube-creators-facets": DatasetsYoutubeCreatorsFacetsResponse;
   "datasets-youtube-creators-item": DatasetsYoutubeCreatorsItemResponse;
   "datasets-youtube-creators-search": DatasetsYoutubeCreatorsSearchResponse;
@@ -199943,6 +209650,12 @@ export interface OperationResponseMap {
   "dw-headlines": DwHeadlinesResponse;
   "dw-news": DwNewsResponse;
   "dw-sections": DwSectionsResponse;
+  "ebay-app-deals": EBayEbayAppDealsResponse;
+  "ebay-app-item-media": EBayEbayAppItemMediaResponse;
+  "ebay-app-search": EBayEbayAppSearchResponse;
+  "ebay-app-status": EBayEbayAppStatusResponse;
+  "ebay-app-taxonomy": EBayEbayAppTaxonomyResponse;
+  "ebay-autosuggest": EBayEbayAutosuggestResponse;
   "ebay-item": EBayEbayItemResponse;
   "ebay-live-streams": EBayEbayLiveStreamsResponse;
   "ebay-live-streams-batch": EBayEbayLiveStreamsBatchResponse;
@@ -200105,7 +209818,10 @@ export interface OperationResponseMap {
   "fanatics-category": FanaticsCategoryResponse;
   "fanatics-product": FanaticsProductResponse;
   "fanatics-search": FanaticsSearchResponse;
+  "fanaticscollect-auction-calendar": FanaticsCollectFanaticscollectAuctionCalendarResponse;
   "fanaticscollect-auctions": FanaticsCollectFanaticscollectAuctionsResponse;
+  "fanaticscollect-card-catalog-item": FanaticsCollectFanaticscollectCardCatalogItemResponse;
+  "fanaticscollect-card-catalog-search": FanaticsCollectFanaticscollectCardCatalogSearchResponse;
   "fanaticscollect-categories": FanaticsCollectFanaticscollectCategoriesResponse;
   "fanaticscollect-instant-pack-release": FanaticsCollectFanaticscollectInstantPackReleaseResponse;
   "fanaticscollect-instant-pack-releases": FanaticsCollectFanaticscollectInstantPackReleasesResponse;
@@ -200118,6 +209834,7 @@ export interface OperationResponseMap {
   "fanaticscollect-newsroom": FanaticsCollectFanaticscollectNewsroomResponse;
   "fanaticscollect-newsroom-filters": FanaticsCollectFanaticscollectNewsroomFiltersResponse;
   "fanaticscollect-search": FanaticsCollectFanaticscollectSearchResponse;
+  "fanaticscollect-search-suggestions": FanaticsCollectFanaticscollectSearchSuggestionsResponse;
   "fanaticscollect-sold-items": FanaticsCollectFanaticscollectSoldItemsResponse;
   "fanaticscollect-trending-searches": FanaticsCollectFanaticscollectTrendingSearchesResponse;
   "fanaticslive-break": FanaticsLiveFanaticsliveBreakResponse;
@@ -200648,14 +210365,10 @@ export interface OperationResponseMap {
   "gdelt-search": GdeltSearchResponse;
   "gdelt-timeline": GdeltTimelineResponse;
   "gdelt-tonechart": GdeltTonechartResponse;
-  "gdelt-tv-concept-entities": GdeltTvConceptEntitiesResponse;
   "gdelt-tv-search": GdeltTvSearchResponse;
-  "gdelt-tv-showchart": GdeltTvShowchartResponse;
   "gdelt-tv-stationchart": GdeltTvStationchartResponse;
   "gdelt-tv-stationdetails": GdeltTvStationdetailsResponse;
   "gdelt-tv-timeline": GdeltTvTimelineResponse;
-  "gdelt-tv-visual-entities": GdeltTvVisualEntitiesResponse;
-  "gdelt-tv-wordcloud": GdeltTvWordcloudResponse;
   "gemrate-card": GemRateGemrateCardResponse;
   "gemrate-categories": GemRateGemrateCategoriesResponse;
   "gemrate-grading-trends": GemRateGemrateGradingTrendsResponse;
@@ -200831,6 +210544,7 @@ export interface OperationResponseMap {
   "google-lens-ocr": GoogleLensOcrResponse;
   "google-lens-translate": GoogleLensTranslateResponse;
   "google-lens-visual": GoogleLensVisualResponse;
+  "google-map-autocomplete": GoogleMapAutocompleteResponse;
   "google-map-place": GoogleMapPlaceResponse;
   "google-map-place-photos": GoogleMapPlacePhotosResponse;
   "google-map-place-reviews": GoogleMapPlaceReviewsResponse;
@@ -201005,6 +210719,14 @@ export interface OperationResponseMap {
   "gymshark-sitemap-urls": GymsharkSitemapUrlsResponse;
   "gymshark-sitemaps": GymsharkSitemapsResponse;
   "gymshark-store": GymsharkStoreResponse;
+  "hackernews-item": HackerNewsHackernewsItemResponse;
+  "hackernews-item-tree": HackerNewsHackernewsItemTreeResponse;
+  "hackernews-maxitem": HackerNewsHackernewsMaxitemResponse;
+  "hackernews-search": HackerNewsHackernewsSearchResponse;
+  "hackernews-search-by-date": HackerNewsHackernewsSearchByDateResponse;
+  "hackernews-stories": HackerNewsHackernewsStoriesResponse;
+  "hackernews-updates": HackerNewsHackernewsUpdatesResponse;
+  "hackernews-user": HackerNewsHackernewsUserResponse;
   "hbr-article": HarvardBusinessReviewHbrArticleResponse;
   "hbr-categories": HarvardBusinessReviewHbrCategoriesResponse;
   "hbr-headlines": HarvardBusinessReviewHbrHeadlinesResponse;
@@ -201540,6 +211262,11 @@ export interface OperationResponseMap {
   "kroger-search": KrogerSearchResponse;
   "kroger-store": KrogerStoreResponse;
   "kroger-suggest": KrogerSuggestResponse;
+  "kworb-radio": KworbRadioResponse;
+  "kworb-spotify-chart": KworbSpotifyChartResponse;
+  "kworb-spotify-countries": KworbSpotifyCountriesResponse;
+  "kworb-spotify-totals": KworbSpotifyTotalsResponse;
+  "kworb-spotify-track": KworbSpotifyTrackResponse;
   "kyliecosmetics-collections": KylieCosmeticsKyliecosmeticsCollectionsResponse;
   "kyliecosmetics-collection-products": KylieCosmeticsKyliecosmeticsCollectionProductsResponse;
   "kyliecosmetics-pages": KylieCosmeticsKyliecosmeticsPagesResponse;
@@ -201697,6 +211424,7 @@ export interface OperationResponseMap {
   "linkedin-product": LinkedInLinkedinProductResponse;
   "linkedin-products-search": LinkedInLinkedinProductsSearchResponse;
   "linkedin-showcase": LinkedInLinkedinShowcaseResponse;
+  "linkme-page": LinkmePageResponse;
   "liquipedia-all-pages": LiquipediaAllPagesResponse;
   "liquipedia-backlinks": LiquipediaBacklinksResponse;
   "liquipedia-categories": LiquipediaCategoriesResponse;
@@ -202738,6 +212466,7 @@ export interface OperationResponseMap {
   "physorg-headlines": PhysOrgPhysorgHeadlinesResponse;
   "physorg-news": PhysOrgPhysorgNewsResponse;
   "physorg-sections": PhysOrgPhysorgSectionsResponse;
+  "pillar-page": PillarPageResponse;
   "pinedrama-browse": PineDramaPinedramaBrowseResponse;
   "pinedrama-drama": PineDramaPinedramaDramaResponse;
   "pinedrama-filters": PineDramaPinedramaFiltersResponse;
@@ -203509,6 +213238,7 @@ export interface OperationResponseMap {
   "sofascore-categories": SofaScoreSofascoreCategoriesResponse;
   "sofascore-category-tournaments": SofaScoreSofascoreCategoryTournamentsResponse;
   "sofascore-daily-categories": SofaScoreSofascoreDailyCategoriesResponse;
+  "sofascore-day-matches": SofaScoreSofascoreDayMatchesResponse;
   "sofascore-default-tournaments": SofaScoreSofascoreDefaultTournamentsResponse;
   "sofascore-draft": SofaScoreSofascoreDraftResponse;
   "sofascore-draft-picks": SofaScoreSofascoreDraftPicksResponse;
@@ -203578,6 +213308,7 @@ export interface OperationResponseMap {
   "sofascore-search": SofaScoreSofascoreSearchResponse;
   "sofascore-search-typed": SofaScoreSofascoreSearchTypedResponse;
   "sofascore-season-events": SofaScoreSofascoreSeasonEventsResponse;
+  "sofascore-season-matches": SofaScoreSofascoreSeasonMatchesResponse;
   "sofascore-sports": SofaScoreSofascoreSportsResponse;
   "sofascore-stage": SofaScoreSofascoreStageResponse;
   "sofascore-stage-categories": SofaScoreSofascoreStageCategoriesResponse;
@@ -203825,6 +213556,7 @@ export interface OperationResponseMap {
   "spotify-track-recommended": SpotifyTrackRecommendedResponse;
   "spotify-track-similar-albums": SpotifyTrackSimilarAlbumsResponse;
   "spotify-tracks-search": SpotifyTracksSearchResponse;
+  "stan-page": StanPageResponse;
   "standard-article": EveningStandardStandardArticleResponse;
   "standard-author": EveningStandardStandardAuthorResponse;
   "standard-headlines": EveningStandardStandardHeadlinesResponse;
@@ -203841,10 +213573,19 @@ export interface OperationResponseMap {
   "startribune-news": MinnesotaStarTribuneStartribuneNewsResponse;
   "steam-achievements": SteamAchievementsResponse;
   "steam-app": SteamAppResponse;
+  "steam-app-depots": SteamAppDepotsResponse;
   "steam-app-dlc": SteamAppDlcResponse;
+  "steam-app-events": SteamAppEventsResponse;
+  "steam-app-followers": SteamAppFollowersResponse;
+  "steam-app-info": SteamAppInfoResponse;
+  "steam-app-updates": SteamAppUpdatesResponse;
   "steam-app-media": SteamAppMediaResponse;
   "steam-app-media-discovery": SteamAppMediaDiscoveryResponse;
+  "steam-bundle": SteamBundleResponse;
+  "steam-catalog": SteamCatalogResponse;
+  "steam-categories": SteamCategoriesResponse;
   "steam-category": SteamCategoryResponse;
+  "steam-changes": SteamChangesResponse;
   "steam-charts-best-of-year": SteamChartsBestOfYearResponse;
   "steam-charts-concurrent": SteamChartsConcurrentResponse;
   "steam-charts-monthly-top-releases": SteamChartsMonthlyTopReleasesResponse;
@@ -203858,6 +213599,10 @@ export interface OperationResponseMap {
   "steam-creator-media-discovery": SteamCreatorMediaDiscoveryResponse;
   "steam-creator-workshop": SteamCreatorWorkshopResponse;
   "steam-creator-workshop-discovery": SteamCreatorWorkshopDiscoveryResponse;
+  "steam-curator": SteamCuratorResponse;
+  "steam-curator-lists": SteamCuratorListsResponse;
+  "steam-curator-reviews": SteamCuratorReviewsResponse;
+  "steam-curators": SteamCuratorsResponse;
   "steam-discussion-boards": SteamDiscussionBoardsResponse;
   "steam-discussion-board-topics": SteamDiscussionBoardTopicsResponse;
   "steam-discussion-search": SteamDiscussionSearchResponse;
@@ -203878,11 +213623,20 @@ export interface OperationResponseMap {
   "steam-market-search": SteamMarketSearchResponse;
   "steam-news": SteamNewsResponse;
   "steam-package": SteamPackageResponse;
+  "steam-package-contents": SteamPackageContentsResponse;
   "steam-players": SteamPlayersResponse;
+  "steam-points-shop-apps": SteamPointsShopAppsResponse;
+  "steam-points-shop-items": SteamPointsShopItemsResponse;
+  "steam-promotions": SteamPromotionsResponse;
   "steam-reviews": SteamReviewsResponse;
   "steam-reviews-histogram": SteamReviewsHistogramResponse;
   "steam-search": SteamSearchResponse;
+  "steam-search-filters": SteamSearchFiltersResponse;
   "steam-search-results": SteamSearchResultsResponse;
+  "steam-stats-bandwidth": SteamStatsBandwidthResponse;
+  "steam-stats-downloads": SteamStatsDownloadsResponse;
+  "steam-stats-downloads-networks": SteamStatsDownloadsNetworksResponse;
+  "steam-stats-users": SteamStatsUsersResponse;
   "steam-steamspy": SteamSteamspyResponse;
   "steam-tags": SteamTagsResponse;
   "steam-tags-list": SteamTagsListResponse;
@@ -203892,6 +213646,11 @@ export interface OperationResponseMap {
   "steam-workshop-discovery": SteamWorkshopDiscoveryResponse;
   "steam-workshop-item": SteamWorkshopItemResponse;
   "steam-workshop-comments": SteamWorkshopCommentsResponse;
+  "steamcharts-app": SteamChartsSteamchartsAppResponse;
+  "steamcharts-app-history": SteamChartsSteamchartsAppHistoryResponse;
+  "steamcharts-search": SteamChartsSteamchartsSearchResponse;
+  "steamcharts-top": SteamChartsSteamchartsTopResponse;
+  "steamcharts-trending": SteamChartsSteamchartsTrendingResponse;
   "stevemadden-collections": SteveMaddenStevemaddenCollectionsResponse;
   "stevemadden-collection-products": SteveMaddenStevemaddenCollectionProductsResponse;
   "stevemadden-pages": SteveMaddenStevemaddenPagesResponse;
@@ -204004,6 +213763,7 @@ export interface OperationResponseMap {
   "taiwanjobs-filters": TaiwanJobsTaiwanjobsFiltersResponse;
   "taiwanjobs-job": TaiwanJobsTaiwanjobsJobResponse;
   "taiwanjobs-search": TaiwanJobsTaiwanjobsSearchResponse;
+  "taplink-page": TaplinkPageResponse;
   "taptap-app": TapTapTaptapAppResponse;
   "taptap-app-reviews": TapTapTaptapAppReviewsResponse;
   "taptap-genres": TapTapTaptapGenresResponse;
@@ -204019,6 +213779,42 @@ export interface OperationResponseMap {
   "target-reviews": TargetReviewsResponse;
   "target-search": TargetSearchResponse;
   "target-stores": TargetStoresResponse;
+  "tcdb-birthdays": TcdbBirthdaysResponse;
+  "tcdb-card": TcdbCardResponse;
+  "tcdb-card-of-the-day": TcdbCardOfTheDayResponse;
+  "tcdb-card-rankings": TcdbCardRankingsResponse;
+  "tcdb-card-search": TcdbCardSearchResponse;
+  "tcdb-card-show": TcdbCardShowResponse;
+  "tcdb-card-shows": TcdbCardShowsResponse;
+  "tcdb-card-prices": TcdbCardPricesResponse;
+  "tcdb-companies": TcdbCompaniesResponse;
+  "tcdb-filter-options": TcdbFilterOptionsResponse;
+  "tcdb-glossary": TcdbGlossaryResponse;
+  "tcdb-hall-of-fame": TcdbHallOfFameResponse;
+  "tcdb-in-memoriam": TcdbInMemoriamResponse;
+  "tcdb-names": TcdbNamesResponse;
+  "tcdb-person": TcdbPersonResponse;
+  "tcdb-publication": TcdbPublicationResponse;
+  "tcdb-publications": TcdbPublicationsResponse;
+  "tcdb-releases": TcdbReleasesResponse;
+  "tcdb-search": TcdbSearchResponse;
+  "tcdb-set": TcdbSetResponse;
+  "tcdb-set-index": TcdbSetIndexResponse;
+  "tcdb-set-types": TcdbSetTypesResponse;
+  "tcdb-set-checklist": TcdbSetChecklistResponse;
+  "tcdb-set-filters": TcdbSetFiltersResponse;
+  "tcdb-set-images": TcdbSetImagesResponse;
+  "tcdb-set-inserts": TcdbSetInsertsResponse;
+  "tcdb-set-prices": TcdbSetPricesResponse;
+  "tcdb-sets": TcdbSetsResponse;
+  "tcdb-tagged": TcdbTaggedResponse;
+  "tcdb-tags": TcdbTagsResponse;
+  "tcdb-team": TcdbTeamResponse;
+  "tcdb-team-people": TcdbTeamPeopleResponse;
+  "tcdb-teams": TcdbTeamsResponse;
+  "tcdb-top-collectors": TcdbTopCollectorsResponse;
+  "tcdb-top-searches": TcdbTopSearchesResponse;
+  "tcdb-top-sets": TcdbTopSetsResponse;
   "tcgplayer-filters": TcgplayerFiltersResponse;
   "tcgplayer-listings": TcgplayerListingsResponse;
   "tcgplayer-price-guide": TcgplayerPriceGuideResponse;
@@ -204205,6 +214001,8 @@ export interface OperationResponseMap {
   "tiktok-explore": TiktokExploreResponse;
   "tiktok-challenge": TiktokChallengeResponse;
   "tiktok-challenge-list": TiktokChallengeListResponse;
+  "tiktok-live-categories": TiktokLiveCategoriesResponse;
+  "tiktok-live-feed": TiktokLiveFeedResponse;
   "tiktok-mobile-anchor-list": TiktokMobileAnchorListResponse;
   "tiktok-mobile-collection-detail": TiktokMobileCollectionDetailResponse;
   "tiktok-mobile-collection-list": TiktokMobileCollectionListResponse;
@@ -204275,6 +214073,12 @@ export interface OperationResponseMap {
   "tiktok-search": TiktokSearchResponse;
   "tiktok-search-hashtag": TiktokSearchHashtagResponse;
   "tiktok-search-user": TiktokSearchUserResponse;
+  "tiktok-shortdrama-categories": TiktokShortdramaCategoriesResponse;
+  "tiktok-shortdrama-creator": TiktokShortdramaCreatorResponse;
+  "tiktok-shortdrama-detail": TiktokShortdramaDetailResponse;
+  "tiktok-shortdrama-episodes": TiktokShortdramaEpisodesResponse;
+  "tiktok-shortdrama-list": TiktokShortdramaListResponse;
+  "tiktok-shortdrama-recommendations": TiktokShortdramaRecommendationsResponse;
   "tiktok-top-ads-analysis": TiktokTopAdsAnalysisResponse;
   "tiktok-top-ads-detail": TiktokTopAdsDetailResponse;
   "tiktok-top-ads-filters": TiktokTopAdsFiltersResponse;
@@ -205204,21 +215008,30 @@ export interface OperationRequiredParamsMap {
   "allrecipes-search": true;
   "allrecipes-taxonomy": true;
   "alt-asset": true;
+  "alt-auction-bids": true;
   "alt-auctions": false;
   "alt-card-search": false;
   "alt-categories": false;
+  "alt-cert": true;
   "alt-listing": true;
   "alt-market-trends": false;
   "alt-search": false;
   "alt-sold-listings": false;
   "alt-top-movers": false;
+  "alt-value-history": true;
   "amazon-jobs-categories": false;
   "amazon-jobs-job": true;
   "amazon-jobs-search": false;
   "amazon-charts": true;
   "amazon-charts-categories": true;
+  "amazon-deals": false;
   "amazon-product": true;
-  "amazon-search": true;
+  "amazon-product-offers": true;
+  "amazon-search": false;
+  "amazon-search-departments": false;
+  "amazon-search-filters": false;
+  "amazon-seller": true;
+  "amazon-seller-feedback": true;
   "amazon-suggest": true;
   "androidauthority-article": true;
   "androidauthority-headlines": true;
@@ -205438,9 +215251,6 @@ export interface OperationRequiredParamsMap {
   "bbc-headlines": false;
   "bbc-live": true;
   "bbc-search": true;
-  "beckett-pop-report-card": true;
-  "beckett-pop-report-cards": true;
-  "beckett-pop-report-search": false;
   "benzinga-article": true;
   "benzinga-headlines": true;
   "benzinga-news": false;
@@ -205461,14 +215271,66 @@ export interface OperationRequiredParamsMap {
   "bigcommerce-product": true;
   "bigcommerce-search": true;
   "bilibili-anime-home": false;
+  "bilibili-article": true;
+  "bilibili-article-categories": false;
+  "bilibili-article-ranking": false;
+  "bilibili-articles": false;
   "bilibili-autocomplete": true;
+  "bilibili-categories": false;
+  "bilibili-category-ranking": false;
+  "bilibili-category-tags": true;
+  "bilibili-category-videos": true;
+  "bilibili-comic-ranking": false;
+  "bilibili-comment-replies": true;
+  "bilibili-comments": true;
   "bilibili-creator": true;
+  "bilibili-creator-articles": true;
+  "bilibili-creator-collection-videos": true;
+  "bilibili-creator-collections": true;
+  "bilibili-creator-stats": true;
   "bilibili-creator-top-video": true;
+  "bilibili-creator-videos": true;
+  "bilibili-esports-filters": false;
+  "bilibili-esports-matches": false;
+  "bilibili-event-cities": false;
+  "bilibili-events": false;
   "bilibili-guochuang-home": false;
+  "bilibili-live-areas": false;
+  "bilibili-live-room": true;
+  "bilibili-live-rooms": false;
+  "bilibili-live-status": true;
+  "bilibili-live-supporters": true;
+  "bilibili-media-filters": false;
+  "bilibili-media-index": false;
+  "bilibili-media-ranking": false;
+  "bilibili-media-recommendations": true;
+  "bilibili-media-reviews": true;
+  "bilibili-media-schedule": false;
+  "bilibili-media-season": false;
+  "bilibili-music-chart": true;
+  "bilibili-music-charts": false;
+  "bilibili-music-track": true;
+  "bilibili-music-videos": true;
   "bilibili-must-watch": false;
   "bilibili-popular": false;
   "bilibili-ranking": false;
+  "bilibili-related-videos": true;
+  "bilibili-search-articles": true;
+  "bilibili-search-creators": true;
+  "bilibili-search-live": true;
+  "bilibili-search-media": true;
+  "bilibili-search-topics": true;
+  "bilibili-search-videos": true;
+  "bilibili-tag": false;
+  "bilibili-tag-videos": true;
+  "bilibili-topic": true;
+  "bilibili-topic-posts": true;
+  "bilibili-trending-searches": false;
   "bilibili-vertical-home": true;
+  "bilibili-video-danmaku": true;
+  "bilibili-video-parts": true;
+  "bilibili-video-tags": true;
+  "bilibili-videos": true;
   "bilibili-weekly": false;
   "billboard-article": true;
   "billboard-author": true;
@@ -206073,6 +215935,13 @@ export interface OperationRequiredParamsMap {
   "cricinfo-venue": true;
   "cricinfo-venue-matches": true;
   "cricinfo-videos": false;
+  "crunchbase-acquisition": true;
+  "crunchbase-event": true;
+  "crunchbase-filters": false;
+  "crunchbase-funding-round": true;
+  "crunchbase-hub": true;
+  "crunchbase-organization": true;
+  "crunchbase-person": true;
   "crunchyroll-browse": false;
   "crunchyroll-browse-index": false;
   "crunchyroll-categories": false;
@@ -206168,6 +216037,10 @@ export interface OperationRequiredParamsMap {
   "datasets-airbnb-markets-item": true;
   "datasets-airbnb-markets-nearby": true;
   "datasets-airbnb-markets-search": false;
+  "datasets-alt-card-sales-facets": true;
+  "datasets-alt-card-sales-history": true;
+  "datasets-alt-card-sales-item": true;
+  "datasets-alt-card-sales-search": false;
   "datasets-antibot-domains-facets": true;
   "datasets-antibot-domains-item": true;
   "datasets-antibot-domains-search": false;
@@ -206185,12 +216058,18 @@ export interface OperationRequiredParamsMap {
   "datasets-apps-charts-facets": true;
   "datasets-apps-charts-item": true;
   "datasets-apps-charts-search": false;
+  "datasets-apps-editorial-facets": true;
+  "datasets-apps-editorial-item": true;
+  "datasets-apps-editorial-search": false;
   "datasets-apps-reviews-facets": true;
   "datasets-apps-reviews-item": true;
   "datasets-apps-reviews-search": false;
   "datasets-apps-facets": true;
   "datasets-apps-item": true;
   "datasets-apps-search": false;
+  "datasets-audible-audiobooks-facets": true;
+  "datasets-audible-audiobooks-item": true;
+  "datasets-audible-audiobooks-search": false;
   "datasets-bbb-businesses-facets": true;
   "datasets-bbb-businesses-item": true;
   "datasets-bbb-businesses-search": false;
@@ -206200,6 +216079,9 @@ export interface OperationRequiredParamsMap {
   "datasets-bilibili-creators-facets": true;
   "datasets-bilibili-creators-item": true;
   "datasets-bilibili-creators-search": false;
+  "datasets-boxofficemojo-weekends-facets": true;
+  "datasets-boxofficemojo-weekends-item": true;
+  "datasets-boxofficemojo-weekends-search": false;
   "datasets-boxofficemojo-facets": true;
   "datasets-boxofficemojo-item": true;
   "datasets-boxofficemojo-search": false;
@@ -206221,12 +216103,33 @@ export interface OperationRequiredParamsMap {
   "datasets-creators-facets": true;
   "datasets-creators-item": true;
   "datasets-creators-search": false;
+  "datasets-crunchbase-acquisitions-facets": true;
+  "datasets-crunchbase-acquisitions-item": true;
+  "datasets-crunchbase-acquisitions-search": false;
+  "datasets-crunchbase-changes-facets": true;
+  "datasets-crunchbase-changes-item": true;
+  "datasets-crunchbase-changes-search": false;
+  "datasets-crunchbase-events-facets": true;
+  "datasets-crunchbase-events-item": true;
+  "datasets-crunchbase-events-search": false;
+  "datasets-crunchbase-funding-rounds-facets": true;
+  "datasets-crunchbase-funding-rounds-item": true;
+  "datasets-crunchbase-funding-rounds-search": false;
+  "datasets-crunchbase-hubs-facets": true;
+  "datasets-crunchbase-hubs-item": true;
+  "datasets-crunchbase-hubs-search": false;
+  "datasets-crunchbase-news-facets": true;
+  "datasets-crunchbase-news-item": true;
+  "datasets-crunchbase-news-search": false;
   "datasets-crunchbase-organizations-facets": true;
   "datasets-crunchbase-organizations-item": true;
   "datasets-crunchbase-organizations-search": false;
   "datasets-crunchbase-people-facets": true;
   "datasets-crunchbase-people-item": true;
   "datasets-crunchbase-people-search": false;
+  "datasets-crunchbase-unicorns-facets": true;
+  "datasets-crunchbase-unicorns-item": true;
+  "datasets-crunchbase-unicorns-search": false;
   "datasets-deadweb-domains-facets": true;
   "datasets-deadweb-domains-item": true;
   "datasets-deadweb-domains-search": false;
@@ -206238,6 +216141,9 @@ export interface OperationRequiredParamsMap {
   "datasets-facebook-pages-facets": true;
   "datasets-facebook-pages-item": true;
   "datasets-facebook-pages-search": false;
+  "datasets-fanaticscollect-card-sales-facets": true;
+  "datasets-fanaticscollect-card-sales-item": true;
+  "datasets-fanaticscollect-card-sales-search": false;
   "datasets-gab-accounts-facets": true;
   "datasets-gab-accounts-item": true;
   "datasets-gab-accounts-search": false;
@@ -206258,6 +216164,9 @@ export interface OperationRequiredParamsMap {
   "datasets-google-map-businesses-item": true;
   "datasets-google-map-businesses-nearby": true;
   "datasets-google-map-businesses-search": false;
+  "datasets-h1b-sponsors-facets": true;
+  "datasets-h1b-sponsors-item": true;
+  "datasets-h1b-sponsors-search": false;
   "datasets-housing-markets-facets": true;
   "datasets-housing-markets-item": true;
   "datasets-housing-markets-search": false;
@@ -206273,6 +216182,9 @@ export interface OperationRequiredParamsMap {
   "datasets-journalists-facets": true;
   "datasets-journalists-item": true;
   "datasets-journalists-search": false;
+  "datasets-justwatch-titles-facets": true;
+  "datasets-justwatch-titles-item": true;
+  "datasets-justwatch-titles-search": false;
   "datasets-linkedin-companies-facets": true;
   "datasets-linkedin-companies-item": true;
   "datasets-linkedin-companies-search": false;
@@ -206327,8 +216239,18 @@ export interface OperationRequiredParamsMap {
   "datasets-sec-companies-insider": true;
   "datasets-sec-companies-item": true;
   "datasets-sec-companies-search": false;
+  "datasets-sec-insider-trades-facets": true;
+  "datasets-sec-insider-trades-item": true;
+  "datasets-sec-insider-trades-search": false;
   "datasets-sec-institutional-positions-facets": true;
   "datasets-sec-institutional-positions-search": false;
+  "datasets-snkrdunk-card-sales-facets": true;
+  "datasets-snkrdunk-card-sales-history": true;
+  "datasets-snkrdunk-card-sales-item": true;
+  "datasets-snkrdunk-card-sales-search": false;
+  "datasets-sofascore-matches-facets": true;
+  "datasets-sofascore-matches-item": true;
+  "datasets-sofascore-matches-search": false;
   "datasets-starbucks-stores-facets": true;
   "datasets-starbucks-stores-item": true;
   "datasets-starbucks-stores-nearby": true;
@@ -206363,6 +216285,9 @@ export interface OperationRequiredParamsMap {
   "datasets-threads-users-facets": true;
   "datasets-threads-users-item": true;
   "datasets-threads-users-search": false;
+  "datasets-tmdb-titles-facets": true;
+  "datasets-tmdb-titles-item": true;
+  "datasets-tmdb-titles-search": false;
   "datasets-trustmrr-facets": true;
   "datasets-trustmrr-history": true;
   "datasets-trustmrr-item": true;
@@ -206386,6 +216311,11 @@ export interface OperationRequiredParamsMap {
   "datasets-xbox-games-facets": true;
   "datasets-xbox-games-item": true;
   "datasets-xbox-games-search": false;
+  "datasets-yelp-businesses-categories": false;
+  "datasets-yelp-businesses-facets": true;
+  "datasets-yelp-businesses-item": true;
+  "datasets-yelp-businesses-nearby": true;
+  "datasets-yelp-businesses-search": false;
   "datasets-youtube-creators-facets": true;
   "datasets-youtube-creators-item": true;
   "datasets-youtube-creators-search": false;
@@ -206612,6 +216542,12 @@ export interface OperationRequiredParamsMap {
   "dw-headlines": true;
   "dw-news": false;
   "dw-sections": false;
+  "ebay-app-deals": false;
+  "ebay-app-item-media": true;
+  "ebay-app-search": true;
+  "ebay-app-status": false;
+  "ebay-app-taxonomy": false;
+  "ebay-autosuggest": true;
   "ebay-item": true;
   "ebay-live-streams": false;
   "ebay-live-streams-batch": true;
@@ -206774,7 +216710,10 @@ export interface OperationRequiredParamsMap {
   "fanatics-category": true;
   "fanatics-product": true;
   "fanatics-search": true;
+  "fanaticscollect-auction-calendar": false;
   "fanaticscollect-auctions": false;
+  "fanaticscollect-card-catalog-item": true;
+  "fanaticscollect-card-catalog-search": true;
   "fanaticscollect-categories": false;
   "fanaticscollect-instant-pack-release": true;
   "fanaticscollect-instant-pack-releases": false;
@@ -206787,6 +216726,7 @@ export interface OperationRequiredParamsMap {
   "fanaticscollect-newsroom": false;
   "fanaticscollect-newsroom-filters": false;
   "fanaticscollect-search": false;
+  "fanaticscollect-search-suggestions": false;
   "fanaticscollect-sold-items": false;
   "fanaticscollect-trending-searches": false;
   "fanaticslive-break": true;
@@ -207317,14 +217257,10 @@ export interface OperationRequiredParamsMap {
   "gdelt-search": true;
   "gdelt-timeline": true;
   "gdelt-tonechart": true;
-  "gdelt-tv-concept-entities": false;
   "gdelt-tv-search": true;
-  "gdelt-tv-showchart": true;
   "gdelt-tv-stationchart": true;
   "gdelt-tv-stationdetails": false;
   "gdelt-tv-timeline": true;
-  "gdelt-tv-visual-entities": false;
-  "gdelt-tv-wordcloud": true;
   "gemrate-card": true;
   "gemrate-categories": false;
   "gemrate-grading-trends": false;
@@ -207500,6 +217436,7 @@ export interface OperationRequiredParamsMap {
   "google-lens-ocr": true;
   "google-lens-translate": true;
   "google-lens-visual": true;
+  "google-map-autocomplete": true;
   "google-map-place": true;
   "google-map-place-photos": true;
   "google-map-place-reviews": true;
@@ -207674,6 +217611,14 @@ export interface OperationRequiredParamsMap {
   "gymshark-sitemap-urls": false;
   "gymshark-sitemaps": false;
   "gymshark-store": false;
+  "hackernews-item": true;
+  "hackernews-item-tree": true;
+  "hackernews-maxitem": false;
+  "hackernews-search": false;
+  "hackernews-search-by-date": false;
+  "hackernews-stories": true;
+  "hackernews-updates": false;
+  "hackernews-user": true;
   "hbr-article": true;
   "hbr-categories": false;
   "hbr-headlines": false;
@@ -208196,7 +218141,7 @@ export interface OperationRequiredParamsMap {
   "kream-product-market": true;
   "kream-product-options": true;
   "kream-product-related": true;
-  "kream-search": true;
+  "kream-search": false;
   "kream-suggest": true;
   "kream-trending": false;
   "kroger-categories": false;
@@ -208209,6 +218154,11 @@ export interface OperationRequiredParamsMap {
   "kroger-search": true;
   "kroger-store": true;
   "kroger-suggest": false;
+  "kworb-radio": false;
+  "kworb-spotify-chart": false;
+  "kworb-spotify-countries": false;
+  "kworb-spotify-totals": false;
+  "kworb-spotify-track": true;
   "kyliecosmetics-collections": false;
   "kyliecosmetics-collection-products": true;
   "kyliecosmetics-pages": false;
@@ -208366,6 +218316,7 @@ export interface OperationRequiredParamsMap {
   "linkedin-product": true;
   "linkedin-products-search": false;
   "linkedin-showcase": true;
+  "linkme-page": false;
   "liquipedia-all-pages": true;
   "liquipedia-backlinks": true;
   "liquipedia-categories": true;
@@ -209407,6 +219358,7 @@ export interface OperationRequiredParamsMap {
   "physorg-headlines": true;
   "physorg-news": false;
   "physorg-sections": false;
+  "pillar-page": false;
   "pinedrama-browse": false;
   "pinedrama-drama": true;
   "pinedrama-filters": false;
@@ -210178,6 +220130,7 @@ export interface OperationRequiredParamsMap {
   "sofascore-categories": true;
   "sofascore-category-tournaments": true;
   "sofascore-daily-categories": true;
+  "sofascore-day-matches": true;
   "sofascore-default-tournaments": true;
   "sofascore-draft": true;
   "sofascore-draft-picks": true;
@@ -210247,6 +220200,7 @@ export interface OperationRequiredParamsMap {
   "sofascore-search": true;
   "sofascore-search-typed": true;
   "sofascore-season-events": true;
+  "sofascore-season-matches": true;
   "sofascore-sports": false;
   "sofascore-stage": true;
   "sofascore-stage-categories": true;
@@ -210494,6 +220448,7 @@ export interface OperationRequiredParamsMap {
   "spotify-track-recommended": false;
   "spotify-track-similar-albums": false;
   "spotify-tracks-search": true;
+  "stan-page": false;
   "standard-article": true;
   "standard-author": false;
   "standard-headlines": true;
@@ -210510,10 +220465,19 @@ export interface OperationRequiredParamsMap {
   "startribune-news": false;
   "steam-achievements": true;
   "steam-app": true;
+  "steam-app-depots": true;
   "steam-app-dlc": true;
+  "steam-app-events": true;
+  "steam-app-followers": true;
+  "steam-app-info": true;
+  "steam-app-updates": true;
   "steam-app-media": true;
   "steam-app-media-discovery": true;
+  "steam-bundle": true;
+  "steam-catalog": false;
+  "steam-categories": false;
   "steam-category": true;
+  "steam-changes": false;
   "steam-charts-best-of-year": false;
   "steam-charts-concurrent": false;
   "steam-charts-monthly-top-releases": false;
@@ -210527,6 +220491,10 @@ export interface OperationRequiredParamsMap {
   "steam-creator-media-discovery": true;
   "steam-creator-workshop": true;
   "steam-creator-workshop-discovery": true;
+  "steam-curator": true;
+  "steam-curator-lists": true;
+  "steam-curator-reviews": true;
+  "steam-curators": false;
   "steam-discussion-boards": true;
   "steam-discussion-board-topics": true;
   "steam-discussion-search": true;
@@ -210547,11 +220515,20 @@ export interface OperationRequiredParamsMap {
   "steam-market-search": false;
   "steam-news": true;
   "steam-package": true;
+  "steam-package-contents": true;
   "steam-players": true;
+  "steam-points-shop-apps": false;
+  "steam-points-shop-items": false;
+  "steam-promotions": false;
   "steam-reviews": true;
   "steam-reviews-histogram": true;
   "steam-search": true;
+  "steam-search-filters": false;
   "steam-search-results": true;
+  "steam-stats-bandwidth": false;
+  "steam-stats-downloads": false;
+  "steam-stats-downloads-networks": true;
+  "steam-stats-users": false;
   "steam-steamspy": true;
   "steam-tags": false;
   "steam-tags-list": false;
@@ -210561,6 +220538,11 @@ export interface OperationRequiredParamsMap {
   "steam-workshop-discovery": true;
   "steam-workshop-item": true;
   "steam-workshop-comments": true;
+  "steamcharts-app": true;
+  "steamcharts-app-history": true;
+  "steamcharts-search": true;
+  "steamcharts-top": false;
+  "steamcharts-trending": false;
   "stevemadden-collections": false;
   "stevemadden-collection-products": true;
   "stevemadden-pages": false;
@@ -210673,6 +220655,7 @@ export interface OperationRequiredParamsMap {
   "taiwanjobs-filters": false;
   "taiwanjobs-job": false;
   "taiwanjobs-search": false;
+  "taplink-page": false;
   "taptap-app": true;
   "taptap-app-reviews": true;
   "taptap-genres": false;
@@ -210688,6 +220671,42 @@ export interface OperationRequiredParamsMap {
   "target-reviews": true;
   "target-search": true;
   "target-stores": true;
+  "tcdb-birthdays": true;
+  "tcdb-card": false;
+  "tcdb-card-of-the-day": false;
+  "tcdb-card-rankings": false;
+  "tcdb-card-search": true;
+  "tcdb-card-show": true;
+  "tcdb-card-shows": false;
+  "tcdb-card-prices": true;
+  "tcdb-companies": false;
+  "tcdb-filter-options": false;
+  "tcdb-glossary": true;
+  "tcdb-hall-of-fame": true;
+  "tcdb-in-memoriam": false;
+  "tcdb-names": true;
+  "tcdb-person": false;
+  "tcdb-publication": true;
+  "tcdb-publications": true;
+  "tcdb-releases": false;
+  "tcdb-search": true;
+  "tcdb-set": false;
+  "tcdb-set-index": true;
+  "tcdb-set-types": true;
+  "tcdb-set-checklist": true;
+  "tcdb-set-filters": true;
+  "tcdb-set-images": true;
+  "tcdb-set-inserts": true;
+  "tcdb-set-prices": true;
+  "tcdb-sets": true;
+  "tcdb-tagged": false;
+  "tcdb-tags": false;
+  "tcdb-team": false;
+  "tcdb-team-people": true;
+  "tcdb-teams": true;
+  "tcdb-top-collectors": false;
+  "tcdb-top-searches": false;
+  "tcdb-top-sets": false;
   "tcgplayer-filters": false;
   "tcgplayer-listings": true;
   "tcgplayer-price-guide": true;
@@ -210874,6 +220893,8 @@ export interface OperationRequiredParamsMap {
   "tiktok-explore": true;
   "tiktok-challenge": true;
   "tiktok-challenge-list": true;
+  "tiktok-live-categories": false;
+  "tiktok-live-feed": false;
   "tiktok-mobile-anchor-list": false;
   "tiktok-mobile-collection-detail": true;
   "tiktok-mobile-collection-list": true;
@@ -210944,6 +220965,12 @@ export interface OperationRequiredParamsMap {
   "tiktok-search": true;
   "tiktok-search-hashtag": true;
   "tiktok-search-user": true;
+  "tiktok-shortdrama-categories": false;
+  "tiktok-shortdrama-creator": true;
+  "tiktok-shortdrama-detail": true;
+  "tiktok-shortdrama-episodes": true;
+  "tiktok-shortdrama-list": false;
+  "tiktok-shortdrama-recommendations": true;
   "tiktok-top-ads-analysis": true;
   "tiktok-top-ads-detail": true;
   "tiktok-top-ads-filters": false;
@@ -211344,7 +221371,7 @@ export interface OperationRequiredParamsMap {
   "wallapop-filter-options": true;
   "wallapop-filters": false;
   "wallapop-item-detail": true;
-  "wallapop-search": true;
+  "wallapop-search": false;
   "wallapop-seller": true;
   "wallapop-seller-extra-info": true;
   "wallapop-seller-items": true;
@@ -211880,21 +221907,30 @@ export type OperationIdLiteral =
   | "allrecipes-search"
   | "allrecipes-taxonomy"
   | "alt-asset"
+  | "alt-auction-bids"
   | "alt-auctions"
   | "alt-card-search"
   | "alt-categories"
+  | "alt-cert"
   | "alt-listing"
   | "alt-market-trends"
   | "alt-search"
   | "alt-sold-listings"
   | "alt-top-movers"
+  | "alt-value-history"
   | "amazon-jobs-categories"
   | "amazon-jobs-job"
   | "amazon-jobs-search"
   | "amazon-charts"
   | "amazon-charts-categories"
+  | "amazon-deals"
   | "amazon-product"
+  | "amazon-product-offers"
   | "amazon-search"
+  | "amazon-search-departments"
+  | "amazon-search-filters"
+  | "amazon-seller"
+  | "amazon-seller-feedback"
   | "amazon-suggest"
   | "androidauthority-article"
   | "androidauthority-headlines"
@@ -212114,9 +222150,6 @@ export type OperationIdLiteral =
   | "bbc-headlines"
   | "bbc-live"
   | "bbc-search"
-  | "beckett-pop-report-card"
-  | "beckett-pop-report-cards"
-  | "beckett-pop-report-search"
   | "benzinga-article"
   | "benzinga-headlines"
   | "benzinga-news"
@@ -212137,14 +222170,66 @@ export type OperationIdLiteral =
   | "bigcommerce-product"
   | "bigcommerce-search"
   | "bilibili-anime-home"
+  | "bilibili-article"
+  | "bilibili-article-categories"
+  | "bilibili-article-ranking"
+  | "bilibili-articles"
   | "bilibili-autocomplete"
+  | "bilibili-categories"
+  | "bilibili-category-ranking"
+  | "bilibili-category-tags"
+  | "bilibili-category-videos"
+  | "bilibili-comic-ranking"
+  | "bilibili-comment-replies"
+  | "bilibili-comments"
   | "bilibili-creator"
+  | "bilibili-creator-articles"
+  | "bilibili-creator-collection-videos"
+  | "bilibili-creator-collections"
+  | "bilibili-creator-stats"
   | "bilibili-creator-top-video"
+  | "bilibili-creator-videos"
+  | "bilibili-esports-filters"
+  | "bilibili-esports-matches"
+  | "bilibili-event-cities"
+  | "bilibili-events"
   | "bilibili-guochuang-home"
+  | "bilibili-live-areas"
+  | "bilibili-live-room"
+  | "bilibili-live-rooms"
+  | "bilibili-live-status"
+  | "bilibili-live-supporters"
+  | "bilibili-media-filters"
+  | "bilibili-media-index"
+  | "bilibili-media-ranking"
+  | "bilibili-media-recommendations"
+  | "bilibili-media-reviews"
+  | "bilibili-media-schedule"
+  | "bilibili-media-season"
+  | "bilibili-music-chart"
+  | "bilibili-music-charts"
+  | "bilibili-music-track"
+  | "bilibili-music-videos"
   | "bilibili-must-watch"
   | "bilibili-popular"
   | "bilibili-ranking"
+  | "bilibili-related-videos"
+  | "bilibili-search-articles"
+  | "bilibili-search-creators"
+  | "bilibili-search-live"
+  | "bilibili-search-media"
+  | "bilibili-search-topics"
+  | "bilibili-search-videos"
+  | "bilibili-tag"
+  | "bilibili-tag-videos"
+  | "bilibili-topic"
+  | "bilibili-topic-posts"
+  | "bilibili-trending-searches"
   | "bilibili-vertical-home"
+  | "bilibili-video-danmaku"
+  | "bilibili-video-parts"
+  | "bilibili-video-tags"
+  | "bilibili-videos"
   | "bilibili-weekly"
   | "billboard-article"
   | "billboard-author"
@@ -212749,6 +222834,13 @@ export type OperationIdLiteral =
   | "cricinfo-venue"
   | "cricinfo-venue-matches"
   | "cricinfo-videos"
+  | "crunchbase-acquisition"
+  | "crunchbase-event"
+  | "crunchbase-filters"
+  | "crunchbase-funding-round"
+  | "crunchbase-hub"
+  | "crunchbase-organization"
+  | "crunchbase-person"
   | "crunchyroll-browse"
   | "crunchyroll-browse-index"
   | "crunchyroll-categories"
@@ -212844,6 +222936,10 @@ export type OperationIdLiteral =
   | "datasets-airbnb-markets-item"
   | "datasets-airbnb-markets-nearby"
   | "datasets-airbnb-markets-search"
+  | "datasets-alt-card-sales-facets"
+  | "datasets-alt-card-sales-history"
+  | "datasets-alt-card-sales-item"
+  | "datasets-alt-card-sales-search"
   | "datasets-antibot-domains-facets"
   | "datasets-antibot-domains-item"
   | "datasets-antibot-domains-search"
@@ -212861,12 +222957,18 @@ export type OperationIdLiteral =
   | "datasets-apps-charts-facets"
   | "datasets-apps-charts-item"
   | "datasets-apps-charts-search"
+  | "datasets-apps-editorial-facets"
+  | "datasets-apps-editorial-item"
+  | "datasets-apps-editorial-search"
   | "datasets-apps-reviews-facets"
   | "datasets-apps-reviews-item"
   | "datasets-apps-reviews-search"
   | "datasets-apps-facets"
   | "datasets-apps-item"
   | "datasets-apps-search"
+  | "datasets-audible-audiobooks-facets"
+  | "datasets-audible-audiobooks-item"
+  | "datasets-audible-audiobooks-search"
   | "datasets-bbb-businesses-facets"
   | "datasets-bbb-businesses-item"
   | "datasets-bbb-businesses-search"
@@ -212876,6 +222978,9 @@ export type OperationIdLiteral =
   | "datasets-bilibili-creators-facets"
   | "datasets-bilibili-creators-item"
   | "datasets-bilibili-creators-search"
+  | "datasets-boxofficemojo-weekends-facets"
+  | "datasets-boxofficemojo-weekends-item"
+  | "datasets-boxofficemojo-weekends-search"
   | "datasets-boxofficemojo-facets"
   | "datasets-boxofficemojo-item"
   | "datasets-boxofficemojo-search"
@@ -212897,12 +223002,33 @@ export type OperationIdLiteral =
   | "datasets-creators-facets"
   | "datasets-creators-item"
   | "datasets-creators-search"
+  | "datasets-crunchbase-acquisitions-facets"
+  | "datasets-crunchbase-acquisitions-item"
+  | "datasets-crunchbase-acquisitions-search"
+  | "datasets-crunchbase-changes-facets"
+  | "datasets-crunchbase-changes-item"
+  | "datasets-crunchbase-changes-search"
+  | "datasets-crunchbase-events-facets"
+  | "datasets-crunchbase-events-item"
+  | "datasets-crunchbase-events-search"
+  | "datasets-crunchbase-funding-rounds-facets"
+  | "datasets-crunchbase-funding-rounds-item"
+  | "datasets-crunchbase-funding-rounds-search"
+  | "datasets-crunchbase-hubs-facets"
+  | "datasets-crunchbase-hubs-item"
+  | "datasets-crunchbase-hubs-search"
+  | "datasets-crunchbase-news-facets"
+  | "datasets-crunchbase-news-item"
+  | "datasets-crunchbase-news-search"
   | "datasets-crunchbase-organizations-facets"
   | "datasets-crunchbase-organizations-item"
   | "datasets-crunchbase-organizations-search"
   | "datasets-crunchbase-people-facets"
   | "datasets-crunchbase-people-item"
   | "datasets-crunchbase-people-search"
+  | "datasets-crunchbase-unicorns-facets"
+  | "datasets-crunchbase-unicorns-item"
+  | "datasets-crunchbase-unicorns-search"
   | "datasets-deadweb-domains-facets"
   | "datasets-deadweb-domains-item"
   | "datasets-deadweb-domains-search"
@@ -212914,6 +223040,9 @@ export type OperationIdLiteral =
   | "datasets-facebook-pages-facets"
   | "datasets-facebook-pages-item"
   | "datasets-facebook-pages-search"
+  | "datasets-fanaticscollect-card-sales-facets"
+  | "datasets-fanaticscollect-card-sales-item"
+  | "datasets-fanaticscollect-card-sales-search"
   | "datasets-gab-accounts-facets"
   | "datasets-gab-accounts-item"
   | "datasets-gab-accounts-search"
@@ -212934,6 +223063,9 @@ export type OperationIdLiteral =
   | "datasets-google-map-businesses-item"
   | "datasets-google-map-businesses-nearby"
   | "datasets-google-map-businesses-search"
+  | "datasets-h1b-sponsors-facets"
+  | "datasets-h1b-sponsors-item"
+  | "datasets-h1b-sponsors-search"
   | "datasets-housing-markets-facets"
   | "datasets-housing-markets-item"
   | "datasets-housing-markets-search"
@@ -212949,6 +223081,9 @@ export type OperationIdLiteral =
   | "datasets-journalists-facets"
   | "datasets-journalists-item"
   | "datasets-journalists-search"
+  | "datasets-justwatch-titles-facets"
+  | "datasets-justwatch-titles-item"
+  | "datasets-justwatch-titles-search"
   | "datasets-linkedin-companies-facets"
   | "datasets-linkedin-companies-item"
   | "datasets-linkedin-companies-search"
@@ -213003,8 +223138,18 @@ export type OperationIdLiteral =
   | "datasets-sec-companies-insider"
   | "datasets-sec-companies-item"
   | "datasets-sec-companies-search"
+  | "datasets-sec-insider-trades-facets"
+  | "datasets-sec-insider-trades-item"
+  | "datasets-sec-insider-trades-search"
   | "datasets-sec-institutional-positions-facets"
   | "datasets-sec-institutional-positions-search"
+  | "datasets-snkrdunk-card-sales-facets"
+  | "datasets-snkrdunk-card-sales-history"
+  | "datasets-snkrdunk-card-sales-item"
+  | "datasets-snkrdunk-card-sales-search"
+  | "datasets-sofascore-matches-facets"
+  | "datasets-sofascore-matches-item"
+  | "datasets-sofascore-matches-search"
   | "datasets-starbucks-stores-facets"
   | "datasets-starbucks-stores-item"
   | "datasets-starbucks-stores-nearby"
@@ -213039,6 +223184,9 @@ export type OperationIdLiteral =
   | "datasets-threads-users-facets"
   | "datasets-threads-users-item"
   | "datasets-threads-users-search"
+  | "datasets-tmdb-titles-facets"
+  | "datasets-tmdb-titles-item"
+  | "datasets-tmdb-titles-search"
   | "datasets-trustmrr-facets"
   | "datasets-trustmrr-history"
   | "datasets-trustmrr-item"
@@ -213062,6 +223210,11 @@ export type OperationIdLiteral =
   | "datasets-xbox-games-facets"
   | "datasets-xbox-games-item"
   | "datasets-xbox-games-search"
+  | "datasets-yelp-businesses-categories"
+  | "datasets-yelp-businesses-facets"
+  | "datasets-yelp-businesses-item"
+  | "datasets-yelp-businesses-nearby"
+  | "datasets-yelp-businesses-search"
   | "datasets-youtube-creators-facets"
   | "datasets-youtube-creators-item"
   | "datasets-youtube-creators-search"
@@ -213288,6 +223441,12 @@ export type OperationIdLiteral =
   | "dw-headlines"
   | "dw-news"
   | "dw-sections"
+  | "ebay-app-deals"
+  | "ebay-app-item-media"
+  | "ebay-app-search"
+  | "ebay-app-status"
+  | "ebay-app-taxonomy"
+  | "ebay-autosuggest"
   | "ebay-item"
   | "ebay-live-streams"
   | "ebay-live-streams-batch"
@@ -213450,7 +223609,10 @@ export type OperationIdLiteral =
   | "fanatics-category"
   | "fanatics-product"
   | "fanatics-search"
+  | "fanaticscollect-auction-calendar"
   | "fanaticscollect-auctions"
+  | "fanaticscollect-card-catalog-item"
+  | "fanaticscollect-card-catalog-search"
   | "fanaticscollect-categories"
   | "fanaticscollect-instant-pack-release"
   | "fanaticscollect-instant-pack-releases"
@@ -213463,6 +223625,7 @@ export type OperationIdLiteral =
   | "fanaticscollect-newsroom"
   | "fanaticscollect-newsroom-filters"
   | "fanaticscollect-search"
+  | "fanaticscollect-search-suggestions"
   | "fanaticscollect-sold-items"
   | "fanaticscollect-trending-searches"
   | "fanaticslive-break"
@@ -213993,14 +224156,10 @@ export type OperationIdLiteral =
   | "gdelt-search"
   | "gdelt-timeline"
   | "gdelt-tonechart"
-  | "gdelt-tv-concept-entities"
   | "gdelt-tv-search"
-  | "gdelt-tv-showchart"
   | "gdelt-tv-stationchart"
   | "gdelt-tv-stationdetails"
   | "gdelt-tv-timeline"
-  | "gdelt-tv-visual-entities"
-  | "gdelt-tv-wordcloud"
   | "gemrate-card"
   | "gemrate-categories"
   | "gemrate-grading-trends"
@@ -214176,6 +224335,7 @@ export type OperationIdLiteral =
   | "google-lens-ocr"
   | "google-lens-translate"
   | "google-lens-visual"
+  | "google-map-autocomplete"
   | "google-map-place"
   | "google-map-place-photos"
   | "google-map-place-reviews"
@@ -214350,6 +224510,14 @@ export type OperationIdLiteral =
   | "gymshark-sitemap-urls"
   | "gymshark-sitemaps"
   | "gymshark-store"
+  | "hackernews-item"
+  | "hackernews-item-tree"
+  | "hackernews-maxitem"
+  | "hackernews-search"
+  | "hackernews-search-by-date"
+  | "hackernews-stories"
+  | "hackernews-updates"
+  | "hackernews-user"
   | "hbr-article"
   | "hbr-categories"
   | "hbr-headlines"
@@ -214885,6 +225053,11 @@ export type OperationIdLiteral =
   | "kroger-search"
   | "kroger-store"
   | "kroger-suggest"
+  | "kworb-radio"
+  | "kworb-spotify-chart"
+  | "kworb-spotify-countries"
+  | "kworb-spotify-totals"
+  | "kworb-spotify-track"
   | "kyliecosmetics-collections"
   | "kyliecosmetics-collection-products"
   | "kyliecosmetics-pages"
@@ -215042,6 +225215,7 @@ export type OperationIdLiteral =
   | "linkedin-product"
   | "linkedin-products-search"
   | "linkedin-showcase"
+  | "linkme-page"
   | "liquipedia-all-pages"
   | "liquipedia-backlinks"
   | "liquipedia-categories"
@@ -216083,6 +226257,7 @@ export type OperationIdLiteral =
   | "physorg-headlines"
   | "physorg-news"
   | "physorg-sections"
+  | "pillar-page"
   | "pinedrama-browse"
   | "pinedrama-drama"
   | "pinedrama-filters"
@@ -216854,6 +227029,7 @@ export type OperationIdLiteral =
   | "sofascore-categories"
   | "sofascore-category-tournaments"
   | "sofascore-daily-categories"
+  | "sofascore-day-matches"
   | "sofascore-default-tournaments"
   | "sofascore-draft"
   | "sofascore-draft-picks"
@@ -216923,6 +227099,7 @@ export type OperationIdLiteral =
   | "sofascore-search"
   | "sofascore-search-typed"
   | "sofascore-season-events"
+  | "sofascore-season-matches"
   | "sofascore-sports"
   | "sofascore-stage"
   | "sofascore-stage-categories"
@@ -217170,6 +227347,7 @@ export type OperationIdLiteral =
   | "spotify-track-recommended"
   | "spotify-track-similar-albums"
   | "spotify-tracks-search"
+  | "stan-page"
   | "standard-article"
   | "standard-author"
   | "standard-headlines"
@@ -217186,10 +227364,19 @@ export type OperationIdLiteral =
   | "startribune-news"
   | "steam-achievements"
   | "steam-app"
+  | "steam-app-depots"
   | "steam-app-dlc"
+  | "steam-app-events"
+  | "steam-app-followers"
+  | "steam-app-info"
+  | "steam-app-updates"
   | "steam-app-media"
   | "steam-app-media-discovery"
+  | "steam-bundle"
+  | "steam-catalog"
+  | "steam-categories"
   | "steam-category"
+  | "steam-changes"
   | "steam-charts-best-of-year"
   | "steam-charts-concurrent"
   | "steam-charts-monthly-top-releases"
@@ -217203,6 +227390,10 @@ export type OperationIdLiteral =
   | "steam-creator-media-discovery"
   | "steam-creator-workshop"
   | "steam-creator-workshop-discovery"
+  | "steam-curator"
+  | "steam-curator-lists"
+  | "steam-curator-reviews"
+  | "steam-curators"
   | "steam-discussion-boards"
   | "steam-discussion-board-topics"
   | "steam-discussion-search"
@@ -217223,11 +227414,20 @@ export type OperationIdLiteral =
   | "steam-market-search"
   | "steam-news"
   | "steam-package"
+  | "steam-package-contents"
   | "steam-players"
+  | "steam-points-shop-apps"
+  | "steam-points-shop-items"
+  | "steam-promotions"
   | "steam-reviews"
   | "steam-reviews-histogram"
   | "steam-search"
+  | "steam-search-filters"
   | "steam-search-results"
+  | "steam-stats-bandwidth"
+  | "steam-stats-downloads"
+  | "steam-stats-downloads-networks"
+  | "steam-stats-users"
   | "steam-steamspy"
   | "steam-tags"
   | "steam-tags-list"
@@ -217237,6 +227437,11 @@ export type OperationIdLiteral =
   | "steam-workshop-discovery"
   | "steam-workshop-item"
   | "steam-workshop-comments"
+  | "steamcharts-app"
+  | "steamcharts-app-history"
+  | "steamcharts-search"
+  | "steamcharts-top"
+  | "steamcharts-trending"
   | "stevemadden-collections"
   | "stevemadden-collection-products"
   | "stevemadden-pages"
@@ -217349,6 +227554,7 @@ export type OperationIdLiteral =
   | "taiwanjobs-filters"
   | "taiwanjobs-job"
   | "taiwanjobs-search"
+  | "taplink-page"
   | "taptap-app"
   | "taptap-app-reviews"
   | "taptap-genres"
@@ -217364,6 +227570,42 @@ export type OperationIdLiteral =
   | "target-reviews"
   | "target-search"
   | "target-stores"
+  | "tcdb-birthdays"
+  | "tcdb-card"
+  | "tcdb-card-of-the-day"
+  | "tcdb-card-rankings"
+  | "tcdb-card-search"
+  | "tcdb-card-show"
+  | "tcdb-card-shows"
+  | "tcdb-card-prices"
+  | "tcdb-companies"
+  | "tcdb-filter-options"
+  | "tcdb-glossary"
+  | "tcdb-hall-of-fame"
+  | "tcdb-in-memoriam"
+  | "tcdb-names"
+  | "tcdb-person"
+  | "tcdb-publication"
+  | "tcdb-publications"
+  | "tcdb-releases"
+  | "tcdb-search"
+  | "tcdb-set"
+  | "tcdb-set-index"
+  | "tcdb-set-types"
+  | "tcdb-set-checklist"
+  | "tcdb-set-filters"
+  | "tcdb-set-images"
+  | "tcdb-set-inserts"
+  | "tcdb-set-prices"
+  | "tcdb-sets"
+  | "tcdb-tagged"
+  | "tcdb-tags"
+  | "tcdb-team"
+  | "tcdb-team-people"
+  | "tcdb-teams"
+  | "tcdb-top-collectors"
+  | "tcdb-top-searches"
+  | "tcdb-top-sets"
   | "tcgplayer-filters"
   | "tcgplayer-listings"
   | "tcgplayer-price-guide"
@@ -217550,6 +227792,8 @@ export type OperationIdLiteral =
   | "tiktok-explore"
   | "tiktok-challenge"
   | "tiktok-challenge-list"
+  | "tiktok-live-categories"
+  | "tiktok-live-feed"
   | "tiktok-mobile-anchor-list"
   | "tiktok-mobile-collection-detail"
   | "tiktok-mobile-collection-list"
@@ -217620,6 +227864,12 @@ export type OperationIdLiteral =
   | "tiktok-search"
   | "tiktok-search-hashtag"
   | "tiktok-search-user"
+  | "tiktok-shortdrama-categories"
+  | "tiktok-shortdrama-creator"
+  | "tiktok-shortdrama-detail"
+  | "tiktok-shortdrama-episodes"
+  | "tiktok-shortdrama-list"
+  | "tiktok-shortdrama-recommendations"
   | "tiktok-top-ads-analysis"
   | "tiktok-top-ads-detail"
   | "tiktok-top-ads-filters"
@@ -218526,21 +228776,30 @@ export declare const OperationIds: Readonly<{
   AllbirdsSitemaps: "allbirds-sitemaps";
   AllbirdsStore: "allbirds-store";
   AltAsset: "alt-asset";
+  AltAuctionBids: "alt-auction-bids";
   AltAuctions: "alt-auctions";
   AltCardSearch: "alt-card-search";
   AltCategories: "alt-categories";
+  AltCert: "alt-cert";
   AltListing: "alt-listing";
   AltMarketTrends: "alt-market-trends";
   AltSearch: "alt-search";
   AltSoldListings: "alt-sold-listings";
   AltTopMovers: "alt-top-movers";
+  AltValueHistory: "alt-value-history";
   AmazonCharts: "amazon-charts";
   AmazonChartsCategories: "amazon-charts-categories";
+  AmazonDeals: "amazon-deals";
   AmazonJobsCategories: "amazon-jobs-categories";
   AmazonJobsJob: "amazon-jobs-job";
   AmazonJobsSearch: "amazon-jobs-search";
   AmazonProduct: "amazon-product";
+  AmazonProductOffers: "amazon-product-offers";
   AmazonSearch: "amazon-search";
+  AmazonSearchDepartments: "amazon-search-departments";
+  AmazonSearchFilters: "amazon-search-filters";
+  AmazonSeller: "amazon-seller";
+  AmazonSellerFeedback: "amazon-seller-feedback";
   AmazonSuggest: "amazon-suggest";
   AndroidAuthorityAndroidauthorityArticle: "androidauthority-article";
   AndroidAuthorityAndroidauthorityHeadlines: "androidauthority-headlines";
@@ -218756,9 +229015,6 @@ export declare const OperationIds: Readonly<{
   BbcHeadlines: "bbc-headlines";
   BbcLive: "bbc-live";
   BbcSearch: "bbc-search";
-  BeckettPopReportCard: "beckett-pop-report-card";
-  BeckettPopReportCards: "beckett-pop-report-cards";
-  BeckettPopReportSearch: "beckett-pop-report-search";
   BenzingaArticle: "benzinga-article";
   BenzingaHeadlines: "benzinga-headlines";
   BenzingaNews: "benzinga-news";
@@ -218779,14 +229035,66 @@ export declare const OperationIds: Readonly<{
   BigCommerceBigcommerceProduct: "bigcommerce-product";
   BigCommerceBigcommerceSearch: "bigcommerce-search";
   BilibiliAnimeHome: "bilibili-anime-home";
+  BilibiliArticle: "bilibili-article";
+  BilibiliArticleCategories: "bilibili-article-categories";
+  BilibiliArticleRanking: "bilibili-article-ranking";
+  BilibiliArticles: "bilibili-articles";
   BilibiliAutocomplete: "bilibili-autocomplete";
+  BilibiliCategories: "bilibili-categories";
+  BilibiliCategoryRanking: "bilibili-category-ranking";
+  BilibiliCategoryTags: "bilibili-category-tags";
+  BilibiliCategoryVideos: "bilibili-category-videos";
+  BilibiliComicRanking: "bilibili-comic-ranking";
+  BilibiliCommentReplies: "bilibili-comment-replies";
+  BilibiliComments: "bilibili-comments";
   BilibiliCreator: "bilibili-creator";
+  BilibiliCreatorArticles: "bilibili-creator-articles";
+  BilibiliCreatorCollectionVideos: "bilibili-creator-collection-videos";
+  BilibiliCreatorCollections: "bilibili-creator-collections";
+  BilibiliCreatorStats: "bilibili-creator-stats";
   BilibiliCreatorTopVideo: "bilibili-creator-top-video";
+  BilibiliCreatorVideos: "bilibili-creator-videos";
+  BilibiliEsportsFilters: "bilibili-esports-filters";
+  BilibiliEsportsMatches: "bilibili-esports-matches";
+  BilibiliEventCities: "bilibili-event-cities";
+  BilibiliEvents: "bilibili-events";
   BilibiliGuochuangHome: "bilibili-guochuang-home";
+  BilibiliLiveAreas: "bilibili-live-areas";
+  BilibiliLiveRoom: "bilibili-live-room";
+  BilibiliLiveRooms: "bilibili-live-rooms";
+  BilibiliLiveStatus: "bilibili-live-status";
+  BilibiliLiveSupporters: "bilibili-live-supporters";
+  BilibiliMediaFilters: "bilibili-media-filters";
+  BilibiliMediaIndex: "bilibili-media-index";
+  BilibiliMediaRanking: "bilibili-media-ranking";
+  BilibiliMediaRecommendations: "bilibili-media-recommendations";
+  BilibiliMediaReviews: "bilibili-media-reviews";
+  BilibiliMediaSchedule: "bilibili-media-schedule";
+  BilibiliMediaSeason: "bilibili-media-season";
+  BilibiliMusicChart: "bilibili-music-chart";
+  BilibiliMusicCharts: "bilibili-music-charts";
+  BilibiliMusicTrack: "bilibili-music-track";
+  BilibiliMusicVideos: "bilibili-music-videos";
   BilibiliMustWatch: "bilibili-must-watch";
   BilibiliPopular: "bilibili-popular";
   BilibiliRanking: "bilibili-ranking";
+  BilibiliRelatedVideos: "bilibili-related-videos";
+  BilibiliSearchArticles: "bilibili-search-articles";
+  BilibiliSearchCreators: "bilibili-search-creators";
+  BilibiliSearchLive: "bilibili-search-live";
+  BilibiliSearchMedia: "bilibili-search-media";
+  BilibiliSearchTopics: "bilibili-search-topics";
+  BilibiliSearchVideos: "bilibili-search-videos";
+  BilibiliTag: "bilibili-tag";
+  BilibiliTagVideos: "bilibili-tag-videos";
+  BilibiliTopic: "bilibili-topic";
+  BilibiliTopicPosts: "bilibili-topic-posts";
+  BilibiliTrendingSearches: "bilibili-trending-searches";
   BilibiliVerticalHome: "bilibili-vertical-home";
+  BilibiliVideoDanmaku: "bilibili-video-danmaku";
+  BilibiliVideoParts: "bilibili-video-parts";
+  BilibiliVideoTags: "bilibili-video-tags";
+  BilibiliVideos: "bilibili-videos";
   BilibiliWeekly: "bilibili-weekly";
   BillboardArticle: "billboard-article";
   BillboardAuthor: "billboard-author";
@@ -219390,6 +229698,13 @@ export declare const OperationIds: Readonly<{
   CricinfoVenue: "cricinfo-venue";
   CricinfoVenueMatches: "cricinfo-venue-matches";
   CricinfoVideos: "cricinfo-videos";
+  CrunchbaseAcquisition: "crunchbase-acquisition";
+  CrunchbaseEvent: "crunchbase-event";
+  CrunchbaseFilters: "crunchbase-filters";
+  CrunchbaseFundingRound: "crunchbase-funding-round";
+  CrunchbaseHub: "crunchbase-hub";
+  CrunchbaseOrganization: "crunchbase-organization";
+  CrunchbasePerson: "crunchbase-person";
   CrunchyrollBrowse: "crunchyroll-browse";
   CrunchyrollBrowseIndex: "crunchyroll-browse-index";
   CrunchyrollCategories: "crunchyroll-categories";
@@ -219479,6 +229794,10 @@ export declare const OperationIds: Readonly<{
   DatasetsAirbnbMarketsItem: "datasets-airbnb-markets-item";
   DatasetsAirbnbMarketsNearby: "datasets-airbnb-markets-nearby";
   DatasetsAirbnbMarketsSearch: "datasets-airbnb-markets-search";
+  DatasetsAltCardSalesFacets: "datasets-alt-card-sales-facets";
+  DatasetsAltCardSalesHistory: "datasets-alt-card-sales-history";
+  DatasetsAltCardSalesItem: "datasets-alt-card-sales-item";
+  DatasetsAltCardSalesSearch: "datasets-alt-card-sales-search";
   DatasetsAntibotDomainsFacets: "datasets-antibot-domains-facets";
   DatasetsAntibotDomainsItem: "datasets-antibot-domains-item";
   DatasetsAntibotDomainsSearch: "datasets-antibot-domains-search";
@@ -219496,12 +229815,18 @@ export declare const OperationIds: Readonly<{
   DatasetsAppsChartsFacets: "datasets-apps-charts-facets";
   DatasetsAppsChartsItem: "datasets-apps-charts-item";
   DatasetsAppsChartsSearch: "datasets-apps-charts-search";
+  DatasetsAppsEditorialFacets: "datasets-apps-editorial-facets";
+  DatasetsAppsEditorialItem: "datasets-apps-editorial-item";
+  DatasetsAppsEditorialSearch: "datasets-apps-editorial-search";
   DatasetsAppsFacets: "datasets-apps-facets";
   DatasetsAppsItem: "datasets-apps-item";
   DatasetsAppsReviewsFacets: "datasets-apps-reviews-facets";
   DatasetsAppsReviewsItem: "datasets-apps-reviews-item";
   DatasetsAppsReviewsSearch: "datasets-apps-reviews-search";
   DatasetsAppsSearch: "datasets-apps-search";
+  DatasetsAudibleAudiobooksFacets: "datasets-audible-audiobooks-facets";
+  DatasetsAudibleAudiobooksItem: "datasets-audible-audiobooks-item";
+  DatasetsAudibleAudiobooksSearch: "datasets-audible-audiobooks-search";
   DatasetsBbbBusinessesFacets: "datasets-bbb-businesses-facets";
   DatasetsBbbBusinessesItem: "datasets-bbb-businesses-item";
   DatasetsBbbBusinessesSearch: "datasets-bbb-businesses-search";
@@ -219514,6 +229839,9 @@ export declare const OperationIds: Readonly<{
   DatasetsBoxofficemojoFacets: "datasets-boxofficemojo-facets";
   DatasetsBoxofficemojoItem: "datasets-boxofficemojo-item";
   DatasetsBoxofficemojoSearch: "datasets-boxofficemojo-search";
+  DatasetsBoxofficemojoWeekendsFacets: "datasets-boxofficemojo-weekends-facets";
+  DatasetsBoxofficemojoWeekendsItem: "datasets-boxofficemojo-weekends-item";
+  DatasetsBoxofficemojoWeekendsSearch: "datasets-boxofficemojo-weekends-search";
   DatasetsChromeExtensionsChanges: "datasets-chrome-extensions-changes";
   DatasetsChromeExtensionsFacets: "datasets-chrome-extensions-facets";
   DatasetsChromeExtensionsHistory: "datasets-chrome-extensions-history";
@@ -219532,12 +229860,33 @@ export declare const OperationIds: Readonly<{
   DatasetsCreatorsFacets: "datasets-creators-facets";
   DatasetsCreatorsItem: "datasets-creators-item";
   DatasetsCreatorsSearch: "datasets-creators-search";
+  DatasetsCrunchbaseAcquisitionsFacets: "datasets-crunchbase-acquisitions-facets";
+  DatasetsCrunchbaseAcquisitionsItem: "datasets-crunchbase-acquisitions-item";
+  DatasetsCrunchbaseAcquisitionsSearch: "datasets-crunchbase-acquisitions-search";
+  DatasetsCrunchbaseChangesFacets: "datasets-crunchbase-changes-facets";
+  DatasetsCrunchbaseChangesItem: "datasets-crunchbase-changes-item";
+  DatasetsCrunchbaseChangesSearch: "datasets-crunchbase-changes-search";
+  DatasetsCrunchbaseEventsFacets: "datasets-crunchbase-events-facets";
+  DatasetsCrunchbaseEventsItem: "datasets-crunchbase-events-item";
+  DatasetsCrunchbaseEventsSearch: "datasets-crunchbase-events-search";
+  DatasetsCrunchbaseFundingRoundsFacets: "datasets-crunchbase-funding-rounds-facets";
+  DatasetsCrunchbaseFundingRoundsItem: "datasets-crunchbase-funding-rounds-item";
+  DatasetsCrunchbaseFundingRoundsSearch: "datasets-crunchbase-funding-rounds-search";
+  DatasetsCrunchbaseHubsFacets: "datasets-crunchbase-hubs-facets";
+  DatasetsCrunchbaseHubsItem: "datasets-crunchbase-hubs-item";
+  DatasetsCrunchbaseHubsSearch: "datasets-crunchbase-hubs-search";
+  DatasetsCrunchbaseNewsFacets: "datasets-crunchbase-news-facets";
+  DatasetsCrunchbaseNewsItem: "datasets-crunchbase-news-item";
+  DatasetsCrunchbaseNewsSearch: "datasets-crunchbase-news-search";
   DatasetsCrunchbaseOrganizationsFacets: "datasets-crunchbase-organizations-facets";
   DatasetsCrunchbaseOrganizationsItem: "datasets-crunchbase-organizations-item";
   DatasetsCrunchbaseOrganizationsSearch: "datasets-crunchbase-organizations-search";
   DatasetsCrunchbasePeopleFacets: "datasets-crunchbase-people-facets";
   DatasetsCrunchbasePeopleItem: "datasets-crunchbase-people-item";
   DatasetsCrunchbasePeopleSearch: "datasets-crunchbase-people-search";
+  DatasetsCrunchbaseUnicornsFacets: "datasets-crunchbase-unicorns-facets";
+  DatasetsCrunchbaseUnicornsItem: "datasets-crunchbase-unicorns-item";
+  DatasetsCrunchbaseUnicornsSearch: "datasets-crunchbase-unicorns-search";
   DatasetsDeadwebDomainsFacets: "datasets-deadweb-domains-facets";
   DatasetsDeadwebDomainsItem: "datasets-deadweb-domains-item";
   DatasetsDeadwebDomainsSearch: "datasets-deadweb-domains-search";
@@ -219549,6 +229898,9 @@ export declare const OperationIds: Readonly<{
   DatasetsFacebookPagesFacets: "datasets-facebook-pages-facets";
   DatasetsFacebookPagesItem: "datasets-facebook-pages-item";
   DatasetsFacebookPagesSearch: "datasets-facebook-pages-search";
+  DatasetsFanaticscollectCardSalesFacets: "datasets-fanaticscollect-card-sales-facets";
+  DatasetsFanaticscollectCardSalesItem: "datasets-fanaticscollect-card-sales-item";
+  DatasetsFanaticscollectCardSalesSearch: "datasets-fanaticscollect-card-sales-search";
   DatasetsGabAccountsFacets: "datasets-gab-accounts-facets";
   DatasetsGabAccountsItem: "datasets-gab-accounts-item";
   DatasetsGabAccountsSearch: "datasets-gab-accounts-search";
@@ -219569,6 +229921,9 @@ export declare const OperationIds: Readonly<{
   DatasetsGoogleMapBusinessesItem: "datasets-google-map-businesses-item";
   DatasetsGoogleMapBusinessesNearby: "datasets-google-map-businesses-nearby";
   DatasetsGoogleMapBusinessesSearch: "datasets-google-map-businesses-search";
+  DatasetsH1BsponsorsFacets: "datasets-h1b-sponsors-facets";
+  DatasetsH1BsponsorsItem: "datasets-h1b-sponsors-item";
+  DatasetsH1BsponsorsSearch: "datasets-h1b-sponsors-search";
   DatasetsHousingMarketsFacets: "datasets-housing-markets-facets";
   DatasetsHousingMarketsItem: "datasets-housing-markets-item";
   DatasetsHousingMarketsSearch: "datasets-housing-markets-search";
@@ -219584,6 +229939,9 @@ export declare const OperationIds: Readonly<{
   DatasetsJournalistsFacets: "datasets-journalists-facets";
   DatasetsJournalistsItem: "datasets-journalists-item";
   DatasetsJournalistsSearch: "datasets-journalists-search";
+  DatasetsJustwatchTitlesFacets: "datasets-justwatch-titles-facets";
+  DatasetsJustwatchTitlesItem: "datasets-justwatch-titles-item";
+  DatasetsJustwatchTitlesSearch: "datasets-justwatch-titles-search";
   DatasetsLinkedinCompaniesFacets: "datasets-linkedin-companies-facets";
   DatasetsLinkedinCompaniesItem: "datasets-linkedin-companies-item";
   DatasetsLinkedinCompaniesSearch: "datasets-linkedin-companies-search";
@@ -219639,8 +229997,18 @@ export declare const OperationIds: Readonly<{
   DatasetsSecCompaniesInsider: "datasets-sec-companies-insider";
   DatasetsSecCompaniesItem: "datasets-sec-companies-item";
   DatasetsSecCompaniesSearch: "datasets-sec-companies-search";
+  DatasetsSecInsiderTradesFacets: "datasets-sec-insider-trades-facets";
+  DatasetsSecInsiderTradesItem: "datasets-sec-insider-trades-item";
+  DatasetsSecInsiderTradesSearch: "datasets-sec-insider-trades-search";
   DatasetsSecInstitutionalPositionsFacets: "datasets-sec-institutional-positions-facets";
   DatasetsSecInstitutionalPositionsSearch: "datasets-sec-institutional-positions-search";
+  DatasetsSnkrdunkCardSalesFacets: "datasets-snkrdunk-card-sales-facets";
+  DatasetsSnkrdunkCardSalesHistory: "datasets-snkrdunk-card-sales-history";
+  DatasetsSnkrdunkCardSalesItem: "datasets-snkrdunk-card-sales-item";
+  DatasetsSnkrdunkCardSalesSearch: "datasets-snkrdunk-card-sales-search";
+  DatasetsSofascoreMatchesFacets: "datasets-sofascore-matches-facets";
+  DatasetsSofascoreMatchesItem: "datasets-sofascore-matches-item";
+  DatasetsSofascoreMatchesSearch: "datasets-sofascore-matches-search";
   DatasetsStarbucksStoresFacets: "datasets-starbucks-stores-facets";
   DatasetsStarbucksStoresItem: "datasets-starbucks-stores-item";
   DatasetsStarbucksStoresNearby: "datasets-starbucks-stores-nearby";
@@ -219675,6 +230043,9 @@ export declare const OperationIds: Readonly<{
   DatasetsThreadsUsersFacets: "datasets-threads-users-facets";
   DatasetsThreadsUsersItem: "datasets-threads-users-item";
   DatasetsThreadsUsersSearch: "datasets-threads-users-search";
+  DatasetsTmdbTitlesFacets: "datasets-tmdb-titles-facets";
+  DatasetsTmdbTitlesItem: "datasets-tmdb-titles-item";
+  DatasetsTmdbTitlesSearch: "datasets-tmdb-titles-search";
   DatasetsTrustmrrFacets: "datasets-trustmrr-facets";
   DatasetsTrustmrrHistory: "datasets-trustmrr-history";
   DatasetsTrustmrrItem: "datasets-trustmrr-item";
@@ -219698,6 +230069,11 @@ export declare const OperationIds: Readonly<{
   DatasetsXboxGamesFacets: "datasets-xbox-games-facets";
   DatasetsXboxGamesItem: "datasets-xbox-games-item";
   DatasetsXboxGamesSearch: "datasets-xbox-games-search";
+  DatasetsYelpBusinessesCategories: "datasets-yelp-businesses-categories";
+  DatasetsYelpBusinessesFacets: "datasets-yelp-businesses-facets";
+  DatasetsYelpBusinessesItem: "datasets-yelp-businesses-item";
+  DatasetsYelpBusinessesNearby: "datasets-yelp-businesses-nearby";
+  DatasetsYelpBusinessesSearch: "datasets-yelp-businesses-search";
   DatasetsYoutubeCreatorsFacets: "datasets-youtube-creators-facets";
   DatasetsYoutubeCreatorsItem: "datasets-youtube-creators-item";
   DatasetsYoutubeCreatorsSearch: "datasets-youtube-creators-search";
@@ -219916,6 +230292,12 @@ export declare const OperationIds: Readonly<{
   DwHeadlines: "dw-headlines";
   DwNews: "dw-news";
   DwSections: "dw-sections";
+  EBayEbayAppDeals: "ebay-app-deals";
+  EBayEbayAppItemMedia: "ebay-app-item-media";
+  EBayEbayAppSearch: "ebay-app-search";
+  EBayEbayAppStatus: "ebay-app-status";
+  EBayEbayAppTaxonomy: "ebay-app-taxonomy";
+  EBayEbayAutosuggest: "ebay-autosuggest";
   EBayEbayItem: "ebay-item";
   EBayEbayLiveStream: "ebay-live-stream";
   EBayEbayLiveStreamItems: "ebay-live-stream-items";
@@ -220153,7 +230535,10 @@ export declare const OperationIds: Readonly<{
   FanDuelFanduelSportsbookTrending: "fanduel-sportsbook-trending";
   FanaticsCategories: "fanatics-categories";
   FanaticsCategory: "fanatics-category";
+  FanaticsCollectFanaticscollectAuctionCalendar: "fanaticscollect-auction-calendar";
   FanaticsCollectFanaticscollectAuctions: "fanaticscollect-auctions";
+  FanaticsCollectFanaticscollectCardCatalogItem: "fanaticscollect-card-catalog-item";
+  FanaticsCollectFanaticscollectCardCatalogSearch: "fanaticscollect-card-catalog-search";
   FanaticsCollectFanaticscollectCategories: "fanaticscollect-categories";
   FanaticsCollectFanaticscollectInstantPackRelease: "fanaticscollect-instant-pack-release";
   FanaticsCollectFanaticscollectInstantPackReleases: "fanaticscollect-instant-pack-releases";
@@ -220166,6 +230551,7 @@ export declare const OperationIds: Readonly<{
   FanaticsCollectFanaticscollectNewsroomFilters: "fanaticscollect-newsroom-filters";
   FanaticsCollectFanaticscollectRecentlyRipped: "fanaticscollect-recently-ripped";
   FanaticsCollectFanaticscollectSearch: "fanaticscollect-search";
+  FanaticsCollectFanaticscollectSearchSuggestions: "fanaticscollect-search-suggestions";
   FanaticsCollectFanaticscollectSoldItems: "fanaticscollect-sold-items";
   FanaticsCollectFanaticscollectTrendingSearches: "fanaticscollect-trending-searches";
   FanaticsLiveFanaticsliveBreak: "fanaticslive-break";
@@ -220623,14 +231009,10 @@ export declare const OperationIds: Readonly<{
   GdeltSearch: "gdelt-search";
   GdeltTimeline: "gdelt-timeline";
   GdeltTonechart: "gdelt-tonechart";
-  GdeltTvConceptEntities: "gdelt-tv-concept-entities";
   GdeltTvSearch: "gdelt-tv-search";
-  GdeltTvShowchart: "gdelt-tv-showchart";
   GdeltTvStationchart: "gdelt-tv-stationchart";
   GdeltTvStationdetails: "gdelt-tv-stationdetails";
   GdeltTvTimeline: "gdelt-tv-timeline";
-  GdeltTvVisualEntities: "gdelt-tv-visual-entities";
-  GdeltTvWordcloud: "gdelt-tv-wordcloud";
   GemRateGemrateCard: "gemrate-card";
   GemRateGemrateCategories: "gemrate-categories";
   GemRateGemrateGradingTrends: "gemrate-grading-trends";
@@ -220806,6 +231188,7 @@ export declare const OperationIds: Readonly<{
   GoogleLensOcr: "google-lens-ocr";
   GoogleLensTranslate: "google-lens-translate";
   GoogleLensVisual: "google-lens-visual";
+  GoogleMapAutocomplete: "google-map-autocomplete";
   GoogleMapPlace: "google-map-place";
   GoogleMapPlacePhotos: "google-map-place-photos";
   GoogleMapPlaceReviews: "google-map-place-reviews";
@@ -220987,6 +231370,14 @@ export declare const OperationIds: Readonly<{
   HMHmSearch: "hm-search";
   HMHmSearchSuggestions: "hm-search-suggestions";
   HMHmStores: "hm-stores";
+  HackerNewsHackernewsItem: "hackernews-item";
+  HackerNewsHackernewsItemTree: "hackernews-item-tree";
+  HackerNewsHackernewsMaxitem: "hackernews-maxitem";
+  HackerNewsHackernewsSearch: "hackernews-search";
+  HackerNewsHackernewsSearchByDate: "hackernews-search-by-date";
+  HackerNewsHackernewsStories: "hackernews-stories";
+  HackerNewsHackernewsUpdates: "hackernews-updates";
+  HackerNewsHackernewsUser: "hackernews-user";
   HarvardBusinessReviewHbrArticle: "hbr-article";
   HarvardBusinessReviewHbrCategories: "hbr-categories";
   HarvardBusinessReviewHbrHeadlines: "hbr-headlines";
@@ -221495,6 +231886,11 @@ export declare const OperationIds: Readonly<{
   KrogerSearch: "kroger-search";
   KrogerStore: "kroger-store";
   KrogerSuggest: "kroger-suggest";
+  KworbRadio: "kworb-radio";
+  KworbSpotifyChart: "kworb-spotify-chart";
+  KworbSpotifyCountries: "kworb-spotify-countries";
+  KworbSpotifyTotals: "kworb-spotify-totals";
+  KworbSpotifyTrack: "kworb-spotify-track";
   KylieCosmeticsKyliecosmeticsCollectionProducts: "kyliecosmetics-collection-products";
   KylieCosmeticsKyliecosmeticsCollections: "kyliecosmetics-collections";
   KylieCosmeticsKyliecosmeticsPage: "kyliecosmetics-page";
@@ -221648,6 +232044,7 @@ export declare const OperationIds: Readonly<{
   LinkedInLinkedinProductCategories: "linkedin-product-categories";
   LinkedInLinkedinProductsSearch: "linkedin-products-search";
   LinkedInLinkedinShowcase: "linkedin-showcase";
+  LinkmePage: "linkme-page";
   LiquipediaAllPages: "liquipedia-all-pages";
   LiquipediaBacklinks: "liquipedia-backlinks";
   LiquipediaCategories: "liquipedia-categories";
@@ -222695,6 +233092,7 @@ export declare const OperationIds: Readonly<{
   PhysOrgPhysorgHeadlines: "physorg-headlines";
   PhysOrgPhysorgNews: "physorg-news";
   PhysOrgPhysorgSections: "physorg-sections";
+  PillarPage: "pillar-page";
   PineDramaPinedramaBrowse: "pinedrama-browse";
   PineDramaPinedramaDrama: "pinedrama-drama";
   PineDramaPinedramaFilters: "pinedrama-filters";
@@ -223484,6 +233882,7 @@ export declare const OperationIds: Readonly<{
   SofaScoreSofascoreCategories: "sofascore-categories";
   SofaScoreSofascoreCategoryTournaments: "sofascore-category-tournaments";
   SofaScoreSofascoreDailyCategories: "sofascore-daily-categories";
+  SofaScoreSofascoreDayMatches: "sofascore-day-matches";
   SofaScoreSofascoreDefaultTournaments: "sofascore-default-tournaments";
   SofaScoreSofascoreDraft: "sofascore-draft";
   SofaScoreSofascoreDraftPicks: "sofascore-draft-picks";
@@ -223553,6 +233952,7 @@ export declare const OperationIds: Readonly<{
   SofaScoreSofascoreSearch: "sofascore-search";
   SofaScoreSofascoreSearchTyped: "sofascore-search-typed";
   SofaScoreSofascoreSeasonEvents: "sofascore-season-events";
+  SofaScoreSofascoreSeasonMatches: "sofascore-season-matches";
   SofaScoreSofascoreSports: "sofascore-sports";
   SofaScoreSofascoreStage: "sofascore-stage";
   SofaScoreSofascoreStageCategories: "sofascore-stage-categories";
@@ -223800,6 +234200,7 @@ export declare const OperationIds: Readonly<{
   SpotifyTrackRecommended: "spotify-track-recommended";
   SpotifyTrackSimilarAlbums: "spotify-track-similar-albums";
   SpotifyTracksSearch: "spotify-tracks-search";
+  StanPage: "stan-page";
   StaplesCategory: "staples-category";
   StaplesProduct: "staples-product";
   StarbucksMenu: "starbucks-menu";
@@ -223810,15 +234211,29 @@ export declare const OperationIds: Readonly<{
   StartpageSuggest: "startpage-suggest";
   SteamAchievements: "steam-achievements";
   SteamApp: "steam-app";
+  SteamAppDepots: "steam-app-depots";
   SteamAppDlc: "steam-app-dlc";
+  SteamAppEvents: "steam-app-events";
+  SteamAppFollowers: "steam-app-followers";
+  SteamAppInfo: "steam-app-info";
   SteamAppMedia: "steam-app-media";
   SteamAppMediaDiscovery: "steam-app-media-discovery";
+  SteamAppUpdates: "steam-app-updates";
+  SteamBundle: "steam-bundle";
+  SteamCatalog: "steam-catalog";
+  SteamCategories: "steam-categories";
   SteamCategory: "steam-category";
+  SteamChanges: "steam-changes";
   SteamChartsBestOfYear: "steam-charts-best-of-year";
   SteamChartsConcurrent: "steam-charts-concurrent";
   SteamChartsMonthlyTopReleases: "steam-charts-monthly-top-releases";
   SteamChartsMostPlayed: "steam-charts-most-played";
   SteamChartsSteamDeck: "steam-charts-steam-deck";
+  SteamChartsSteamchartsApp: "steamcharts-app";
+  SteamChartsSteamchartsAppHistory: "steamcharts-app-history";
+  SteamChartsSteamchartsSearch: "steamcharts-search";
+  SteamChartsSteamchartsTop: "steamcharts-top";
+  SteamChartsSteamchartsTrending: "steamcharts-trending";
   SteamChartsTopReleases: "steam-charts-top-releases";
   SteamChartsYearlyTopReleases: "steam-charts-yearly-top-releases";
   SteamCommunityRecommendations: "steam-community-recommendations";
@@ -223827,6 +234242,10 @@ export declare const OperationIds: Readonly<{
   SteamCreatorProfile: "steam-creator-profile";
   SteamCreatorWorkshop: "steam-creator-workshop";
   SteamCreatorWorkshopDiscovery: "steam-creator-workshop-discovery";
+  SteamCurator: "steam-curator";
+  SteamCuratorLists: "steam-curator-lists";
+  SteamCuratorReviews: "steam-curator-reviews";
+  SteamCurators: "steam-curators";
   SteamDiscussionBoardTopics: "steam-discussion-board-topics";
   SteamDiscussionBoards: "steam-discussion-boards";
   SteamDiscussionSearch: "steam-discussion-search";
@@ -223847,11 +234266,20 @@ export declare const OperationIds: Readonly<{
   SteamMarketSearch: "steam-market-search";
   SteamNews: "steam-news";
   SteamPackage: "steam-package";
+  SteamPackageContents: "steam-package-contents";
   SteamPlayers: "steam-players";
+  SteamPointsShopApps: "steam-points-shop-apps";
+  SteamPointsShopItems: "steam-points-shop-items";
+  SteamPromotions: "steam-promotions";
   SteamReviews: "steam-reviews";
   SteamReviewsHistogram: "steam-reviews-histogram";
   SteamSearch: "steam-search";
+  SteamSearchFilters: "steam-search-filters";
   SteamSearchResults: "steam-search-results";
+  SteamStatsBandwidth: "steam-stats-bandwidth";
+  SteamStatsDownloads: "steam-stats-downloads";
+  SteamStatsDownloadsNetworks: "steam-stats-downloads-networks";
+  SteamStatsUsers: "steam-stats-users";
   SteamSteamspy: "steam-steamspy";
   SteamTags: "steam-tags";
   SteamTagsList: "steam-tags-list";
@@ -223970,6 +234398,7 @@ export declare const OperationIds: Readonly<{
   TapTapTaptapPost: "taptap-post";
   TapTapTaptapTagGames: "taptap-tag-games";
   TapTapTaptapTopCharts: "taptap-top-charts";
+  TaplinkPage: "taplink-page";
   TargetCategories: "target-categories";
   TargetCategoryProducts: "target-category-products";
   TargetFilterOptions: "target-filter-options";
@@ -223978,6 +234407,42 @@ export declare const OperationIds: Readonly<{
   TargetReviews: "target-reviews";
   TargetSearch: "target-search";
   TargetStores: "target-stores";
+  TcdbBirthdays: "tcdb-birthdays";
+  TcdbCard: "tcdb-card";
+  TcdbCardOfTheDay: "tcdb-card-of-the-day";
+  TcdbCardPrices: "tcdb-card-prices";
+  TcdbCardRankings: "tcdb-card-rankings";
+  TcdbCardSearch: "tcdb-card-search";
+  TcdbCardShow: "tcdb-card-show";
+  TcdbCardShows: "tcdb-card-shows";
+  TcdbCompanies: "tcdb-companies";
+  TcdbFilterOptions: "tcdb-filter-options";
+  TcdbGlossary: "tcdb-glossary";
+  TcdbHallOfFame: "tcdb-hall-of-fame";
+  TcdbInMemoriam: "tcdb-in-memoriam";
+  TcdbNames: "tcdb-names";
+  TcdbPerson: "tcdb-person";
+  TcdbPublication: "tcdb-publication";
+  TcdbPublications: "tcdb-publications";
+  TcdbReleases: "tcdb-releases";
+  TcdbSearch: "tcdb-search";
+  TcdbSet: "tcdb-set";
+  TcdbSetChecklist: "tcdb-set-checklist";
+  TcdbSetFilters: "tcdb-set-filters";
+  TcdbSetImages: "tcdb-set-images";
+  TcdbSetIndex: "tcdb-set-index";
+  TcdbSetInserts: "tcdb-set-inserts";
+  TcdbSetPrices: "tcdb-set-prices";
+  TcdbSetTypes: "tcdb-set-types";
+  TcdbSets: "tcdb-sets";
+  TcdbTagged: "tcdb-tagged";
+  TcdbTags: "tcdb-tags";
+  TcdbTeam: "tcdb-team";
+  TcdbTeamPeople: "tcdb-team-people";
+  TcdbTeams: "tcdb-teams";
+  TcdbTopCollectors: "tcdb-top-collectors";
+  TcdbTopSearches: "tcdb-top-searches";
+  TcdbTopSets: "tcdb-top-sets";
   TcgplayerFilters: "tcgplayer-filters";
   TcgplayerListings: "tcgplayer-listings";
   TcgplayerPriceGuide: "tcgplayer-price-guide";
@@ -224223,6 +234688,8 @@ export declare const OperationIds: Readonly<{
   TiktokCreativeCenterHashtags: "tiktok-creative-center-hashtags";
   TiktokCreativeCenterVideos: "tiktok-creative-center-videos";
   TiktokExplore: "tiktok-explore";
+  TiktokLiveCategories: "tiktok-live-categories";
+  TiktokLiveFeed: "tiktok-live-feed";
   TiktokMobileAnchorList: "tiktok-mobile-anchor-list";
   TiktokMobileCollectionDetail: "tiktok-mobile-collection-detail";
   TiktokMobileCollectionList: "tiktok-mobile-collection-list";
@@ -224293,6 +234760,12 @@ export declare const OperationIds: Readonly<{
   TiktokSearch: "tiktok-search";
   TiktokSearchHashtag: "tiktok-search-hashtag";
   TiktokSearchUser: "tiktok-search-user";
+  TiktokShortdramaCategories: "tiktok-shortdrama-categories";
+  TiktokShortdramaCreator: "tiktok-shortdrama-creator";
+  TiktokShortdramaDetail: "tiktok-shortdrama-detail";
+  TiktokShortdramaEpisodes: "tiktok-shortdrama-episodes";
+  TiktokShortdramaList: "tiktok-shortdrama-list";
+  TiktokShortdramaRecommendations: "tiktok-shortdrama-recommendations";
   TiktokTopAdsAnalysis: "tiktok-top-ads-analysis";
   TiktokTopAdsDetail: "tiktok-top-ads-detail";
   TiktokTopAdsFilters: "tiktok-top-ads-filters";
